@@ -12,7 +12,7 @@ import FormsSave from './save';
  * Register Forms block
  */
 registerBlockType('digiblocks/forms', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['forms'].title,
     category: 'digiblocks',
     icon: {

@@ -12,7 +12,7 @@ import TableSave from './save';
  * Register Table block
  */
 registerBlockType('digiblocks/table', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['table'].title,
     category: 'digiblocks',
     icon: {

@@ -12,7 +12,7 @@ import LottieSave from './save';
  * Register Lottie Animation block
  */
 registerBlockType('digiblocks/lottie', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['lottie'].title,
     category: 'digiblocks',
     icon: {

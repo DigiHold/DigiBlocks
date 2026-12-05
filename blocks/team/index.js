@@ -12,7 +12,7 @@ import TeamSave from './save';
  * Register Team block
  */
 registerBlockType('digiblocks/team', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['team'].title,
     category: 'digiblocks',
     icon: {

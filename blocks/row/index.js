@@ -11,7 +11,7 @@ import RowSave from './save';
  * Register Row block
  */
 registerBlockType('digiblocks/row', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['row'].title,
     category: 'digiblocks',
     icon: {

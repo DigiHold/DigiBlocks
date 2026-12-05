@@ -12,7 +12,7 @@ import SpacerSave from './save';
  * Register Spacer block
  */
 registerBlockType('digiblocks/spacer', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['spacer'].title,
     category: 'digiblocks',
     icon: {

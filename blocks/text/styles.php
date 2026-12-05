@@ -85,38 +85,16 @@ $boxShadowHover = isset( $attrs['boxShadowHover'] ) ? $attrs['boxShadowHover'] :
 );
 
 // Get padding (with fallback)
-$padding = isset( $attrs['padding'] ) ? $attrs['padding'] : array(
-    'desktop' => array(
-        'top'    => 0,
-        'right'  => 0,
-        'bottom' => 0,
-        'left'   => 0,
-        'unit'   => 'px',
-    ),
-    'tablet'  => array(
-        'top'    => '',
-        'right'  => '',
-        'bottom' => '',
-        'left'   => '',
-        'unit'   => 'px',
-    ),
-    'mobile'  => array(
-        'top'    => '',
-        'right'  => '',
-        'bottom' => '',
-        'left'   => '',
-        'unit'   => 'px',
-    ),
-);
+$padding = isset( $attrs['padding'] ) ? $attrs['padding'] : digiblocks_get_default_dimensions('px');
 
 // Get margin (with fallback)
 $margin = isset( $attrs['margin'] ) ? $attrs['margin'] : array(
     'desktop' => array(
         'top'    => 0,
         'right'  => 0,
-        'bottom' => 16,
+        'bottom' => 1,
         'left'   => 0,
-        'unit'   => 'px',
+        'unit'   => 'rem',
     ),
     'tablet'  => array(
         'top'    => '',

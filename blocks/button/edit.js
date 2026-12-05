@@ -548,9 +548,25 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 		const effectColor = backgroundHoverColor || backgroundColor;
 
 		if (hoverEffect && hoverEffect !== 'none') {
+			// Common styles for all hover effects
+			const baseHoverCSS = `
+				.${id} .digiblocks-button-text {
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					${(() => {
+						const gapValue = getVal(iconGap, activeDevice);
+						if (gapValue && gapValue.value !== '' && gapValue.value !== null && gapValue.value !== undefined) {
+							return `gap: ${gapValue.value}${gapValue.unit || 'px'};`;
+						}
+						return 'gap: 8px;';
+					})()}
+				}
+			`;
+
 			switch (hoverEffect) {
 				case 'sweep-corners':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							overflow: hidden;
 							position: relative;
@@ -598,7 +614,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'sweep-to-right':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							overflow: hidden;
 							position: relative;
@@ -621,7 +637,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'sweep-to-left':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							overflow: hidden;
 							position: relative;
@@ -644,7 +660,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'sweep-to-top':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							overflow: hidden;
 							position: relative;
@@ -667,7 +683,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'sweep-to-bottom':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							overflow: hidden;
 							position: relative;
@@ -690,7 +706,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'grow-shadow':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							transition: all 0.3s ease, box-shadow 0.3s ease;
 						}
@@ -701,7 +717,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'pulse':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							transition: all 0.3s ease;
 						}
@@ -715,7 +731,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'bounce':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							transition: all 0.3s ease;
 						}
@@ -730,7 +746,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'border-expand':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							position: relative;
 							overflow: hidden;
@@ -756,7 +772,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				case 'shine':
-					hoverEffectCSS = `
+					hoverEffectCSS = baseHoverCSS + `
 						.${id} {
 							position: relative;
 							overflow: hidden;
@@ -777,6 +793,7 @@ const ButtonEdit = ({ attributes, setAttributes, clientId, isSelected }) => {
 					`;
 					break;
 				default:
+					hoverEffectCSS = baseHoverCSS;
 					break;
 			}
 		}

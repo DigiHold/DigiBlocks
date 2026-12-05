@@ -12,7 +12,7 @@ import ButtonsSave from './save';
  * Register Buttons block
  */
 registerBlockType('digiblocks/buttons', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['buttons'].title,
     category: 'digiblocks',
     icon: {

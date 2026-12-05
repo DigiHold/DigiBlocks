@@ -12,7 +12,7 @@ import CountdownSave from './save';
  * Register Countdown block
  */
 registerBlockType('digiblocks/countdown', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['countdown'].title,
     category: 'digiblocks',
 	icon: {

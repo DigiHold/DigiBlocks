@@ -12,7 +12,7 @@ import TestimonialsSave from './save';
  * Register Testimonials block
  */
 registerBlockType('digiblocks/testimonials', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['testimonials'].title,
     category: 'digiblocks',
     icon: {

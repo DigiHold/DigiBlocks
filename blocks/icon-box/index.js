@@ -12,7 +12,7 @@ import IconBoxSave from './save';
  * Register Icon Box block
  */
 registerBlockType('digiblocks/icon-box', {
-	apiVersion: 2,
+	apiVersion: 3,
 	title: digiBlocksData.blocks['icon-box'].title,
 	category: 'digiblocks',
 	icon: {
@@ -86,6 +86,14 @@ registerBlockType('digiblocks/icon-box', {
 			type: 'object',
 			default: {
 				desktop: 'above',
+				tablet: '',
+				mobile: ''
+			}
+		},
+		textAlign: {
+			type: 'object',
+			default: {
+				desktop: '',
 				tablet: '',
 				mobile: ''
 			}

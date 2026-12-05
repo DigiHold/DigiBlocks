@@ -12,7 +12,7 @@ import IconSave from './save';
  * Register Icon block
  */
 registerBlockType('digiblocks/icon', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['icon'].title,
     category: 'digiblocks',
     icon: {

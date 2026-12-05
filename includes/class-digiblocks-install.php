@@ -28,7 +28,7 @@ class DigiBlocks_Install {
 			'name' => 'DigiCommerce',
 			'slug' => 'digicommerce/digicommerce.php',
 			'repo_slug' => 'digicommerce',
-			'learn_more_url' => 'https://digihold.click/digicommerce-site',
+			'learn_more_url' => 'https://digihold.me/wordpress-ecommerce-plugin/',
 		),
 	);
 
@@ -40,7 +40,7 @@ class DigiBlocks_Install {
 			'name' => 'DigiFlash',
 			'slug' => 'digiflash',
 			'repo_slug' => 'digiflash',
-			'learn_more_url' => 'https://digihold.click/digiflash-site',
+			'learn_more_url' => 'https://digihold.me/wordpress-fse-theme/',
 		),
 	);
 

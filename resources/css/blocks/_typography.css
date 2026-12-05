@@ -2,7 +2,7 @@
 .digiblocks-typography-options {
     margin-bottom: 24px;
 
-    .digiblocks-select-control .components-select-control,
+    .digiblocks-select-control .components-select-control .components-flex,
     .digiblocks-popover > .components-base-control {
         display: grid;
         grid-template-columns: 50% 50%;

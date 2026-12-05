@@ -12,7 +12,7 @@ import AccordionSave from './save';
  * Register Accordion block
  */
 registerBlockType('digiblocks/accordion', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['accordion'].title,
     category: 'digiblocks',
 	icon: {

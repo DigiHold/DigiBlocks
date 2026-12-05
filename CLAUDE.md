@@ -1,0 +1,4 @@
+- Don't add comments like "update", "new", "corrected", comments are only to explain the following code, nothing more.
+- The plugin will need to be coded with WordPress best coding practices and PHP Code Sniffer in mind.
+- Always keep performances in mind.
+- Never add functions in styles.php or script.php files.

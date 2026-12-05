@@ -18,6 +18,10 @@
 }
 
 .block-editor-block-list__block .block-list-appender {
+    width: 24px;
+}
+
+.block-list-appender:has(> .block-editor-inserter) {
     width: 100%;
 }
 

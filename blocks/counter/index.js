@@ -12,7 +12,7 @@ import CounterSave from './save';
  * Register Counter block
  */
 registerBlockType('digiblocks/counter', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['counter'].title,
     category: 'digiblocks',
     icon: {

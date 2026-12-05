@@ -12,7 +12,7 @@ import PricingTableSave from './save';
  * Register Pricing Table block
  */
 registerBlockType('digiblocks/pricing-table', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['pricing-table'].title,
     category: 'digiblocks',
     icon: {

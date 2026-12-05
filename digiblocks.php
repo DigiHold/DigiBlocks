@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name: DigiBlocks
- * Plugin URI: https://digiblocks.me/
+ * Plugin URI: https://digihold.me/wordpress-gutenberg-blocks/
  * Description: A collection of beautiful custom Gutenberg blocks for WordPress.
  * Version: 1.1.0
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiblocks
  * Text Domain: digiblocks
  * Requires at least: 6.0
- * Tested up to: 6.8
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  * Network: false
  * License: GPL v2 or later

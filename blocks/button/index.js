@@ -11,7 +11,7 @@ import ButtonSave from './save';
  * Register Button block
  */
 registerBlockType('digiblocks/button', {
-    apiVersion: 2,
+    apiVersion: 3,
 	title: __('Button', 'digiblocks'),
     parent: ['digiblocks/buttons'],
     icon: {

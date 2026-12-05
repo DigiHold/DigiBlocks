@@ -12,7 +12,7 @@ import SocialIconsSave from './save';
  * Register Social Icons block
  */
 registerBlockType('digiblocks/social-icons', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['social-icons'].title,
     category: 'digiblocks',
     icon: {

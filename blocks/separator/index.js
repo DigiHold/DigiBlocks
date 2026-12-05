@@ -12,7 +12,7 @@ import SeparatorSave from './save';
  * Register Separator block
  */
 registerBlockType('digiblocks/separator', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['separator'].title,
     category: 'digiblocks',
     icon: {

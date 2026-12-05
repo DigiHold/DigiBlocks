@@ -12,7 +12,7 @@ import GoogleMapSave from './save';
  * Register Google Map block
  */
 registerBlockType('digiblocks/google-map', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['google-map'].title,
     category: 'digiblocks',
     icon: {

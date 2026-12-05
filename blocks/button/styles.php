@@ -254,6 +254,22 @@ ob_start();
 $effect_color = ! empty( $backgroundHoverColor ) ? $backgroundHoverColor : $backgroundColor;
 
 if ( ! empty( $hoverEffect ) && 'none' !== $hoverEffect ) :
+	?>
+	.<?php echo esc_attr( $id ); ?> .digiblocks-button-text {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		<?php
+		$gap_desktop = isset( $iconGap['desktop'] ) && is_array( $iconGap['desktop'] ) && isset( $iconGap['desktop']['value'] ) && '' !== $iconGap['desktop']['value'] && null !== $iconGap['desktop']['value'] ? $iconGap['desktop']['value'] : '';
+		$gap_desktop_unit = isset( $iconGap['desktop'] ) && is_array( $iconGap['desktop'] ) && isset( $iconGap['desktop']['unit'] ) ? $iconGap['desktop']['unit'] : 'px';
+		if ( '' !== $gap_desktop ) :
+		?>
+		gap: <?php echo esc_attr( $gap_desktop . $gap_desktop_unit ); ?>;
+		<?php else : ?>
+		gap: 8px;
+		<?php endif; ?>
+	}
+	<?php
 	switch ( $hoverEffect ) {
 		case 'sweep-corners':
 			?>
@@ -647,6 +663,20 @@ endif;
     		transform-origin: <?php echo esc_attr( digiblocks_get_transform_origin( $transformHover, 'tablet' ) ); ?>;
 		}
 	<?php endif; ?>
+
+	<?php
+	if ( ! empty( $hoverEffect ) && 'none' !== $hoverEffect ) :
+	?>
+	.<?php echo esc_attr( $id ); ?> .digiblocks-button-text {
+		<?php
+		$gap_tablet = isset( $iconGap['tablet'] ) && is_array( $iconGap['tablet'] ) && isset( $iconGap['tablet']['value'] ) && '' !== $iconGap['tablet']['value'] && null !== $iconGap['tablet']['value'] ? $iconGap['tablet']['value'] : '';
+		$gap_tablet_unit = isset( $iconGap['tablet'] ) && is_array( $iconGap['tablet'] ) && isset( $iconGap['tablet']['unit'] ) ? $iconGap['tablet']['unit'] : 'px';
+		if ( '' !== $gap_tablet ) :
+		?>
+		gap: <?php echo esc_attr( $gap_tablet . $gap_tablet_unit ); ?>;
+		<?php endif; ?>
+	}
+	<?php endif; ?>
 }
 
 @media (max-width: 767px) {
@@ -736,6 +766,20 @@ endif;
 			transform: <?php echo esc_attr( $transform_hover_value_mobile ); ?>;
     		transform-origin: <?php echo esc_attr( digiblocks_get_transform_origin( $transformHover, 'mobile' ) ); ?>;
 		}
+	<?php endif; ?>
+
+	<?php
+	if ( ! empty( $hoverEffect ) && 'none' !== $hoverEffect ) :
+	?>
+	.<?php echo esc_attr( $id ); ?> .digiblocks-button-text {
+		<?php
+		$gap_mobile = isset( $iconGap['mobile'] ) && is_array( $iconGap['mobile'] ) && isset( $iconGap['mobile']['value'] ) && '' !== $iconGap['mobile']['value'] && null !== $iconGap['mobile']['value'] ? $iconGap['mobile']['value'] : '';
+		$gap_mobile_unit = isset( $iconGap['mobile'] ) && is_array( $iconGap['mobile'] ) && isset( $iconGap['mobile']['unit'] ) ? $iconGap['mobile']['unit'] : 'px';
+		if ( '' !== $gap_mobile ) :
+		?>
+		gap: <?php echo esc_attr( $gap_mobile . $gap_mobile_unit ); ?>;
+		<?php endif; ?>
+	}
 	<?php endif; ?>
 }
 

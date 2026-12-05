@@ -11,7 +11,7 @@ import ColumnSave from './save';
  * Register Column block
  */
 registerBlockType('digiblocks/column', {
-	apiVersion: 2,
+	apiVersion: 3,
 	title: __('Column', 'digiblocks'),
     parent: ['digiblocks/container'],
     icon: {

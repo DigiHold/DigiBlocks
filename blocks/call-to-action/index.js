@@ -12,7 +12,7 @@ import CallToActionSave from './save';
  * Register Call to Action block
  */
 registerBlockType('digiblocks/call-to-action', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['call-to-action'].title,
     category: 'digiblocks',
     icon: {

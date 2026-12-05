@@ -12,7 +12,7 @@ import FAQSave from './save';
  * Register FAQ block
  */
 registerBlockType('digiblocks/faq', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['faq'].title,
     category: 'digiblocks',
     icon: {

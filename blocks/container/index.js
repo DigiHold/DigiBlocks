@@ -11,7 +11,7 @@ import ContainerSave from './save';
  * Register Container block
  */
 registerBlockType('digiblocks/container', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['container'].title,
     category: 'digiblocks',
     icon: {

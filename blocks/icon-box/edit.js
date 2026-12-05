@@ -44,6 +44,7 @@ const IconBoxEdit = ({ attributes, setAttributes, clientId }) => {
         align,
         justifyContent,
 		iconLayout,
+		textAlign,
 		iconContentGap,
 		showTitle,
     	showContent,
@@ -1058,6 +1059,7 @@ const IconBoxEdit = ({ attributes, setAttributes, clientId }) => {
             .${id} .digiblocks-icon-box-content {
                 display: flex;
                 flex-direction: column;
+                ${getVal(textAlign, 'desktop') && ['before', 'after'].includes(getVal(iconLayout, 'desktop')) ? `text-align: ${getVal(textAlign, 'desktop')};` : ''}
             }
 
             .${id} .digiblocks-icon-box-text {
@@ -1083,30 +1085,47 @@ const IconBoxEdit = ({ attributes, setAttributes, clientId }) => {
 			@media (max-width: 991px) {
 				.${id} {
 					${getVal(align, 'tablet') ? `
-						${getVal(align, 'tablet') === 'flex-start' ? 'align-items: flex-start; text-align: left;' : ''}
-						${getVal(align, 'tablet') === 'center' ? 'align-items: center; text-align: center;' : ''}
-						${getVal(align, 'tablet') === 'flex-end' ? 'align-items: flex-end; text-align: right;' : ''}
+						${getVal(align, 'tablet') === 'flex-start' ? 'align-items: flex-start;' : ''}
+						${getVal(align, 'tablet') === 'center' ? 'align-items: center;' : ''}
+						${getVal(align, 'tablet') === 'flex-end' ? 'align-items: flex-end;' : ''}
 					` : ''}
-					${getVal(iconLayout, 'tablet') === 'above' ? 'flex-direction: column;' : 
-					getVal(iconLayout, 'tablet') === 'after' ? 'flex-direction: row-reverse;' : 
+					${getVal(iconLayout, 'tablet') === 'above' ? 'flex-direction: column;' :
+					getVal(iconLayout, 'tablet') === 'after' ? 'flex-direction: row-reverse;' :
 					getVal(iconLayout, 'tablet') ? 'flex-direction: row;' : ''}
 					gap: ${getVal(iconContentGap, 'tablet').value || getVal(iconContentGap, 'desktop').value}${getVal(iconContentGap, 'tablet').unit || getVal(iconContentGap, 'desktop').unit};
 				}
+				${(() => {
+					const tabletLayout = getVal(iconLayout, 'tablet') || getVal(iconLayout, 'desktop');
+					const desktopLayout = getVal(iconLayout, 'desktop');
+					return getVal(textAlign, 'tablet') && (['before', 'after'].includes(tabletLayout) || ['before', 'after'].includes(desktopLayout)) ? `
+				.${id} .digiblocks-icon-box-content {
+					text-align: ${getVal(textAlign, 'tablet')};
+				}` : '';
+				})()}
 			}
 
 			/* Mobile styles */
 			@media (max-width: 767px) {
 				.${id} {
 					${getVal(align, 'mobile') ? `
-						${getVal(align, 'mobile') === 'flex-start' ? 'align-items: flex-start; text-align: left;' : ''}
-						${getVal(align, 'mobile') === 'center' ? 'align-items: center; text-align: center;' : ''}
-						${getVal(align, 'mobile') === 'flex-end' ? 'align-items: flex-end; text-align: right;' : ''}
+						${getVal(align, 'mobile') === 'flex-start' ? 'align-items: flex-start;' : ''}
+						${getVal(align, 'mobile') === 'center' ? 'align-items: center;' : ''}
+						${getVal(align, 'mobile') === 'flex-end' ? 'align-items: flex-end;' : ''}
 					` : ''}
-					${getVal(iconLayout, 'mobile') === 'above' ? 'flex-direction: column;' : 
-					getVal(iconLayout, 'mobile') === 'after' ? 'flex-direction: row-reverse;' : 
+					${getVal(iconLayout, 'mobile') === 'above' ? 'flex-direction: column;' :
+					getVal(iconLayout, 'mobile') === 'after' ? 'flex-direction: row-reverse;' :
 					getVal(iconLayout, 'mobile') ? 'flex-direction: row;' : ''}
 					gap: ${getVal(iconContentGap, 'mobile').value || getVal(iconContentGap, 'desktop').value}${getVal(iconContentGap, 'mobile').unit || getVal(iconContentGap, 'desktop').unit};
 				}
+				${(() => {
+					const mobileLayout = getVal(iconLayout, 'mobile') || getVal(iconLayout, 'tablet') || getVal(iconLayout, 'desktop');
+					const tabletLayout = getVal(iconLayout, 'tablet') || getVal(iconLayout, 'desktop');
+					const desktopLayout = getVal(iconLayout, 'desktop');
+					return getVal(textAlign, 'mobile') && (['before', 'after'].includes(mobileLayout) || ['before', 'after'].includes(tabletLayout) || ['before', 'after'].includes(desktopLayout)) ? `
+				.${id} .digiblocks-icon-box-content {
+					text-align: ${getVal(textAlign, 'mobile')};
+				}` : '';
+				})()}
 			}
 
 			/* Visibility Controls */
@@ -2093,6 +2112,19 @@ const IconBoxEdit = ({ attributes, setAttributes, clientId }) => {
 									{ label: __('After', 'digiblocks'), value: 'after' },
 								]}
 							/>
+
+							{(getVal(iconLayout, 'desktop') === 'before' || getVal(iconLayout, 'desktop') === 'after') && (
+								<ResponsiveButtonGroup
+									label={__('Text Align', 'digiblocks')}
+									value={textAlign}
+									onChange={(value) => setAttributes({ textAlign: value })}
+									options={[
+										{ label: __('Left', 'digiblocks'), value: 'left' },
+										{ label: __('Center', 'digiblocks'), value: 'center' },
+										{ label: __('Right', 'digiblocks'), value: 'right' },
+									]}
+								/>
+							)}
 
 							<ResponsiveRangeControl
 								label={__("Gap", "digiblocks")}

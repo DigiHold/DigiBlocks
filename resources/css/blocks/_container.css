@@ -29,7 +29,7 @@
 
 /* Column block in editor */
 .block-editor-block-list__block[data-type="digiblocks/column"] {
-    position: initial;
+    position: relative;
     border: 1px dashed transparent;
     transition: all 0.3s ease;
 

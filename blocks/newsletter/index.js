@@ -12,7 +12,7 @@ import NewsletterSave from './save';
  * Register Newsletter block
  */
 registerBlockType('digiblocks/newsletter', {
-    apiVersion: 2,
+    apiVersion: 3,
     title: digiBlocksData.blocks['newsletter'].title,
     category: 'digiblocks',
     icon: {

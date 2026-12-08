@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-google-map-defaults",
+	"block": "digiblocks/google-map",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/google-map {\"id\":\"digi-mqnni11cr\"} -->\n<div class=\"digiblocks-google-map digi-mqnni11cr\" data-map-zoom=\"10\" data-map-type=\"roadmap\" data-map-style=\"default\" data-custom-map-style=\"\" data-map-id=\"\" data-enable-zoom=\"true\" data-enable-scroll=\"true\" data-enable-fullscreen=\"true\" data-enable-streetview=\"true\" data-enable-maptype=\"true\"><div class=\"digiblocks-google-map-container\"></div></div>\n<!-- /wp:digiblocks/google-map -->"
+}

@@ -1,0 +1,38 @@
+{
+	"slug": "dbc-buttons-toggled",
+	"block": "digiblocks/buttons",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"containerHeight": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/buttons {\"id\":\"digi-54lk3vydm\",\"containerHeight\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-buttons-block digi-54lk3vydm\"><!-- wp:digiblocks/button {\"id\":\"digi-jycxc4nra\"} -->\n<div class=\"digiblocks-button digi-jycxc4nra medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons -->"
+}

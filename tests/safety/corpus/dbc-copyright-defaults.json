@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-copyright-defaults",
+	"block": "digiblocks/copyright",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/copyright {\"id\":\"digi-3g6szqued\"} /-->"
+}

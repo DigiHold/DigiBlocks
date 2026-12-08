@@ -1,0 +1,50 @@
+{
+	"slug": "dbc-pricing-table-toggled",
+	"block": "digiblocks/pricing-table",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"borderColor": "#c2410c",
+		"buttonBorderColor": "#c2410c",
+		"buttonBorderHoverColor": "#c2410c",
+		"showRibbon": false,
+		"tableTextColor": "#c2410c",
+		"tableBackgroundColor": "#1f2a44",
+		"headerBackgroundColor": "#1f2a44",
+		"buttonTextColor": "#c2410c",
+		"buttonBackgroundColor": "#1f2a44",
+		"buttonTextHoverColor": "#c2410c",
+		"buttonBackgroundHoverColor": "#1f2a44",
+		"ribbonTextColor": "#c2410c",
+		"ribbonBackgroundColor": "#1f2a44",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/pricing-table {\"id\":\"digi-z4qtvmogb\",\"tables\":[{\"id\":\"table-1-mxbzfkh5\",\"title\":\"Basic Plan\",\"price\":\"$19\",\"period\":\"/month\",\"description\":\"Great for starters\",\"iconValue\":null,\"features\":[{\"text\":\"1 Website\",\"enabled\":true},{\"text\":\"5GB Storage\",\"enabled\":true},{\"text\":\"10k Visits Monthly\",\"enabled\":true},{\"text\":\"Premium Support\",\"enabled\":false}],\"buttonText\":\"Get Started\",\"buttonUrl\":\"\",\"buttonOpenInNewTab\":false,\"buttonRel\":\"\",\"isHighlighted\":false,\"ribbonText\":\"Popular\",\"backgroundColor\":\"\",\"headerBackgroundColor\":\"\",\"textColor\":\"\",\"buttonBackgroundColor\":\"\",\"buttonTextColor\":\"\"},{\"id\":\"table-2-mxbzfkh5\",\"title\":\"Pro Plan\",\"price\":\"$49\",\"period\":\"/month\",\"description\":\"For growing businesses\",\"iconValue\":null,\"features\":[{\"text\":\"5 Websites\",\"enabled\":true},{\"text\":\"20GB Storage\",\"enabled\":true},{\"text\":\"50k Visits Monthly\",\"enabled\":true},{\"text\":\"Premium Support\",\"enabled\":true}],\"buttonText\":\"Get Started\",\"buttonUrl\":\"\",\"buttonOpenInNewTab\":false,\"buttonRel\":\"\",\"isHighlighted\":true,\"ribbonText\":\"Popular\",\"backgroundColor\":\"\",\"headerBackgroundColor\":\"\",\"textColor\":\"\",\"buttonBackgroundColor\":\"\",\"buttonTextColor\":\"\"}],\"borderColor\":\"#c2410c\",\"buttonBorderColor\":\"#c2410c\",\"buttonBorderHoverColor\":\"#c2410c\",\"showRibbon\":false,\"tableTextColor\":\"#c2410c\",\"tableBackgroundColor\":\"#1f2a44\",\"headerBackgroundColor\":\"#1f2a44\",\"buttonTextColor\":\"#c2410c\",\"buttonBackgroundColor\":\"#1f2a44\",\"buttonTextHoverColor\":\"#c2410c\",\"buttonBackgroundHoverColor\":\"#1f2a44\",\"ribbonTextColor\":\"#c2410c\",\"ribbonBackgroundColor\":\"#1f2a44\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-pricing-table-block digi-z4qtvmogb align-center style-style1\"><div class=\"digiblocks-pricing-tables-container\"><div class=\"digiblocks-pricing-table \"><div class=\"digiblocks-pricing-table-header\"><h3 class=\"digiblocks-pricing-table-title\">Basic Plan</h3><div class=\"digiblocks-pricing-table-price\"><span class=\"digiblocks-pricing-table-amount\">$19</span><span class=\"digiblocks-pricing-table-period\">/month</span></div><div class=\"digiblocks-pricing-table-description\">Great for starters</div></div><div class=\"digiblocks-pricing-table-features\"><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">1 Website</div></div><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">5GB Storage</div></div><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">10k Visits Monthly</div></div><div class=\"digiblocks-pricing-table-feature-item digiblocks-pricing-table-feature-disabled\"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-cross\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M310.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 210.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L114.7 256 9.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 301.3 265.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L205.3 256 310.6 150.6z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">Premium Support</div></div></div></div><div class=\"digiblocks-pricing-table digiblocks-pricing-table-highlighted\"><div class=\"digiblocks-pricing-table-header\"><h3 class=\"digiblocks-pricing-table-title\">Pro Plan</h3><div class=\"digiblocks-pricing-table-price\"><span class=\"digiblocks-pricing-table-amount\">$49</span><span class=\"digiblocks-pricing-table-period\">/month</span></div><div class=\"digiblocks-pricing-table-description\">For growing businesses</div></div><div class=\"digiblocks-pricing-table-features\"><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">5 Websites</div></div><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">20GB Storage</div></div><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">50k Visits Monthly</div></div><div class=\"digiblocks-pricing-table-feature-item \"><div class=\"digiblocks-pricing-table-feature-icon\"><span class=\"digiblocks-pricing-table-feature-check\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M470.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 338.7 425.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg></span></div><div class=\"digiblocks-pricing-table-feature-text\">Premium Support</div></div></div></div></div></div>\n<!-- /wp:digiblocks/pricing-table -->"
+}

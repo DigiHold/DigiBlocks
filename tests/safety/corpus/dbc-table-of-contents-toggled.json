@@ -1,0 +1,77 @@
+{
+	"slug": "dbc-table-of-contents-toggled",
+	"block": "digiblocks/table-of-contents",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"showTitle": false,
+		"enableSmoothScroll": false,
+		"enableSEOMarkup": false,
+		"minimizeBox": true,
+		"showAsCollapsible": true,
+		"initialCollapseState": true,
+		"width": {
+			"desktop": {
+				"value": 100,
+				"unit": "%"
+			},
+			"tablet": {
+				"value": 80,
+				"unit": "%"
+			},
+			"mobile": {
+				"value": 60,
+				"unit": "%"
+			}
+		},
+		"backgroundColor": "#1f2a44",
+		"titleColor": "#c2410c",
+		"textColor": "#c2410c",
+		"linkColor": "#c2410c",
+		"linkHoverColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"listSpacing": {
+			"desktop": {
+				"value": 15,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 12,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 9,
+				"unit": "px"
+			}
+		},
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/table-of-contents {\"id\":\"digi-fxl777db5\",\"showTitle\":false,\"enableSmoothScroll\":false,\"enableSEOMarkup\":false,\"minimizeBox\":true,\"showAsCollapsible\":true,\"initialCollapseState\":true,\"width\":{\"desktop\":{\"value\":100,\"unit\":\"%\"},\"tablet\":{\"value\":80,\"unit\":\"%\"},\"mobile\":{\"value\":60,\"unit\":\"%\"}},\"backgroundColor\":\"#1f2a44\",\"titleColor\":\"#c2410c\",\"textColor\":\"#c2410c\",\"linkColor\":\"#c2410c\",\"linkHoverColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"listSpacing\":{\"desktop\":{\"value\":15,\"unit\":\"px\"},\"tablet\":{\"value\":12,\"unit\":\"px\"},\"mobile\":{\"value\":9,\"unit\":\"px\"}},\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-table-of-contents digi-fxl777db5 unordered-list\"><div class=\"digiblocks-toc-container\" data-heading-selector=\"h2\" data-max-depth=\"3\" data-scroll-offset=\"30\" data-smooth-scroll=\"false\" data-minimize-box=\"true\" data-initial-collapsed=\"true\" data-show-text=\"Show\" data-hide-text=\"Hide\"><button class=\"digiblocks-toc-toggle-button\" aria-expanded=\"false\">Show</button><div class=\"digiblocks-toc-content\" style=\"display:none\"></div></div></div>\n<!-- /wp:digiblocks/table-of-contents -->"
+}

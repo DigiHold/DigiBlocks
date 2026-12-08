@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-button-defaults",
+	"block": "digiblocks/button",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/buttons {\"id\":\"digi-8cg6ssn08\"} -->\n<div class=\"digiblocks-buttons-block digi-8cg6ssn08\"><!-- wp:digiblocks/button {\"id\":\"digi-5l6nie5of\"} -->\n<div class=\"digiblocks-button digi-5l6nie5of medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons -->"
+}

@@ -1,0 +1,98 @@
+{
+	"slug": "dbc-author-box-toggled",
+	"block": "digiblocks/author-box",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"nameColor": "#c2410c",
+		"nameHoverColor": "#c2410c",
+		"descriptionColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"avatarBorderColor": "#c2410c",
+		"avatarBorderHoverColor": "#c2410c",
+		"socialIconColor": "#c2410c",
+		"socialIconHoverColor": "#c2410c",
+		"socialIconBackgroundColor": "#1f2a44",
+		"socialIconBackgroundHoverColor": "#1f2a44",
+		"socialButtonSize": {
+			"desktop": {
+				"value": 36,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 28.8,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 21.6,
+				"unit": "px"
+			}
+		},
+		"socialIconSize": {
+			"desktop": {
+				"value": 18,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 14.4,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 10.8,
+				"unit": "px"
+			}
+		},
+		"socialIconSpacing": {
+			"desktop": {
+				"value": 8,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 6.4,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 4.8,
+				"unit": "px"
+			}
+		},
+		"socialIconBorderColor": "#c2410c",
+		"socialIconBorderHoverColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"displayAvatar": false,
+		"displayName": false,
+		"displayBio": false,
+		"displaySocial": false,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/author-box {\"id\":\"digi-z0vc1z6k1\",\"nameColor\":\"#c2410c\",\"nameHoverColor\":\"#c2410c\",\"descriptionColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"avatarBorderColor\":\"#c2410c\",\"avatarBorderHoverColor\":\"#c2410c\",\"socialIconColor\":\"#c2410c\",\"socialIconHoverColor\":\"#c2410c\",\"socialIconBackgroundColor\":\"#1f2a44\",\"socialIconBackgroundHoverColor\":\"#1f2a44\",\"socialButtonSize\":{\"desktop\":{\"value\":36,\"unit\":\"px\"},\"tablet\":{\"value\":28.8,\"unit\":\"px\"},\"mobile\":{\"value\":21.6,\"unit\":\"px\"}},\"socialIconSize\":{\"desktop\":{\"value\":18,\"unit\":\"px\"},\"tablet\":{\"value\":14.4,\"unit\":\"px\"},\"mobile\":{\"value\":10.8,\"unit\":\"px\"}},\"socialIconSpacing\":{\"desktop\":{\"value\":8,\"unit\":\"px\"},\"tablet\":{\"value\":6.4,\"unit\":\"px\"},\"mobile\":{\"value\":4.8,\"unit\":\"px\"}},\"socialIconBorderColor\":\"#c2410c\",\"socialIconBorderHoverColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"displayAvatar\":false,\"displayName\":false,\"displayBio\":false,\"displaySocial\":false,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

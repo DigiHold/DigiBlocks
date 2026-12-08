@@ -174,15 +174,15 @@ class DigiBlocks_Install {
 	 * AJAX handler for installing plugin.
 	 */
 	public function ajax_install_plugin() {
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'digiblocks_plugin_action' ) ) {
-			wp_die( __( 'Security check failed.', 'digiblocks' ) );
+		if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'digiblocks_plugin_action' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'digiblocks' ) );
 		}
 
 		if ( ! current_user_can( 'install_plugins' ) ) {
 			wp_send_json_error( __( 'You do not have permission to install plugins.', 'digiblocks' ) );
 		}
 
-		$plugin_key = sanitize_text_field( $_POST['plugin'] );
+		$plugin_key = isset( $_POST['plugin'] ) ? sanitize_text_field( wp_unslash( $_POST['plugin'] ) ) : '';
 
 		if ( ! isset( $this->plugins[ $plugin_key ] ) ) {
 			wp_send_json_error( __( 'Invalid plugin.', 'digiblocks' ) );
@@ -218,6 +218,7 @@ class DigiBlocks_Install {
 		}
 
 		wp_send_json_success( array(
+			/* translators: %s: plugin or theme name. */
 			'message' => sprintf( __( '%s has been installed and activated successfully.', 'digiblocks' ), $plugin['name'] ),
 			'status' => $this->get_plugin_status( $plugin_key ),
 		) );
@@ -227,15 +228,15 @@ class DigiBlocks_Install {
 	 * AJAX handler for activating plugin.
 	 */
 	public function ajax_activate_plugin() {
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'digiblocks_plugin_action' ) ) {
-			wp_die( __( 'Security check failed.', 'digiblocks' ) );
+		if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'digiblocks_plugin_action' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'digiblocks' ) );
 		}
 
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			wp_send_json_error( __( 'You do not have permission to activate plugins.', 'digiblocks' ) );
 		}
 
-		$plugin_key = sanitize_text_field( $_POST['plugin'] );
+		$plugin_key = isset( $_POST['plugin'] ) ? sanitize_text_field( wp_unslash( $_POST['plugin'] ) ) : '';
 
 		if ( ! isset( $this->plugins[ $plugin_key ] ) ) {
 			wp_send_json_error( __( 'Invalid plugin.', 'digiblocks' ) );
@@ -250,6 +251,7 @@ class DigiBlocks_Install {
 		}
 
 		wp_send_json_success( array(
+			/* translators: %s: plugin or theme name. */
 			'message' => sprintf( __( '%s has been activated successfully.', 'digiblocks' ), $plugin['name'] ),
 			'status' => $this->get_plugin_status( $plugin_key ),
 		) );
@@ -259,15 +261,15 @@ class DigiBlocks_Install {
 	 * AJAX handler for installing theme.
 	 */
 	public function ajax_install_theme() {
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'digiblocks_plugin_action' ) ) {
-			wp_die( __( 'Security check failed.', 'digiblocks' ) );
+		if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'digiblocks_plugin_action' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'digiblocks' ) );
 		}
 
 		if ( ! current_user_can( 'install_themes' ) ) {
 			wp_send_json_error( __( 'You do not have permission to install themes.', 'digiblocks' ) );
 		}
 
-		$theme_key = sanitize_text_field( $_POST['theme'] );
+		$theme_key = isset( $_POST['theme'] ) ? sanitize_text_field( wp_unslash( $_POST['theme'] ) ) : '';
 
 		if ( ! isset( $this->themes[ $theme_key ] ) ) {
 			wp_send_json_error( __( 'Invalid theme.', 'digiblocks' ) );
@@ -299,6 +301,7 @@ class DigiBlocks_Install {
 		switch_theme( $theme['slug'] );
 
 		wp_send_json_success( array(
+			/* translators: %s: plugin or theme name. */
 			'message' => sprintf( __( '%s has been installed and activated successfully.', 'digiblocks' ), $theme['name'] ),
 			'status' => $this->get_theme_status( $theme_key ),
 		) );
@@ -308,15 +311,15 @@ class DigiBlocks_Install {
 	 * AJAX handler for activating theme.
 	 */
 	public function ajax_activate_theme() {
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'digiblocks_plugin_action' ) ) {
-			wp_die( __( 'Security check failed.', 'digiblocks' ) );
+		if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'digiblocks_plugin_action' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'digiblocks' ) );
 		}
 
 		if ( ! current_user_can( 'switch_themes' ) ) {
 			wp_send_json_error( __( 'You do not have permission to activate themes.', 'digiblocks' ) );
 		}
 
-		$theme_key = sanitize_text_field( $_POST['theme'] );
+		$theme_key = isset( $_POST['theme'] ) ? sanitize_text_field( wp_unslash( $_POST['theme'] ) ) : '';
 
 		if ( ! isset( $this->themes[ $theme_key ] ) ) {
 			wp_send_json_error( __( 'Invalid theme.', 'digiblocks' ) );
@@ -327,6 +330,7 @@ class DigiBlocks_Install {
 		switch_theme( $theme['slug'] );
 
 		wp_send_json_success( array(
+			/* translators: %s: plugin or theme name. */
 			'message' => sprintf( __( '%s has been activated successfully.', 'digiblocks' ), $theme['name'] ),
 			'status' => $this->get_theme_status( $theme_key ),
 		) );

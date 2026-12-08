@@ -1,0 +1,11 @@
+{
+	"slug": "dbc-counter-defaults",
+	"block": "digiblocks/counter",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {
+		"counterPrefix": "Sample counterPrefix",
+		"counterSuffix": "Sample counterSuffix"
+	},
+	"content": "<!-- wp:digiblocks/counter {\"id\":\"digi-3szq60szv\",\"counterPrefix\":\"Sample counterPrefix\",\"counterSuffix\":\"Sample counterSuffix\"} -->\n<div class=\"digiblocks-counter digi-3szq60szv align-center layout-stacked\" data-start-value=\"0\" data-end-value=\"100\" data-duration=\"2000\" data-delay=\"0\" data-thousand-separator=\",\" data-decimal-places=\"0\" data-decimal-separator=\".\"><div class=\"digiblocks-counter-inner\"><div class=\"digiblocks-counter-content\"><div class=\"digiblocks-counter-number-wrapper\"><span class=\"digiblocks-counter-prefix\">Sample counterPrefix</span><span class=\"digiblocks-counter-number\">0</span><span class=\"digiblocks-counter-suffix\">Sample counterSuffix</span></div><h3 class=\"digiblocks-counter-title\">Counter Title</h3><p class=\"digiblocks-counter-description\">Add description here.</p></div></div></div>\n<!-- /wp:digiblocks/counter -->"
+}

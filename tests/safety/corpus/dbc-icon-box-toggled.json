@@ -1,0 +1,110 @@
+{
+	"slug": "dbc-icon-box-toggled",
+	"block": "digiblocks/icon-box",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"iconContentGap": {
+			"desktop": {
+				"value": 20,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 16,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 12,
+				"unit": "px"
+			}
+		},
+		"showTitle": false,
+		"showContent": false,
+		"showBadge": true,
+		"iconColor": "#c2410c",
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"textColor": "#c2410c",
+		"textHoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"iconBackgroundColor": "#1f2a44",
+		"iconBorderColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"iconHoverBackgroundColor": "#1f2a44",
+		"iconHoverBorderColor": "#c2410c",
+		"linkEnabled": true,
+		"linkOpenInNewTab": true,
+		"buttonIconSpacing": {
+			"desktop": {
+				"value": 0.5,
+				"unit": "em"
+			},
+			"tablet": {
+				"value": 0.4,
+				"unit": "em"
+			},
+			"mobile": {
+				"value": 0.3,
+				"unit": "em"
+			}
+		},
+		"buttonBackgroundColor": "#1f2a44",
+		"buttonBackgroundHoverColor": "#1f2a44",
+		"buttonTextColor": "#c2410c",
+		"buttonTextHoverColor": "#c2410c",
+		"buttonBorderColor": "#c2410c",
+		"buttonBorderHoverColor": "#c2410c",
+		"badgeBackgroundColor": "#1f2a44",
+		"badgeBackgroundHoverColor": "#1f2a44",
+		"badgeTextColor": "#c2410c",
+		"badgeTextHoverColor": "#c2410c",
+		"badgeBorderColor": "#c2410c",
+		"badgeBorderHoverColor": "#c2410c",
+		"iconSize": {
+			"desktop": {
+				"value": "48",
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 38.4,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 28.8,
+				"unit": "px"
+			}
+		},
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/icon-box {\"id\":\"digi-zcv3rb0mf\",\"iconContentGap\":{\"desktop\":{\"value\":20,\"unit\":\"px\"},\"tablet\":{\"value\":16,\"unit\":\"px\"},\"mobile\":{\"value\":12,\"unit\":\"px\"}},\"showTitle\":false,\"showContent\":false,\"showBadge\":true,\"iconColor\":\"#c2410c\",\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"textColor\":\"#c2410c\",\"textHoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"iconBackgroundColor\":\"#1f2a44\",\"iconBorderColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"iconHoverBackgroundColor\":\"#1f2a44\",\"iconHoverBorderColor\":\"#c2410c\",\"linkEnabled\":true,\"linkOpenInNewTab\":true,\"buttonIconSpacing\":{\"desktop\":{\"value\":0.5,\"unit\":\"em\"},\"tablet\":{\"value\":0.4,\"unit\":\"em\"},\"mobile\":{\"value\":0.3,\"unit\":\"em\"}},\"buttonBackgroundColor\":\"#1f2a44\",\"buttonBackgroundHoverColor\":\"#1f2a44\",\"buttonTextColor\":\"#c2410c\",\"buttonTextHoverColor\":\"#c2410c\",\"buttonBorderColor\":\"#c2410c\",\"buttonBorderHoverColor\":\"#c2410c\",\"badgeBackgroundColor\":\"#1f2a44\",\"badgeBackgroundHoverColor\":\"#1f2a44\",\"badgeTextColor\":\"#c2410c\",\"badgeTextHoverColor\":\"#c2410c\",\"badgeBorderColor\":\"#c2410c\",\"badgeBorderHoverColor\":\"#c2410c\",\"iconSize\":{\"desktop\":{\"value\":\"48\",\"unit\":\"px\"},\"tablet\":{\"value\":38.4,\"unit\":\"px\"},\"mobile\":{\"value\":28.8,\"unit\":\"px\"}},\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-icon-box digi-zcv3rb0mf\"><span class=\"digiblocks-icon-box-badge\">Popular</span><div class=\"digiblocks-icon-box-content\"></div></div>\n<!-- /wp:digiblocks/icon-box -->"
+}

@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-row-defaults",
+	"block": "digiblocks/row",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/row {\"id\":\"digi-crnlb34is\"} -->\n<div class=\"digiblocks-row digi-crnlb34is  \"><div class=\"digiblocks-row-inner\"><!-- wp:digiblocks/heading {\"id\":\"digi-0m02uewza\"} -->\n<div class=\"digiblocks-heading digi-0m02uewza\"><h2 class=\"digiblocks-heading-text\">Sample heading</h2></div>\n<!-- /wp:digiblocks/heading -->\n\n<!-- wp:digiblocks/text {\"id\":\"digi-t4kz2xizu\"} -->\n<p class=\"digiblocks-text digi-t4kz2xizu\">Sample text in the first area.</p>\n<!-- /wp:digiblocks/text -->\n\n<!-- wp:digiblocks/buttons {\"id\":\"digi-cwznpwjd8\"} -->\n<div class=\"digiblocks-buttons-block digi-cwznpwjd8\"><!-- wp:digiblocks/button {\"id\":\"digi-7js1kfro3\"} -->\n<div class=\"digiblocks-button digi-7js1kfro3 medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons --></div></div>\n<!-- /wp:digiblocks/row -->"
+}

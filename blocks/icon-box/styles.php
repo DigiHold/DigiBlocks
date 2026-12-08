@@ -1057,7 +1057,7 @@ if ( $has_background_hover || $has_box_shadow_hover || $has_hover_effect || $has
 	.<?php echo esc_attr( $id ); ?> {
 		<?php echo esc_attr( $tablet_align_css ); ?>
 		<?php echo esc_attr( $tablet_justify_css ); ?>
-		<?php echo digiblocks_get_css('flex-direction', $flexDirection, 'tablet'); ?>
+		<?php echo esc_attr( digiblocks_get_css( 'flex-direction', $flexDirection, 'tablet' ) ); ?>
 		<?php if ( is_array($iconContentGap['tablet']) && ! empty( $iconContentGap['tablet']['value'] ) ) : ?>
 		gap: <?php echo esc_attr( ( isset( $iconContentGap['tablet'] ) && is_array( $iconContentGap['tablet'] ) && isset( $iconContentGap['tablet']['value'] ) ? $iconContentGap['tablet']['value'] : '' ) . ( isset( $iconContentGap['tablet'] ) && is_array( $iconContentGap['tablet'] ) && isset( $iconContentGap['tablet']['unit'] ) ? $iconContentGap['tablet']['unit'] : '' ) ); ?>;
 		<?php endif; ?>
@@ -1278,7 +1278,7 @@ if ( $has_background_hover || $has_box_shadow_hover || $has_hover_effect || $has
     .<?php echo esc_attr( $id ); ?> {
 		<?php echo esc_attr( $mobile_align_css ); ?>
 		<?php echo esc_attr( $mobile_justify_css ); ?>
-		<?php echo digiblocks_get_css('flex-direction', $flexDirection, 'mobile'); ?>
+		<?php echo esc_attr( digiblocks_get_css( 'flex-direction', $flexDirection, 'mobile' ) ); ?>
 		<?php if ( is_array($iconContentGap['mobile']) && ! empty( $iconContentGap['mobile']['value'] ) ) : ?>
 		gap: <?php echo esc_attr( ( isset( $iconContentGap['mobile'] ) && is_array( $iconContentGap['mobile'] ) && isset( $iconContentGap['mobile']['value'] ) ? $iconContentGap['mobile']['value'] : '' ) . ( isset( $iconContentGap['mobile'] ) && is_array( $iconContentGap['mobile'] ) && isset( $iconContentGap['mobile']['unit'] ) ? $iconContentGap['mobile']['unit'] : '' ) ); ?>;
 		<?php endif; ?>

@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-timeline-defaults",
+	"block": "digiblocks/timeline",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/timeline {\"id\":\"digi-aq698pd28\"} -->\n<div class=\"digiblocks-timeline-block digi-aq698pd28\"><div class=\"digiblocks-timeline-items\"><!-- wp:digiblocks/timeline-item {\"id\":\"digi-i2g0fjz4k\",\"year\":\"2010\",\"title\":\"The Beginning\",\"content\":\"Our journey started with a vision.\"} -->\n<div class=\"digiblocks-timeline-item digi-i2g0fjz4k\"><div class=\"digiblocks-timeline-item-content\"><div class=\"digiblocks-timeline-item-year\">2010</div><h3 class=\"digiblocks-timeline-item-title\">The Beginning</h3><p class=\"digiblocks-timeline-item-text\">Our journey started with a vision.</p></div><div class=\"digiblocks-timeline-item-spacer\"></div></div>\n<!-- /wp:digiblocks/timeline-item -->\n\n<!-- wp:digiblocks/timeline-item {\"id\":\"digi-eb4bktqhh\",\"isEvenPosition\":true,\"year\":\"2020\",\"title\":\"Growth\",\"content\":\"We expanded and reached new milestones.\"} -->\n<div class=\"digiblocks-timeline-item digi-eb4bktqhh\"><div class=\"digiblocks-timeline-item-spacer\"></div><div class=\"digiblocks-timeline-item-content\"><div class=\"digiblocks-timeline-item-year\">2020</div><h3 class=\"digiblocks-timeline-item-title\">Growth</h3><p class=\"digiblocks-timeline-item-text\">We expanded and reached new milestones.</p></div></div>\n<!-- /wp:digiblocks/timeline-item --></div></div>\n<!-- /wp:digiblocks/timeline -->"
+}

@@ -1,0 +1,63 @@
+{
+	"slug": "dbc-posts-toggled",
+	"block": "digiblocks/posts",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"displayFeaturedImage": false,
+		"displayTitle": false,
+		"displayMeta": false,
+		"displayExcerpt": false,
+		"displayReadMoreButton": false,
+		"enablePagination": true,
+		"paginationBackgroundColor": "#1f2a44",
+		"paginationTextColor": "#c2410c",
+		"paginationActiveBackgroundColor": "#1f2a44",
+		"paginationActiveTextColor": "#c2410c",
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"excerptColor": "#c2410c",
+		"catBackgroundColor": "#1f2a44",
+		"catColor": "#c2410c",
+		"catHoverBackgroundColor": "#1f2a44",
+		"catHoverColor": "#c2410c",
+		"metaColor": "#c2410c",
+		"metaHoverColor": "#c2410c",
+		"buttonBackgroundColor": "#1f2a44",
+		"buttonTextColor": "#c2410c",
+		"buttonBackgroundHoverColor": "#1f2a44",
+		"buttonTextHoverColor": "#c2410c",
+		"cardStyle": false,
+		"cardBackgroundColor": "#1f2a44",
+		"cardBorderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/posts {\"id\":\"digi-njgtiuv6m\",\"displayFeaturedImage\":false,\"displayTitle\":false,\"displayMeta\":false,\"displayExcerpt\":false,\"displayReadMoreButton\":false,\"enablePagination\":true,\"paginationBackgroundColor\":\"#1f2a44\",\"paginationTextColor\":\"#c2410c\",\"paginationActiveBackgroundColor\":\"#1f2a44\",\"paginationActiveTextColor\":\"#c2410c\",\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"excerptColor\":\"#c2410c\",\"catBackgroundColor\":\"#1f2a44\",\"catColor\":\"#c2410c\",\"catHoverBackgroundColor\":\"#1f2a44\",\"catHoverColor\":\"#c2410c\",\"metaColor\":\"#c2410c\",\"metaHoverColor\":\"#c2410c\",\"buttonBackgroundColor\":\"#1f2a44\",\"buttonTextColor\":\"#c2410c\",\"buttonBackgroundHoverColor\":\"#1f2a44\",\"buttonTextHoverColor\":\"#c2410c\",\"cardStyle\":false,\"cardBackgroundColor\":\"#1f2a44\",\"cardBorderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

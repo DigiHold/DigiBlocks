@@ -1,0 +1,60 @@
+{
+	"slug": "dbc-related-posts-toggled",
+	"block": "digiblocks/related-posts",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"displayFeaturedImage": false,
+		"displayTitle": false,
+		"displayMeta": false,
+		"displayExcerpt": false,
+		"displayReadMoreButton": false,
+		"displayHeading": false,
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"excerptColor": "#c2410c",
+		"catBackgroundColor": "#1f2a44",
+		"catColor": "#c2410c",
+		"catHoverBackgroundColor": "#1f2a44",
+		"catHoverColor": "#c2410c",
+		"metaColor": "#c2410c",
+		"metaHoverColor": "#c2410c",
+		"buttonBackgroundColor": "#1f2a44",
+		"buttonTextColor": "#c2410c",
+		"buttonBackgroundHoverColor": "#1f2a44",
+		"buttonTextHoverColor": "#c2410c",
+		"headingColor": "#c2410c",
+		"cardStyle": true,
+		"cardBackgroundColor": "#1f2a44",
+		"cardBorderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/related-posts {\"id\":\"digi-kmv1qbrmy\",\"displayFeaturedImage\":false,\"displayTitle\":false,\"displayMeta\":false,\"displayExcerpt\":false,\"displayReadMoreButton\":false,\"displayHeading\":false,\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"excerptColor\":\"#c2410c\",\"catBackgroundColor\":\"#1f2a44\",\"catColor\":\"#c2410c\",\"catHoverBackgroundColor\":\"#1f2a44\",\"catHoverColor\":\"#c2410c\",\"metaColor\":\"#c2410c\",\"metaHoverColor\":\"#c2410c\",\"buttonBackgroundColor\":\"#1f2a44\",\"buttonTextColor\":\"#c2410c\",\"buttonBackgroundHoverColor\":\"#1f2a44\",\"buttonTextHoverColor\":\"#c2410c\",\"headingColor\":\"#c2410c\",\"cardStyle\":true,\"cardBackgroundColor\":\"#1f2a44\",\"cardBorderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

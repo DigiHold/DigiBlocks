@@ -424,6 +424,7 @@ if ( $has_background_hover || $has_box_shadow_hover || $has_hover_effect || $has
 /* Counter styles */
 .<?php echo esc_attr( $id ); ?> .digiblocks-counter-number-wrapper {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: <?php echo 'left' === $align ? 'flex-start' : ('right' === $align ? 'flex-end' : 'center'); ?>;
     margin-bottom: 10px;

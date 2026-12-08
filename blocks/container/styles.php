@@ -336,6 +336,11 @@ ob_start();
 	<?php endif; ?>
 }
 
+/* In themes that pad their content, WordPress pulls full width blocks to the edges with negative margins: a forced 100% width would stop short. Only top level containers carry alignfull. */
+.has-global-padding > .<?php echo esc_attr( $id ); ?>.alignfull {
+	width: auto;
+}
+
 <?php
 $has_box_shadow_hover = isset( $boxShadowHover['enable'] ) && $boxShadowHover['enable'];
 $transform_hover_value = digiblocks_get_transform_css( $transformHover, 'desktop' );

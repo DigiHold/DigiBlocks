@@ -1,0 +1,82 @@
+{
+	"slug": "dbc-separator-toggled",
+	"block": "digiblocks/separator",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"primaryColor": "#c2410c",
+		"secondaryColor": "#c2410c",
+		"textColor": "#c2410c",
+		"width": {
+			"desktop": {
+				"value": 100,
+				"unit": "%"
+			},
+			"tablet": {
+				"value": 80,
+				"unit": "%"
+			},
+			"mobile": {
+				"value": 60,
+				"unit": "%"
+			}
+		},
+		"height": {
+			"desktop": {
+				"value": 3,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 2.4,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 1.8,
+				"unit": "px"
+			}
+		},
+		"borderRadius": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/separator {\"id\":\"digi-cc5wj6qp6\",\"primaryColor\":\"#c2410c\",\"secondaryColor\":\"#c2410c\",\"textColor\":\"#c2410c\",\"width\":{\"desktop\":{\"value\":100,\"unit\":\"%\"},\"tablet\":{\"value\":80,\"unit\":\"%\"},\"mobile\":{\"value\":60,\"unit\":\"%\"}},\"height\":{\"desktop\":{\"value\":3,\"unit\":\"px\"},\"tablet\":{\"value\":2.4,\"unit\":\"px\"},\"mobile\":{\"value\":1.8,\"unit\":\"px\"}},\"borderRadius\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-separator digi-cc5wj6qp6 align-center\" data-separator-style=\"line\"><div class=\"digiblocks-separator-container\"><div class=\"digiblocks-separator-line\"></div></div></div>\n<!-- /wp:digiblocks/separator -->"
+}

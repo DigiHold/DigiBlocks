@@ -39,7 +39,7 @@ $is_pro_active = defined( 'DIGIBLOCKS_PRO_VERSION' ) || class_exists( 'DigiBlock
 			<?php if ( $is_pro_active ) : ?>
 				<?php if ( digiblocks_pro_has_access() ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=digiblocks-settings&tab=ai' ) ); ?>" class="<?php echo ( isset( $_GET['tab'] ) && 'ai' === $_GET['tab'] ) ? 'active' : ''; ?>">
-						<?php esc_html_e( 'AI', 'digiblocks-pro' ); ?>
+						<?php esc_html_e( 'AI', 'digiblocks' ); ?>
 					</a>
 				<?php endif; ?>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=digiblocks-updates' ) ); ?>">
@@ -374,6 +374,7 @@ $is_pro_active = defined( 'DIGIBLOCKS_PRO_VERSION' ) || class_exists( 'DigiBlock
 										<?php 
 										echo wp_kses(
 											sprintf(
+												/* translators: %s: address of the service. */
 												__( 'Get your credentials from <a href="%s" target="_blank" rel="noopener noreferrer">Unsplash Developers</a>. Free tier: 50 requests/hour.', 'digiblocks' ),
 												'https://unsplash.com/developers'
 											),
@@ -411,6 +412,7 @@ $is_pro_active = defined( 'DIGIBLOCKS_PRO_VERSION' ) || class_exists( 'DigiBlock
 											<?php 
 											echo wp_kses(
 												sprintf(
+													/* translators: %s: address of the service. */
 													__( 'Get your free API Key from <a href="%s" target="_blank" rel="noopener noreferrer">Pexels API</a>. Free tier: 200 requests/hour.', 'digiblocks' ),
 													'https://www.pexels.com/api/'
 												),
@@ -449,6 +451,7 @@ $is_pro_active = defined( 'DIGIBLOCKS_PRO_VERSION' ) || class_exists( 'DigiBlock
 											<?php 
 											echo wp_kses(
 												sprintf(
+													/* translators: %s: address of the service. */
 													__( 'Get your free API Key from <a href="%s" target="_blank" rel="noopener noreferrer">Pixabay API</a>. Free tier: 5,000 requests/hour.', 'digiblocks' ),
 													'https://pixabay.com/api/docs/'
 												),

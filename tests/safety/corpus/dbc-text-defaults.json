@@ -1,0 +1,10 @@
+{
+	"slug": "dbc-text-defaults",
+	"block": "digiblocks/text",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {
+		"content": "Sample content"
+	},
+	"content": "<!-- wp:digiblocks/text {\"id\":\"digi-8n7xs8ddt\"} -->\n<p class=\"digiblocks-text digi-8n7xs8ddt\">Sample content</p>\n<!-- /wp:digiblocks/text -->"
+}

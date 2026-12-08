@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-breadcrumbs-defaults",
+	"block": "digiblocks/breadcrumbs",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/breadcrumbs {\"id\":\"digi-fmy5dxmou\"} /-->"
+}

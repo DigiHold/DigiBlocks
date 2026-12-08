@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-post-content-defaults",
+	"block": "digiblocks/post-content",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/post-content {\"id\":\"digi-omvn9tf26\"} /-->"
+}

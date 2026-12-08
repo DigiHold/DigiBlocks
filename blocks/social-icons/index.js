@@ -6,35 +6,16 @@ const { registerBlockType } = wp.blocks;
 
 import SocialIconsEdit from './edit';
 import SocialIconsSave from './save';
+import SocialIconsSaveV1 from './deprecated/v1-save';
 
-
-/**
- * Register Social Icons block
- */
-registerBlockType('digiblocks/social-icons', {
-    apiVersion: 3,
-    title: digiBlocksData.blocks['social-icons'].title,
-    category: 'digiblocks',
-    icon: {
-        src: () => {
-            const { viewbox, path } = digiBlocksData.blocks['social-icons'].icon;
-            return (
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${viewbox}`} className="digiblocks-editor-icons">
-                    <path d={path} />
-                </svg>
-            );
-        }
-    },
-    description: digiBlocksData.blocks['social-icons'].description,
-    keywords: [__('social', 'digiblocks'), __('icons', 'digiblocks'), __('networks', 'digiblocks'), __('media', 'digiblocks')],
-    // Disable all default controls and settings panels
-    supports: {
+const supports = {
         html: false,
         className: false,
         customClassName: false,
         anchor: false,
-    },
-    attributes: {
+    };
+
+const attributes = {
         id: {
             type: 'string',
 			default: '',
@@ -307,7 +288,34 @@ registerBlockType('digiblocks/social-icons', {
                 transitionDuration: ''
             }
         },
+    };
+
+
+
+/**
+ * Register Social Icons block
+ */
+registerBlockType('digiblocks/social-icons', {
+    apiVersion: 3,
+    title: digiBlocksData.blocks['social-icons'].title,
+    category: 'digiblocks',
+    icon: {
+        src: () => {
+            const { viewbox, path } = digiBlocksData.blocks['social-icons'].icon;
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${viewbox}`} className="digiblocks-editor-icons">
+                    <path d={path} />
+                </svg>
+            );
+        }
     },
+    description: digiBlocksData.blocks['social-icons'].description,
+    keywords: [__('social', 'digiblocks'), __('icons', 'digiblocks'), __('networks', 'digiblocks'), __('media', 'digiblocks')],
+    // Disable all default controls and settings panels
+    supports,
+    attributes,
+    // Pages saved by 1.1.1 and older carry a broken align-[object Object] class.
+    deprecated: [ { attributes, supports, save: SocialIconsSaveV1 } ],
     example: {
         attributes: {
             icons: [

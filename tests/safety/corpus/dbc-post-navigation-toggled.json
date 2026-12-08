@@ -1,0 +1,46 @@
+{
+	"slug": "dbc-post-navigation-toggled",
+	"block": "digiblocks/post-navigation",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"showPostTitle": false,
+		"showNavLabels": false,
+		"showFeaturedImage": true,
+		"color": "#c2410c",
+		"hoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/post-navigation {\"id\":\"digi-4sd6g6if3\",\"showPostTitle\":false,\"showNavLabels\":false,\"showFeaturedImage\":true,\"color\":\"#c2410c\",\"hoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

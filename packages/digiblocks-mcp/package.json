@@ -1,0 +1,31 @@
+{
+	"name": "digiblocks-mcp",
+	"version": "0.1.0",
+	"description": "MCP server that lets Claude, Cursor, Codex and other AI apps build WordPress pages with DigiBlocks blocks, saved complete by the blocks' own code.",
+	"type": "module",
+	"bin": {
+		"digiblocks-mcp": "bin/digiblocks-mcp.js"
+	},
+	"files": [
+		"bin",
+		"lib",
+		"README.md"
+	],
+	"engines": {
+		"node": ">=22.22"
+	},
+	"license": "GPL-2.0-or-later",
+	"author": "DigiHold",
+	"homepage": "https://digihold.me/docs/digiblocks/",
+	"keywords": [
+		"mcp",
+		"wordpress",
+		"gutenberg",
+		"blocks",
+		"ai"
+	],
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.32.2",
+		"jsdom": "^31.0.1"
+	}
+}

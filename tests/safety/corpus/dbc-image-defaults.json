@@ -1,0 +1,12 @@
+{
+	"slug": "dbc-image-defaults",
+	"block": "digiblocks/image",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {
+		"altText": "Sample altText",
+		"title": "Sample title",
+		"caption": "Sample caption"
+	},
+	"content": "<!-- wp:digiblocks/image {\"id\":\"digi-0eb2isq6s\"} /-->"
+}

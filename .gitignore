@@ -3,3 +3,14 @@
 /vendor
 .DS_Store
 CLAUDE.mdDEVELOPMENT.md
+
+# Safety harness: published zips, new builds, baseline records
+/tests/safety/builds
+/tests/safety/records
+/tests/safety/report
+/tests/safety/.auth
+# Content exported from digihold.me for the update test, never committed.
+/tests/safety/dh
+
+# Local MCP server package
+/packages/*/node_modules

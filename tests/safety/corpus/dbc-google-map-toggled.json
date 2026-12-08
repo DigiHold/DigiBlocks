@@ -1,0 +1,43 @@
+{
+	"slug": "dbc-google-map-toggled",
+	"block": "digiblocks/google-map",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"enableZoom": false,
+		"enableScroll": false,
+		"enableFullscreenControl": false,
+		"enableStreetViewControl": false,
+		"enableMapTypeControl": false,
+		"borderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/google-map {\"id\":\"digi-8nubtnrqf\",\"enableZoom\":false,\"enableScroll\":false,\"enableFullscreenControl\":false,\"enableStreetViewControl\":false,\"enableMapTypeControl\":false,\"borderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-google-map digi-8nubtnrqf\" data-map-zoom=\"10\" data-map-type=\"roadmap\" data-map-style=\"default\" data-custom-map-style=\"\" data-map-id=\"\" data-enable-zoom=\"false\" data-enable-scroll=\"false\" data-enable-fullscreen=\"false\" data-enable-streetview=\"false\" data-enable-maptype=\"false\"><div class=\"digiblocks-google-map-container\"></div></div>\n<!-- /wp:digiblocks/google-map -->"
+}

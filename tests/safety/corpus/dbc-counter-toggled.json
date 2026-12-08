@@ -1,0 +1,56 @@
+{
+	"slug": "dbc-counter-toggled",
+	"block": "digiblocks/counter",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"displayIcon": true,
+		"counterPrefix": "Sample counterPrefix",
+		"counterSuffix": "Sample counterSuffix",
+		"counterColor": "#c2410c",
+		"counterHoverColor": "#c2410c",
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"textColor": "#c2410c",
+		"textHoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"iconColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"iconBackgroundColor": "#1f2a44",
+		"iconHoverBackgroundColor": "#1f2a44",
+		"iconBorderColor": "#c2410c",
+		"iconHoverBorderColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"numberWithCommas": false,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/counter {\"id\":\"digi-s0jdcgaz2\",\"displayIcon\":true,\"counterPrefix\":\"Sample counterPrefix\",\"counterSuffix\":\"Sample counterSuffix\",\"counterColor\":\"#c2410c\",\"counterHoverColor\":\"#c2410c\",\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"textColor\":\"#c2410c\",\"textHoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"iconColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"iconBackgroundColor\":\"#1f2a44\",\"iconHoverBackgroundColor\":\"#1f2a44\",\"iconBorderColor\":\"#c2410c\",\"iconHoverBorderColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"numberWithCommas\":false,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-counter digi-s0jdcgaz2 align-center layout-stacked\" data-start-value=\"0\" data-end-value=\"100\" data-duration=\"2000\" data-delay=\"0\" data-thousand-separator=\"\" data-decimal-places=\"0\" data-decimal-separator=\".\"><div class=\"digiblocks-counter-inner\"><div class=\"digiblocks-counter-content\"><div class=\"digiblocks-counter-number-wrapper\"><span class=\"digiblocks-counter-prefix\">Sample counterPrefix</span><span class=\"digiblocks-counter-number\">0</span><span class=\"digiblocks-counter-suffix\">Sample counterSuffix</span></div><h3 class=\"digiblocks-counter-title\">Counter Title</h3><p class=\"digiblocks-counter-description\">Add description here.</p></div></div></div>\n<!-- /wp:digiblocks/counter -->"
+}

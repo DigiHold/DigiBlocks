@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-page-title-defaults",
+	"block": "digiblocks/page-title",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/page-title {\"id\":\"digi-o9kwyke10\"} /-->"
+}

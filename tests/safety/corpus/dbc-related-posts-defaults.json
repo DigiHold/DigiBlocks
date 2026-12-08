@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-related-posts-defaults",
+	"block": "digiblocks/related-posts",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/related-posts {\"id\":\"digi-s0m8nucd1\"} /-->"
+}

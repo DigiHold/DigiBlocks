@@ -34,7 +34,21 @@ document.addEventListener('DOMContentLoaded', function() {
     const allowMultiple = <?php echo $allow_multiple ? 'true' : 'false'; ?>;
     const iconType = '<?php echo esc_js( $icon_type ); ?>';
 
-    headers.forEach(header => {
+    headers.forEach((header, index) => {
+        const panel = header.closest('.digiblocks-accordion-item').querySelector('.digiblocks-accordion-content');
+        // Keyboard and screen reader access: the header acts as a button that controls its panel.
+        header.setAttribute('role', 'button');
+        header.setAttribute('tabindex', '0');
+        if (panel) {
+            panel.id = panel.id || '<?php echo esc_js( $id ); ?>-panel-' + index;
+            header.setAttribute('aria-controls', panel.id);
+        }
+        header.addEventListener('keydown', function(e) {
+            if ('Enter' === e.key || ' ' === e.key) {
+                e.preventDefault();
+                this.click();
+            }
+        });
         header.addEventListener('click', function() {
             const item = this.closest('.digiblocks-accordion-item');
             const content = item.querySelector('.digiblocks-accordion-content');
@@ -57,10 +71,13 @@ document.addEventListener('DOMContentLoaded', function() {
                         
                         // Hide content gracefully
                         activeContent.style.display = 'none';
+                        activeItem.querySelector('.digiblocks-accordion-header').setAttribute('aria-expanded', 'false');
                     }
                 });
             }
             
+            this.setAttribute('aria-expanded', isActive ? 'false' : 'true');
+
             // Toggle current item
             if (isActive) {
                 // Close this item
@@ -118,6 +135,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Make sure content display is set correctly
         content.style.display = isActive ? 'block' : 'none';
+        item.querySelector('.digiblocks-accordion-header').setAttribute('aria-expanded', isActive ? 'true' : 'false');
         
         // Set initial icon for all items
         updateIconVisibility(iconContainer, isActive);

@@ -1,0 +1,70 @@
+{
+	"slug": "dbc-lottie-toggled",
+	"block": "digiblocks/lottie",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"autoplay": false,
+		"loop": false,
+		"width": {
+			"desktop": {
+				"value": 300,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 240,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 180,
+				"unit": "px"
+			}
+		},
+		"height": {
+			"desktop": {
+				"value": 300,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 240,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 180,
+				"unit": "px"
+			}
+		},
+		"backgroundColor": "#1f2a44",
+		"showControls": true,
+		"borderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/lottie {\"id\":\"digi-fv9skvgzp\",\"autoplay\":false,\"loop\":false,\"width\":{\"desktop\":{\"value\":300,\"unit\":\"px\"},\"tablet\":{\"value\":240,\"unit\":\"px\"},\"mobile\":{\"value\":180,\"unit\":\"px\"}},\"height\":{\"desktop\":{\"value\":300,\"unit\":\"px\"},\"tablet\":{\"value\":240,\"unit\":\"px\"},\"mobile\":{\"value\":180,\"unit\":\"px\"}},\"backgroundColor\":\"#1f2a44\",\"showControls\":true,\"borderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

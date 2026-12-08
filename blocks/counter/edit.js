@@ -839,6 +839,7 @@ const CounterEdit = ({ attributes, setAttributes, clientId }) => {
             /* Counter styles */
             .${id} .digiblocks-counter-number-wrapper {
                 display: flex;
+                flex-wrap: wrap;
                 align-items: center;
                 justify-content: ${align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center'};
                 margin-bottom: 10px;

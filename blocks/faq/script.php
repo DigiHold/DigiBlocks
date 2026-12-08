@@ -34,11 +34,27 @@ ob_start();
         const faqItems = faqElement.querySelectorAll('.digiblocks-faq-item');
         
         // Add click event listeners to each item's question
-        faqItems.forEach(function(item) {
+        faqItems.forEach(function(item, index) {
             const question = item.querySelector('.digiblocks-faq-question');
             
             if (!question) return;
-            
+
+            // Keyboard and screen reader access: the question acts as a button that controls its answer.
+            const answer = item.querySelector('.digiblocks-faq-answer');
+            question.setAttribute('role', 'button');
+            question.setAttribute('tabindex', '0');
+            question.setAttribute('aria-expanded', item.classList.contains('is-active') ? 'true' : 'false');
+            if (answer) {
+                answer.id = answer.id || '<?php echo esc_js( $id ); ?>-answer-' + index;
+                question.setAttribute('aria-controls', answer.id);
+            }
+            question.addEventListener('keydown', function(e) {
+                if ('Enter' === e.key || ' ' === e.key) {
+                    e.preventDefault();
+                    question.click();
+                }
+            });
+
             // Add click listener to question
             question.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -66,6 +82,10 @@ ob_start();
          */
         function toggleItem(item, open) {
             const iconContainer = item.querySelector('.digiblocks-faq-question-icon');
+            const question = item.querySelector('.digiblocks-faq-question');
+            if (question) {
+                question.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
             
             if (open) {
                 // Update icon first

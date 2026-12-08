@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-author-box-defaults",
+	"block": "digiblocks/author-box",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/author-box {\"id\":\"digi-r8j2g0qlz\"} /-->"
+}

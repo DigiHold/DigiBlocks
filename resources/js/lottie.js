@@ -3,6 +3,12 @@
  */
 import { DotLottie } from '@lottiefiles/dotlottie-web';
 
+// The player's WebAssembly file ships with the plugin, next to this script,
+// so no visitor downloads code from an outside server.
+if ( document.currentScript && document.currentScript.src ) {
+	DotLottie.setWasmUrl( new URL( 'dotlottie-player.wasm', document.currentScript.src ).href );
+}
+
 // Expose DotLottie to window for editor use
 window.DotLottie = DotLottie;
 
@@ -28,7 +34,9 @@ const initLottieContainers = () => {
             }
             
             // Parse settings from data attributes
-            const autoplay = container.dataset.autoplay === 'true';
+            // Visitors who asked their system for less motion start on the first frame; the play button still works.
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const autoplay = container.dataset.autoplay === 'true' && !reduceMotion;
             const loop = container.dataset.loop === 'true';
             const speed = parseFloat(container.dataset.speed || '1');
             

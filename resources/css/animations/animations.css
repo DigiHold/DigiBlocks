@@ -14,3 +14,14 @@
 .digi-animate-hidden {
     visibility: hidden;
 }
+
+/* Visitors who asked their system for less motion see each block in place, without the entrance animation. */
+@media (prefers-reduced-motion: reduce) {
+    .digi-animate-hidden {
+        visibility: visible;
+    }
+
+    .digi-animated {
+        animation: none !important;
+    }
+}

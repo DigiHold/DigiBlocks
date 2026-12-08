@@ -1,0 +1,54 @@
+{
+	"slug": "dbc-column-toggled",
+	"block": "digiblocks/column",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"width": {
+			"desktop": {
+				"value": 50,
+				"unit": "%"
+			},
+			"tablet": {
+				"value": 40,
+				"unit": "%"
+			},
+			"mobile": {
+				"value": 30,
+				"unit": "%"
+			}
+		},
+		"overflowHidden": true,
+		"backgroundColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/container {\"id\":\"digi-00t0x09mn\",\"layout\":\"2-col-equal\"} -->\n<div class=\"digiblocks-container alignfull digi-00t0x09mn \"><div class=\"digiblocks-container-inner\"><!-- wp:digiblocks/column {\"id\":\"column-digi-00t0x09mn-0\",\"width\":{\"desktop\":{\"value\":50,\"unit\":\"%\"},\"tablet\":{\"value\":40,\"unit\":\"%\"},\"mobile\":{\"value\":30,\"unit\":\"%\"}},\"overflowHidden\":true,\"backgroundColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-column column-digi-00t0x09mn-0 \"><!-- wp:digiblocks/heading {\"id\":\"digi-0dpeykyz6\"} -->\n<div class=\"digiblocks-heading digi-0dpeykyz6\"><h2 class=\"digiblocks-heading-text\">Sample heading</h2></div>\n<!-- /wp:digiblocks/heading -->\n\n<!-- wp:digiblocks/text {\"id\":\"digi-zt22sqkly\"} -->\n<p class=\"digiblocks-text digi-zt22sqkly\">Sample text in the first area.</p>\n<!-- /wp:digiblocks/text --></div>\n<!-- /wp:digiblocks/column -->\n\n<!-- wp:digiblocks/column {\"id\":\"column-digi-00t0x09mn-1\",\"width\":{\"desktop\":{\"value\":50,\"unit\":\"%\"},\"tablet\":{\"value\":\"\",\"unit\":\"\"},\"mobile\":{\"value\":100,\"unit\":\"%\"}}} -->\n<div class=\"digiblocks-column column-digi-00t0x09mn-1 \"><!-- wp:digiblocks/buttons {\"id\":\"digi-zy6dtorw0\"} -->\n<div class=\"digiblocks-buttons-block digi-zy6dtorw0\"><!-- wp:digiblocks/button {\"id\":\"digi-uxu9fx795\"} -->\n<div class=\"digiblocks-button digi-uxu9fx795 medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons --></div>\n<!-- /wp:digiblocks/column --></div></div>\n<!-- /wp:digiblocks/container -->"
+}

@@ -45,14 +45,14 @@ class DigiBlocks_Newsletter_Handler {
 	 */
 	public function handle_subscription() {
 		// Verify nonce
-		if ( ! wp_verify_nonce( $_POST['digiblocks_newsletter_nonce'], 'digiblocks_newsletter_nonce' ) ) {
+		if ( ! wp_verify_nonce( isset( $_POST['digiblocks_newsletter_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['digiblocks_newsletter_nonce'] ) ) : '', 'digiblocks_newsletter_nonce' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'digiblocks' ) ) );
 		}
 
 		// Sanitize input data
-		$email    = sanitize_email( $_POST['email'] );
-		$name     = sanitize_text_field( $_POST['name'] );
-		$block_id = sanitize_text_field( $_POST['block_id'] );
+		$email    = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		$name     = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+		$block_id = isset( $_POST['block_id'] ) ? sanitize_text_field( wp_unslash( $_POST['block_id'] ) ) : '';
 
 		// Validate email
 		if ( empty( $email ) || ! is_email( $email ) ) {

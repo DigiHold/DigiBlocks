@@ -28,7 +28,7 @@ $is_pro_active = defined( 'DIGIBLOCKS_PRO_VERSION' ) || class_exists( 'DigiBlock
 			<?php if ( $is_pro_active ) : ?>
 				<?php if ( digiblocks_pro_has_access() ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=digiblocks-settings&tab=ai' ) ); ?>" class="<?php echo ( isset( $_GET['tab'] ) && 'ai' === $_GET['tab'] ) ? 'active' : ''; ?>">
-						<?php esc_html_e( 'AI', 'digiblocks-pro' ); ?>
+						<?php esc_html_e( 'AI', 'digiblocks' ); ?>
 					</a>
 				<?php endif; ?>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=digiblocks-updates' ) ); ?>">

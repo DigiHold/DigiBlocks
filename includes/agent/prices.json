@@ -1,0 +1,111 @@
+{
+	"checked_on": "2026-12-05",
+	"source": "Vendor price pages, read for DigiAgent on 2026-12-05. Text in USD per million tokens, images in USD per image, search in USD per search (Claude and OpenAI $10 per 1,000, Gemini $14 per 1,000 after 5,000 free a month, read on 2026-12-06).",
+	"text": {
+		"anthropic:claude-fable-5-2": {
+			"in": 8.0,
+			"out": 40.0,
+			"label": "Claude Fable 5.2"
+		},
+		"anthropic:claude-opus-5-5": {
+			"in": 4.0,
+			"out": 20.0,
+			"label": "Claude Opus 5.5"
+		},
+		"anthropic:claude-sonnet-5-5": {
+			"in": 2.0,
+			"out": 10.0,
+			"label": "Claude Sonnet 5.5"
+		},
+		"anthropic:claude-haiku-5-5": {
+			"in": 0.1,
+			"out": 0.5,
+			"label": "Claude Haiku 5.5"
+		},
+		"openai:gpt-6.2-astra": {
+			"in": 8.0,
+			"out": 40.0,
+			"label": "GPT 6.2 Astra"
+		},
+		"openai:gpt-6.2-sol": {
+			"in": 2.0,
+			"out": 10.0,
+			"label": "GPT 6.2 Sol"
+		},
+		"openai:gpt-6.1-terra": {
+			"in": 1.0,
+			"out": 5.0,
+			"label": "GPT 6.1 Terra"
+		},
+		"openai:gpt-6-luna": {
+			"in": 0.1,
+			"out": 0.5,
+			"label": "GPT 6 Luna"
+		},
+		"google:gemini-4-carbon": {
+			"in": 4.0,
+			"out": 20.0,
+			"label": "Gemini 4 Carbon"
+		},
+		"google:gemini-4-neon": {
+			"in": 3.0,
+			"out": 15.0,
+			"label": "Gemini 4 Neon"
+		},
+		"google:gemini-4-hydrogen": {
+			"in": 1.5,
+			"out": 7.5,
+			"label": "Gemini 4 Hydrogen"
+		},
+		"google:gemini-3.8-flash": {
+			"in": 0.75,
+			"out": 3.75,
+			"label": "Gemini 3.8 Flash"
+		},
+		"google:gemini-3.5-flash-lite": {
+			"in": 0.3,
+			"out": 2.5,
+			"label": "Gemini 3.5 Flash Lite"
+		}
+	},
+	"recommended": {
+		"anthropic": {
+			"text": "claude-sonnet-5-5"
+		},
+		"openai": {
+			"text": "gpt-6.2-sol",
+			"image": "gpt-image-2"
+		},
+		"google": {
+			"text": "gemini-4-hydrogen",
+			"image": "gemini-nano-banana-2.1"
+		}
+	},
+	"image": {
+		"google:gemini-3-pro-image": {
+			"1K": 0.134,
+			"label": "Nano Banana Pro"
+		},
+		"google:gemini-nano-banana-2.1": {
+			"1K": 0.0336,
+			"label": "Nano Banana 2.1"
+		},
+		"google:gemini-3.1-flash-image": {
+			"1K": 0.067,
+			"label": "Nano Banana 2"
+		},
+		"google:gemini-3.1-flash-lite-image": {
+			"1K": 0.0336,
+			"label": "Nano Banana 2 Lite"
+		},
+		"openai:gpt-image-2": {
+			"1K": 0.041,
+			"label": "GPT Image 2"
+		}
+	},
+	"search": {
+		"anthropic": 0.01,
+		"openai": 0.01,
+		"google": 0.014
+	}
+}

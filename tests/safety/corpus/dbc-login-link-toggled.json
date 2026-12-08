@@ -1,0 +1,69 @@
+{
+	"slug": "dbc-login-link-toggled",
+	"block": "digiblocks/login-link",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"loginOpenInNewTab": true,
+		"loggedInOpenInNewTab": true,
+		"textColor": "#c2410c",
+		"textHoverColor": "#c2410c",
+		"iconSize": {
+			"desktop": {
+				"value": 1,
+				"unit": "em"
+			},
+			"tablet": {
+				"value": 0.8,
+				"unit": "em"
+			},
+			"mobile": {
+				"value": 0.6,
+				"unit": "em"
+			}
+		},
+		"iconSpacing": {
+			"desktop": {
+				"value": 0.5,
+				"unit": "rem"
+			},
+			"tablet": {
+				"value": 0.4,
+				"unit": "rem"
+			},
+			"mobile": {
+				"value": 0.3,
+				"unit": "rem"
+			}
+		},
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/login-link {\"id\":\"digi-nxl4wiu1y\",\"loginOpenInNewTab\":true,\"loggedInOpenInNewTab\":true,\"textColor\":\"#c2410c\",\"textHoverColor\":\"#c2410c\",\"iconSize\":{\"desktop\":{\"value\":1,\"unit\":\"em\"},\"tablet\":{\"value\":0.8,\"unit\":\"em\"},\"mobile\":{\"value\":0.6,\"unit\":\"em\"}},\"iconSpacing\":{\"desktop\":{\"value\":0.5,\"unit\":\"rem\"},\"tablet\":{\"value\":0.4,\"unit\":\"rem\"},\"mobile\":{\"value\":0.3,\"unit\":\"rem\"}},\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

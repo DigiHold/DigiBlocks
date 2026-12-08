@@ -1,1 +1,1 @@
-.digi-animated{animation-duration:.8s;animation-fill-mode:forwards}.digi-animated.digi-slow{animation-duration:2s}.digi-animated.digi-fast{animation-duration:.4s}.digi-animate-hidden{visibility:hidden}
+.digi-animated{animation-duration:.8s;animation-fill-mode:forwards}.digi-animated.digi-slow{animation-duration:2s}.digi-animated.digi-fast{animation-duration:.4s}.digi-animate-hidden{visibility:hidden}@media (prefers-reduced-motion:reduce){.digi-animate-hidden{visibility:visible}.digi-animated{animation:none!important}}

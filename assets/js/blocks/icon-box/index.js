@@ -192,9 +192,9 @@
 			@media (max-width: 991px) {
 				.${s} {
 					${n(T,"tablet")?`
-						${n(T,"tablet")==="flex-start"?"align-items: flex-start;":""}
-						${n(T,"tablet")==="center"?"align-items: center;":""}
-						${n(T,"tablet")==="flex-end"?"align-items: flex-end;":""}
+						${n(T,"tablet")==="flex-start"?"align-items: flex-start; text-align: left;":""}
+						${n(T,"tablet")==="center"?"align-items: center; text-align: center;":""}
+						${n(T,"tablet")==="flex-end"?"align-items: flex-end; text-align: right;":""}
 					`:""}
 					${n(g,"tablet")==="above"?"flex-direction: column;":n(g,"tablet")==="after"?"flex-direction: row-reverse;":n(g,"tablet")?"flex-direction: row;":""}
 					gap: ${n(v,"tablet").value||n(v,"desktop").value}${n(v,"tablet").unit||n(v,"desktop").unit};
@@ -209,9 +209,9 @@
 			@media (max-width: 767px) {
 				.${s} {
 					${n(T,"mobile")?`
-						${n(T,"mobile")==="flex-start"?"align-items: flex-start;":""}
-						${n(T,"mobile")==="center"?"align-items: center;":""}
-						${n(T,"mobile")==="flex-end"?"align-items: flex-end;":""}
+						${n(T,"mobile")==="flex-start"?"align-items: flex-start; text-align: left;":""}
+						${n(T,"mobile")==="center"?"align-items: center; text-align: center;":""}
+						${n(T,"mobile")==="flex-end"?"align-items: flex-end; text-align: right;":""}
 					`:""}
 					${n(g,"mobile")==="above"?"flex-direction: column;":n(g,"mobile")==="after"?"flex-direction: row-reverse;":n(g,"mobile")?"flex-direction: row;":""}
 					gap: ${n(v,"mobile").value||n(v,"desktop").value}${n(v,"mobile").unit||n(v,"desktop").unit};

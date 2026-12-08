@@ -28,7 +28,7 @@ class DigiBlocks_Image_API_Handler {
 	 */
 	public function ajax_search_images() {
 		// Verify nonce
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'digiblocks_image_search_nonce' ) ) {
+		if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'digiblocks_image_search_nonce' ) ) {
 			wp_die( esc_html__( 'Security check failed', 'digiblocks' ) );
 		}
 
@@ -37,9 +37,9 @@ class DigiBlocks_Image_API_Handler {
 			wp_die( esc_html__( 'Insufficient permissions', 'digiblocks' ) );
 		}
 
-		$query = sanitize_text_field( $_POST['query'] );
-		$page = intval( $_POST['page'] );
-		$per_page = intval( $_POST['per_page'] );
+		$query = isset( $_POST['query'] ) ? sanitize_text_field( wp_unslash( $_POST['query'] ) ) : '';
+		$page = isset( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
+		$per_page = isset( $_POST['per_page'] ) ? absint( $_POST['per_page'] ) : 20;
 
 		if ( empty( $query ) ) {
 			wp_send_json_error( __( 'Search query is required', 'digiblocks' ) );
@@ -66,7 +66,7 @@ class DigiBlocks_Image_API_Handler {
 	 */
 	public function ajax_download_image() {
 		// Verify nonce
-		if ( ! wp_verify_nonce( $_POST['nonce'], 'digiblocks_image_search_nonce' ) ) {
+		if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'digiblocks_image_search_nonce' ) ) {
 			wp_die( esc_html__( 'Security check failed', 'digiblocks' ) );
 		}
 
@@ -76,8 +76,9 @@ class DigiBlocks_Image_API_Handler {
 		}
 
 		// Decode JSON string to array
-		$image_data_json = $_POST['image_data'];
-		$image_data = json_decode( stripslashes( $image_data_json ), true );
+		// JSON sent by the editor; every field is sanitized one by one below.
+		$image_data_json = isset( $_POST['image_data'] ) ? wp_unslash( $_POST['image_data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$image_data = json_decode( (string) $image_data_json, true );
 		
 		if ( ! $image_data || ! is_array( $image_data ) ) {
 			wp_send_json_error( __( 'Invalid image data', 'digiblocks' ) );
@@ -371,7 +372,7 @@ class DigiBlocks_Image_API_Handler {
 		$attachment_id = wp_insert_attachment( $attachment, $temp_file );
 		
 		if ( is_wp_error( $attachment_id ) ) {
-			unlink( $temp_file );
+			wp_delete_file( $temp_file );
 			return $attachment_id;
 		}
 

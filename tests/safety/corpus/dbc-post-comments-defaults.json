@@ -1,0 +1,13 @@
+{
+	"slug": "dbc-post-comments-defaults",
+	"block": "digiblocks/post-comments",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {
+		"loggedInText": "Sample loggedInText",
+		"cookieConsentText": "Sample cookieConsentText",
+		"submitButtonText": "Sample submitButtonText",
+		"cancelReplyText": "Sample cancelReplyText"
+	},
+	"content": "<!-- wp:digiblocks/post-comments {\"id\":\"digi-2waxgbsk6\",\"loggedInText\":\"Sample loggedInText\",\"cookieConsentText\":\"Sample cookieConsentText\",\"submitButtonText\":\"Sample submitButtonText\",\"cancelReplyText\":\"Sample cancelReplyText\"} /-->"
+}

@@ -299,6 +299,9 @@ ob_start();
     position: relative;
     overflow: hidden;
     width: <?php echo esc_attr( $width ); ?>;
+    <?php if ( '%' === substr( (string) $width, -1 ) ) : ?>
+        box-sizing: border-box;
+    <?php endif; ?>
     <?php if ( $minHeight['desktop'] ) : ?>
         min-height: <?php echo esc_attr( $minHeight['desktop'] ); ?>px;
     <?php endif; ?>
@@ -511,6 +514,7 @@ if ( ! empty( $transform_hover_value ) ) :
 
 .<?php echo esc_attr( $id ); ?> .digiblocks-cta-button.is-full-width {
     width: 100%;
+    box-sizing: border-box;
 }
 
 .<?php echo esc_attr( $id ); ?> .digiblocks-cta-button:not(.is-primary) {
@@ -1131,6 +1135,7 @@ if ( ! empty( $transform_hover_value ) ) :
     
     .<?php echo esc_attr( $id ); ?> .digiblocks-cta-button {
         width: 100%;
+        box-sizing: border-box;
     }
 }
 

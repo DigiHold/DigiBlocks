@@ -1,0 +1,64 @@
+{
+	"slug": "dbc-icon-toggled",
+	"block": "digiblocks/icon",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"iconColor": "#c2410c",
+		"iconBackgroundColor": "#1f2a44",
+		"iconBorderColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"iconHoverBackgroundColor": "#1f2a44",
+		"iconHoverBorderColor": "#c2410c",
+		"linkEnabled": true,
+		"linkOpenInNewTab": true,
+		"iconSize": {
+			"desktop": {
+				"value": 48,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 38.4,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 28.8,
+				"unit": "px"
+			}
+		},
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"flipHorizontal": true,
+		"flipVertical": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/icon {\"id\":\"digi-3w613tv6g\",\"iconColor\":\"#c2410c\",\"iconBackgroundColor\":\"#1f2a44\",\"iconBorderColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"iconHoverBackgroundColor\":\"#1f2a44\",\"iconHoverBorderColor\":\"#c2410c\",\"linkEnabled\":true,\"linkOpenInNewTab\":true,\"iconSize\":{\"desktop\":{\"value\":48,\"unit\":\"px\"},\"tablet\":{\"value\":38.4,\"unit\":\"px\"},\"mobile\":{\"value\":28.8,\"unit\":\"px\"}},\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"flipHorizontal\":true,\"flipVertical\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-icon digi-3w613tv6g\"><div class=\"digiblocks-icon\"><span><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"1em\" height=\"1em\"><path d=\"M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z\"></path></svg></span></div></div>\n<!-- /wp:digiblocks/icon -->"
+}

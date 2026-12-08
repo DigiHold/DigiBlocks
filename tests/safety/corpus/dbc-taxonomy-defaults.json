@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-taxonomy-defaults",
+	"block": "digiblocks/taxonomy",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/taxonomy {\"id\":\"digi-x4pexmqs7\"} /-->"
+}

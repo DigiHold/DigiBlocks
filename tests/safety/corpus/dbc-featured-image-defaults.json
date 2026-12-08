@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-featured-image-defaults",
+	"block": "digiblocks/featured-image",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/featured-image {\"id\":\"digi-psd1mm4ld\"} /-->"
+}

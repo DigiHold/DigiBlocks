@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-separator-defaults",
+	"block": "digiblocks/separator",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/separator {\"id\":\"digi-nhzaxnixc\"} -->\n<div class=\"digiblocks-separator digi-nhzaxnixc align-center\" data-separator-style=\"line\"><div class=\"digiblocks-separator-container\"><div class=\"digiblocks-separator-line\"></div></div></div>\n<!-- /wp:digiblocks/separator -->"
+}

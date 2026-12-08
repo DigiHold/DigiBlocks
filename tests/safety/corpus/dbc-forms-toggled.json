@@ -1,0 +1,52 @@
+{
+	"slug": "dbc-forms-toggled",
+	"block": "digiblocks/forms",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"enableRecaptcha": true,
+		"useSiteLogo": false,
+		"businessName": "Sample businessName",
+		"backgroundColor": "#1f2a44",
+		"textColor": "#c2410c",
+		"labelColor": "#c2410c",
+		"buttonBackgroundColor": "#1f2a44",
+		"buttonTextColor": "#c2410c",
+		"buttonBackgroundHoverColor": "#1f2a44",
+		"buttonTextHoverColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"inputBorderColor": "#c2410c",
+		"inputBackgroundColor": "#1f2a44",
+		"inputTextColor": "#c2410c",
+		"inputFocusBorderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/forms {\"id\":\"digi-jurwt1044\",\"enableRecaptcha\":true,\"useSiteLogo\":false,\"businessName\":\"Sample businessName\",\"backgroundColor\":\"#1f2a44\",\"textColor\":\"#c2410c\",\"labelColor\":\"#c2410c\",\"buttonBackgroundColor\":\"#1f2a44\",\"buttonTextColor\":\"#c2410c\",\"buttonBackgroundHoverColor\":\"#1f2a44\",\"buttonTextHoverColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"inputBorderColor\":\"#c2410c\",\"inputBackgroundColor\":\"#1f2a44\",\"inputTextColor\":\"#c2410c\",\"inputFocusBorderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-forms digi-jurwt1044  \"><form class=\"digiblocks-form\" id=\"digi-jurwt1044-form\" data-form-id=\"digi-jurwt1044\" onsubmit=\"return false;\"><div class=\"digiblocks-form-fields\"><div class=\"digiblocks-form-field digiblocks-field-width-100\" data-field-id=\"name\" data-field-type=\"text\"><label class=\"digiblocks-form-field-label\" for=\"digi-jurwt1044-name\">Name<span class=\"digiblocks-form-field-required\">*</span></label><input type=\"text\" id=\"digi-jurwt1044-name\" name=\"name\" class=\"digiblocks-form-input\" placeholder=\"Enter your name\" required/><div class=\"digiblocks-form-field-error\"></div></div><div class=\"digiblocks-form-field digiblocks-field-width-100\" data-field-id=\"email\" data-field-type=\"email\"><label class=\"digiblocks-form-field-label\" for=\"digi-jurwt1044-email\">Email<span class=\"digiblocks-form-field-required\">*</span></label><input type=\"email\" id=\"digi-jurwt1044-email\" name=\"email\" class=\"digiblocks-form-input\" placeholder=\"Enter your email\" required/><div class=\"digiblocks-form-field-error\"></div></div><div class=\"digiblocks-form-field digiblocks-field-width-100\" data-field-id=\"message\" data-field-type=\"textarea\"><label class=\"digiblocks-form-field-label\" for=\"digi-jurwt1044-message\">Message<span class=\"digiblocks-form-field-required\">*</span></label><textarea id=\"digi-jurwt1044-message\" name=\"message\" class=\"digiblocks-form-textarea\" placeholder=\"Enter your message\" required></textarea><div class=\"digiblocks-form-field-error\"></div></div></div><div class=\"digiblocks-form-submit\" style=\"text-align:left\"><button type=\"submit\" class=\"digiblocks-form-submit-button\">Submit</button></div><div class=\"digiblocks-form-messages\"><div class=\"digiblocks-form-success\">Thank you for your submission!</div><div class=\"digiblocks-form-error\">There was an error submitting the form. Please try again.</div></div></form></div>\n<!-- /wp:digiblocks/forms -->"
+}

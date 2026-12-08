@@ -255,6 +255,7 @@ ob_start();
     box-shadow: <?php echo esc_attr( digiblocks_get_box_shadow_css( $boxShadow ) ); ?>;
     <?php endif; ?>
     width: 100%;
+    box-sizing: border-box;
     <?php if ( !empty($typography['fontFamily']) ) : ?>
     font-family: <?php echo esc_attr( $typography['fontFamily'] ); ?>;
     <?php endif; ?>
@@ -401,11 +402,12 @@ if ( $has_box_shadow_hover || ! empty( $transform_hover_value ) ) :
     margin-left: 4px;
 }
 
-/* Form inputs */
+/* Form inputs: the padding stays inside the width, so a field never runs past its form */
 .<?php echo esc_attr( $id ); ?> .digiblocks-form-input,
 .<?php echo esc_attr( $id ); ?> .digiblocks-form-textarea,
 .<?php echo esc_attr( $id ); ?> .digiblocks-form-select {
     width: 100%;
+    box-sizing: border-box;
 	<?php echo esc_attr( digiblocks_get_dimensions( $inputPadding, 'padding', 'desktop' ) ); ?>
 	<?php echo esc_attr( digiblocks_get_dimensions( $inputBorderRadius, 'border-radius', 'desktop' ) ); ?>
     <?php if ( 'none' !== $inputBorderStyle ) : ?>
@@ -420,6 +422,8 @@ if ( $has_box_shadow_hover || ! empty( $transform_hover_value ) ) :
     transition: all 0.3s ease;
     <?php if ( !empty($typography['fontFamily']) ) : ?>
     font-family: <?php echo esc_attr( $typography['fontFamily'] ); ?>;
+    <?php else : ?>
+    font-family: inherit;
     <?php endif; ?>
     <?php if ( isset( $typography['fontSize'] ) && is_array( $typography['fontSize'] ) && isset( $typography['fontSize']['desktop'] ) && isset( $typography['fontSize']['desktop']['value'] ) && $typography['fontSize']['desktop']['value'] !== '' ) : ?>
     font-size: <?php echo esc_attr( $typography['fontSize']['desktop']['value'] . ( $typography['fontSize']['desktop']['unit'] ?? 'px' ) ); ?>;

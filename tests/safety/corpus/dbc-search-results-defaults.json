@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-search-results-defaults",
+	"block": "digiblocks/search-results",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/search-results {\"id\":\"digi-wvyy0m642\"} /-->"
+}

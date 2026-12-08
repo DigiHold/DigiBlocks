@@ -1,0 +1,11 @@
+{
+	"slug": "dbc-heading-defaults",
+	"block": "digiblocks/heading",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {
+		"content": "Sample content",
+		"highlightText": "Sample highlightText"
+	},
+	"content": "<!-- wp:digiblocks/heading {\"id\":\"digi-wa2ztpkkv\",\"highlightText\":\"Sample highlightText\"} -->\n<div class=\"digiblocks-heading digi-wa2ztpkkv\"><h2 class=\"digiblocks-heading-text\">Sample content</h2></div>\n<!-- /wp:digiblocks/heading -->"
+}

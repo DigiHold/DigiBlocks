@@ -1,0 +1,74 @@
+{
+	"slug": "dbc-post-comments-toggled",
+	"block": "digiblocks/post-comments",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"showAvatars": false,
+		"nestedComments": false,
+		"displayTitle": false,
+		"customFormTitle": true,
+		"displayLoggedIn": false,
+		"loggedInText": "Sample loggedInText",
+		"displayCookieConsent": false,
+		"cookieConsentText": "Sample cookieConsentText",
+		"displaySubmitButton": true,
+		"submitButtonText": "Sample submitButtonText",
+		"displayCancelReply": true,
+		"cancelReplyText": "Sample cancelReplyText",
+		"titleColor": "#c2410c",
+		"linkColor": "#c2410c",
+		"linkHoverColor": "#c2410c",
+		"textColor": "#c2410c",
+		"metaColor": "#c2410c",
+		"metaHoverColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"commentBackgroundColor": "#1f2a44",
+		"threadedCommentsBackgroundColor": "#1f2a44",
+		"replyButtonColor": "#c2410c",
+		"replyButtonBgColor": "#c2410c",
+		"replyButtonHoverColor": "#c2410c",
+		"replyButtonBgHoverColor": "#c2410c",
+		"formBackgroundColor": "#1f2a44",
+		"formInputColor": "#c2410c",
+		"formInputBgColor": "#c2410c",
+		"formInputBorderColor": "#c2410c",
+		"formInputFocusBorderColor": "#c2410c",
+		"submitButtonTextColor": "#c2410c",
+		"submitButtonBgColor": "#c2410c",
+		"submitButtonTextHoverColor": "#c2410c",
+		"submitButtonBgHoverColor": "#c2410c",
+		"buttonBorderColor": "#c2410c",
+		"buttonBorderHoverColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/post-comments {\"id\":\"digi-wwjj0j9g9\",\"showAvatars\":false,\"nestedComments\":false,\"displayTitle\":false,\"customFormTitle\":true,\"displayLoggedIn\":false,\"loggedInText\":\"Sample loggedInText\",\"displayCookieConsent\":false,\"cookieConsentText\":\"Sample cookieConsentText\",\"displaySubmitButton\":true,\"submitButtonText\":\"Sample submitButtonText\",\"displayCancelReply\":true,\"cancelReplyText\":\"Sample cancelReplyText\",\"titleColor\":\"#c2410c\",\"linkColor\":\"#c2410c\",\"linkHoverColor\":\"#c2410c\",\"textColor\":\"#c2410c\",\"metaColor\":\"#c2410c\",\"metaHoverColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"commentBackgroundColor\":\"#1f2a44\",\"threadedCommentsBackgroundColor\":\"#1f2a44\",\"replyButtonColor\":\"#c2410c\",\"replyButtonBgColor\":\"#c2410c\",\"replyButtonHoverColor\":\"#c2410c\",\"replyButtonBgHoverColor\":\"#c2410c\",\"formBackgroundColor\":\"#1f2a44\",\"formInputColor\":\"#c2410c\",\"formInputBgColor\":\"#c2410c\",\"formInputBorderColor\":\"#c2410c\",\"formInputFocusBorderColor\":\"#c2410c\",\"submitButtonTextColor\":\"#c2410c\",\"submitButtonBgColor\":\"#c2410c\",\"submitButtonTextHoverColor\":\"#c2410c\",\"submitButtonBgHoverColor\":\"#c2410c\",\"buttonBorderColor\":\"#c2410c\",\"buttonBorderHoverColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

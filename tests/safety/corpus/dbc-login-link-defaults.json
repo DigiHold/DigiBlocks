@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-login-link-defaults",
+	"block": "digiblocks/login-link",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/login-link {\"id\":\"digi-5ntnmyk58\"} /-->"
+}

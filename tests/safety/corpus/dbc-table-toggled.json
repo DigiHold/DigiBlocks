@@ -1,0 +1,48 @@
+{
+	"slug": "dbc-table-toggled",
+	"block": "digiblocks/table",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"hasHeader": false,
+		"hasFooter": true,
+		"tableBorderColor": "#c2410c",
+		"headerBackgroundColor": "#1f2a44",
+		"headerTextColor": "#c2410c",
+		"bodyBackgroundColor": "#1f2a44",
+		"altRowBackgroundColor": "#1f2a44",
+		"bodyTextColor": "#c2410c",
+		"footerBackgroundColor": "#1f2a44",
+		"footerTextColor": "#c2410c",
+		"firstColHeader": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/table {\"id\":\"digi-ppk3dzc3q\",\"hasHeader\":false,\"hasFooter\":true,\"tableBorderColor\":\"#c2410c\",\"headerBackgroundColor\":\"#1f2a44\",\"headerTextColor\":\"#c2410c\",\"bodyBackgroundColor\":\"#1f2a44\",\"altRowBackgroundColor\":\"#1f2a44\",\"bodyTextColor\":\"#c2410c\",\"footerBackgroundColor\":\"#1f2a44\",\"footerTextColor\":\"#c2410c\",\"firstColHeader\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-table-block digi-ppk3dzc3q responsive-stack\"><div class=\"digiblocks-table-container\"><table class=\"digiblocks-table\"><tbody><tr><td data-label=\"\"><div class=\"digiblocks-cell-content\"><span>Header 1</span></div></td><td data-label=\"\"><div class=\"digiblocks-cell-content\"><span>Header 2</span></div></td><td data-label=\"\"><div class=\"digiblocks-cell-content\"><span>Header 3</span></div></td></tr><tr><td data-label=\"\"><div class=\"digiblocks-cell-content\"><span>Cell 1,1</span></div></td><td data-label=\"\"><div class=\"digiblocks-cell-content\"><span>Cell 1,2</span></div></td><td data-label=\"\"><div class=\"digiblocks-cell-content\"><span>Cell 1,3</span></div></td></tr></tbody><tfoot><tr><td><div class=\"digiblocks-cell-content\"><span>Cell 2,1</span></div></td><td><div class=\"digiblocks-cell-content\"><span>Cell 2,2</span></div></td><td><div class=\"digiblocks-cell-content\"><span>Cell 2,3</span></div></td></tr></tfoot></table></div></div>\n<!-- /wp:digiblocks/table -->"
+}

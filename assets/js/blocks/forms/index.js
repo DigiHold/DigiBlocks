@@ -13,6 +13,7 @@
                 background-color: ${De};
                 color: ${Oe};
                 width: 100%;
+                box-sizing: border-box;
                 transition: all 0.3s ease;
                 ${N}
                 ${K}
@@ -64,6 +65,8 @@
             .${n} .digiblocks-form-textarea,
             .${n} .digiblocks-form-select {
                 width: 100%;
+                box-sizing: border-box;
+                font-family: inherit;
                 ${x}
                 ${E}
 				border-style: ${$e};

@@ -92,9 +92,9 @@ $margin = isset( $attrs['margin'] ) ? $attrs['margin'] : array(
     'desktop' => array(
         'top'    => 0,
         'right'  => 0,
-        'bottom' => 1,
+        'bottom' => 16,
         'left'   => 0,
-        'unit'   => 'rem',
+        'unit'   => 'px',
     ),
     'tablet'  => array(
         'top'    => '',

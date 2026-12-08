@@ -765,6 +765,7 @@ const FormsEdit = ({ attributes, setAttributes, clientId }) => {
                 background-color: ${backgroundColor};
                 color: ${textColor};
                 width: 100%;
+                box-sizing: border-box;
                 transition: all 0.3s ease;
                 ${mainTypographyCSS}
                 ${positionCSS}
@@ -816,6 +817,8 @@ const FormsEdit = ({ attributes, setAttributes, clientId }) => {
             .${id} .digiblocks-form-textarea,
             .${id} .digiblocks-form-select {
                 width: 100%;
+                box-sizing: border-box;
+                font-family: inherit;
                 ${inputPaddingCSS}
                 ${inputBorderRadiusCSS}
 				border-style: ${inputBorderStyle};

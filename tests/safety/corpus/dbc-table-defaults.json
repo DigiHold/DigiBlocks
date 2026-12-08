@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-table-defaults",
+	"block": "digiblocks/table",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/table {\"id\":\"digi-k9kq847y1\"} -->\n<div class=\"digiblocks-table-block digi-k9kq847y1 responsive-stack\"><div class=\"digiblocks-table-container\"><table class=\"digiblocks-table\"><thead><tr><th><div class=\"digiblocks-cell-content\"><span>Header 1</span></div></th><th><div class=\"digiblocks-cell-content\"><span>Header 2</span></div></th><th><div class=\"digiblocks-cell-content\"><span>Header 3</span></div></th></tr></thead><tbody><tr><td data-label=\"Header 1\"><div class=\"digiblocks-cell-content\"><span>Cell 1,1</span></div></td><td data-label=\"Header 2\"><div class=\"digiblocks-cell-content\"><span>Cell 1,2</span></div></td><td data-label=\"Header 3\"><div class=\"digiblocks-cell-content\"><span>Cell 1,3</span></div></td></tr><tr><td data-label=\"Header 1\"><div class=\"digiblocks-cell-content\"><span>Cell 2,1</span></div></td><td data-label=\"Header 2\"><div class=\"digiblocks-cell-content\"><span>Cell 2,2</span></div></td><td data-label=\"Header 3\"><div class=\"digiblocks-cell-content\"><span>Cell 2,3</span></div></td></tr></tbody></table></div></div>\n<!-- /wp:digiblocks/table -->"
+}

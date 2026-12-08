@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-post-navigation-defaults",
+	"block": "digiblocks/post-navigation",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/post-navigation {\"id\":\"digi-4e7nxrxi6\"} /-->"
+}

@@ -1,0 +1,50 @@
+{
+	"slug": "dbc-heading-toggled",
+	"block": "digiblocks/heading",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"content": "Sample content",
+		"textColor": "#c2410c",
+		"textHoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"highlightText": "Sample highlightText",
+		"highlightColor": "#c2410c",
+		"displaySeparator": true,
+		"separatorColor": "#c2410c",
+		"separatorSecondaryColor": "#c2410c",
+		"linkEnabled": true,
+		"linkOpenInNewTab": true,
+		"shadowEnabled": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/heading {\"id\":\"digi-n1rlmh2tr\",\"textColor\":\"#c2410c\",\"textHoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"highlightText\":\"Sample highlightText\",\"highlightColor\":\"#c2410c\",\"displaySeparator\":true,\"separatorColor\":\"#c2410c\",\"separatorSecondaryColor\":\"#c2410c\",\"linkEnabled\":true,\"linkOpenInNewTab\":true,\"shadowEnabled\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-heading digi-n1rlmh2tr has-separator separator-line-solid\"><h2 class=\"digiblocks-heading-text\">Sample content</h2></div>\n<!-- /wp:digiblocks/heading -->"
+}

@@ -1,0 +1,52 @@
+{
+	"slug": "dbc-timeline-item-toggled",
+	"block": "digiblocks/timeline-item",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"isEvenPosition": true,
+		"showTitle": false,
+		"showContent": false,
+		"yearColor": "#c2410c",
+		"yearHoverColor": "#c2410c",
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"contentColor": "#c2410c",
+		"contentHoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"markerColor": "#c2410c",
+		"markerShadowColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/timeline {\"id\":\"digi-tbpp22hez\"} -->\n<div class=\"digiblocks-timeline-block digi-tbpp22hez\"><div class=\"digiblocks-timeline-items\"><!-- wp:digiblocks/timeline-item {\"id\":\"digi-8a7opi6hk\",\"isEvenPosition\":true,\"showTitle\":false,\"showContent\":false,\"yearColor\":\"#c2410c\",\"yearHoverColor\":\"#c2410c\",\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"contentColor\":\"#c2410c\",\"contentHoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"markerColor\":\"#c2410c\",\"markerShadowColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-timeline-item digi-8a7opi6hk\"><div class=\"digiblocks-timeline-item-spacer\"></div><div class=\"digiblocks-timeline-item-content\"><div class=\"digiblocks-timeline-item-year\">2025</div></div></div>\n<!-- /wp:digiblocks/timeline-item --></div></div>\n<!-- /wp:digiblocks/timeline -->"
+}

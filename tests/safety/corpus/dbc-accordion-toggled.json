@@ -1,0 +1,51 @@
+{
+	"slug": "dbc-accordion-toggled",
+	"block": "digiblocks/accordion",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"titleActiveColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"backgroundActiveColor": "#1f2a44",
+		"contentColor": "#c2410c",
+		"contentHoverColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"iconColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"iconActiveColor": "#c2410c",
+		"allowMultipleOpen": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/accordion {\"id\":\"digi-yfqr8ujgo\",\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"titleActiveColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"backgroundActiveColor\":\"#1f2a44\",\"contentColor\":\"#c2410c\",\"contentHoverColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"iconColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"iconActiveColor\":\"#c2410c\",\"allowMultipleOpen\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-accordion digi-yfqr8ujgo icon-position-right allow-multiple-open\" data-icon-type=\"plusMinus\"><div class=\"digiblocks-accordion-wrapper\"><div class=\"digiblocks-accordion-item is-active\" data-item-id=\"item-1\"><div class=\"digiblocks-accordion-header\"><h4 class=\"digiblocks-accordion-title\">Accordion Item 1</h4><span class=\"digiblocks-accordion-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 13H5v-2h14v2z\"></path></svg></span></div><div class=\"digiblocks-accordion-content\" style=\"display:block\"><div>Add your content here. Edit or remove this text inline or in the module Content settings.</div></div></div><div class=\"digiblocks-accordion-item \" data-item-id=\"item-2\"><div class=\"digiblocks-accordion-header\"><h4 class=\"digiblocks-accordion-title\">Accordion Item 2</h4><span class=\"digiblocks-accordion-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z\"></path></svg></span></div><div class=\"digiblocks-accordion-content\" style=\"display:none\"><div>Add your content here. Edit or remove this text inline or in the module Content settings.</div></div></div></div></div>\n<!-- /wp:digiblocks/accordion -->"
+}

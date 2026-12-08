@@ -1,0 +1,73 @@
+{
+	"slug": "dbc-logo-toggled",
+	"block": "digiblocks/logo",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"logoWidth": {
+			"desktop": {
+				"value": 200,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 160,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 120,
+				"unit": "px"
+			}
+		},
+		"iconSize": {
+			"desktop": {
+				"value": 30,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 24,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 18,
+				"unit": "px"
+			}
+		},
+		"textColor": "#c2410c",
+		"textHoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"linkEnabled": false,
+		"linkOpenInNewTab": true,
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/logo {\"id\":\"digi-8pe4i1o96\",\"logoWidth\":{\"desktop\":{\"value\":200,\"unit\":\"px\"},\"tablet\":{\"value\":160,\"unit\":\"px\"},\"mobile\":{\"value\":120,\"unit\":\"px\"}},\"iconSize\":{\"desktop\":{\"value\":30,\"unit\":\"px\"},\"tablet\":{\"value\":24,\"unit\":\"px\"},\"mobile\":{\"value\":18,\"unit\":\"px\"}},\"textColor\":\"#c2410c\",\"textHoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"linkEnabled\":false,\"linkUrl\":\"http://localhost:8891\",\"linkOpenInNewTab\":true,\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

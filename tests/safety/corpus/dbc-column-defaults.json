@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-column-defaults",
+	"block": "digiblocks/column",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/container {\"id\":\"digi-mdw8i5m0w\",\"layout\":\"2-col-equal\"} -->\n<div class=\"digiblocks-container alignfull digi-mdw8i5m0w \"><div class=\"digiblocks-container-inner\"><!-- wp:digiblocks/column {\"id\":\"column-digi-mdw8i5m0w-0\",\"width\":{\"desktop\":{\"value\":50,\"unit\":\"%\"},\"tablet\":{\"value\":\"\",\"unit\":\"\"},\"mobile\":{\"value\":100,\"unit\":\"%\"}}} -->\n<div class=\"digiblocks-column column-digi-mdw8i5m0w-0 \"><!-- wp:digiblocks/heading {\"id\":\"digi-y2olicih5\"} -->\n<div class=\"digiblocks-heading digi-y2olicih5\"><h2 class=\"digiblocks-heading-text\">Sample heading</h2></div>\n<!-- /wp:digiblocks/heading -->\n\n<!-- wp:digiblocks/text {\"id\":\"digi-disjrbt47\"} -->\n<p class=\"digiblocks-text digi-disjrbt47\">Sample text in the first area.</p>\n<!-- /wp:digiblocks/text --></div>\n<!-- /wp:digiblocks/column -->\n\n<!-- wp:digiblocks/column {\"id\":\"column-digi-mdw8i5m0w-1\",\"width\":{\"desktop\":{\"value\":50,\"unit\":\"%\"},\"tablet\":{\"value\":\"\",\"unit\":\"\"},\"mobile\":{\"value\":100,\"unit\":\"%\"}}} -->\n<div class=\"digiblocks-column column-digi-mdw8i5m0w-1 \"><!-- wp:digiblocks/buttons {\"id\":\"digi-u2w0sevns\"} -->\n<div class=\"digiblocks-buttons-block digi-u2w0sevns\"><!-- wp:digiblocks/button {\"id\":\"digi-6oy3kl6yz\"} -->\n<div class=\"digiblocks-button digi-6oy3kl6yz medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons --></div>\n<!-- /wp:digiblocks/column --></div></div>\n<!-- /wp:digiblocks/container -->"
+}

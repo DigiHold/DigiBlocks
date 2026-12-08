@@ -931,9 +931,9 @@ const CallToActionEdit = ({ attributes, setAttributes, clientId }) => {
             '';
         
         // Width
-        const widthCSS = width ? 
+        const widthCSS = ( width ? 
             `width: ${width}${typeof width === 'number' ? 'px' : ''};` : 
-            'width: 100%;';
+            'width: 100%;' ) + ( String( width || '%' ).endsWith( '%' ) ? ' box-sizing: border-box;' : '' );
         
         // Text align - Using align from toolbar instead of textAlign setting
         const textAlignCSS = align ? 
@@ -1487,6 +1487,7 @@ const CallToActionEdit = ({ attributes, setAttributes, clientId }) => {
             
             .${id} .digiblocks-cta-button.is-full-width {
                 width: 100%;
+                box-sizing: border-box;
             }
             
             .${id} .digiblocks-cta-button:not(.is-primary) {
@@ -1620,6 +1621,7 @@ const CallToActionEdit = ({ attributes, setAttributes, clientId }) => {
                 
                 .${id} .digiblocks-cta-button {
                     width: 100%;
+                    box-sizing: border-box;
                 }
             }
 

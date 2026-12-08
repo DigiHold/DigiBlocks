@@ -1,0 +1,49 @@
+{
+	"slug": "dbc-button-toggled",
+	"block": "digiblocks/button",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"opensInNewTab": true,
+		"rel": true,
+		"iconColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"fill": true,
+		"textColor": "#c2410c",
+		"textHoverColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"onlyIcon": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/buttons {\"id\":\"digi-kk099ttvx\"} -->\n<div class=\"digiblocks-buttons-block digi-kk099ttvx\"><!-- wp:digiblocks/button {\"id\":\"digi-3bbldv3hz\",\"opensInNewTab\":true,\"rel\":true,\"iconColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"fill\":true,\"textColor\":\"#c2410c\",\"textHoverColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"onlyIcon\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-button digi-3bbldv3hz medium\"></div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons -->"
+}

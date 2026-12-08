@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-table-of-contents-defaults",
+	"block": "digiblocks/table-of-contents",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/table-of-contents {\"id\":\"digi-egljrmjg4\"} -->\n<div class=\"digiblocks-table-of-contents digi-egljrmjg4 unordered-list\"><div class=\"digiblocks-toc-container\" itemscope itemtype=\"https://schema.org/Table\" itemprop=\"mainContentOfPage\" data-heading-selector=\"h2\" data-max-depth=\"3\" data-scroll-offset=\"30\" data-smooth-scroll=\"true\" data-minimize-box=\"false\" data-initial-collapsed=\"false\" data-show-text=\"Show\" data-hide-text=\"Hide\"><div class=\"digiblocks-toc-title\" itemprop=\"name\">Table of Contents</div><div class=\"digiblocks-toc-content\" style=\"display:block\" itemprop=\"text\"></div></div></div>\n<!-- /wp:digiblocks/table-of-contents -->"
+}

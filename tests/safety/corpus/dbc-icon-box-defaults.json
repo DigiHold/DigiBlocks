@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-icon-box-defaults",
+	"block": "digiblocks/icon-box",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/icon-box {\"id\":\"digi-vsdxepl1s\"} -->\n<div class=\"digiblocks-icon-box digi-vsdxepl1s\"><div class=\"digiblocks-icon-box-content\"><h3 class=\"digiblocks-icon-box-title\">Feature Title</h3><p class=\"digiblocks-icon-box-text\">Add your feature description here. Explain what makes this feature special.</p></div></div>\n<!-- /wp:digiblocks/icon-box -->"
+}

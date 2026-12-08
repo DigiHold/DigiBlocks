@@ -1085,9 +1085,9 @@ const IconBoxEdit = ({ attributes, setAttributes, clientId }) => {
 			@media (max-width: 991px) {
 				.${id} {
 					${getVal(align, 'tablet') ? `
-						${getVal(align, 'tablet') === 'flex-start' ? 'align-items: flex-start;' : ''}
-						${getVal(align, 'tablet') === 'center' ? 'align-items: center;' : ''}
-						${getVal(align, 'tablet') === 'flex-end' ? 'align-items: flex-end;' : ''}
+						${getVal(align, 'tablet') === 'flex-start' ? 'align-items: flex-start; text-align: left;' : ''}
+						${getVal(align, 'tablet') === 'center' ? 'align-items: center; text-align: center;' : ''}
+						${getVal(align, 'tablet') === 'flex-end' ? 'align-items: flex-end; text-align: right;' : ''}
 					` : ''}
 					${getVal(iconLayout, 'tablet') === 'above' ? 'flex-direction: column;' :
 					getVal(iconLayout, 'tablet') === 'after' ? 'flex-direction: row-reverse;' :
@@ -1108,9 +1108,9 @@ const IconBoxEdit = ({ attributes, setAttributes, clientId }) => {
 			@media (max-width: 767px) {
 				.${id} {
 					${getVal(align, 'mobile') ? `
-						${getVal(align, 'mobile') === 'flex-start' ? 'align-items: flex-start;' : ''}
-						${getVal(align, 'mobile') === 'center' ? 'align-items: center;' : ''}
-						${getVal(align, 'mobile') === 'flex-end' ? 'align-items: flex-end;' : ''}
+						${getVal(align, 'mobile') === 'flex-start' ? 'align-items: flex-start; text-align: left;' : ''}
+						${getVal(align, 'mobile') === 'center' ? 'align-items: center; text-align: center;' : ''}
+						${getVal(align, 'mobile') === 'flex-end' ? 'align-items: flex-end; text-align: right;' : ''}
 					` : ''}
 					${getVal(iconLayout, 'mobile') === 'above' ? 'flex-direction: column;' :
 					getVal(iconLayout, 'mobile') === 'after' ? 'flex-direction: row-reverse;' :

@@ -1,0 +1,51 @@
+{
+	"slug": "dbc-testimonials-toggled",
+	"block": "digiblocks/testimonials",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"autoplay": false,
+		"showArrows": false,
+		"showDots": false,
+		"nameColor": "#c2410c",
+		"nameHoverColor": "#c2410c",
+		"positionColor": "#c2410c",
+		"contentColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"quoteIconColor": "#c2410c",
+		"ratingColor": "#c2410c",
+		"borderColor": "#c2410c",
+		"showRating": false,
+		"showQuoteIcon": false,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/testimonials {\"id\":\"digi-tk4qf0aff\",\"autoplay\":false,\"showArrows\":false,\"showDots\":false,\"nameColor\":\"#c2410c\",\"nameHoverColor\":\"#c2410c\",\"positionColor\":\"#c2410c\",\"contentColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"quoteIconColor\":\"#c2410c\",\"ratingColor\":\"#c2410c\",\"borderColor\":\"#c2410c\",\"showRating\":false,\"showQuoteIcon\":false,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-testimonials-block digi-tk4qf0aff grid\"><div class=\"digiblocks-testimonials-grid\"><div class=\"digiblocks-testimonial-item\"><div class=\"digiblocks-testimonial-content\"><p class=\"digiblocks-testimonial-text\">This product has completely transformed our business operations. The support team is incredibly responsive and helpful.</p><div class=\"digiblocks-testimonial-author\"><div class=\"digiblocks-testimonial-info\"><h3 class=\"digiblocks-testimonial-name\">John Doe</h3><p class=\"digiblocks-testimonial-position\">CEO, Tech Innovations Inc.</p></div></div></div></div><div class=\"digiblocks-testimonial-item\"><div class=\"digiblocks-testimonial-content\"><p class=\"digiblocks-testimonial-text\">I cannot recommend this service enough. The quality and attention to detail exceeded our expectations.</p><div class=\"digiblocks-testimonial-author\"><div class=\"digiblocks-testimonial-info\"><h3 class=\"digiblocks-testimonial-name\">Sarah Johnson</h3><p class=\"digiblocks-testimonial-position\">Marketing Director, Creative Solutions</p></div></div></div></div></div></div>\n<!-- /wp:digiblocks/testimonials -->"
+}

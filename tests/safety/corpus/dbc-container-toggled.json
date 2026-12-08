@@ -1,0 +1,100 @@
+{
+	"slug": "dbc-container-toggled",
+	"block": "digiblocks/container",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"isNested": true,
+		"contentWidth": {
+			"desktop": {
+				"value": 1200,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 960,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 720,
+				"unit": "px"
+			}
+		},
+		"contentMaxWidth": {
+			"desktop": {
+				"value": 90,
+				"unit": "%"
+			},
+			"tablet": {
+				"value": 72,
+				"unit": "%"
+			},
+			"mobile": {
+				"value": 54,
+				"unit": "%"
+			}
+		},
+		"columnGap": {
+			"desktop": {
+				"value": 20,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 16,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 12,
+				"unit": "px"
+			}
+		},
+		"rowGap": {
+			"desktop": {
+				"value": 20,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 16,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 12,
+				"unit": "px"
+			}
+		},
+		"reverseColumnsMobile": true,
+		"stackOnTablet": true,
+		"stackOnMobile": false,
+		"overflowHidden": true,
+		"backgroundColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/container {\"id\":\"digi-6ts5yw8b4\",\"layout\":\"2-col-equal\",\"contentWidth\":{\"desktop\":{\"value\":1200,\"unit\":\"px\"},\"tablet\":{\"value\":960,\"unit\":\"px\"},\"mobile\":{\"value\":720,\"unit\":\"px\"}},\"contentMaxWidth\":{\"desktop\":{\"value\":90,\"unit\":\"%\"},\"tablet\":{\"value\":72,\"unit\":\"%\"},\"mobile\":{\"value\":54,\"unit\":\"%\"}},\"columnGap\":{\"desktop\":{\"value\":20,\"unit\":\"px\"},\"tablet\":{\"value\":16,\"unit\":\"px\"},\"mobile\":{\"value\":12,\"unit\":\"px\"}},\"rowGap\":{\"desktop\":{\"value\":20,\"unit\":\"px\"},\"tablet\":{\"value\":16,\"unit\":\"px\"},\"mobile\":{\"value\":12,\"unit\":\"px\"}},\"reverseColumnsMobile\":true,\"stackOnTablet\":true,\"stackOnMobile\":false,\"overflowHidden\":true,\"backgroundColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-container alignfull digi-6ts5yw8b4 \"><div class=\"digiblocks-container-inner\"><!-- wp:digiblocks/column {\"id\":\"column-digi-6ts5yw8b4-0\",\"width\":{\"desktop\":{\"value\":50,\"unit\":\"%\"},\"tablet\":{\"value\":\"\",\"unit\":\"\"},\"mobile\":{\"value\":100,\"unit\":\"%\"}}} -->\n<div class=\"digiblocks-column column-digi-6ts5yw8b4-0 \"><!-- wp:digiblocks/heading {\"id\":\"digi-a91k256y9\"} -->\n<div class=\"digiblocks-heading digi-a91k256y9\"><h2 class=\"digiblocks-heading-text\">Sample heading</h2></div>\n<!-- /wp:digiblocks/heading -->\n\n<!-- wp:digiblocks/text {\"id\":\"digi-eabt2ba2i\"} -->\n<p class=\"digiblocks-text digi-eabt2ba2i\">Sample text in the first area.</p>\n<!-- /wp:digiblocks/text --></div>\n<!-- /wp:digiblocks/column -->\n\n<!-- wp:digiblocks/column {\"id\":\"column-digi-6ts5yw8b4-1\",\"width\":{\"desktop\":{\"value\":50,\"unit\":\"%\"},\"tablet\":{\"value\":\"\",\"unit\":\"\"},\"mobile\":{\"value\":100,\"unit\":\"%\"}}} -->\n<div class=\"digiblocks-column column-digi-6ts5yw8b4-1 \"><!-- wp:digiblocks/buttons {\"id\":\"digi-1bphd6tx0\"} -->\n<div class=\"digiblocks-buttons-block digi-1bphd6tx0\"><!-- wp:digiblocks/button {\"id\":\"digi-9d1cb79ad\"} -->\n<div class=\"digiblocks-button digi-9d1cb79ad medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons --></div>\n<!-- /wp:digiblocks/column --></div></div>\n<!-- /wp:digiblocks/container -->"
+}

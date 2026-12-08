@@ -1,0 +1,56 @@
+{
+	"slug": "dbc-faq-toggled",
+	"block": "digiblocks/faq",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"titleColor": "#c2410c",
+		"titleHoverColor": "#c2410c",
+		"titleActiveColor": "#c2410c",
+		"backgroundColor": "#1f2a44",
+		"backgroundHoverColor": "#1f2a44",
+		"backgroundActiveColor": "#1f2a44",
+		"contentColor": "#c2410c",
+		"contentBackgroundColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"iconColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"iconActiveColor": "#c2410c",
+		"allowMultipleOpen": true,
+		"questionPrefix": "Sample questionPrefix",
+		"questionPrefixColor": "#c2410c",
+		"answerPrefix": "Sample answerPrefix",
+		"answerPrefixColor": "#c2410c",
+		"schemaName": "Sample schemaName",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/faq {\"id\":\"digi-7zakxu31q\",\"titleColor\":\"#c2410c\",\"titleHoverColor\":\"#c2410c\",\"titleActiveColor\":\"#c2410c\",\"backgroundColor\":\"#1f2a44\",\"backgroundHoverColor\":\"#1f2a44\",\"backgroundActiveColor\":\"#1f2a44\",\"contentColor\":\"#c2410c\",\"contentBackgroundColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"iconColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"iconActiveColor\":\"#c2410c\",\"allowMultipleOpen\":true,\"questionPrefix\":\"Sample questionPrefix\",\"questionPrefixColor\":\"#c2410c\",\"answerPrefix\":\"Sample answerPrefix\",\"answerPrefixColor\":\"#c2410c\",\"schemaName\":\"Sample schemaName\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-faq-block digi-7zakxu31q boxed\" data-allow-multiple=\"true\"><div class=\"digiblocks-faq-items\"><div class=\"digiblocks-faq-item is-active\" data-item-id=\"faq-item-1\"><div class=\"digiblocks-faq-question\"><div class=\"digiblocks-faq-question-text\"><span class=\"digiblocks-faq-question-prefix\">Sample questionPrefix</span><h3 class=\"digiblocks-faq-question-text-content\">What is a frequently asked question?</h3></div><span class=\"digiblocks-faq-question-icon\"><span class=\"digiblocks-faq-icon-minus\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" width=\"1em\" height=\"1em\"><path fill-rule=\"evenodd\" d=\"M2 8a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11A.5.5 0 0 1 2 8Z\"></path></svg></span></span></div><div class=\"digiblocks-faq-answer\"><div class=\"digiblocks-faq-answer-content\"><span class=\"digiblocks-faq-answer-prefix\">Sample answerPrefix</span><div class=\"digiblocks-faq-answer-text\">A frequently asked question (FAQ) is a question that is commonly asked by users or customers. FAQs are typically displayed in a list with their answers to help visitors find information quickly.</div></div></div></div><div class=\"digiblocks-faq-item \" data-item-id=\"faq-item-2\"><div class=\"digiblocks-faq-question\"><div class=\"digiblocks-faq-question-text\"><span class=\"digiblocks-faq-question-prefix\">Sample questionPrefix</span><h3 class=\"digiblocks-faq-question-text-content\">How do I add more questions and answers?</h3></div><span class=\"digiblocks-faq-question-icon\"><span class=\"digiblocks-faq-icon-plus\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" width=\"1em\" height=\"1em\"><path fill-rule=\"evenodd\" d=\"M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z\"></path></svg></span></span></div><div class=\"digiblocks-faq-answer\"><div class=\"digiblocks-faq-answer-content\"><span class=\"digiblocks-faq-answer-prefix\">Sample answerPrefix</span><div class=\"digiblocks-faq-answer-text\">Simply click the \"Add FAQ Item\" button below to add more questions and answers to your FAQ section. You can also reorder, edit, or remove existing items using the control buttons.</div></div></div></div></div></div>\n<!-- /wp:digiblocks/faq -->"
+}

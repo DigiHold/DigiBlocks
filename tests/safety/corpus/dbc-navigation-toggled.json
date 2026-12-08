@@ -1,0 +1,106 @@
+{
+	"slug": "dbc-navigation-toggled",
+	"block": "digiblocks/navigation",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"mobileToggleEnabled": false,
+		"toggleIconColor": "#c2410c",
+		"toggleIconHoverColor": "#c2410c",
+		"linkBorderColor": "#c2410c",
+		"linkBorderHoverColor": "#c2410c",
+		"toggleIconBackgroundColor": "#1f2a44",
+		"toggleIconBackgroundHoverColor": "#1f2a44",
+		"toggleIconBorderColor": "#c2410c",
+		"toggleIconBorderHoverColor": "#c2410c",
+		"linkColor": "#c2410c",
+		"linkHoverColor": "#c2410c",
+		"linkBackgroundColor": "#1f2a44",
+		"linkHoverBackgroundColor": "#1f2a44",
+		"submenuBackgroundColor": "#1f2a44",
+		"submenuBorderColor": "#c2410c",
+		"mobileBackgroundColor": "#1f2a44",
+		"mobileLinkColor": "#c2410c",
+		"mobileLinkHoverColor": "#c2410c",
+		"mobileLinkHoverBackgroundColor": "#1f2a44",
+		"itemSpacing": {
+			"desktop": {
+				"value": 1.2,
+				"unit": "rem"
+			},
+			"tablet": {
+				"value": 0.96,
+				"unit": "rem"
+			},
+			"mobile": {
+				"value": 0.72,
+				"unit": "rem"
+			}
+		},
+		"containerBorderColor": "#c2410c",
+		"containerBorderHoverColor": "#c2410c",
+		"containerBackgroundColor": "#1f2a44",
+		"containerBackgroundHoverColor": "#1f2a44",
+		"submenuWidth": {
+			"desktop": {
+				"value": 250,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 200,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 150,
+				"unit": "px"
+			}
+		},
+		"submenuLinkColor": "#c2410c",
+		"submenuLinkHoverColor": "#c2410c",
+		"submenuLinkBackgroundColor": "#1f2a44",
+		"submenuLinkHoverBackgroundColor": "#1f2a44",
+		"submenuItemSpacing": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/navigation {\"id\":\"digi-22uq461l8\",\"mobileToggleEnabled\":false,\"toggleIconColor\":\"#c2410c\",\"toggleIconHoverColor\":\"#c2410c\",\"linkBorderColor\":\"#c2410c\",\"linkBorderHoverColor\":\"#c2410c\",\"toggleIconBackgroundColor\":\"#1f2a44\",\"toggleIconBackgroundHoverColor\":\"#1f2a44\",\"toggleIconBorderColor\":\"#c2410c\",\"toggleIconBorderHoverColor\":\"#c2410c\",\"linkColor\":\"#c2410c\",\"linkHoverColor\":\"#c2410c\",\"linkBackgroundColor\":\"#1f2a44\",\"linkHoverBackgroundColor\":\"#1f2a44\",\"submenuBackgroundColor\":\"#1f2a44\",\"submenuBorderColor\":\"#c2410c\",\"mobileBackgroundColor\":\"#1f2a44\",\"mobileLinkColor\":\"#c2410c\",\"mobileLinkHoverColor\":\"#c2410c\",\"mobileLinkHoverBackgroundColor\":\"#1f2a44\",\"itemSpacing\":{\"desktop\":{\"value\":1.2,\"unit\":\"rem\"},\"tablet\":{\"value\":0.96,\"unit\":\"rem\"},\"mobile\":{\"value\":0.72,\"unit\":\"rem\"}},\"containerBorderColor\":\"#c2410c\",\"containerBorderHoverColor\":\"#c2410c\",\"containerBackgroundColor\":\"#1f2a44\",\"containerBackgroundHoverColor\":\"#1f2a44\",\"submenuWidth\":{\"desktop\":{\"value\":250,\"unit\":\"px\"},\"tablet\":{\"value\":200,\"unit\":\"px\"},\"mobile\":{\"value\":150,\"unit\":\"px\"}},\"submenuLinkColor\":\"#c2410c\",\"submenuLinkHoverColor\":\"#c2410c\",\"submenuLinkBackgroundColor\":\"#1f2a44\",\"submenuLinkHoverBackgroundColor\":\"#1f2a44\",\"submenuItemSpacing\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<nav class=\"wp-block-digiblocks-navigation digiblocks-navigation digi-22uq461l8\"><div class=\"digiblocks-navigation-menu-wrapper\"><ul class=\"digiblocks-navigation__container\" role=\"list\"><!-- wp:digiblocks/navigation-link {\"id\":\"digi-ohpz1h5vp\",\"label\":\"Home\"} -->\n<li class=\"digiblocks-navigation-item digi-ohpz1h5vp\"><a class=\"digiblocks-navigation-item__content\" href=\"#\"><span class=\"digiblocks-navigation-item__label\">Home</span></a></li>\n<!-- /wp:digiblocks/navigation-link -->\n\n<!-- wp:digiblocks/navigation-link {\"id\":\"digi-4h1pl302j\",\"label\":\"About\"} -->\n<li class=\"digiblocks-navigation-item digi-4h1pl302j\"><a class=\"digiblocks-navigation-item__content\" href=\"#\"><span class=\"digiblocks-navigation-item__label\">About</span></a></li>\n<!-- /wp:digiblocks/navigation-link -->\n\n<!-- wp:digiblocks/navigation-link {\"id\":\"digi-f8n7i0xc9\",\"label\":\"Contact\"} -->\n<li class=\"digiblocks-navigation-item digi-f8n7i0xc9\"><a class=\"digiblocks-navigation-item__content\" href=\"#\"><span class=\"digiblocks-navigation-item__label\">Contact</span></a></li>\n<!-- /wp:digiblocks/navigation-link --></ul></div></nav>\n<!-- /wp:digiblocks/navigation -->"
+}

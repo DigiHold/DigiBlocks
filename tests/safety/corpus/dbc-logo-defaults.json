@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-logo-defaults",
+	"block": "digiblocks/logo",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/logo {\"id\":\"digi-0gqs9udqo\",\"linkUrl\":\"http://localhost:8891\"} /-->"
+}

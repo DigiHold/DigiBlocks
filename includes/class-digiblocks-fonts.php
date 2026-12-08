@@ -41,6 +41,13 @@ class DigiBlocks_Fonts {
     private $user_agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.150 Safari/537.36';
 
     /**
+     * IDs of the template parts saved in the database and rendered on this request.
+     *
+     * @var int[]
+     */
+    private $template_part_ids = array();
+
+    /**
      * Get instance of the fonts class.
      */
     public static function get_instance() {
@@ -66,6 +73,9 @@ class DigiBlocks_Fonts {
 
         // Add hook to enqueue fonts on the frontend
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_fonts' ), 15 );
+
+        // A block theme renders its template, parts included, before wp_head(): each part is noted so its fonts load.
+        add_filter( 'render_block_core/template-part', array( $this, 'track_template_part' ), 10, 2 );
 
 
     }
@@ -872,26 +882,72 @@ class DigiBlocks_Fonts {
     }
 
     /**
+     * Note a template part saved in the database, so its fonts load on every page that shows it.
+     *
+     * @param string $content Rendered template part.
+     * @param array  $block   Parsed block.
+     * @return string The content, unchanged.
+     */
+    public function track_template_part($content, $block) {
+        if (empty($block['attrs']['slug'])) {
+            return $content;
+        }
+
+        $theme    = !empty($block['attrs']['theme']) ? $block['attrs']['theme'] : get_stylesheet();
+        $template = get_block_template($theme . '//' . $block['attrs']['slug'], 'wp_template_part');
+
+        if ($template && !empty($template->wp_id)) {
+            $this->template_part_ids[] = (int) $template->wp_id;
+        }
+
+        return $content;
+    }
+
+    /**
      * Enqueue fonts for the current page.
+     *
+     * Fonts are saved per post, and block templates and template parts are posts too. The page content, the
+     * block template and its parts are all read, so a 404, a search or an archive gets the fonts of its header
+     * and footer, and a template part is only added when it uses a font the earlier ones do not load.
      */
     public function enqueue_fonts() {
-        global $post;
-        
-        if (!is_singular() || empty($post)) {
+        global $post, $_wp_current_template_id;
+
+        $post_ids = array();
+
+        if (is_singular() && !empty($post)) {
+            $post_ids[] = (int) $post->ID;
+        }
+
+        if (!empty($_wp_current_template_id)) {
+            $template = get_block_template($_wp_current_template_id);
+            if ($template && !empty($template->wp_id)) {
+                $post_ids[] = (int) $template->wp_id;
+            }
+        }
+
+        $post_ids = array_values(array_unique(array_merge($post_ids, $this->template_part_ids)));
+
+        if (empty($post_ids)) {
             return;
         }
-        
-        $post_id = $post->ID;
-        
+
         // Get the font loading preference
         $settings = get_option('digiblocks_settings', array());
         $use_local_fonts = isset($settings['google_fonts_local']) ? $settings['google_fonts_local'] : false;
-        
-        if ($use_local_fonts) {
-            // Local fonts - Load the CSS file if it exists
-            $css_file = DIGIBLOCKS_ASSETS_DIR . '/digiblocks-fonts-' . $post_id . '.css';
-            
-            if (file_exists($css_file)) {
+        $fonts_data = get_option('digiblocks_fonts_data', array());
+        $loaded = array();
+
+        foreach ($post_ids as $post_id) {
+            $fonts = isset($fonts_data[$post_id]) && is_array($fonts_data[$post_id]) ? $fonts_data[$post_id] : array();
+
+            if ($use_local_fonts) {
+                $css_file = DIGIBLOCKS_ASSETS_DIR . '/digiblocks-fonts-' . $post_id . '.css';
+
+                if (!file_exists($css_file) || ($fonts && $loaded && $this->fonts_loaded($fonts, $loaded))) {
+                    continue;
+                }
+
                 wp_enqueue_style(
                     'digiblocks-fonts-' . $post_id,
                     DIGIBLOCKS_ASSETS_URL . '/digiblocks-fonts-' . $post_id . '.css',
@@ -899,55 +955,67 @@ class DigiBlocks_Fonts {
                     filemtime($css_file)
                 );
             }
-        } else {
-            // Google CDN fonts
-			$fonts_data = get_option('digiblocks_fonts_data', array());
-			
-			if (isset($fonts_data[$post_id]) && !empty($fonts_data[$post_id])) {
-				// Collect font families and their weights
-				$font_families = array();
-				
-				foreach ($fonts_data[$post_id] as $font_family => $weights) {
-					// Skip system fonts
-					if ($this->is_system_font($font_family)) {
-						continue;
-					}
-					
-					// Skip empty font families
-					if (empty($font_family)) {
-						continue;
-					}
-					
-					// Encode font family name
-					$encoded_family = str_replace(' ', '+', $font_family);
-					
-					// Format weights for API v1
-					if (!empty($weights)) {
-						// Sort weights for consistency
-						sort($weights);
-						$font_families[] = $encoded_family . ':' . implode(',', $weights);
-					} else {
-						$font_families[] = $encoded_family;
-					}
-				}
-				
-				// Only proceed if we have font families
-				if (!empty($font_families)) {
-					// Construct the Google Fonts URL using API v1 format
-					$google_fonts_url = 'https://fonts.googleapis.com/css?family=';
-					$google_fonts_url .= implode('|', $font_families);
-					$google_fonts_url .= '&display=swap';
-					
-					// Enqueue the stylesheet
-					wp_enqueue_style(
-						'digiblocks-google-fonts-' . $post_id,
-						$google_fonts_url,
-						array(),
-						DIGIBLOCKS_VERSION
-					);
-				}
-			}
+
+            foreach ($fonts as $font_family => $weights) {
+                $loaded[$font_family] = array_values(array_unique(array_merge(
+                    isset($loaded[$font_family]) ? $loaded[$font_family] : array(),
+                    array_map('strval', (array) $weights)
+                )));
+            }
         }
+
+        if ($use_local_fonts) {
+            return;
+        }
+
+        // Google CDN fonts: one stylesheet for every font of the page, its template and its parts.
+        $font_families = array();
+
+        foreach ($loaded as $font_family => $weights) {
+            // Skip system fonts and empty font families
+            if (empty($font_family) || $this->is_system_font($font_family)) {
+                continue;
+            }
+
+            // Encode font family name
+            $encoded_family = str_replace(' ', '+', $font_family);
+
+            // Format weights for API v1, sorted for consistency
+            if (!empty($weights)) {
+                sort($weights);
+                $font_families[] = $encoded_family . ':' . implode(',', $weights);
+            } else {
+                $font_families[] = $encoded_family;
+            }
+        }
+
+        if (empty($font_families)) {
+            return;
+        }
+
+        wp_enqueue_style(
+            'digiblocks-google-fonts-' . $post_ids[0],
+            'https://fonts.googleapis.com/css?family=' . implode('|', $font_families) . '&display=swap',
+            array(),
+            DIGIBLOCKS_VERSION
+        );
+    }
+
+    /**
+     * Whether every family and weight of a post is already loaded.
+     *
+     * @param array $fonts  Fonts of the post, family => weights.
+     * @param array $loaded Fonts already loaded, family => weights.
+     * @return bool
+     */
+    private function fonts_loaded($fonts, $loaded) {
+        foreach ($fonts as $font_family => $weights) {
+            if (!isset($loaded[$font_family]) || array_diff(array_map('strval', (array) $weights), $loaded[$font_family])) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

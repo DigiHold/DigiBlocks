@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-timeline-item-defaults",
+	"block": "digiblocks/timeline-item",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/timeline {\"id\":\"digi-94hncsbdv\"} -->\n<div class=\"digiblocks-timeline-block digi-94hncsbdv\"><div class=\"digiblocks-timeline-items\"><!-- wp:digiblocks/timeline-item {\"id\":\"digi-jgs663uze\"} -->\n<div class=\"digiblocks-timeline-item digi-jgs663uze\"><div class=\"digiblocks-timeline-item-content\"><div class=\"digiblocks-timeline-item-year\">2025</div><h3 class=\"digiblocks-timeline-item-title\">Timeline Item</h3><p class=\"digiblocks-timeline-item-text\">Add your timeline content here.</p></div><div class=\"digiblocks-timeline-item-spacer\"></div></div>\n<!-- /wp:digiblocks/timeline-item --></div></div>\n<!-- /wp:digiblocks/timeline -->"
+}

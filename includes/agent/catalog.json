@@ -1,0 +1,287 @@
+{
+	"version": 1,
+	"tones": {
+		"light": "the site's background color",
+		"muted": "a soft tint of the brand color, to separate a section from its neighbours",
+		"dark": "a dark background with light text",
+		"brand": "the brand color as background, for one strong call to action"
+	},
+	"layouts": [
+		"centered",
+		"split",
+		"image-left",
+		"image-right"
+	],
+	"icons": [
+		"bolt",
+		"rocket",
+		"star",
+		"heart",
+		"shield-halved",
+		"lock",
+		"check",
+		"circle-check",
+		"thumbs-up",
+		"award",
+		"trophy",
+		"gem",
+		"crown",
+		"lightbulb",
+		"wand-magic-sparkles",
+		"chart-line",
+		"chart-pie",
+		"gauge-high",
+		"clock",
+		"calendar-days",
+		"user",
+		"users",
+		"user-tie",
+		"handshake",
+		"people-group",
+		"comments",
+		"message",
+		"envelope",
+		"phone",
+		"location-dot",
+		"globe",
+		"map",
+		"truck",
+		"box",
+		"cart-shopping",
+		"credit-card",
+		"wallet",
+		"tag",
+		"gift",
+		"store",
+		"house",
+		"building",
+		"briefcase",
+		"graduation-cap",
+		"book",
+		"pen",
+		"code",
+		"laptop",
+		"mobile-screen",
+		"server",
+		"cloud",
+		"gear",
+		"wrench",
+		"screwdriver-wrench",
+		"hammer",
+		"paintbrush",
+		"palette",
+		"camera",
+		"image",
+		"video",
+		"music",
+		"leaf",
+		"seedling",
+		"sun",
+		"mug-hot",
+		"utensils",
+		"dumbbell",
+		"stethoscope",
+		"paw",
+		"recycle"
+	],
+	"limits": {
+		"eyebrow": 40,
+		"heading": 100,
+		"text": 900,
+		"label": 30,
+		"link": 300,
+		"query": 80,
+		"alt": 140,
+		"email": 120,
+		"phone": 40,
+		"address": 200,
+		"title": 90,
+		"itemText": 450,
+		"role": 60,
+		"value": 12,
+		"prefix": 4,
+		"suffix": 6,
+		"price": 16,
+		"period": 20,
+		"feature": 80,
+		"buttonLabel": 30
+	},
+	"sections": {
+		"hero": {
+			"label": "Hero",
+			"use": "Opens a page. The heading states the promise of the page, the text supports it in one or two sentences, one or two buttons say what to do next.",
+			"fields": {
+				"layout": "centered, or split when an image sits beside the text",
+				"eyebrow": "optional, a few words above the heading",
+				"heading": "the promise, under 10 words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons, the first one is the main action",
+				"image": "only with layout split"
+			}
+		},
+		"features": {
+			"label": "Features",
+			"use": "What the visitor gets: services, benefits or reasons to choose the site, each with an icon.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence under the heading",
+				"columns": "2, 3 or 4 items per row"
+			},
+			"items": {
+				"min": 2,
+				"max": 8,
+				"fields": {
+					"icon": "one name from the icon list",
+					"title": "a few words",
+					"text": "one or two sentences"
+				}
+			}
+		},
+		"content": {
+			"label": "Text and image",
+			"use": "Explains one thing in depth: the story, the method, a service in detail.",
+			"fields": {
+				"layout": "image-left or image-right, ignored when there is no image",
+				"eyebrow": "optional",
+				"heading": "the section heading",
+				"text": "one to three short paragraphs separated by a blank line",
+				"buttons": "optional, at most 1",
+				"image": "optional"
+			},
+			"items": {
+				"min": 0,
+				"max": 6,
+				"fields": {
+					"title": "optional bullet points, a few words each"
+				}
+			}
+		},
+		"stats": {
+			"label": "Numbers",
+			"use": "A few numbers that prove something. Only numbers the owner gave, otherwise leave this section out.",
+			"fields": {
+				"heading": "optional"
+			},
+			"items": {
+				"min": 2,
+				"max": 4,
+				"fields": {
+					"value": "digits only, like 250",
+					"prefix": "optional, like $",
+					"suffix": "optional, like + or %",
+					"title": "what the number counts"
+				}
+			}
+		},
+		"testimonials": {
+			"label": "Testimonials",
+			"use": "What clients say. Never invent a quote or a name: write placeholders in square brackets unless the owner gave real ones.",
+			"fields": {
+				"heading": "the section heading"
+			},
+			"items": {
+				"min": 1,
+				"max": 6,
+				"fields": {
+					"text": "the quote",
+					"title": "the person's name",
+					"role": "their role or company"
+				}
+			}
+		},
+		"pricing": {
+			"label": "Pricing",
+			"use": "Plans or packages with their price. Only prices the owner gave, otherwise placeholders in square brackets.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence under the heading"
+			},
+			"items": {
+				"min": 1,
+				"max": 4,
+				"fields": {
+					"title": "plan name",
+					"price": "like $29 or [Price]",
+					"period": "optional, like /month",
+					"text": "who the plan is for, one sentence",
+					"features": "up to 8 short lines",
+					"buttonLabel": "button text",
+					"link": "button link",
+					"highlighted": "true for the one plan to stand out, false for the others"
+				}
+			}
+		},
+		"faq": {
+			"label": "Questions",
+			"use": "Questions visitors really ask before they buy or contact, each answered plainly.",
+			"fields": {
+				"heading": "the section heading"
+			},
+			"items": {
+				"min": 3,
+				"max": 8,
+				"fields": {
+					"title": "the question",
+					"text": "the answer, two to four sentences"
+				}
+			}
+		},
+		"cta": {
+			"label": "Call to action",
+			"use": "Closes a page with one clear next step. Use tone brand or dark.",
+			"fields": {
+				"heading": "the action, under 10 words",
+				"text": "optional, one sentence",
+				"buttons": "1 or 2 buttons"
+			}
+		},
+		"contact": {
+			"label": "Contact",
+			"use": "How to reach the owner, with a contact form. Only contact details the owner gave, otherwise placeholders in square brackets.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "one or two sentences",
+				"email": "optional",
+				"phone": "optional",
+				"address": "optional",
+				"form": "true to show a contact form"
+			}
+		},
+		"timeline": {
+			"label": "Timeline",
+			"pro": true,
+			"requires": [
+				"digiblocks/timeline",
+				"digiblocks/timeline-item"
+			],
+			"use": "Steps of a process, or the history of the business, in order.",
+			"fields": {
+				"eyebrow": "optional",
+				"heading": "the section heading",
+				"text": "optional, one sentence under the heading"
+			},
+			"items": {
+				"min": 2,
+				"max": 8,
+				"fields": {
+					"role": "the year or the step, like 2019 or Step 1",
+					"title": "a few words",
+					"text": "one or two sentences"
+				}
+			}
+		},
+		"posts": {
+			"label": "Latest posts",
+			"pro": true,
+			"requires": [
+				"digiblocks/posts"
+			],
+			"use": "The latest blog posts of the site. Only on a home page or a blog page of a site that has a blog.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence under the heading",
+				"columns": "2 or 3 posts per row"
+			}
+		}
+	}
+}

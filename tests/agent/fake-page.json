@@ -1,0 +1,530 @@
+{
+	"sections": [
+		{
+			"type": "hero",
+			"tone": "light",
+			"layout": "split",
+			"eyebrow": "Bakery in Lyon",
+			"heading": "Fresh bread every morning, baked by hand",
+			"text": "Sourdough, viennoiseries and cakes made each day with French flour and slow fermentation.",
+			"buttons": [
+				{
+					"label": "See our breads",
+					"link": "/services/"
+				},
+				{
+					"label": "Visit us",
+					"link": "/contact/"
+				}
+			],
+			"image": {
+				"query": "artisan bread bakery",
+				"alt": "Loaves of sourdough bread on a wooden shelf"
+			},
+			"columns": 0,
+			"items": [],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "features",
+			"tone": "muted",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "Why people come back",
+			"text": "Three things we never compromise on.",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 3,
+			"items": [
+				{
+					"icon": "wheat-awn",
+					"title": "Slow fermentation",
+					"text": "Our dough rests 24 hours, for bread that keeps and tastes better.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "leaf",
+					"title": "Local flour",
+					"text": "Flour from mills less than 100 km away & no additives.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "clock",
+					"title": "Baked at dawn",
+					"text": "Everything on the shelves was baked the same morning.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "heart",
+					"title": "Made by hand",
+					"text": "Shaped by our bakers, one loaf at a time.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "content",
+			"tone": "light",
+			"layout": "image-left",
+			"eyebrow": "",
+			"heading": "A family bakery since [year]",
+			"text": "We started with one oven and a recipe from our grandmother.\n\nToday the team bakes for the whole neighbourhood, with the same care.",
+			"buttons": [
+				{
+					"label": "Our story",
+					"link": "/about/"
+				}
+			],
+			"image": {
+				"query": "baker kneading dough",
+				"alt": "A baker shaping dough by hand"
+			},
+			"columns": 0,
+			"items": [
+				{
+					"icon": "",
+					"title": "Open six days a week",
+					"text": "",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "Orders for events",
+					"text": "",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "stats",
+			"tone": "muted",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "",
+			"text": "",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [
+				{
+					"icon": "",
+					"title": "loaves a day",
+					"text": "",
+					"role": "",
+					"value": "250",
+					"prefix": "",
+					"suffix": "+",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "kinds of bread",
+					"text": "",
+					"role": "",
+					"value": "12",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "days a week",
+					"text": "",
+					"role": "",
+					"value": "6",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "testimonials",
+			"tone": "light",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "What our customers say",
+			"text": "",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [
+				{
+					"icon": "",
+					"title": "[Customer name]",
+					"text": "[A short quote from a happy customer]",
+					"role": "[Neighbourhood]",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "[Customer name]",
+					"text": "[Another quote]",
+					"role": "[Regular customer]",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "pricing",
+			"tone": "muted",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "Bread subscriptions",
+			"text": "Pick up your bread every morning, already paid.",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [
+				{
+					"icon": "",
+					"title": "Weekly",
+					"text": "One loaf a day.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "[Price]",
+					"period": "/week",
+					"features": [
+						"6 loaves",
+						"Pick up before 10"
+					],
+					"buttonLabel": "Subscribe",
+					"link": "/contact/",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "Family",
+					"text": "For bigger tables.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "[Price]",
+					"period": "/week",
+					"features": [
+						"12 loaves",
+						"One cake on Sunday"
+					],
+					"buttonLabel": "Subscribe",
+					"link": "/contact/",
+					"highlighted": true
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "faq",
+			"tone": "light",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "Questions",
+			"text": "",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [
+				{
+					"icon": "",
+					"title": "Do you bake gluten free bread?",
+					"text": "Not yet: our kitchen uses wheat flour everywhere.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "Can I order for an event?",
+					"text": "Yes, two days ahead. Call or use the form.",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "Where can I park?",
+					"text": "[Parking details]",
+					"role": "",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "cta",
+			"tone": "brand",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "Come taste it this week",
+			"text": "Open Tuesday to Sunday from 7 am.",
+			"buttons": [
+				{
+					"label": "Find the bakery",
+					"link": "/contact/"
+				}
+			],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "contact",
+			"tone": "muted",
+			"layout": "centered",
+			"eyebrow": "",
+			"heading": "Visit or call us",
+			"text": "We answer every message the same day.",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [],
+			"email": "[email]",
+			"phone": "[phone]",
+			"address": "[Street], Lyon",
+			"form": true
+		},
+		{
+			"type": "timeline",
+			"tone": "light",
+			"layout": "centered",
+			"eyebrow": "Bakery in Lyon",
+			"heading": "How we bake",
+			"text": "Sourdough, viennoiseries and cakes made each day with French flour and slow fermentation.",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 0,
+			"items": [
+				{
+					"icon": "",
+					"title": "Mixing",
+					"text": "Flour, water, salt and our starter.",
+					"role": "5 am",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "Slow rest",
+					"text": "The dough rests 24 hours in the cold.",
+					"role": "Day 1",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				},
+				{
+					"icon": "",
+					"title": "Baking",
+					"text": "Into the stone oven at dawn.",
+					"role": "Day 2",
+					"value": "",
+					"prefix": "",
+					"suffix": "",
+					"price": "",
+					"period": "",
+					"features": [],
+					"buttonLabel": "",
+					"link": "",
+					"highlighted": false
+				}
+			],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		},
+		{
+			"type": "posts",
+			"tone": "muted",
+			"layout": "centered",
+			"eyebrow": "Bakery in Lyon",
+			"heading": "From our blog",
+			"text": "Recipes and news from the bakery.",
+			"buttons": [],
+			"image": {
+				"query": "",
+				"alt": ""
+			},
+			"columns": 3,
+			"items": [],
+			"email": "",
+			"phone": "",
+			"address": "",
+			"form": false
+		}
+	]
+}

@@ -12,7 +12,6 @@ const SocialIconsSave = ({ attributes }) => {
         anchor,
         customClasses,
         icons,
-        align,
         animation,
         animationDuration,
         animationDelay,
@@ -24,7 +23,6 @@ const SocialIconsSave = ({ attributes }) => {
     const blockClasses = [
         "digiblocks-social-icons",
 		id,
-        `align-${align}`,
         animation !== "none" ? `animate-${animation} digi-animate-hidden` : "",
         customClasses || ""
     ]

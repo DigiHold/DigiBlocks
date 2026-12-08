@@ -1,0 +1,97 @@
+{
+	"slug": "dbc-row-toggled",
+	"block": "digiblocks/row",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"isNested": true,
+		"contentWidth": {
+			"desktop": {
+				"value": 1200,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 960,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 720,
+				"unit": "px"
+			}
+		},
+		"contentMaxWidth": {
+			"desktop": {
+				"value": 90,
+				"unit": "%"
+			},
+			"tablet": {
+				"value": 72,
+				"unit": "%"
+			},
+			"mobile": {
+				"value": 54,
+				"unit": "%"
+			}
+		},
+		"minHeight": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"gap": {
+			"desktop": {
+				"value": 20,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 16,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 12,
+				"unit": "px"
+			}
+		},
+		"overflowHidden": true,
+		"backgroundColor": "#1f2a44",
+		"borderColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/row {\"isNested\":true,\"id\":\"digi-e7dz45p1z\",\"contentWidth\":{\"desktop\":{\"value\":1200,\"unit\":\"px\"},\"tablet\":{\"value\":960,\"unit\":\"px\"},\"mobile\":{\"value\":720,\"unit\":\"px\"}},\"contentMaxWidth\":{\"desktop\":{\"value\":90,\"unit\":\"%\"},\"tablet\":{\"value\":72,\"unit\":\"%\"},\"mobile\":{\"value\":54,\"unit\":\"%\"}},\"minHeight\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"gap\":{\"desktop\":{\"value\":20,\"unit\":\"px\"},\"tablet\":{\"value\":16,\"unit\":\"px\"},\"mobile\":{\"value\":12,\"unit\":\"px\"}},\"overflowHidden\":true,\"backgroundColor\":\"#1f2a44\",\"borderColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-row digi-e7dz45p1z  is-nested\"><!-- wp:digiblocks/heading {\"id\":\"digi-6xyqtnn75\"} -->\n<div class=\"digiblocks-heading digi-6xyqtnn75\"><h2 class=\"digiblocks-heading-text\">Sample heading</h2></div>\n<!-- /wp:digiblocks/heading -->\n\n<!-- wp:digiblocks/text {\"id\":\"digi-pohkrxo8p\"} -->\n<p class=\"digiblocks-text digi-pohkrxo8p\">Sample text in the first area.</p>\n<!-- /wp:digiblocks/text -->\n\n<!-- wp:digiblocks/buttons {\"id\":\"digi-bbmvcjx3e\"} -->\n<div class=\"digiblocks-buttons-block digi-bbmvcjx3e\"><!-- wp:digiblocks/button {\"id\":\"digi-rq1jlufz3\"} -->\n<div class=\"digiblocks-button digi-rq1jlufz3 medium\">Button</div>\n<!-- /wp:digiblocks/button --></div>\n<!-- /wp:digiblocks/buttons --></div>\n<!-- /wp:digiblocks/row -->"
+}

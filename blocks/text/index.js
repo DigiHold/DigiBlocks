@@ -175,9 +175,10 @@ registerBlockType('digiblocks/text', {
                 desktop: {
                     top: 0,
                     right: 0,
-                    bottom: 1,
+                    // 16px is what 1.1.1 printed on the front end when this was left untouched.
+                    bottom: 16,
                     left: 0,
-                    unit: 'rem',
+                    unit: 'px',
 					isLinked: false,
                 },
                 tablet: {

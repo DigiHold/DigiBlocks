@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-lottie-defaults",
+	"block": "digiblocks/lottie",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/lottie {\"id\":\"digi-w4i2p3gl8\"} /-->"
+}

@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-image-box-defaults",
+	"block": "digiblocks/image-box",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/image-box {\"id\":\"digi-zgbjn4p5n\"} -->\n<div class=\"digiblocks-image-box digi-zgbjn4p5n\"><div class=\"digiblocks-image-box-content\"><h3 class=\"digiblocks-image-box-title\">Feature Title</h3><p class=\"digiblocks-image-box-text\">Add your feature description here. Explain what makes this feature special.</p></div></div>\n<!-- /wp:digiblocks/image-box -->"
+}

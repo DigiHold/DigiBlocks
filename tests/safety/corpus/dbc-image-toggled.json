@@ -1,0 +1,60 @@
+{
+	"slug": "dbc-image-toggled",
+	"block": "digiblocks/image",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"altText": "Sample altText",
+		"title": "Sample title",
+		"caption": "Sample caption",
+		"width": {
+			"desktop": {
+				"value": 100,
+				"unit": "%"
+			},
+			"tablet": {
+				"value": 80,
+				"unit": "%"
+			},
+			"mobile": {
+				"value": 60,
+				"unit": "%"
+			}
+		},
+		"borderColor": "#c2410c",
+		"borderHoverColor": "#c2410c",
+		"opensInNewTab": true,
+		"overlayEnable": true,
+		"overlayColor": "#c2410c",
+		"overlayHoverOnly": false,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/image {\"id\":\"digi-6h448noqb\",\"width\":{\"desktop\":{\"value\":100,\"unit\":\"%\"},\"tablet\":{\"value\":80,\"unit\":\"%\"},\"mobile\":{\"value\":60,\"unit\":\"%\"}},\"borderColor\":\"#c2410c\",\"borderHoverColor\":\"#c2410c\",\"opensInNewTab\":true,\"overlayEnable\":true,\"overlayColor\":\"#c2410c\",\"overlayHoverOnly\":false,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} /-->"
+}

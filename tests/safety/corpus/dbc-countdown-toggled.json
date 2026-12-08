@@ -1,0 +1,50 @@
+{
+	"slug": "dbc-countdown-toggled",
+	"block": "digiblocks/countdown",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"showDays": false,
+		"showHours": false,
+		"showMinutes": false,
+		"showSeconds": false,
+		"digitColor": "#c2410c",
+		"digitHoverColor": "#c2410c",
+		"labelColor": "#c2410c",
+		"labelHoverColor": "#c2410c",
+		"separatorColor": "#c2410c",
+		"separatorHoverColor": "#c2410c",
+		"boxBorderColor": "#c2410c",
+		"displaySeparator": true,
+		"boxesEqual": true,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/countdown {\"id\":\"digi-gjocj9cjz\",\"endDate\":\"2026-12-13T15:12:44.937Z\",\"showDays\":false,\"showHours\":false,\"showMinutes\":false,\"showSeconds\":false,\"digitColor\":\"#c2410c\",\"digitHoverColor\":\"#c2410c\",\"labelColor\":\"#c2410c\",\"labelHoverColor\":\"#c2410c\",\"separatorColor\":\"#c2410c\",\"separatorHoverColor\":\"#c2410c\",\"boxBorderColor\":\"#c2410c\",\"displaySeparator\":true,\"boxesEqual\":true,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-countdown digi-gjocj9cjz align-center digiblocks-countdown-boxes digiblocks-countdown-equal-width digiblocks-countdown-labels-bottom digiblocks-countdown-has-separators digiblocks-countdown-separator-colon\" data-end-date=\"2026-12-13T15:12:44.937Z\" data-show-days=\"false\" data-show-hours=\"false\" data-show-minutes=\"false\" data-show-seconds=\"false\" data-days-label=\"Days\" data-hours-label=\"Hours\" data-minutes-label=\"Minutes\" data-seconds-label=\"Seconds\" data-expired-message=\"Time's up!\" data-label-position=\"bottom\"><div class=\"digiblocks-countdown-container\"></div><div class=\"digiblocks-countdown-expired\" style=\"display:none\">Time's up!</div></div>\n<!-- /wp:digiblocks/countdown -->"
+}

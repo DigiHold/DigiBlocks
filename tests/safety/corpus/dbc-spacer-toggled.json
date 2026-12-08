@@ -1,0 +1,23 @@
+{
+	"slug": "dbc-spacer-toggled",
+	"block": "digiblocks/spacer",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"height": {
+			"desktop": {
+				"value": 80,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 64,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 48,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/spacer {\"id\":\"digi-87bj4ibfz\",\"height\":{\"desktop\":{\"value\":80,\"unit\":\"px\"},\"tablet\":{\"value\":64,\"unit\":\"px\"},\"mobile\":{\"value\":48,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-spacer digi-87bj4ibfz\"></div>\n<!-- /wp:digiblocks/spacer -->"
+}

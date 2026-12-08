@@ -1,0 +1,8 @@
+{
+	"slug": "dbc-spacer-defaults",
+	"block": "digiblocks/spacer",
+	"variant": "defaults",
+	"postType": "page",
+	"patch": {},
+	"content": "<!-- wp:digiblocks/spacer {\"id\":\"digi-s18nskt7w\"} -->\n<div class=\"digiblocks-spacer digi-s18nskt7w\"></div>\n<!-- /wp:digiblocks/spacer -->"
+}

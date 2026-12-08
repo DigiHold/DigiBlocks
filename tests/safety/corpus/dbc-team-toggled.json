@@ -1,0 +1,51 @@
+{
+	"slug": "dbc-team-toggled",
+	"block": "digiblocks/team",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"imageBorderColor": "#c2410c",
+		"nameColor": "#c2410c",
+		"positionColor": "#c2410c",
+		"bioColor": "#c2410c",
+		"iconColor": "#c2410c",
+		"iconHoverColor": "#c2410c",
+		"iconBackgroundColor": "#1f2a44",
+		"iconBackgroundHoverColor": "#1f2a44",
+		"boxBackgroundColor": "#1f2a44",
+		"boxBorderColor": "#c2410c",
+		"showName": false,
+		"showPosition": false,
+		"showBio": false,
+		"showSocial": false,
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/team {\"id\":\"digi-64w7jkaao\",\"imageBorderColor\":\"#c2410c\",\"nameColor\":\"#c2410c\",\"positionColor\":\"#c2410c\",\"bioColor\":\"#c2410c\",\"iconColor\":\"#c2410c\",\"iconHoverColor\":\"#c2410c\",\"iconBackgroundColor\":\"#1f2a44\",\"iconBackgroundHoverColor\":\"#1f2a44\",\"boxBackgroundColor\":\"#1f2a44\",\"boxBorderColor\":\"#c2410c\",\"showName\":false,\"showPosition\":false,\"showBio\":false,\"showSocial\":false,\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<div class=\"digiblocks-team-block digi-64w7jkaao layout-grid align-center  \"><div class=\"digiblocks-team-container\"><div class=\"digiblocks-team-member\"><div class=\"digiblocks-team-member-content\"></div></div><div class=\"digiblocks-team-member\"><div class=\"digiblocks-team-member-content\"></div></div><div class=\"digiblocks-team-member\"><div class=\"digiblocks-team-member-content\"></div></div></div></div>\n<!-- /wp:digiblocks/team -->"
+}

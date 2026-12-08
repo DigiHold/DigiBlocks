@@ -1,0 +1,75 @@
+{
+	"slug": "dbc-navigation-link-toggled",
+	"block": "digiblocks/navigation-link",
+	"variant": "toggled",
+	"postType": "page",
+	"patch": {
+		"opensInNewTab": true,
+		"description": "Sample description",
+		"title": "Sample title",
+		"showIcon": true,
+		"iconSize": {
+			"desktop": {
+				"value": 1,
+				"unit": "em"
+			},
+			"tablet": {
+				"value": 0.8,
+				"unit": "em"
+			},
+			"mobile": {
+				"value": 0.6,
+				"unit": "em"
+			}
+		},
+		"iconSpacing": {
+			"desktop": {
+				"value": 0.5,
+				"unit": "rem"
+			},
+			"tablet": {
+				"value": 0.4,
+				"unit": "rem"
+			},
+			"mobile": {
+				"value": 0.3,
+				"unit": "rem"
+			}
+		},
+		"linkColor": "#c2410c",
+		"linkHoverColor": "#c2410c",
+		"linkBackgroundColor": "#1f2a44",
+		"linkHoverBackgroundColor": "#1f2a44",
+		"linkBorderColor": "#c2410c",
+		"linkBorderHoverColor": "#c2410c",
+		"horizontalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		},
+		"verticalOffset": {
+			"desktop": {
+				"value": 0,
+				"unit": "px"
+			},
+			"tablet": {
+				"value": 0,
+				"unit": "px"
+			},
+			"mobile": {
+				"value": 0,
+				"unit": "px"
+			}
+		}
+	},
+	"content": "<!-- wp:digiblocks/navigation {\"id\":\"digi-mc2ox2211\"} -->\n<nav class=\"wp-block-digiblocks-navigation digiblocks-navigation digi-mc2ox2211\"><button class=\"digiblocks-mobile-toggle\" aria-label=\"Toggle navigation\" aria-expanded=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" width=\"30\" height=\"30\"><path d=\"M96 144C96 135.2 103.2 128 112 128L528 128C536.8 128 544 135.2 544 144C544 152.8 536.8 160 528 160L112 160C103.2 160 96 152.8 96 144zM96 320C96 311.2 103.2 304 112 304L528 304C536.8 304 544 311.2 544 320C544 328.8 536.8 336 528 336L112 336C103.2 336 96 328.8 96 320zM544 496C544 504.8 536.8 512 528 512L112 512C103.2 512 96 504.8 96 496C96 487.2 103.2 480 112 480L528 480C536.8 480 544 487.2 544 496z\"></path></svg></button><div class=\"digiblocks-navigation-menu-wrapper\"><button class=\"digiblocks-mobile-close\" aria-label=\"Close menu\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z\"></path></svg></button><ul class=\"digiblocks-navigation__container\" role=\"list\"><!-- wp:digiblocks/navigation-link {\"id\":\"digi-dupdfzg17\",\"opensInNewTab\":true,\"description\":\"Sample description\",\"title\":\"Sample title\",\"showIcon\":true,\"iconSize\":{\"desktop\":{\"value\":1,\"unit\":\"em\"},\"tablet\":{\"value\":0.8,\"unit\":\"em\"},\"mobile\":{\"value\":0.6,\"unit\":\"em\"}},\"iconSpacing\":{\"desktop\":{\"value\":0.5,\"unit\":\"rem\"},\"tablet\":{\"value\":0.4,\"unit\":\"rem\"},\"mobile\":{\"value\":0.3,\"unit\":\"rem\"}},\"linkColor\":\"#c2410c\",\"linkHoverColor\":\"#c2410c\",\"linkBackgroundColor\":\"#1f2a44\",\"linkHoverBackgroundColor\":\"#1f2a44\",\"linkBorderColor\":\"#c2410c\",\"linkBorderHoverColor\":\"#c2410c\",\"horizontalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}},\"verticalOffset\":{\"desktop\":{\"value\":0,\"unit\":\"px\"},\"tablet\":{\"value\":0,\"unit\":\"px\"},\"mobile\":{\"value\":0,\"unit\":\"px\"}}} -->\n<li class=\"digiblocks-navigation-item digi-dupdfzg17\"><a class=\"digiblocks-navigation-item__content\" href=\"#\" title=\"Sample title\" target=\"_blank\" rel=\"noopener noreferrer\"><span class=\"digiblocks-navigation-item__label\">Navigation Link</span></a><span class=\"digiblocks-navigation-item__description\">Sample description</span></li>\n<!-- /wp:digiblocks/navigation-link --></ul></div></nav>\n<!-- /wp:digiblocks/navigation -->"
+}

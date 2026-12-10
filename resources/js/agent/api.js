@@ -71,9 +71,39 @@ const findImage = async ( query, alt ) => {
 };
 
 /**
- * Adds a picture to the sections that show one: drawn by the image model of
- * the agent, found in the free photo libraries, or none.
- * A section keeps the picture it already has unless its query changed.
+ * What the recipes need to know about a picture: whether its ground is transparent (it can then
+ * stand in front of a headline) and whether it is dark (the words on it are then set in white).
+ *
+ * @param {string} url Address of an image of the media library.
+ * @return {Promise<{cutout: boolean, dark: boolean}>} Never rejects.
+ */
+const look = ( url ) =>
+	new Promise( ( resolve ) => {
+		const picture = new window.Image();
+		picture.onload = () => {
+			try {
+				const canvas = document.createElement( 'canvas' );
+				canvas.width = 24;
+				canvas.height = 24;
+				const pen = canvas.getContext( '2d' );
+				pen.drawImage( picture, 0, 0, 24, 24 );
+				const pixels = pen.getImageData( 0, 0, 24, 24 ).data;
+				const alpha = ( x, y ) => pixels[ ( y * 24 + x ) * 4 + 3 ];
+				let light = 0;
+				for ( let p = 0; p < pixels.length; p += 4 ) {
+					light += 0.299 * pixels[ p ] + 0.587 * pixels[ p + 1 ] + 0.114 * pixels[ p + 2 ];
+				}
+				resolve( { cutout: [ alpha( 0, 0 ), alpha( 23, 0 ), alpha( 0, 23 ), alpha( 23, 23 ) ].every( ( value ) => value < 16 ), dark: light / ( pixels.length / 4 ) < 110 } );
+			} catch ( error ) {
+				resolve( { cutout: false, dark: false } );
+			}
+		};
+		picture.onerror = () => resolve( { cutout: false, dark: false } );
+		picture.src = url;
+	} );
+
+/**
+ * Gives each section, and each item of a features section, the photo its image asks for.
  *
  * @param {Array}    sections        Sections.
  * @param {Object}   options         Options.
@@ -82,23 +112,28 @@ const findImage = async ( query, alt ) => {
  * @return {Promise<Array>} Sections with `media` set or removed.
  */
 export const resolveImages = async ( sections, { mode = agentData().images?.available ? 'photos' : 'none', onCost = () => {} } = {} ) => {
-	for ( const s of sections ) {
-		const wants = s.image?.query && ( 'content' === s.type || ( 'hero' === s.type && 'split' === s.layout ) );
-		if ( ! wants || 'none' === mode ) {
-			delete s.media;
-			continue;
+	const fill = async ( holder, wants ) => {
+		if ( ! wants ) {
+			delete holder.media;
+			return;
 		}
-		if ( s.media?.query === s.image.query ) {
-			continue;
+		// A holder that already has the photo of its query keeps it.
+		if ( holder.media?.url && holder.media.query === holder.image.query ) {
+			Object.assign( holder.media, await look( holder.media.url ) );
+			return;
+		}
+		if ( 'none' === mode ) {
+			delete holder.media;
+			return;
 		}
 		let media = null;
 		try {
 			if ( 'ai' === mode ) {
-				const made = await makeImage( { query: s.image.query, alt: s.image.alt || '' } );
+				const made = await makeImage( { query: holder.image.query, alt: holder.image.alt || '' } );
 				media = { id: made.id, url: made.url, alt: made.alt };
 				onCost( made.usage?.cost || 0 );
 			} else if ( 'photos' === mode && agentData().images?.available ) {
-				media = await findImage( s.image.query, s.image.alt );
+				media = await findImage( holder.image.query, holder.image.alt );
 			}
 		} catch ( error ) {
 			if ( isLimitError( error ) ) {
@@ -107,9 +142,19 @@ export const resolveImages = async ( sections, { mode = agentData().images?.avai
 			media = null;
 		}
 		if ( media ) {
-			s.media = { ...media, query: s.image.query };
+			holder.media = { ...media, query: holder.image.query, ...( await look( media.url ) ) };
 		} else {
-			delete s.media;
+			delete holder.media;
+		}
+	};
+	for ( const s of sections ) {
+		await fill( s, s.image?.query && [ 'content', 'hero', 'photo' ].includes( s.type ) );
+		if ( 'features' === s.type ) {
+			// At most two tiles of a grid carry a photo.
+			let photos = 0;
+			for ( const item of s.items || [] ) {
+				await fill( item, !! item.image?.query && photos++ < 2 );
+			}
 		}
 	}
 	return sections;

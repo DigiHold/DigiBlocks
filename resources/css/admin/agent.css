@@ -854,6 +854,26 @@
 	margin-top: 16px;
 }
 
+/* The agent panel of the editor: one gap between its settings, whatever margin each component brings. */
+.dba-panel.is-opened {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: start;
+	row-gap: 16px;
+}
+
+.dba-panel.is-opened > :not(.components-panel__body-title) {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.dba-panel.is-opened > .components-base-control,
+.dba-panel.is-opened > .components-notice,
+.dba-panel.is-opened > .dba-ai,
+.dba-panel.is-opened > .components-panel__body-title {
+	justify-self: stretch;
+}
+
 .dba-label {
 	margin: 0 0 8px;
 	font-size: 11px;

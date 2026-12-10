@@ -80,14 +80,14 @@ export const dims = ( desktop, tablet, mobile, unit = 'px' ) => ( {
 /**
  * Typography object.
  *
- * @param {Object} options Sizes as [desktop, tablet, mobile], weight, line height, tracking, transform.
+ * @param {Object} options Sizes as [desktop, tablet, mobile] in `unit`, weight, line height, tracking in `trackingUnit`, transform.
  */
-export const font = ( { sizes, weight = '', lineHeight = '', tracking = '', transform = 'none' } ) => ( {
-	fontSize: size( sizes[ 0 ], sizes[ 1 ] ?? '', sizes[ 2 ] ?? '' ),
+export const font = ( { sizes, unit = 'px', weight = '', lineHeight = '', tracking = '', trackingUnit = 'px', transform = 'none' } ) => ( {
+	fontSize: size( sizes[ 0 ], sizes[ 1 ] ?? '', sizes[ 2 ] ?? '', unit ),
 	fontWeight: weight,
 	textTransform: transform,
 	lineHeight: { desktop: { value: lineHeight, unit: 'em' }, tablet: { value: '', unit: 'em' }, mobile: { value: '', unit: 'em' } },
-	letterSpacing: { desktop: { value: tracking, unit: 'px' }, tablet: { value: '', unit: 'px' }, mobile: { value: '', unit: 'px' } },
+	letterSpacing: { desktop: { value: tracking, unit: trackingUnit }, tablet: { value: '', unit: trackingUnit }, mobile: { value: '', unit: trackingUnit } },
 } );
 
 /** Icon value in the format of the icon picker. */

@@ -79,6 +79,12 @@ final class Prompts {
 				'buttonLabel' => $string,
 				'link'        => $string,
 				'highlighted' => array( 'type' => 'boolean' ),
+				'image'       => $object(
+					array(
+						'query' => $string,
+						'alt'   => $string,
+					)
+				),
 			)
 		);
 		$section = $object(
@@ -152,7 +158,8 @@ final class Prompts {
 			'Structure',
 			'- A page has 4 to 7 sections. The first one is always a hero: its heading is the only main title of the page.',
 			'- Most pages end with a cta section. The contact page ends with a contact section.',
-			'- Alternate the tones light and muted between sections. Use dark or brand for the cta, and at most once elsewhere.',
+			'- Choose the sections this kind of site needs, not the same list for every trade. A restaurant, a shop or a salon shows its menu or its prices with a menu section, a place or a craft shows a photo section. Use features, stats and pricing only when the owner gave what they need.',
+			'- Use the tones light and muted for most sections. Use dark or brand for the cta, and at most once elsewhere.',
 			'- Buttons and plan links point to the paths of the site pages given in the request, like /contact/, or # when no page fits.',
 			'- image.query is 2 to 5 English words to search a stock photo, image.alt describes the photo in the language of the site. Leave both empty when the section needs no photo.',
 			'- Fill only the fields the section uses. Every other field is an empty string, an empty list, 0 or false.',

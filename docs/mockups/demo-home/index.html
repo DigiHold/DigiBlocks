@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODO, electric city bikes (demo home mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+	/* Tokens: one ground, one ink, one accent (the blue of the frame), two radii. */
+	:root {
+		--ground: #f1f1ef;
+		--tile: #e6e6e3;
+		--ink: #0d0d0f;
+		--soft: #5d5f64;
+		--line: #d5d6d6;
+		--blue: #1f3be0;
+		--white: #ffffff;
+		--radius: 28px;
+		--gutter: clamp(20px, 2.8vw, 40px);
+		--sans: 'Schibsted Grotesk', system-ui, sans-serif;
+		--mono: 'Geist Mono', ui-monospace, monospace;
+	}
+	* { box-sizing: border-box; margin: 0; }
+	html { -webkit-text-size-adjust: 100%; }
+	body { background: var(--ground); color: var(--ink); font: 400 18px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+	img { display: block; max-width: 100%; height: auto; }
+	a { color: inherit; text-decoration: none; }
+	.wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--gutter); }
+	.mono { font: 500 13px/1.4 var(--mono); letter-spacing: 0; }
+
+	/* Buttons: one filled pill, one text link with an arrow. */
+	.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 999px; background: var(--ink); color: var(--white); font: 600 16px/1 var(--sans); transition: background .2s; }
+	.btn:hover { background: var(--blue); }
+	.btn.blue { background: var(--blue); }
+	.btn.blue:hover { background: var(--ink); }
+	.btn.small { height: 44px; padding: 0 22px; font-size: 15px; }
+	.link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; border-bottom: 1.5px solid currentColor; padding-bottom: 3px; }
+	.link::after, .btn::after { content: ''; width: 9px; height: 9px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+	.btn.plain::after { display: none; }
+	:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+	/* Navigation */
+	.nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+	.logo { font: 900 30px/1 var(--sans); letter-spacing: -0.06em; }
+	.nav ul { display: flex; gap: 38px; list-style: none; padding: 0; font: 500 16px/1 var(--sans); }
+	.nav ul a:hover { color: var(--blue); }
+
+	/* Hero: the headline runs the full width, and the bike stands in front of it. */
+	.hero { position: relative; padding-top: 8px; overflow: hidden; }
+	.hero h1 { position: relative; z-index: 1; font: 800 clamp(64px, 13.4vw, 204px)/0.84 var(--sans); letter-spacing: -0.058em; text-align: center; white-space: nowrap; }
+	.hero h1 span { display: block; }
+	.hero .bike { position: relative; z-index: 2; width: min(74vw, 1060px); margin: clamp(-150px, -9.4vw, -36px) auto 0; }
+	.hero-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding-block: 36px 72px; }
+	.specs { display: flex; gap: clamp(28px, 4vw, 72px); list-style: none; padding: 0; }
+	.specs li { display: grid; gap: 6px; }
+	.specs b { font: 700 clamp(26px, 2.6vw, 38px)/1 var(--sans); letter-spacing: -0.035em; }
+	.specs span { color: var(--soft); }
+	.buy { display: flex; align-items: center; gap: 22px; }
+	.buy p { text-align: right; line-height: 1.25; }
+	.buy p b { display: block; font: 700 22px/1.2 var(--sans); letter-spacing: -0.02em; }
+	.buy p span { color: var(--soft); font-size: 15px; }
+
+	/* Section heads */
+	.head { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: end; padding-block: clamp(72px, 9vw, 136px) clamp(32px, 4vw, 56px); }
+	h2 { font: 700 clamp(40px, 5.6vw, 84px)/0.94 var(--sans); letter-spacing: -0.045em; }
+	.head p { color: var(--soft); font-size: clamp(17px, 1.4vw, 20px); max-width: 30em; }
+
+	/* Bento: five tiles on a twelve column grid */
+	.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+	.tile { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--tile); min-height: 420px; padding: clamp(24px, 2.6vw, 38px); display: flex; flex-direction: column; justify-content: flex-end; }
+	.tile h3 { font: 700 clamp(24px, 2.2vw, 32px)/1.05 var(--sans); letter-spacing: -0.03em; max-width: 14em; }
+	.tile p { margin-top: 12px; font-size: 17px; line-height: 1.45; max-width: 26em; }
+	.tile.photo { color: var(--white); min-height: 560px; }
+	.tile.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.tile.photo::after { content: ''; position: absolute; inset: 45% 0 0 0; background: linear-gradient(to top, rgba(8, 10, 20, .78), rgba(8, 10, 20, 0)); }
+	.tile.photo > * { position: relative; z-index: 1; }
+	.tile.photo img { z-index: 0; }
+	.tile.dark { background: var(--ink); color: var(--white); }
+	.tile.dark p, .tile.blue p { opacity: .78; }
+	.tile.blue { background: var(--blue); color: var(--white); }
+	.tile p { color: inherit; }
+	.tile:not(.photo):not(.dark):not(.blue) p { color: var(--soft); }
+	.big { font: 800 clamp(64px, 8.2vw, 128px)/0.86 var(--sans); letter-spacing: -0.06em; margin-bottom: auto; }
+	.big small { font: 600 0.3em/1 var(--sans); letter-spacing: -0.02em; margin-left: 0.18em; }
+	.tile .seen { margin: 0 0 auto; font: 500 13px/1.6 var(--mono); color: var(--ink) !important; }
+	.t1 { grid-column: span 7; } .t2 { grid-column: span 5; min-height: 560px; }
+	.t3 { grid-column: span 5; min-height: 460px; } .t4 { grid-column: span 4; min-height: 460px; } .t5 { grid-column: span 3; min-height: 460px; }
+
+	/* The street: one photograph the width of the grid, with the words in its empty half */
+	.street { position: relative; margin-top: clamp(72px, 9vw, 136px); border-radius: var(--radius); overflow: hidden; }
+	.street img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+	.street div { position: absolute; left: clamp(24px, 5vw, 80px); top: 50%; transform: translateY(-58%); max-width: min(44%, 560px); }
+	.street p { margin: 22px 0 28px; font-size: clamp(16px, 1.35vw, 20px); color: #26282c; }
+
+	/* Models: a real table, set in mono where it holds data */
+	table { width: 100%; border-collapse: collapse; }
+	th, td { text-align: left; padding: 20px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+	thead th { border-top: 0; padding-bottom: 28px; font: 700 clamp(24px, 2.4vw, 36px)/1 var(--sans); letter-spacing: -0.035em; }
+	thead th small { display: block; margin-top: 10px; font: 400 16px/1.3 var(--sans); letter-spacing: 0; color: var(--soft); }
+	tbody th { width: 28%; font: 400 17px/1.4 var(--sans); color: var(--soft); }
+	tbody td { width: 36%; font: 500 16px/1.4 var(--mono); }
+	tfoot td { padding-top: 28px; border-top: 1px solid var(--ink); }
+	tfoot .price { font: 700 clamp(28px, 2.6vw, 40px)/1 var(--sans); letter-spacing: -0.04em; margin-right: 22px; }
+	tfoot div { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+	/* One voice, set large */
+	.voice { padding-block: clamp(88px, 11vw, 168px); }
+	.voice blockquote { font: 600 clamp(34px, 5vw, 76px)/1.02 var(--sans); letter-spacing: -0.045em; max-width: 15em; }
+	.voice figcaption { margin-top: 36px; display: flex; gap: 14px; align-items: baseline; }
+	.voice figcaption b { font-weight: 600; }
+	.voice figcaption span { color: var(--soft); }
+
+	/* Questions */
+	.faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; padding-bottom: clamp(72px, 9vw, 136px); }
+	.faq h2 { font-size: clamp(34px, 4vw, 60px); }
+	details { border-top: 1px solid var(--line); }
+	details:last-child { border-bottom: 1px solid var(--line); }
+	summary { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 26px 0; font: 600 clamp(19px, 1.6vw, 23px)/1.25 var(--sans); letter-spacing: -0.02em; cursor: pointer; }
+	summary::-webkit-details-marker { display: none; }
+	summary::after { content: '+'; font: 400 28px/0.8 var(--sans); }
+	details[open] summary::after { content: '−'; }
+	details p { padding: 0 64px 28px 0; color: var(--soft); max-width: 40em; }
+
+	/* Test ride */
+	.ride { border-radius: var(--radius); background: var(--ink); color: var(--white); padding: clamp(40px, 6vw, 96px); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: end; }
+	.ride h2 { font-size: clamp(44px, 6.6vw, 104px); }
+	.ride p { opacity: .74; font-size: clamp(17px, 1.4vw, 20px); margin-bottom: 30px; max-width: 26em; }
+	.ride .row { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+	.ride .btn:hover { background: var(--white); color: var(--ink); }
+
+	/* Footer */
+	footer { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; padding-block: 72px 44px; }
+	footer h4 { font: 600 15px/1.4 var(--sans); margin-bottom: 14px; }
+	footer ul { list-style: none; padding: 0; display: grid; gap: 9px; color: var(--soft); font-size: 16px; }
+	footer ul a:hover { color: var(--ink); }
+	.legal { border-top: 1px solid var(--line); padding-block: 22px 40px; display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
+
+	@media (max-width: 900px) {
+		.nav ul { display: none; }
+		.hero-foot, .head, .faq, .ride, footer { grid-template-columns: 1fr; gap: 28px; }
+		.specs { flex-wrap: wrap; gap: 24px 36px; }
+		.buy { justify-content: space-between; }
+		.buy p { text-align: left; }
+		.hero .bike { width: 96vw; margin-top: -5vw; }
+		.t1, .t2, .t3, .t4, .t5 { grid-column: span 12; min-height: 380px; }
+		.tile.photo { min-height: 460px; }
+		.street img { aspect-ratio: 4 / 5; object-position: 78% center; }
+		.street div { top: 28px; transform: none; max-width: calc(100% - 48px); }
+		tbody th { width: 34%; } tbody td { width: 33%; font-size: 14px; }
+		.legal { flex-direction: column; gap: 6px; }
+	}
+	@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+	<a class="logo" href="#">ODO</a>
+	<ul>
+		<li><a href="#">The bike</a></li>
+		<li><a href="#">Technology</a></li>
+		<li><a href="#">Stores</a></li>
+		<li><a href="#">Journal</a></li>
+	</ul>
+	<a class="btn small plain" href="#">Book a test ride</a>
+</header>
+
+<main>
+	<section class="hero">
+		<h1><span>The city is</span><span>yours again</span></h1>
+		<img class="bike" src="assets/bike.webp" width="2200" height="1300" alt="ODO One, an electric city bike with an ultramarine blue frame, seen from the side">
+		<div class="wrap hero-foot">
+			<ul class="specs">
+				<li><b>120 km</b><span class="mono">Range, up to</span></li>
+				<li><b>17.9 kg</b><span class="mono">Weight, from</span></li>
+				<li><b>25 km/h</b><span class="mono">Assisted speed</span></li>
+				<li><b>4 h</b><span class="mono">Full charge</span></li>
+			</ul>
+			<div class="buy">
+				<p><b>From €2,490</b><span>or €69 a month</span></p>
+				<a class="btn blue" href="#">Configure yours</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<div class="head">
+			<h2>Everything is inside the frame</h2>
+			<p>The battery, the lights, the cables and the tracker all live inside the tubes. What you see from the street is a bicycle, and nothing asks to be stolen.</p>
+		</div>
+		<div class="bento">
+			<article class="tile photo t1">
+				<img src="assets/cockpit.jpg" alt="The headlight of ODO One, set flush into the stem">
+				<h3>A headlight set into the stem</h3>
+				<p>It runs on the main battery, so it never needs charging and never stays at home.</p>
+			</article>
+			<article class="tile dark t2">
+				<div class="big">120<small>km</small></div>
+				<h3>The battery hides in the down tube</h3>
+				<p>One turn of the key frees it. It charges at your desk in 4 hours and weighs less than a laptop bag.</p>
+			</article>
+			<article class="tile photo t3">
+				<img src="assets/belt.jpg" alt="The carbon belt drive and the rear hub motor of ODO One">
+				<h3>A carbon belt instead of a chain</h3>
+				<p>No oil on your trousers, no rust and no noise. The belt is rated for 30,000 km.</p>
+			</article>
+			<article class="tile blue t4">
+				<div class="big">17.9<small>kg</small></div>
+				<h3>Light enough for the stairs</h3>
+				<p>Carry it up 3 floors with one hand on the rail.</p>
+			</article>
+			<article class="tile t5">
+				<p class="mono seen">08:42 · moved without you<br>Quai Saint Antoine, Lyon 2e</p>
+				<h3>It tells you where it is</h3>
+				<p>A tracker and a motion alarm sit inside the frame. If your ODO moves without you, your phone knows.</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<div class="street">
+			<img src="assets/street.jpg" alt="ODO One leaning against a concrete wall in an empty street early in the morning">
+			<div>
+				<h2>Made for the first ride of the day</h2>
+				<p>40 minutes of traffic become 12 minutes of riding. You arrive awake and on time, and you never look for a parking space.</p>
+				<a class="link" href="#">See the whole bike</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<div class="head">
+			<h2>Two ranges, one bike</h2>
+			<p>Both share the same frame, the same motor and the same quiet belt. Choose how far you ride between two charges.</p>
+		</div>
+		<table>
+			<thead>
+				<tr><th></th><th>ODO One<small>For rides across town</small></th><th>ODO One Long<small>For rides out of town</small></th></tr>
+			</thead>
+			<tbody>
+				<tr><th>Range</th><td>80 km</td><td>120 km</td></tr>
+				<tr><th>Battery</th><td>360 Wh, removable</td><td>540 Wh, removable</td></tr>
+				<tr><th>Weight</th><td>17.9 kg</td><td>19.1 kg</td></tr>
+				<tr><th>Full charge</th><td>3 h</td><td>4 h</td></tr>
+				<tr><th>Motor</th><td>250 W rear hub, 40 Nm</td><td>250 W rear hub, 40 Nm</td></tr>
+				<tr><th>Drive</th><td>Carbon belt, single speed</td><td>Carbon belt, single speed</td></tr>
+				<tr><th>Sizes</th><td>S, M, L</td><td>M, L</td></tr>
+			</tbody>
+			<tfoot>
+				<tr><td></td>
+					<td><div><span class="price">€2,490</span><a class="btn small" href="#">Configure</a></div></td>
+					<td><div><span class="price">€2,990</span><a class="btn small" href="#">Configure</a></div></td>
+				</tr>
+			</tfoot>
+		</table>
+	</section>
+
+	<section class="wrap voice">
+		<figure>
+			<blockquote>I sold my car in March, and I have not missed it once.</blockquote>
+			<figcaption><b>Ines Laurent</b><span>rides 14 km a day across Lyon</span></figcaption>
+		</figure>
+	</section>
+
+	<section class="wrap faq">
+		<h2>Questions before a test ride</h2>
+		<div>
+			<details open>
+				<summary>How far does it go on one charge?</summary>
+				<p>ODO One rides about 80 km and ODO One Long about 120 km, on flat streets with a rider of 75 kg. The battery keeps 80 percent of its capacity after 800 full charges.</p>
+			</details>
+			<details>
+				<summary>Can I ride it in the rain?</summary>
+				<p>Yes, the motor, the battery and the lights are sealed against rain and puddles. The belt needs no care after a wet ride.</p>
+			</details>
+			<details>
+				<summary>What happens if it gets stolen?</summary>
+				<p>Mark it as missing in the app and its tracker reports where it is. If we can't bring it back within 14 days, the theft plan replaces it.</p>
+			</details>
+			<details>
+				<summary>Where do I get it serviced?</summary>
+				<p>Every ODO store services your bike, and a mechanic can come to your door in the cities we cover. The first service, after 500 km, is free.</p>
+			</details>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<div class="ride">
+			<h2>Try it on your own streets</h2>
+			<div>
+				<p>Book a free 30 minute test ride in Paris, Lyon, Berlin or Amsterdam. We bring the bike to your door.</p>
+				<div class="row">
+					<a class="btn blue" href="#">Book a test ride</a>
+					<a class="link" href="#">Find a store</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<div class="wrap">
+	<footer>
+		<div><a class="logo" href="#">ODO</a></div>
+		<div><h4>The bike</h4><ul><li><a href="#">ODO One</a></li><li><a href="#">ODO One Long</a></li><li><a href="#">Accessories</a></li></ul></div>
+		<div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li></ul></div>
+		<div><h4>Help</h4><ul><li><a href="#">Test rides</a></li><li><a href="#">Service</a></li><li><a href="#">Warranty</a></li></ul></div>
+	</footer>
+	<div class="legal"><span>© 2026 ODO Mobility</span><span>Designed in Lyon, assembled in Portugal</span></div>
+</div>
+
+</body>
+</html>

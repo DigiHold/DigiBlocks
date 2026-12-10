@@ -2,7 +2,7 @@
 	"version": 1,
 	"tones": {
 		"light": "the site's background color",
-		"muted": "a soft tint of the brand color, to separate a section from its neighbours",
+		"muted": "the site's background color with a thin line above it, to set a section apart from the one before",
 		"dark": "a dark background with light text",
 		"brand": "the brand color as background, for one strong call to action"
 	},
@@ -111,17 +111,17 @@
 			"label": "Hero",
 			"use": "Opens a page. The heading states the promise of the page, the text supports it in one or two sentences, one or two buttons say what to do next.",
 			"fields": {
-				"layout": "centered, or split when an image sits beside the text",
+				"layout": "split when a photo sits beside the text, centered otherwise",
 				"eyebrow": "optional, a few words above the heading",
 				"heading": "the promise, under 10 words",
 				"text": "one or two sentences",
 				"buttons": "1 or 2 buttons, the first one is the main action",
-				"image": "only with layout split"
+				"image": "optional. With layout split the photo sits beside the text, with layout centered it stands under a headline set very large, so keep that headline under 6 words"
 			}
 		},
 		"features": {
 			"label": "Features",
-			"use": "What the visitor gets: services, benefits or reasons to choose the site, each with an icon.",
+			"use": "What the visitor gets: services, benefits or reasons to choose the site, shown as a grid of tiles. A tile can carry a photo or one strong figure.",
 			"fields": {
 				"heading": "the section heading",
 				"text": "optional, one sentence under the heading",
@@ -133,7 +133,10 @@
 				"fields": {
 					"icon": "one name from the icon list",
 					"title": "a few words",
-					"text": "one or two sentences"
+					"text": "one or two sentences",
+					"value": "optional, one figure that proves the point, digits only, on at most 2 items",
+					"suffix": "optional unit of that figure, like km or %",
+					"image": "optional photo of this item, on at most 2 items"
 				}
 			}
 		},
@@ -156,11 +159,40 @@
 				}
 			}
 		},
+		"menu": {
+			"label": "Price list",
+			"use": "A menu or a price list: dishes, products, treatments or services with their price. The right section for a restaurant, a bakery, a salon or any trade with set prices. Only items and prices the owner gave, otherwise placeholders in square brackets.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence under the heading"
+			},
+			"items": {
+				"min": 2,
+				"max": 12,
+				"fields": {
+					"title": "the name of the item",
+					"text": "optional, a few words on what it is",
+					"price": "like $12 or [Price]"
+				}
+			}
+		},
+		"photo": {
+			"label": "Photo",
+			"use": "One large photograph across the page, to show the place, the work or the product in use. It can carry a heading and one or two sentences. At most once on a page, never right after the hero.",
+			"fields": {
+				"image": "the photograph",
+				"heading": "optional, a few words set on the photo",
+				"text": "optional, one or two sentences",
+				"buttons": "optional, at most 1"
+			}
+		},
 		"stats": {
 			"label": "Numbers",
 			"use": "A few numbers that prove something. Only numbers the owner gave, otherwise leave this section out.",
 			"fields": {
-				"heading": "optional"
+				"heading": "optional",
+				"text": "optional, one short line beside the figures, like a price",
+				"buttons": "optional, at most 1"
 			},
 			"items": {
 				"min": 2,
@@ -204,7 +236,7 @@
 					"price": "like $29 or [Price]",
 					"period": "optional, like /month",
 					"text": "who the plan is for, one sentence",
-					"features": "up to 8 short lines",
+					"features": "up to 8 short lines. To compare plans, give every plan the same lines in the same order, each as Name: value",
 					"buttonLabel": "button text",
 					"link": "button link",
 					"highlighted": "true for the one plan to stand out, false for the others"

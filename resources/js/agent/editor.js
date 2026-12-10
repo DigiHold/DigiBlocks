@@ -3,7 +3,7 @@
  * section in plain words, or add a section. Every change can be undone.
  */
 import { agentData, errorText, resolveImages, usd, writePage, writeSection } from './api';
-import { buildSections, sectionOf } from './recipes';
+import { buildSections, closedPadding, sectionOf } from './recipes';
 import { makeTokens } from './tokens';
 import { catalog, cleanPage, cleanSection, sectionAvailable } from './validate';
 import { AiCard, currentModel, imageMode, useStatus } from './ui';
@@ -50,7 +50,9 @@ const Panel = () => {
 			sectionIndex: top ? roots.indexOf( top ) : -1,
 		};
 	}, [] );
-	const { insertBlocks, replaceBlock, resetBlocks, selectBlock } = useDispatch( 'core/block-editor' );
+	const { insertBlocks, replaceBlock, resetBlocks, selectBlock, updateBlockAttributes } = useDispatch( 'core/block-editor' );
+	/** The top level block at a position of the page, or null. */
+	const blockAt = ( index ) => ( blocks[ index ] ? window.wp.data.select( 'core/block-editor' ).getBlock( blocks[ index ] ) : null );
 	const { editPost } = useDispatch( 'core/editor' );
 
 	const brief = state.status?.brief || {};
@@ -104,7 +106,7 @@ const Panel = () => {
 			}
 			next.media = current.media;
 			await resolveImages( [ next ], pictures() );
-			const built = buildSections( [ next ], tokens, { first: 0 === sectionIndex } );
+			const built = buildSections( [ next ], tokens, { first: 0 === sectionIndex, before: blockAt( sectionIndex - 1 ), after: blockAt( sectionIndex + 1 ) } );
 			replaceBlock( sectionBlock.clientId, built.blocks[ 0 ] );
 			selectBlock( built.blocks[ 0 ].clientId );
 			setChange( '' );
@@ -119,15 +121,22 @@ const Panel = () => {
 				throw new Error( __( 'The AI answer could not be used, so try other words.', 'digiblocks' ) );
 			}
 			await resolveImages( [ next ], pictures() );
-			const built = buildSections( [ next ], tokens, { first: ! blocks.length } );
-			insertBlocks( built.blocks, sectionIndex >= 0 ? sectionIndex + 1 : blocks.length );
+			const at = sectionIndex >= 0 ? sectionIndex + 1 : blocks.length;
+			const before = blockAt( at - 1 );
+			const built = buildSections( [ next ], tokens, { first: ! at, before, after: blockAt( at ) } );
+			// The section above stops carrying the gap that the new one brings.
+			const padding = before && built.blocks[ 0 ] && closedPadding( before, built.blocks[ 0 ], tokens );
+			if ( padding ) {
+				updateBlockAttributes( before.clientId, { padding } );
+			}
+			insertBlocks( built.blocks, at );
 			setNewText( '' );
 			return answer.usage.cost;
 		} );
 
 	return (
 		<>
-			<PanelBody>
+			<PanelBody className="dba-panel">
 				<AiCard state={ state } compact />
 				{ message && (
 					<Notice status={ message.status } onRemove={ () => setMessage( null ) }>
@@ -140,7 +149,7 @@ const Panel = () => {
 					</p>
 				) }
 			</PanelBody>
-			<PanelBody title={ __( 'Write this page', 'digiblocks' ) } initialOpen={ ! blocks.length }>
+			<PanelBody className="dba-panel" title={ __( 'Write this page', 'digiblocks' ) } initialOpen={ ! blocks.length }>
 				<TextareaControl
 					__nextHasNoMarginBottom
 					label={ __( 'What should this page say?', 'digiblocks' ) }
@@ -163,7 +172,7 @@ const Panel = () => {
 					{ __( 'Write the page', 'digiblocks' ) }
 				</Button>
 			</PanelBody>
-			<PanelBody title={ __( 'Change a section', 'digiblocks' ) } initialOpen={ !! sectionBlock }>
+			<PanelBody className="dba-panel" title={ __( 'Change a section', 'digiblocks' ) } initialOpen={ !! sectionBlock }>
 				{ sectionBlock ? (
 					<>
 						<p className="dba-label">{ sprintf( /* translators: %s: section name. */ __( 'Selected section: %s', 'digiblocks' ), sectionBlock.attributes.metadata?.name || '' ) }</p>
@@ -176,7 +185,7 @@ const Panel = () => {
 					<p>{ __( 'Click inside a section the agent built to change it in plain words.', 'digiblocks' ) }</p>
 				) }
 			</PanelBody>
-			<PanelBody title={ __( 'Add a section', 'digiblocks' ) } initialOpen={ false }>
+			<PanelBody className="dba-panel" title={ __( 'Add a section', 'digiblocks' ) } initialOpen={ false }>
 				<SelectControl __nextHasNoMarginBottom label={ __( 'Kind of section', 'digiblocks' ) } value={ newType } options={ Object.entries( catalog.sections ).filter( ( [ value ] ) => sectionAvailable( value ) ).map( ( [ value, def ] ) => ( { value, label: def.label } ) ) } onChange={ setNewType } />
 				<TextareaControl __nextHasNoMarginBottom label={ __( 'What should it say? (optional)', 'digiblocks' ) } value={ newText } rows={ 3 } onChange={ setNewText } />
 				<Button variant="secondary" disabled={ ! ready } isBusy={ 'add' === busy } onClick={ addSection }>

@@ -6,10 +6,11 @@ import { contrast, luminance, mix, parse, readable, saturation } from './color';
 
 const data = () => window.digiBlocksAgent || {};
 
+// Sizes are [desktop, tablet, phone] in px, tracking is in em.
 export const PRESETS = {
-	modern: { radius: 12, buttonRadius: 8, weight: '700', h1: [ 60, 46, 38 ], h2: [ 40, 34, 28 ], h3: 20, body: [ 18, 17, 16 ], pad: [ 112, 88, 64 ], tracking: -0.5 },
-	bold: { radius: 4, buttonRadius: 4, weight: '800', h1: [ 72, 54, 40 ], h2: [ 48, 38, 30 ], h3: 21, body: [ 18, 17, 16 ], pad: [ 128, 96, 72 ], tracking: -1 },
-	soft: { radius: 24, buttonRadius: 999, weight: '600', h1: [ 56, 44, 36 ], h2: [ 38, 32, 28 ], h3: 20, body: [ 18, 17, 16 ], pad: [ 104, 80, 64 ], tracking: 0 },
+	modern: { leading: 0.95, radius: 28, buttonRadius: 999, weight: '800', weight2: '700', h1: [ 88, 60, 42 ], h2: [ 80, 54, 38 ], h3: [ 32, 26, 23 ], body: [ 18, 17, 16 ], pad: [ 128, 96, 72 ], tracking: -0.045 },
+	bold: { leading: 1, radius: 0, buttonRadius: 0, weight: '800', weight2: '800', h1: [ 92, 64, 44 ], h2: [ 56, 42, 32 ], h3: [ 26, 23, 21 ], body: [ 18, 17, 16 ], pad: [ 136, 96, 72 ], tracking: -0.03 },
+	soft: { leading: 1.1, radius: 28, buttonRadius: 999, weight: '500', weight2: '500', h1: [ 68, 52, 38 ], h2: [ 44, 36, 28 ], h3: [ 24, 22, 21 ], body: [ 18, 17, 16 ], pad: [ 112, 84, 64 ], tracking: -0.015 },
 };
 
 /** A theme color, resolving var(--wp--preset--color--slug). */
@@ -49,20 +50,24 @@ export const makeTokens = ( { brand, preset } = {} ) => {
 	const isLightBase = luminance( base ) > 0.4;
 	const themeText = resolve( theme.text, palette );
 	const ink = readable( base, [ themeText, isLightBase ? '#111827' : '#f9fafb' ], 7 );
-	const body = readable( base, [ mix( ink, base, 0.78 ), ink ], 4.5 );
+	const body = readable( base, [ mix( ink, base, 0.84 ), ink ], 4.5 );
 	const brandColor = parse( brand ) ? brand : themeBrand();
 	const onBrand = readable( brandColor, [ '#ffffff', '#111827' ], 4.5 );
-	const darkCandidates = palette.map( ( entry ) => entry.color ).filter( ( c ) => luminance( c ) < 0.03 );
-	const dark = isLightBase ? darkCandidates[ 0 ] || ( luminance( ink ) < 0.03 ? ink : '#111827' ) : mix( '#ffffff', base, 0.06 );
+	// Dark surfaces take the ink of the site when it is nearly black, otherwise a deep shade of the main color.
+	const deep = [ 0.34, 0.26, 0.18 ].map( ( share ) => mix( brandColor, '#000000', share ) ).find( ( shade ) => contrast( shade, '#ffffff' ) >= 10 ) || '#111827';
+	const dark = isLightBase ? ( luminance( ink ) < 0.02 ? ink : deep ) : mix( '#ffffff', base, 0.06 );
 	const accentOn = ( bg ) => ( contrast( brandColor, bg ) >= 3 ? brandColor : readable( bg, [ mix( brandColor, '#ffffff', 0.55 ), ink, '#ffffff' ], 3 ) );
 	// Buttons always wear the main color, with a text color that reads on it.
-	const buttonOn = () => ( { bg: brandColor, color: onBrand, hover: mix( brandColor, '#000000', 0.85 ) } );
-	const muted = mix( brandColor, base, 0.07 );
+	const buttonOn = () => ( { bg: brandColor, color: onBrand, hover: mix( brandColor, '#000000', 0.82 ) } );
+	const onDark = '#ffffff';
+	const surface = mix( ink, base, 0.055 );
+	const paper = { bg: base, heading: ink, text: readable( base, [ mix( ink, base, 0.64 ), body, ink ], 4.5 ), accent: accentOn( base ), button: buttonOn( base ), card: surface, line: mix( ink, base, 0.14 ) };
 	const tones = {
-		light: { bg: base, heading: ink, text: body, accent: accentOn( base ), button: buttonOn( base ), card: muted, line: mix( ink, base, 0.12 ) },
-		muted: { bg: muted, heading: ink, text: readable( muted, [ body, ink ], 4.5 ), accent: accentOn( muted ), button: buttonOn( muted ), card: base, line: mix( ink, muted, 0.12 ) },
-		dark: { bg: dark, heading: '#ffffff', text: readable( dark, [ mix( '#ffffff', dark, 0.78 ), '#ffffff' ], 4.5 ), accent: accentOn( dark ), button: buttonOn( dark ), card: mix( '#ffffff', dark, 0.07 ), line: mix( '#ffffff', dark, 0.2 ) },
-		brand: { bg: brandColor, heading: onBrand, text: onBrand, accent: onBrand, button: { bg: onBrand, color: readable( onBrand, [ brandColor, ink ], 4.5 ), hover: mix( onBrand, brandColor, 0.88 ) }, card: mix( onBrand, brandColor, 0.12 ), line: mix( onBrand, brandColor, 0.3 ) },
+		light: paper,
+		// One ground for the whole page: a muted section is the same paper.
+		muted: paper,
+		dark: { bg: dark, heading: onDark, text: readable( dark, [ mix( onDark, dark, 0.76 ), onDark ], 4.5 ), accent: accentOn( dark ), button: buttonOn( dark ), card: mix( '#ffffff', dark, 0.07 ), line: mix( '#ffffff', dark, 0.2 ) },
+		brand: { bg: brandColor, heading: onBrand, text: readable( brandColor, [ mix( onBrand, brandColor, 0.8 ), onBrand ], 4.5 ), accent: onBrand, button: { bg: onBrand, color: readable( onBrand, [ brandColor, ink ], 4.5 ), hover: mix( onBrand, brandColor, 0.88 ) }, card: mix( onBrand, brandColor, 0.12 ), line: mix( onBrand, brandColor, 0.3 ) },
 	};
 	return { ...( PRESETS[ preset ] || PRESETS.modern ), preset: PRESETS[ preset ] ? preset : 'modern', brand: brandColor, base, ink, tones, width: data().contentWidth || 1200 };
 };

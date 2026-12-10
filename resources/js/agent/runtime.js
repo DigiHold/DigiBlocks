@@ -17,16 +17,19 @@ window.digiBlocksAgentRuntime = {
 	 */
 	build( sections, { brand = '', preset = 'modern', first = true } = {} ) {
 		const tokens = makeTokens( { brand, preset } );
-		return ( Array.isArray( sections ) ? sections : [] ).map( ( raw, index ) => {
+		const clean = ( Array.isArray( sections ) ? sections : [] ).map( ( raw ) => {
 			const section = cleanSection( raw );
-			if ( ! section ) {
-				return null;
-			}
-			if ( raw?.media?.url ) {
+			if ( section && raw?.media?.url ) {
 				section.media = raw.media;
 			}
-			const { blocks } = buildSections( [ section ], tokens, { first: first && 0 === index } );
-			return blocks[ 0 ] ? window.wp.blocks.serialize( blocks[ 0 ] ) : null;
+			return section;
+		} );
+		// Built together, so each section knows the one before it and the one after it.
+		const { all } = buildSections( clean.filter( Boolean ), tokens, { first } );
+		let at = 0;
+		return clean.map( ( section ) => {
+			const made = section ? all[ at++ ] : null;
+			return made ? window.wp.blocks.serialize( made ) : null;
 		} );
 	},
 };

@@ -3,7 +3,7 @@
  * Plugin Name: DigiBlocks: AI Agent Page Builder with Blocks
  * Plugin URI: https://digihold.me/wordpress-gutenberg-blocks/
  * Description: Describe your site and the DigiBlocks agent builds its pages with your colors, as drafts you approve. Claude, Cursor or Codex can build with the same blocks over MCP.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiblocks
  * Text Domain: digiblocks
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define constants.
 if ( ! defined( 'DIGIBLOCKS_VERSION' ) ) {
-	define( 'DIGIBLOCKS_VERSION', '1.2.1' );
+	define( 'DIGIBLOCKS_VERSION', '1.3.0' );
 }
 if ( ! defined( 'DIGIBLOCKS_PLUGIN_DIR' ) ) {
 	define( 'DIGIBLOCKS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

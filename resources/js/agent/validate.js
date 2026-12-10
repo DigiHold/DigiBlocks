@@ -38,6 +38,7 @@ const ITEM_FIELDS = {
 	buttonLabel: ( v ) => text( v, L.buttonLabel ),
 	link: ( v ) => safeLink( v ),
 	highlighted: bool,
+	image: ( v ) => ( { query: text( v?.query, L.query ), alt: text( v?.alt, L.alt ) } ),
 };
 
 /** Whether the blocks a section needs are active (Pro sections need DigiBlocks Pro). */

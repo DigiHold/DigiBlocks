@@ -102,6 +102,8 @@ class DigiBlocks_Newsletter_Handler {
 				return $this->subscribe_convertkit( $email, $name, $settings );
 			case 'mailerlite':
 				return $this->subscribe_mailerlite( $email, $name, $settings );
+			case 'resend':
+				return $this->subscribe_resend( $email, $name, $settings );
 			default:
 				return array(
 					'success' => false,
@@ -352,6 +354,70 @@ class DigiBlocks_Newsletter_Handler {
 				'message' => __( 'Subscription failed.', 'digiblocks' ),
 			);
 		}
+	}
+
+	/**
+	 * Subscribe to Resend: creates the contact, or adds an existing one to the segment.
+	 */
+	private function subscribe_resend( $email, $name, $settings ) {
+		$api_key = isset( $settings['resend_api_key'] ) ? $settings['resend_api_key'] : '';
+		$segment = isset( $settings['resend_segment_id'] ) ? $settings['resend_segment_id'] : '';
+
+		if ( empty( $api_key ) ) {
+			return array(
+				'success' => false,
+				'message' => __( 'The Resend API key is missing.', 'digiblocks' ),
+			);
+		}
+
+		$args = array(
+			'headers' => array(
+				'Authorization' => 'Bearer ' . $api_key,
+				'Content-Type'  => 'application/json',
+			),
+			'timeout' => 15,
+		);
+
+		$data = array(
+			'email'        => $email,
+			'unsubscribed' => false,
+		);
+		if ( ! empty( $name ) ) {
+			$name_parts         = explode( ' ', $name, 2 );
+			$data['first_name'] = $name_parts[0];
+			$data['last_name']  = isset( $name_parts[1] ) ? $name_parts[1] : '';
+		}
+		if ( ! empty( $segment ) ) {
+			$data['segments'] = array( array( 'id' => $segment ) );
+		}
+
+		$response = wp_remote_post( 'https://api.resend.com/contacts', array_merge( $args, array( 'body' => wp_json_encode( $data ) ) ) );
+		if ( is_wp_error( $response ) ) {
+			return array(
+				'success' => false,
+				'message' => __( 'Failed to connect to Resend.', 'digiblocks' ),
+			);
+		}
+
+		$code = wp_remote_retrieve_response_code( $response );
+
+		// A contact that already exists isn't created again, so it only joins the segment.
+		if ( ( $code < 200 || $code >= 300 ) && ! empty( $segment ) ) {
+			$response = wp_remote_post( 'https://api.resend.com/contacts/' . rawurlencode( $email ) . '/segments/' . rawurlencode( $segment ), $args );
+			$code     = is_wp_error( $response ) ? 0 : wp_remote_retrieve_response_code( $response );
+		}
+
+		if ( $code >= 200 && $code < 300 ) {
+			return array(
+				'success' => true,
+				'message' => __( 'Successfully subscribed!', 'digiblocks' ),
+			);
+		}
+
+		return array(
+			'success' => false,
+			'message' => __( 'Subscription failed.', 'digiblocks' ),
+		);
 	}
 
 	/**

@@ -30,6 +30,7 @@ const NEWSLETTER_FIELDS = {
 	klaviyo: [ secret( 'klaviyo_api_key', __( 'Private API key', 'digiblocks' ) ), text( 'klaviyo_list_id', __( 'List ID', 'digiblocks' ) ) ],
 	convertkit: [ secret( 'convertkit_api_key', __( 'API key', 'digiblocks' ) ), text( 'convertkit_form_id', __( 'Form ID', 'digiblocks' ) ), text( 'convertkit_tags', __( 'Tags', 'digiblocks' ), TAGS_HELP ) ],
 	mailerlite: [ secret( 'mailerlite_api_key', __( 'API key', 'digiblocks' ) ), text( 'mailerlite_group_id', __( 'Group ID', 'digiblocks' ) ) ],
+	resend: [ secret( 'resend_api_key', __( 'API key', 'digiblocks' ) ), text( 'resend_segment_id', __( 'Segment ID', 'digiblocks' ), __( 'Optional. With an ID, each subscriber also joins this segment of your contacts.', 'digiblocks' ) ) ],
 };
 
 const Field = ( { field, value, onChange } ) => {
@@ -220,6 +221,7 @@ export const SettingsView = () => {
 							{ value: 'klaviyo', label: 'Klaviyo' },
 							{ value: 'convertkit', label: 'ConvertKit' },
 							{ value: 'mailerlite', label: 'MailerLite' },
+							{ value: 'resend', label: 'Resend' },
 						] }
 						onChange={ set( 'newsletter_platform' ) }
 					/>

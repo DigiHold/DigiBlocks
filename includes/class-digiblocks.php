@@ -2388,6 +2388,10 @@ class DigiBlocks {
 			'brevo_api_key'           => isset( $settings['brevo_api_key'] ) ? sanitize_text_field( $settings['brevo_api_key'] ) : ( isset( $current_settings['brevo_api_key'] ) ? $current_settings['brevo_api_key'] : '' ),
 			'brevo_list_id'           => isset( $settings['brevo_list_id'] ) ? sanitize_text_field( $settings['brevo_list_id'] ) : ( isset( $current_settings['brevo_list_id'] ) ? $current_settings['brevo_list_id'] : '' ),
 			
+			// Resend
+			'resend_api_key'          => isset( $settings['resend_api_key'] ) ? sanitize_text_field( $settings['resend_api_key'] ) : ( isset( $current_settings['resend_api_key'] ) ? $current_settings['resend_api_key'] : '' ),
+			'resend_segment_id'       => isset( $settings['resend_segment_id'] ) ? sanitize_text_field( $settings['resend_segment_id'] ) : ( isset( $current_settings['resend_segment_id'] ) ? $current_settings['resend_segment_id'] : '' ),
+
 			// Klaviyo
 			'klaviyo_api_key'         => isset( $settings['klaviyo_api_key'] ) ? sanitize_text_field( $settings['klaviyo_api_key'] ) : ( isset( $current_settings['klaviyo_api_key'] ) ? $current_settings['klaviyo_api_key'] : '' ),
 			'klaviyo_list_id'         => isset( $settings['klaviyo_list_id'] ) ? sanitize_text_field( $settings['klaviyo_list_id'] ) : ( isset( $current_settings['klaviyo_list_id'] ) ? $current_settings['klaviyo_list_id'] : '' ),

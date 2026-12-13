@@ -45,6 +45,9 @@ ob_start();
             const successMessage = newsletterBlock.querySelector('.digiblocks-newsletter-message.success');
             const errorMessage = newsletterBlock.querySelector('.digiblocks-newsletter-message.error');
             
+            // The success message set in the block wins over the generic one of the server.
+            if (successMessage && undefined === successMessage.dataset.text) successMessage.dataset.text = successMessage.textContent.trim();
+
             // Hide previous messages
             if (successMessage) successMessage.style.display = 'none';
             if (errorMessage) errorMessage.style.display = 'none';
@@ -88,7 +91,7 @@ ob_start();
                     if (data.success) {
                         // Show success message
                         if (successMessage) {
-                            successMessage.textContent = data.data.message || '<?php esc_html_e( 'Successfully subscribed!', 'digiblocks' ); ?>';
+                            successMessage.textContent = successMessage.dataset.text || data.data.message || '<?php esc_html_e( 'Successfully subscribed!', 'digiblocks' ); ?>';
                             successMessage.style.display = 'block';
                         }
                         

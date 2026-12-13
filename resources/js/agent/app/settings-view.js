@@ -227,6 +227,41 @@ export const SettingsView = () => {
 				</div>
 			</div>
 
+			{ ! appData().isPro && (
+				<div className="dbx-set dbx-locked">
+					<div className="dbx-set__intro">
+						<h2>
+							{ __( 'AI images', 'digiblocks' ) } <span className="dbx-pro-tag">{ __( 'Pro', 'digiblocks' ) }</span>
+						</h2>
+						<p>{ __( 'Make images with AI inside the editor.', 'digiblocks' ) }</p>
+					</div>
+					<div className="dbx-set__fields">
+						<ToggleControl __nextHasNoMarginBottom disabled label={ __( 'Turn on AI images', 'digiblocks' ) } checked={ false } onChange={ () => {} } />
+						<p className="dbx-note">
+							<a href="https://digihold.me/pricing/?utm_source=digiblocks&utm_medium=locked-setting" target="_blank" rel="noopener noreferrer">
+								{ __( 'Available in DigiBundle', 'digiblocks' ) }
+							</a>
+						</p>
+					</div>
+				</div>
+			) }
+
+			{ ! appData().isPro && ! appData().upgradeHidden && (
+				<aside className="dbx-upgrade" aria-label={ __( 'DigiBlocks Pro', 'digiblocks' ) }>
+					<p className="dbx-upgrade__title">{ __( 'DigiBlocks Pro', 'digiblocks' ) }</p>
+					<p>{ __( 'For sites that need navigation, posts and shop blocks.', 'digiblocks' ) }</p>
+					<p className="dbx-upgrade__price">{ __( 'In DigiBundle with 8 other Pro plugins, from $129 a year, with a full refund within 30 days.', 'digiblocks' ) }</p>
+					<div className="dbx-upgrade__actions">
+						<Button variant="primary" href="https://digihold.me/pricing/?utm_source=digiblocks&utm_medium=settings" target="_blank" rel="noopener noreferrer">
+							{ __( 'See DigiBundle', 'digiblocks' ) }
+						</Button>
+						<a className="dbx-upgrade__hide" href={ appData().hideUpgradeUrl }>
+							{ __( 'Hide this box', 'digiblocks' ) }
+						</a>
+					</div>
+				</aside>
+			) }
+
 			<div className={ `dbx-savebar${ dirty ? ' is-dirty' : '' }` } aria-hidden={ ! dirty }>
 				<Button variant="primary" isBusy={ 'save' === busy } disabled={ ! dirty || !! busy } onClick={ save }>
 					{ __( 'Save changes', 'digiblocks' ) }

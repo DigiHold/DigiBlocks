@@ -110,6 +110,7 @@ class DigiBlocks {
 
 		// Add admin menu.
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ) );
+		add_action( 'admin_post_digiblocks_hide_upgrade', array( $this, 'hide_upgrade' ) );
 
 		// Setup file generation hooks.
 		add_action( 'save_post', array( $this, 'generate_block_assets' ), 10, 3 );
@@ -1827,6 +1828,19 @@ class DigiBlocks {
 	}
 
 	/**
+	 * Hides the DigiBlocks Pro box of the Settings screen for this user, for good.
+	 */
+	public function hide_upgrade() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'digiblocks' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'digiblocks_hide_upgrade' );
+		update_user_meta( get_current_user_id(), 'digiblocks_hide_upgrade', 1 );
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=digiblocks-settings' ) );
+		exit;
+	}
+
+	/**
 	 * Agent screen, the first screen of DigiBlocks.
 	 */
 	public function render_dashboard_page() {
@@ -2254,6 +2268,8 @@ class DigiBlocks {
 				'blocks'           => $blocks,
 				'agentUnavailable' => function_exists( 'digiblocks_agent_unavailable_reason' ) ? digiblocks_agent_unavailable_reason() : '',
 				'isPro'            => $is_pro,
+				'upgradeHidden'    => (bool) get_user_meta( get_current_user_id(), 'digiblocks_hide_upgrade', true ),
+				'hideUpgradeUrl'   => add_query_arg( '_wpnonce', wp_create_nonce( 'digiblocks_hide_upgrade' ), admin_url( 'admin-post.php?action=digiblocks_hide_upgrade' ) ),
 				'urls'             => array(
 					'agent'    => admin_url( 'admin.php?page=digiblocks' ),
 					'blocks'   => admin_url( 'admin.php?page=digiblocks-blocks' ),

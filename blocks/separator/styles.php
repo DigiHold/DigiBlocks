@@ -115,6 +115,16 @@ $typography         = isset( $attrs['typography'] ) ? $attrs['typography'] : arr
 	),
 );
 
+// Older separators saved some sizes for desktop only.
+$devices      = array( 'tablet' => '', 'mobile' => '' );
+$visibility   = (array) $visibility + $devices;
+$iconSize     = (array) $iconSize + $devices;
+$gap          = (array) $gap + $devices;
+$width        = (array) $width + $devices;
+$height       = (array) $height + $devices;
+$borderRadius = (array) $borderRadius + $devices;
+$margin       = (array) $margin + $devices;
+
 // CSS Output
 ob_start();
 ?>

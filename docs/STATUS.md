@@ -24,6 +24,7 @@ The repositories hold the published code plus changes made after the last releas
 - Free, editor CSS: column `position: relative`, appender width 24px.
 - Pro, progress-bar: whole block, never shipped.
 - Pro, image-box: empty tablet and phone type values no longer print. The published `edit.js` has two editor only lines the repository lacks (`min-height: 120px` on the empty image placeholder, `icon="format-image"` on its button): decide which to keep during the audit of that block.
+- Free, separator (commit `01ee44b`, 2026-12-15): separators saved for desktop only get empty tablet and phone sizes, so the CSS build stops logging two PHP warnings per block (4,656 lines in the digihold.me log). Checked on the 91 published separators of the local digihold copy: the same CSS, warnings from 352 to 0.
 
 ## Test bed
 

@@ -87,7 +87,7 @@ export const OptinCard = ( { step } ) => {
 	return (
 		<aside className={ `dbx-optin${ 'second' === step ? ' is-small' : '' }` } aria-label={ title }>
 			<p className="dbx-optin__title">{ title }</p>
-			<p>{ __( 'Get the free PDF guide "Prompts that build good pages with the DigiBlocks agent" by email. You\'ll also get the DigiHold newsletter, one email when a Digi plugin ships a new version or a guide goes up on the blog.', 'digiblocks' ) }</p>
+			<p>{ __( 'Get the free PDF guide "Prompts that build good pages with the DigiBlocks agent" by email. You\'ll also get the DigiHold newsletter, the new articles of the blog every Friday and one email when a Digi plugin ships a new version.', 'digiblocks' ) }</p>
 			{ ! sent && (
 				<form className="dbx-optin__form" onSubmit={ send } noValidate>
 					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize type="email" autoComplete="email" label={ __( 'Email address', 'digiblocks' ) } hideLabelFromVision value={ email } onChange={ setEmail } />

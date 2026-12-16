@@ -1,7 +1,8 @@
 /**
- * Email offer of the PDF guide of agent prompts: once after the first page the
- * agent finishes, then a small card in Settings if the first one was declined.
- * The server sends the request to digihold.me, only after the box is ticked.
+ * Email offer of the PDF guide of agent prompts: on the Agent screen from the first
+ * page the agent finishes until it is answered, then a small card in Settings if the
+ * first one was declined. The server sends the request to digihold.me, only after
+ * the box is ticked.
  */
 import { appData } from './shell';
 
@@ -14,22 +15,30 @@ const call = ( data ) => apiFetch( { path: '/digiblocks/v1/optin', method: 'POST
 
 const failed = () => __( "The email couldn't be sent, so please try again in a minute.", 'digiblocks' );
 
+let recording = null;
+
 /**
- * Records the first page the agent finished.
+ * Records the first page the agent finished, once per screen load.
  *
- * @return {Promise<boolean>} Whether the first card shows now.
+ * @return {Promise<boolean>} Whether the first card waits for an answer.
  */
-export const recordFirstPage = async () => {
+export const recordFirstPage = () => {
 	const optin = appData().optin;
 	if ( ! optin || '' !== optin.state ) {
-		return false;
+		return Promise.resolve( 'first' === optin?.state );
 	}
-	optin.state = 'first';
-	try {
-		return 'first' === ( await call( { action: 'success' } ) ).state;
-	} catch ( error ) {
-		return false;
-	}
+	recording =
+		recording ||
+		call( { action: 'success' } )
+			.then( ( res ) => {
+				optin.state = res.state;
+				return 'first' === res.state;
+			} )
+			.catch( () => {
+				recording = null;
+				return false;
+			} );
+	return recording;
 };
 
 /**

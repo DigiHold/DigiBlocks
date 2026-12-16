@@ -2,10 +2,11 @@
 /**
  * Email offer of the free plugin: the PDF guide of agent prompts.
  *
- * It shows once after the first page the agent finishes, then once more on the
- * Settings screen if the first card was declined, only to admins and never
- * while DigiBlocks Pro is active. The address goes to digihold.me only when the
- * admin ticks the box and clicks the button, from the server, never the browser.
+ * From the first page the agent finishes, the Agent screen offers it until the
+ * admin answers, then the Settings screen offers it once more if the first card
+ * was declined. Only admins see it, never while DigiBlocks Pro is active. The
+ * address goes to digihold.me only when the admin ticks the box and clicks the
+ * button, from the server, never the browser.
  *
  * @package DigiBlocks
  */

@@ -263,6 +263,7 @@ export const AgentView = () => {
 					<h1>{ __( 'Build my site', 'digiblocks' ) }</h1>
 					<p className="dbx-lead">{ __( 'Describe your site and the DigiBlocks agent writes its pages with your colors and your words, as drafts you approve.', 'digiblocks' ) }</p>
 					<Waiting state={ state } />
+					<OptinCard step="first" />
 
 					<div className="dbx-group">
 						<TextareaControl

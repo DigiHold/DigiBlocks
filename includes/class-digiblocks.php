@@ -92,6 +92,10 @@ class DigiBlocks {
 		// Plugin/theme install and activation handlers.
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-install.php';
 
+		// Email offer of the guide, after the first page the agent finishes.
+		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-optin.php';
+		DigiBlocks_Optin::register();
+
 		// Activation hook.
 		register_activation_hook( DIGIBLOCKS_PLUGIN_FILE, array( $this, 'plugin_activation' ) );
 
@@ -2270,6 +2274,7 @@ class DigiBlocks {
 				'isPro'            => $is_pro,
 				'upgradeHidden'    => (bool) get_user_meta( get_current_user_id(), 'digiblocks_hide_upgrade', true ),
 				'hideUpgradeUrl'   => add_query_arg( '_wpnonce', wp_create_nonce( 'digiblocks_hide_upgrade' ), admin_url( 'admin-post.php?action=digiblocks_hide_upgrade' ) ),
+				'optin'            => DigiBlocks_Optin::data(),
 				'urls'             => array(
 					'agent'    => admin_url( 'admin.php?page=digiblocks' ),
 					'blocks'   => admin_url( 'admin.php?page=digiblocks-blocks' ),

@@ -151,6 +151,10 @@ When a block uses a Google font, the visitor's browser loads it from fonts.googl
 
 When a visitor subscribes with the Newsletter block, your server sends the email address (and the name, when the form asks for it) to the service you chose in the DigiBlocks settings, with your API key and list. Read the Mailchimp [terms](https://mailchimp.com/legal/terms/) and [privacy policy](https://www.intuit.com/privacy/statement/). Read the ActiveCampaign [terms](https://www.activecampaign.com/legal/terms-of-service) and [privacy policy](https://www.activecampaign.com/legal/privacy-policy). Read the Brevo [terms](https://www.brevo.com/legal/termsofuse/) and [privacy policy](https://www.brevo.com/legal/privacypolicy/). Read the Klaviyo [terms](https://www.klaviyo.com/legal/terms-of-service) and [privacy policy](https://www.klaviyo.com/legal/privacy-notice). Read the ConvertKit [terms](https://kit.com/terms) and [privacy policy](https://kit.com/privacy). Read the MailerLite [terms](https://www.mailerlite.com/legal/terms-of-service) and [privacy policy](https://www.mailerlite.com/legal/privacy-policy).
 
+= DigiHold =
+
+Only when you tick the box of the email offer and click its button, the plugin sends your email address and the name of this plugin to digihold.me, the site of its author, to send you the PDF guide you asked for and the DigiHold newsletter. Nothing about your site is sent, and every email has a link to stop it. [Terms](https://digihold.me/terms-conditions/) and [privacy policy](https://digihold.me/privacy-policy/).
+
 == Screenshots ==
 
 1. A home page built by the DigiBlocks agent, with the headline set behind the product photograph.

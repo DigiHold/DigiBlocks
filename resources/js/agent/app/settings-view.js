@@ -3,6 +3,7 @@
  * grouped by what they change, with native controls.
  */
 import { appData } from './shell';
+import { OptinCard } from './optin';
 import { McpCard } from '../mcp';
 import { useStatus } from '../ui';
 import { usd } from '../api';
@@ -263,6 +264,8 @@ export const SettingsView = () => {
 					</div>
 				</aside>
 			) }
+
+			<OptinCard step="second" />
 
 			<div className={ `dbx-savebar${ dirty ? ' is-dirty' : '' }` } aria-hidden={ ! dirty }>
 				<Button variant="primary" isBusy={ 'save' === busy } disabled={ ! dirty || !! busy } onClick={ save }>

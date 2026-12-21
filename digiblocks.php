@@ -62,3 +62,31 @@ function digiblocks_init() {
 
 // Start the plugin.
 digiblocks_init();
+
+/**
+ * Where Support leads: the WordPress.org forum, or the support space of the digihold.me account while a licence
+ * covers DigiBlocks Pro on this site.
+ *
+ * @return string
+ */
+function digiblocks_support_url() {
+	if ( function_exists( 'digihold_license' ) && did_action( 'plugins_loaded' ) && digihold_license()->can_update( 'digiblocks-pro' ) ) {
+		return 'https://digihold.me/my-account/?section=support';
+	}
+	return 'https://wordpress.org/support/plugin/digiblocks/';
+}
+
+/**
+ * The Support link under the description of the plugin row.
+ *
+ * @param array  $links Links of the row.
+ * @param string $file  Plugin file of the row.
+ * @return array
+ */
+function digiblocks_row_meta( $links, $file ) {
+	if ( DIGIBLOCKS_PLUGIN_BASENAME === $file ) {
+		$links[] = '<a href="' . esc_url( digiblocks_support_url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Support', 'digiblocks' ) . '</a>';
+	}
+	return $links;
+}
+add_filter( 'plugin_row_meta', 'digiblocks_row_meta', 10, 2 );

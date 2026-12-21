@@ -605,7 +605,7 @@ class DigiBlocks {
 					<div class="digiblocks-resource-content">
 						<p><?php esc_html_e( 'Get help from our dedicated team whenever you face an issue.', 'digiblocks' ); ?></p>
 						<div class="digiblocks-link-wrapper">
-							<a href="https://digihold.me/contact/" target="_blank" class="digiblocks-link">
+							<a href="<?php echo esc_url( digiblocks_support_url() ); ?>" target="_blank" class="digiblocks-link">
 								<span><?php esc_html_e( 'Get Support', 'digiblocks' ); ?></span>
 								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"><path d="M505 273c9.4-9.4 9.4-24.6 0-33.9L369 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l95 95L24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l406.1 0-95 95c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L505 273z"/></svg>
 							</a>
@@ -2282,7 +2282,7 @@ class DigiBlocks {
 					'aiImages' => $is_pro ? admin_url( 'admin.php?page=digiblocks-settings&tab=ai' ) : '',
 					'license'  => $is_pro ? admin_url( 'admin.php?page=digiblocks-updates' ) : '',
 					'docs'     => 'https://digihold.me/docs/digiblocks/',
-					'support'  => 'https://digihold.me/contact/',
+					'support'  => digiblocks_support_url(),
 					'review'   => 'https://wordpress.org/support/plugin/digiblocks/reviews/',
 					'digiflash' => 'https://wordpress.org/themes/digiflash/',
 				),

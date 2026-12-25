@@ -1,8 +1,6 @@
 /**
- * Email offer of the PDF guide of agent prompts: on the Agent screen from the first
- * page the agent finishes until it is answered, then a small card in Settings if the
- * first one was declined. The server sends the request to digihold.me, only after
- * the box is ticked.
+ * Email offer of the PDF guide of agent prompts, on the Agent screen. The server sends the
+ * request to digihold.me, only after the box is ticked.
  */
 import { appData } from './shell';
 
@@ -15,46 +13,14 @@ const call = ( data ) => apiFetch( { path: '/digiblocks/v1/optin', method: 'POST
 
 const failed = () => __( "The email couldn't be sent, so please try again in a minute.", 'digiblocks' );
 
-let recording = null;
-
-/**
- * Records the first page the agent finished, once per screen load.
- *
- * @return {Promise<boolean>} Whether the first card waits for an answer.
- */
-export const recordFirstPage = () => {
-	const optin = appData().optin;
-	if ( ! optin || '' !== optin.state ) {
-		return Promise.resolve( 'first' === optin?.state );
-	}
-	recording =
-		recording ||
-		call( { action: 'success' } )
-			.then( ( res ) => {
-				optin.state = res.state;
-				return 'first' === res.state;
-			} )
-			.catch( () => {
-				recording = null;
-				return false;
-			} );
-	return recording;
-};
-
-/**
- * The offer: title, line, address, consent, button, "No thanks", privacy line.
- * It shows only if the offer is at its step when the card appears.
- *
- * @param {Object} props      Props.
- * @param {string} props.step "first" after the first finished page, "second" in Settings.
- */
-export const OptinCard = ( { step } ) => {
-	const optin = appData().optin || {};
-	const [ email, setEmail ] = useState( optin.email || '' );
+/** The offer: title, line, address, consent, button, "No thanks", privacy line. */
+export const OptinCard = () => {
+	const data = appData();
+	const [ email, setEmail ] = useState( data.optin?.email || '' );
 	const [ agreed, setAgreed ] = useState( false );
 	const [ busy, setBusy ] = useState( false );
 	const [ message, setMessage ] = useState( null );
-	const [ closed, setClosed ] = useState( () => step !== optin.state );
+	const [ closed, setClosed ] = useState( ! data.optin );
 	if ( closed ) {
 		return null;
 	}
@@ -69,7 +35,9 @@ export const OptinCard = ( { step } ) => {
 		setBusy( true );
 		setMessage( null );
 		try {
-			optin.state = ( await call( { action: 'send', email } ) ).state;
+			await call( { action: 'send', email } );
+			// The card doesn't come back when the owner leaves the screen and returns.
+			data.optin = null;
 			setMessage( { ok: true, text: __( 'Done, the PDF is on its way, so check your inbox in a few minutes.', 'digiblocks' ) } );
 		} catch ( error ) {
 			// Messages of the route itself, the server's included; anything else means the site was not reached.
@@ -79,13 +47,13 @@ export const OptinCard = ( { step } ) => {
 	};
 
 	const decline = () => {
-		optin.state = 'first' === step ? 'second' : 'done';
+		data.optin = null;
 		setClosed( true );
 		call( { action: 'decline' } ).catch( () => {} );
 	};
 
 	return (
-		<aside className={ `dbx-optin${ 'second' === step ? ' is-small' : '' }` } aria-label={ title }>
+		<aside className="dbx-optin" aria-label={ title }>
 			<p className="dbx-optin__title">{ title }</p>
 			<p>{ __( 'Get the free PDF guide "Prompts that build good pages with the DigiBlocks agent" by email. You\'ll also get the DigiHold newsletter, the new articles of the blog every Friday and one email when a Digi plugin ships a new version.', 'digiblocks' ) }</p>
 			{ ! sent && (

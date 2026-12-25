@@ -779,7 +779,7 @@
 	text-underline-offset: 3px;
 }
 
-/* Email offer of the guide: after the first finished page, then once more in Settings. */
+/* Email offer of the guide, on the Agent screen. */
 
 .dbx-optin {
 	max-width: 560px;
@@ -788,10 +788,6 @@
 	border: 1px solid color-mix(in srgb, var(--dbx-accent) 30%, white);
 	border-radius: 12px;
 	background: color-mix(in srgb, var(--dbx-accent) 6%, white);
-}
-
-.dbx-optin.is-small {
-	margin: 8px 0 32px;
 }
 
 .dbx-optin p {

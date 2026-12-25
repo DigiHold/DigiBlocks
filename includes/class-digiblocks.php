@@ -92,7 +92,8 @@ class DigiBlocks {
 		// Plugin/theme install and activation handlers.
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-install.php';
 
-		// Email offer of the guide, after the first page the agent finishes.
+		// Email offer of the guide, on the Agent screen.
+		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-offer.php';
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-optin.php';
 		DigiBlocks_Optin::register();
 

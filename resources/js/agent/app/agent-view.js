@@ -10,7 +10,7 @@ import { cleanPage } from '../validate';
 import { AiCard, imageChoice, imageMode, roleModel, runCost, useStatus } from '../ui';
 import { finishContent } from '../pending';
 import { Preview } from './preview';
-import { OptinCard, recordFirstPage } from './optin';
+import { OptinCard } from './optin';
 import { appData } from './shell';
 
 const { __, _x, _n, sprintf } = window.wp.i18n;
@@ -93,7 +93,7 @@ const planned = ( p ) =>
 		? sprintf( /* translators: %d: number of web searches. */ _n( 'Design plan ready, after %d web search', 'Design plan ready, after %d web searches', p.searches, 'digiblocks' ), p.searches )
 		: __( 'Design plan ready, written without the web search', 'digiblocks' );
 
-const Progress = ( { progress, running, offer, onRetry, onBack } ) => {
+const Progress = ( { progress, running, onRetry, onBack } ) => {
 	const spent = progress.reduce( ( sum, p ) => sum + ( p.cost || 0 ), 0 );
 	const drafts = progress.filter( ( p ) => 'done' === p.state && p.link );
 	const limited = ! running && progress.some( ( p ) => p.limit || 'stopped' === p.state );
@@ -127,7 +127,6 @@ const Progress = ( { progress, running, offer, onRetry, onBack } ) => {
 				) ) }
 			</ol>
 			<p className="dbx-note">{ sprintf( /* translators: %s: amount spent. */ __( 'Spent on your AI account so far: %s.', 'digiblocks' ), usd( spent ) ) }</p>
-			{ offer && drafts.length > 0 && ! running && <OptinCard step="first" /> }
 			{ ! running && (
 				<Button variant="tertiary" onClick={ onBack }>
 					{ __( 'Back to the agent', 'digiblocks' ) }
@@ -155,7 +154,6 @@ export const AgentView = () => {
 	const [ brand, setBrand ] = useState( themeBrand() );
 	const [ progress, setProgress ] = useState( null );
 	const [ running, setRunning ] = useState( false );
-	const [ offer, setOffer ] = useState( false );
 
 	// Start from what the owner wrote last time.
 	useEffect( () => {
@@ -227,7 +225,6 @@ export const AgentView = () => {
 				update( index, { state: 'saving' } );
 				const saved = await createDraft( page.title, buildSections( sections, tokens ).blocks );
 				update( index, { state: 'done', id: saved.id, link: saved.link } );
-				recordFirstPage().then( ( first ) => first && setOffer( true ) );
 			} catch ( error ) {
 				update( index, { state: 'error', error: errorText( error ), limit: isLimitError( error ) } );
 				// A spending limit stops the whole run: the next pages would only be refused.
@@ -253,7 +250,7 @@ export const AgentView = () => {
 	}
 
 	if ( progress ) {
-		return <Progress progress={ progress } running={ running } offer={ offer } onRetry={ build } onBack={ () => setProgress( null ) } />;
+		return <Progress progress={ progress } running={ running } onRetry={ build } onBack={ () => setProgress( null ) } />;
 	}
 
 	return (
@@ -263,7 +260,7 @@ export const AgentView = () => {
 					<h1>{ __( 'Build my site', 'digiblocks' ) }</h1>
 					<p className="dbx-lead">{ __( 'Describe your site and the DigiBlocks agent writes its pages with your colors and your words, as drafts you approve.', 'digiblocks' ) }</p>
 					<Waiting state={ state } />
-					<OptinCard step="first" />
+					<OptinCard />
 
 					<div className="dbx-group">
 						<TextareaControl

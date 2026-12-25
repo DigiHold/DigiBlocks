@@ -294,7 +294,7 @@ const TeamEdit = ({ attributes, setAttributes, clientId }) => {
         const newMember = {
             id: newMemberId,
             name: __('New Team Member', 'digiblocks'),
-            position: __('Position', 'digiblocks'),
+            position: _x('Position', 'job title', 'digiblocks'),
             bio: __('Add a short bio about this team member.', 'digiblocks'),
             image: {
                 url: '',

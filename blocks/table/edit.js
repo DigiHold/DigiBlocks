@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __, _x } = wp.i18n;
+const { __, _x, sprintf } = wp.i18n;
 const {
     useBlockProps,
     RichText,
@@ -1235,7 +1235,12 @@ const TableEdit = ({ attributes, setAttributes, clientId }) => {
         return (
             <div className="digiblocks-cell-controls-toolbar">
                 <div className="digiblocks-cell-controls-label">
-                    {__("Selected Cell:", "digiblocks")} Row {selectedCell.row + 1}, Column {selectedCell.col + 1}
+                    {sprintf(
+                        /* translators: 1: number of the row, 2: number of the column. */
+                        __("Selected cell: row %1$d, column %2$d", "digiblocks"),
+                        selectedCell.row + 1,
+                        selectedCell.col + 1
+                    )}
                 </div>
                 <div className="digiblocks-cell-controls-buttons">
 					<div className="components-button-group">

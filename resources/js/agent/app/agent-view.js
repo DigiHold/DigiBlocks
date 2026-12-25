@@ -13,7 +13,7 @@ import { Preview } from './preview';
 import { OptinCard, recordFirstPage } from './optin';
 import { appData } from './shell';
 
-const { __, _n, sprintf } = window.wp.i18n;
+const { __, _x, _n, sprintf } = window.wp.i18n;
 const { useEffect, useState } = window.wp.element;
 const { Button, CheckboxControl, Notice, TextControl, TextareaControl } = window.wp.components;
 const apiFetch = window.wp.apiFetch;
@@ -29,7 +29,7 @@ const DEFAULT_PAGES = [
 
 const STYLES = [
 	{ id: 'modern', label: __( 'Modern', 'digiblocks' ), text: __( 'Clean lines, rounded corners, calm spacing.', 'digiblocks' ) },
-	{ id: 'bold', label: __( 'Bold', 'digiblocks' ), text: __( 'Large headings, sharp corners, strong contrast.', 'digiblocks' ) },
+	{ id: 'bold', label: _x( 'Bold', 'style of a page', 'digiblocks' ), text: __( 'Large headings, sharp corners, strong contrast.', 'digiblocks' ) },
 	{ id: 'soft', label: __( 'Soft', 'digiblocks' ), text: __( 'Round shapes, lighter headings, gentle tones.', 'digiblocks' ) },
 ];
 

@@ -230,7 +230,7 @@ const TestimonialsEdit = ({ attributes, setAttributes, clientId }) => {
         const newTestimonial = {
             id: `testimonial-${clientId.substr(0, 8)}-${newTestimonialIndex}`,
             name: __('New Name', 'digiblocks'),
-            position: __('Position', 'digiblocks'),
+            position: _x('Position', 'job title', 'digiblocks'),
             company: __('Company', 'digiblocks'),
             content: __('Add your testimonial content here...', 'digiblocks'),
             imageUrl: '',

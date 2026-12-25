@@ -1126,7 +1126,7 @@ const ContainerEdit = ({ attributes, setAttributes, clientId }) => {
 									>
 										<ToggleGroupControlOption 
 											value="boxed" 
-											label={__("Boxed", "digiblocks")}
+											label={_x("Boxed", "width of the content", "digiblocks")}
 										/>
 										<ToggleGroupControlOption 
 											value="full" 

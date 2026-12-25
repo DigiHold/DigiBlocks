@@ -2075,7 +2075,7 @@ class DigiBlocks {
 	private function translate_category_titles($categories) {
 		$translations = array(
 			// Styles
-			'Solid' => __('Solid', 'digiblocks'),
+			'Solid' => _x('Solid', 'icon style', 'digiblocks'),
 			'Regular' => __('Regular', 'digiblocks'),
 			'Brands' => __('Brands', 'digiblocks'),
 			
@@ -2700,19 +2700,23 @@ class DigiBlocks {
 
 			$message_parts = array();
 			if ( $regenerated['posts'] > 0 ) {
-				$message_parts[] = sprintf( '%d posts', $regenerated['posts'] );
+				/* translators: %d: number of posts. */
+				$message_parts[] = sprintf( _n( '%d post', '%d posts', $regenerated['posts'], 'digiblocks' ), $regenerated['posts'] );
 			}
 			if ( $regenerated['builders'] > 0 ) {
-				$message_parts[] = sprintf( '%d builders', $regenerated['builders'] );
+				/* translators: %d: number of templates made with the site builder. */
+				$message_parts[] = sprintf( _n( '%d builder template', '%d builder templates', $regenerated['builders'], 'digiblocks' ), $regenerated['builders'] );
 			}
 			if ( $regenerated['template_parts'] > 0 ) {
-				$message_parts[] = sprintf( '%d template parts', $regenerated['template_parts'] );
+				/* translators: %d: number of template parts. */
+				$message_parts[] = sprintf( _n( '%d template part', '%d template parts', $regenerated['template_parts'], 'digiblocks' ), $regenerated['template_parts'] );
 			}
 			if ( $regenerated['special_pages'] > 0 ) {
-				$message_parts[] = sprintf( '%d special pages', $regenerated['special_pages'] );
+				/* translators: %d: number of pages such as the search results. */
+				$message_parts[] = sprintf( _n( '%d special page', '%d special pages', $regenerated['special_pages'], 'digiblocks' ), $regenerated['special_pages'] );
 			}
 			
-			$processed_items = ! empty( $message_parts ) ? implode( ', ', $message_parts ) : '0 items';
+			$processed_items = ! empty( $message_parts ) ? implode( ', ', $message_parts ) : __( '0 pages', 'digiblocks' );
 
 			return rest_ensure_response( array(
 				'success' => true,

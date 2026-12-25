@@ -183,7 +183,7 @@ const NewsletterEdit = ({ attributes, setAttributes, clientId }) => {
 
     // Layout options
     const layoutOptions = [
-        { label: __('Stacked', 'digiblocks'), value: 'stacked' },
+        { label: _x('Stacked', 'layout of a form', 'digiblocks'), value: 'stacked' },
         { label: __('Inline', 'digiblocks'), value: 'inline' },
     ];
 

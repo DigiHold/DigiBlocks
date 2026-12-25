@@ -174,7 +174,7 @@ Only when you tick the box of the email offer and click its button, the plugin s
 
 == Changelog ==
 
-= 1.4.0 =
+= 1.4.0 - December 26, 2026 =
 * Added: DigiBlocks is translated into French, German, Spanish and Italian, in the block editor, on its screens and in the texts visitors see.
 * Added: Resend is one of the services of the Newsletter block. New subscribers become contacts, and they join a segment when you enter its ID.
 * Added: The settings can offer a free PDF guide of prompts for the agent. Your address goes to digihold.me only when you tick the box and ask, and one click on No thanks closes the offer for every Digi plugin of the site.

@@ -2,6 +2,8 @@
 
 Read this first. Finished steps are deleted from this file as the work goes, so everything listed is still to do.
 
+Released on 2026-12-26: DigiBlocks 1.4.0 on WordPress.org (SVN r3892518, tag 1.4.0), and DigiBlocks Pro in the shop of digihold.me.
+
 ## Goal (owner, 2026-12-06)
 
 Make an AI agent the main feature of DigiBlocks: anyone must be able to get a beautiful page built by an agent with DigiBlocks blocks, and with DigiBlocks Pro blocks when Pro is active. The agent lives in the free plugin. The title carries "AI Agent", the description carries MCP. The owner wants all his plugins turned toward AI and agents. Reference read that day: Elementor on WordPress.org is now "Elementor Agent Ready Website Builder", tags `ai` and `mcp`, and sells "agentic AI creation", a "native MCP connection" for Claude, Codex and Cursor, and an "Agent Ready score".

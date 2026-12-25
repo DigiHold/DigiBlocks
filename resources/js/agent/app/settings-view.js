@@ -253,7 +253,7 @@ export const SettingsView = () => {
 				<aside className="dbx-upgrade" aria-label={ __( 'DigiBlocks Pro', 'digiblocks' ) }>
 					<p className="dbx-upgrade__title">{ __( 'DigiBlocks Pro', 'digiblocks' ) }</p>
 					<p>{ __( 'For sites that need navigation, posts and shop blocks.', 'digiblocks' ) }</p>
-					<p className="dbx-upgrade__price">{ __( 'In DigiBundle with 8 other Pro plugins, from $129 a year, with a full refund within 30 days.', 'digiblocks' ) }</p>
+					<p className="dbx-upgrade__price">{ __( 'In DigiBundle with 11 other Pro plugins, from $129 a year, with a full refund within 30 days.', 'digiblocks' ) }</p>
 					<div className="dbx-upgrade__actions">
 						<Button variant="primary" href="https://digihold.me/pricing/?utm_source=digiblocks&utm_medium=settings" target="_blank" rel="noopener noreferrer">
 							{ __( 'See DigiBundle', 'digiblocks' ) }

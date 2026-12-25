@@ -5,7 +5,7 @@
  */
 import { appData } from './shell';
 
-const { __, sprintf } = window.wp.i18n;
+const { __, _x, sprintf } = window.wp.i18n;
 const { useEffect, useRef, useState } = window.wp.element;
 const { Button, FormToggle, SearchControl, __experimentalToggleGroupControl: ToggleGroupControl, __experimentalToggleGroupControlOption: ToggleGroupControlOption } = window.wp.components;
 const apiFetch = window.wp.apiFetch;
@@ -76,8 +76,8 @@ export const BlocksView = () => {
 					<SearchControl __nextHasNoMarginBottom label={ __( 'Search blocks', 'digiblocks' ) } value={ search } onChange={ setSearch } />
 					<ToggleGroupControl __nextHasNoMarginBottom __next40pxDefaultSize isBlock label={ __( 'Show', 'digiblocks' ) } hideLabelFromVision value={ filter } onChange={ ( value ) => setFilter( value || 'all' ) }>
 						<ToggleGroupControlOption value="all" label={ __( 'All', 'digiblocks' ) } />
-						<ToggleGroupControlOption value="on" label={ __( 'Shown', 'digiblocks' ) } />
-						<ToggleGroupControlOption value="off" label={ __( 'Hidden', 'digiblocks' ) } />
+						<ToggleGroupControlOption value="on" label={ _x( 'Shown', 'filter of the list of blocks', 'digiblocks' ) } />
+						<ToggleGroupControlOption value="off" label={ _x( 'Hidden', 'filter of the list of blocks', 'digiblocks' ) } />
 					</ToggleGroupControl>
 					<nav aria-label={ __( 'Block families', 'digiblocks' ) }>
 						{ GROUPS.map( ( group ) => {

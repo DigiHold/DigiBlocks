@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DigiBlocks: AI Agent Page Builder with Blocks 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
-"POT-Creation-Date: 2026-12-25T14:59:44+00:00\n"
-"PO-Revision-Date: 2026-12-25T14:59:58+00:00\n"
+"POT-Creation-Date: 2026-12-25T16:18:17+00:00\n"
+"PO-Revision-Date: 2026-12-25T16:41:50+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -43,11 +43,11 @@ msgstr "https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_cam
 msgid "Dashboard"
 msgstr "Bacheca"
 
-#: admin/dashboard.php:26 admin/settings.php:37 includes/class-digiblocks.php:1826 includes/class-digiblocks.php:1827 resources/js/agent/app/settings-view.js:103 resources/js/agent/app/shell.js:15
+#: admin/dashboard.php:26 admin/settings.php:37 includes/class-digiblocks.php:1824 includes/class-digiblocks.php:1825 resources/js/agent/app/settings-view.js:102 resources/js/agent/app/shell.js:15
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: admin/dashboard.php:31 admin/settings.php:42 resources/js/agent/app/agent-view.js:329
+#: admin/dashboard.php:31 admin/settings.php:42 resources/js/agent/app/agent-view.js:326
 msgid "AI"
 msgstr "IA"
 
@@ -107,11 +107,11 @@ msgstr "Gestione risorse"
 msgid "Regenerate all DigiBlocks CSS, JavaScript, and typography files. This will scan all posts and recreate asset files."
 msgstr "Rigenera tutti i file CSS, JavaScript e di tipografia di DigiBlocks. Verrà eseguita una scansione di tutti gli articoli e i file delle risorse verranno ricreati."
 
-#: admin/settings.php:68 includes/class-digiblocks.php:2209
+#: admin/settings.php:68 includes/class-digiblocks.php:2207
 msgid "Regenerate All Assets"
 msgstr "Rigenera tutte le risorse"
 
-#: admin/settings.php:76 includes/class-digiblocks.php:2211
+#: admin/settings.php:76 includes/class-digiblocks.php:2209
 msgid "Regenerating assets..."
 msgstr "Rigenerazione delle risorse in corso..."
 
@@ -263,7 +263,7 @@ msgstr "Configura l'integrazione di un'API per le immagini per ampliare le funzi
 msgid "Image API Provider"
 msgstr "Fornitore dell'API per le immagini"
 
-#: admin/settings.php:310 blocks/accordion/edit.js:225 blocks/button/edit.js:171 blocks/button/edit.js:1368 blocks/call-to-action/edit.js:264 blocks/call-to-action/edit.js:360 blocks/column/edit.js:243 blocks/column/edit.js:252 blocks/container/edit.js:535 blocks/counter/edit.js:283 blocks/counter/edit.js:296 blocks/faq/edit.js:179 blocks/forms/edit.js:219 blocks/google-map/edit.js:582 blocks/heading/edit.js:1378 blocks/icon-box/edit.js:245 blocks/icon-box/edit.js:258 blocks/icon-list/edit.js:280 blocks/icon-list/edit.js:293 blocks/icon/edit.js:229 blocks/icon/edit.js:242 blocks/image/edit.js:308 blocks/lottie/edit.js:810 blocks/newsletter/edit.js:192 blocks/pricing-table/edit.js:307 blocks/row/edit.js:242 blocks/separator/edit.js:351 blocks/social-icons/edit.js:212 blocks/table/edit.js:188 blocks/team/edit.js:233 blocks/testimonials/edit.js:172 blocks/text/edit.js:149 blocks/text/edit.js:162 resources/js/agent/app/settings-view.js:218
+#: admin/settings.php:310 blocks/accordion/edit.js:225 blocks/button/edit.js:171 blocks/button/edit.js:1368 blocks/call-to-action/edit.js:264 blocks/call-to-action/edit.js:360 blocks/column/edit.js:243 blocks/column/edit.js:252 blocks/container/edit.js:535 blocks/counter/edit.js:283 blocks/counter/edit.js:296 blocks/faq/edit.js:179 blocks/forms/edit.js:219 blocks/google-map/edit.js:582 blocks/heading/edit.js:1378 blocks/icon-box/edit.js:245 blocks/icon-box/edit.js:258 blocks/icon-list/edit.js:280 blocks/icon-list/edit.js:293 blocks/icon/edit.js:229 blocks/icon/edit.js:242 blocks/image/edit.js:308 blocks/lottie/edit.js:810 blocks/newsletter/edit.js:192 blocks/pricing-table/edit.js:307 blocks/row/edit.js:242 blocks/separator/edit.js:351 blocks/social-icons/edit.js:212 blocks/table/edit.js:188 blocks/team/edit.js:233 blocks/testimonials/edit.js:172 blocks/text/edit.js:149 blocks/text/edit.js:162 resources/js/agent/app/settings-view.js:217
 msgid "None"
 msgstr "Nessuno"
 
@@ -385,7 +385,7 @@ msgstr "Chiave API di MailChimp"
 msgid "Enter your MailChimp API key"
 msgstr "Inserisci la tua chiave API di MailChimp"
 
-#: admin/settings.php:516 resources/js/agent/app/settings-view.js:28
+#: admin/settings.php:516 resources/js/agent/app/settings-view.js:27
 msgid "Audience ID"
 msgstr "ID del pubblico"
 
@@ -405,7 +405,7 @@ msgstr "Inserisci i tag separati da virgole"
 msgid "Double Opt-in"
 msgstr "Doppio opt-in"
 
-#: admin/settings.php:567 resources/js/agent/app/settings-view.js:29
+#: admin/settings.php:567 resources/js/agent/app/settings-view.js:28
 msgid "API URL"
 msgstr "URL dell'API"
 
@@ -421,7 +421,7 @@ msgstr "Chiave API"
 msgid "Enter your API key"
 msgstr "Inserisci la tua chiave API"
 
-#: admin/settings.php:600 admin/settings.php:649 admin/settings.php:685 resources/js/agent/app/settings-view.js:29 resources/js/agent/app/settings-view.js:30 resources/js/agent/app/settings-view.js:31
+#: admin/settings.php:600 admin/settings.php:649 admin/settings.php:685 resources/js/agent/app/settings-view.js:28 resources/js/agent/app/settings-view.js:29 resources/js/agent/app/settings-view.js:30
 msgid "List ID"
 msgstr "ID lista"
 
@@ -449,7 +449,7 @@ msgstr "Inserisci la tua chiave API privata"
 msgid "ConvertKit API Key"
 msgstr "Chiave API di ConvertKit"
 
-#: admin/settings.php:721 resources/js/agent/app/settings-view.js:32
+#: admin/settings.php:721 resources/js/agent/app/settings-view.js:31
 msgid "Form ID"
 msgstr "ID modulo"
 
@@ -465,7 +465,7 @@ msgstr "Token di MailerLite"
 msgid "Enter your token"
 msgstr "Inserisci il tuo token"
 
-#: admin/settings.php:770 resources/js/agent/app/settings-view.js:33
+#: admin/settings.php:770 resources/js/agent/app/settings-view.js:32
 msgid "Group ID"
 msgstr "ID gruppo"
 
@@ -537,7 +537,7 @@ msgstr "Inserisci un numero valido."
 msgid "Popular"
 msgstr "Popolare"
 
-#: blocks/icon-box/styles.php:152 includes/class-digiblocks-install.php:101 includes/class-digiblocks-install.php:154 includes/class-digiblocks.php:2233 blocks/buttons/index.js:208 blocks/icon-box/index.js:821
+#: blocks/icon-box/styles.php:152 includes/class-digiblocks-install.php:101 includes/class-digiblocks-install.php:154 includes/class-digiblocks.php:2231 blocks/buttons/index.js:208 blocks/icon-box/index.js:821
 msgid "Learn More"
 msgstr "Approfondisci"
 
@@ -659,7 +659,7 @@ msgstr "Google non ha restituito nessuna immagine."
 msgid "OpenAI returned no image."
 msgstr "OpenAI non ha restituito nessuna immagine."
 
-#: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:397 includes/class-digiblocks.php:1797 includes/class-digiblocks.php:1798
+#: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:395 includes/class-digiblocks.php:1795 includes/class-digiblocks.php:1796
 msgid "DigiBlocks"
 msgstr "DigiBlocks"
 
@@ -753,7 +753,7 @@ msgstr "L'IA ha risposto in un formato che l'agente non può leggere: riprova."
 
 #: includes/class-digiblocks-ai-budget.php:206
 msgid "The AI spending limit is set to $0 in DigiBlocks > Settings, so no AI request is sent."
-msgstr "Il limite di spesa IA è impostato a $0 in DigiBlocks > Impostazioni, quindi non viene inviata nessuna richiesta all'IA."
+msgstr "Il limite di spesa IA è impostato a 0 $ in DigiBlocks > Impostazioni, quindi non viene inviata nessuna richiesta all'IA."
 
 #. translators: %d: number of AI calls.
 #: includes/class-digiblocks-ai-budget.php:211
@@ -771,13 +771,13 @@ msgstr "DigiBlocks ha già inviato %d richieste IA oggi, il massimo consentito i
 #: includes/class-digiblocks-ai-budget.php:217
 #, php-format
 msgid "This request could pass your AI spending limit of $%s for today, so nothing was sent. You can change the limit in DigiBlocks > Settings."
-msgstr "Questa richiesta potrebbe superare il tuo limite di spesa IA di $%s per oggi, quindi non è stato inviato nulla. Puoi cambiare il limite in DigiBlocks > Impostazioni."
+msgstr "Questa richiesta potrebbe superare il tuo limite di spesa IA di %s $ per oggi, quindi non è stato inviato nulla. Puoi cambiare il limite in DigiBlocks > Impostazioni."
 
 #. translators: %s: amount in dollars.
 #: includes/class-digiblocks-ai-budget.php:220
 #, php-format
 msgid "This request could pass your AI spending limit of $%s for this month, so nothing was sent. You can change the limit in DigiBlocks > Settings."
-msgstr "Questa richiesta potrebbe superare il tuo limite di spesa IA di $%s per questo mese, quindi non è stato inviato nulla. Puoi cambiare il limite in DigiBlocks > Impostazioni."
+msgstr "Questa richiesta potrebbe superare il tuo limite di spesa IA di %s $ per questo mese, quindi non è stato inviato nulla. Puoi cambiare il limite in DigiBlocks > Impostazioni."
 
 #: includes/class-digiblocks-blocks-data.php:26 blocks/icon/edit.js:1264
 msgid "Container"
@@ -899,7 +899,7 @@ msgstr "Animazione Lottie"
 msgid "Play a Lottie animation on the page."
 msgstr "Riproduci un'animazione Lottie nella pagina."
 
-#: includes/class-digiblocks-blocks-data.php:146 resources/js/agent/app/settings-view.js:209
+#: includes/class-digiblocks-blocks-data.php:146 resources/js/agent/app/settings-view.js:208
 msgid "Newsletter"
 msgstr "Newsletter"
 
@@ -1093,19 +1093,19 @@ msgstr "Impossibile salvare l'immagine"
 msgid "Unknown"
 msgstr "Sconosciuto"
 
-#: includes/class-digiblocks-install.php:108 includes/class-digiblocks.php:2231
+#: includes/class-digiblocks-install.php:108 includes/class-digiblocks.php:2229
 msgid "Activate Plugin"
 msgstr "Attiva plugin"
 
-#: includes/class-digiblocks-install.php:114 includes/class-digiblocks.php:2229
+#: includes/class-digiblocks-install.php:114 includes/class-digiblocks.php:2227
 msgid "Install Plugin"
 msgstr "Installa plugin"
 
-#: includes/class-digiblocks-install.php:161 includes/class-digiblocks.php:2232
+#: includes/class-digiblocks-install.php:161 includes/class-digiblocks.php:2230
 msgid "Activate Theme"
 msgstr "Attiva tema"
 
-#: includes/class-digiblocks-install.php:167 includes/class-digiblocks.php:2230
+#: includes/class-digiblocks-install.php:167 includes/class-digiblocks.php:2228
 msgid "Install Theme"
 msgstr "Installa tema"
 
@@ -1257,416 +1257,443 @@ msgstr "Manca la chiave API o l'ID gruppo di MailerLite."
 msgid "Failed to connect to MailerLite."
 msgstr "Impossibile connettersi a MailerLite."
 
-#: includes/class-digiblocks-optin.php:133
+#: includes/class-digiblocks-optin.php:101
 msgid "Please check the email address and try again."
 msgstr "Controlla l'indirizzo email e riprova."
 
-#: includes/class-digiblocks-optin.php:155 resources/js/agent/app/optin.js:16
+#: includes/class-digiblocks-optin.php:123 resources/js/agent/app/optin.js:14
 msgid "The email couldn't be sent, so please try again in a minute."
 msgstr "Impossibile inviare l'email: riprova tra un minuto."
 
-#. translators: %1$s: Plugin review link
-#: includes/class-digiblocks-review-notice.php:97
-#, php-format
-msgid "Do you like %2$sDigiBlocks%3$s? Please consider leaving a 5-star review %4$s&#9733;&#9733;&#9733;&#9733;&#9733;%5$s on %6$sWordPress.org%7$s to help us spread the word!"
-msgstr "Ti piace %2$sDigiBlocks%3$s? Lascia una recensione a 5 stelle %4$s&#9733;&#9733;&#9733;&#9733;&#9733;%5$s su %6$sWordPress.org%7$s per aiutarci a farlo conoscere!"
-
-#: includes/class-digiblocks-review-notice.php:111 includes/class-digiblocks.php:645
-msgid "Leave a Review"
-msgstr "Lascia una recensione"
-
-#: includes/class-digiblocks-review-notice.php:114
-msgid "Already Done"
-msgstr "Già fatto"
-
-#: includes/class-digiblocks-review-notice.php:117
-msgid "Maybe Later"
-msgstr "Forse più tardi"
-
-#: includes/class-digiblocks.php:406
+#: includes/class-digiblocks.php:404
 msgid "DigiBlocks DigiCommerce"
 msgstr "DigiBlocks DigiCommerce"
 
-#: includes/class-digiblocks.php:415
+#: includes/class-digiblocks.php:413
 msgid "DigiBlocks WooCommerce"
 msgstr "DigiBlocks WooCommerce"
 
-#: includes/class-digiblocks.php:423
+#: includes/class-digiblocks.php:421
 msgid "DigiBlocks Theme"
 msgstr "Tema DigiBlocks"
 
-#: includes/class-digiblocks.php:491
+#: includes/class-digiblocks.php:489
 msgid "Want More Features?"
 msgstr "Vuoi più funzionalità?"
 
-#: includes/class-digiblocks.php:493
+#: includes/class-digiblocks.php:491
 msgid "Unlock the full potential of DigiBlocks"
 msgstr "Sfrutta tutto il potenziale di DigiBlocks"
 
-#: includes/class-digiblocks.php:499
+#: includes/class-digiblocks.php:497
 msgid "DigiBlocks Pro supercharges your website with powerful blocks designed specifically for WooCommerce and DigiCommerce. Build stunning product pages, shopping carts, and complete e-commerce experiences with ease. Plus, we're constantly adding new blocks and features to keep your site ahead of the curve."
 msgstr "DigiBlocks Pro potenzia il tuo sito web con blocchi efficaci pensati appositamente per WooCommerce e DigiCommerce. Crea con facilità splendide pagine prodotto, carrelli ed esperienze e-commerce complete. Inoltre aggiungiamo continuamente nuovi blocchi e funzionalità per mantenere il tuo sito sempre un passo avanti."
 
-#: includes/class-digiblocks.php:502
+#: includes/class-digiblocks.php:500
 msgid "Get DigiBlocks Pro"
 msgstr "Ottieni DigiBlocks Pro"
 
-#: includes/class-digiblocks.php:515
+#: includes/class-digiblocks.php:513
 msgid "Grow Your Business"
 msgstr "Fai crescere la tua attività"
 
-#: includes/class-digiblocks.php:524
+#: includes/class-digiblocks.php:522
 msgid "Transform your site into a conversion-optimized ecommerce designed specifically for selling <strong>digital products</strong>, <strong>booking services</strong>, and delivering <strong>online courses</strong>. Lightning-fast checkout, secure digital delivery, and professional payment processing built to maximize your revenue and scale your digital business."
 msgstr "Trasforma il tuo sito in un e-commerce ottimizzato per le conversioni, pensato appositamente per vendere <strong>prodotti digitali</strong> e <strong>servizi su prenotazione</strong> e per erogare <strong>corsi online</strong>. Pagamento rapidissimo, consegna digitale sicura e gestione professionale dei pagamenti, per massimizzare i ricavi e far crescere la tua attività digitale."
 
-#: includes/class-digiblocks.php:550
+#: includes/class-digiblocks.php:548
 msgid "The fastest WordPress theme ever built—DigiFlash delivers blazing speed with perfect performance scores. Features a powerful Full Site Editing system that lets you create custom <strong>headers</strong>, <strong>footers</strong>, <strong>archives</strong>, and <strong>page templates</strong> with 60+ block patterns. Build lightning-fast, visually stunning websites with zero code and maximum creative control."
 msgstr "Il tema WordPress più veloce mai realizzato: DigiFlash offre una velocità straordinaria con punteggi perfetti nelle prestazioni. Include un potente sistema Full Site Editing che ti permette di creare <strong>header</strong>, <strong>footer</strong>, <strong>archivi</strong> e <strong>template di pagina</strong> personalizzati con oltre 60 pattern di blocchi. Crea siti web rapidissimi e di grande impatto visivo, senza scrivere codice e con il massimo controllo creativo."
 
-#: includes/class-digiblocks.php:576
+#: includes/class-digiblocks.php:574
 msgid "Resources"
 msgstr "Risorse"
 
-#: includes/class-digiblocks.php:585 resources/js/agent/app/shell.js:32
+#: includes/class-digiblocks.php:583 resources/js/agent/app/shell.js:32
 msgid "Documentation"
 msgstr "Documentazione"
 
-#: includes/class-digiblocks.php:588
+#: includes/class-digiblocks.php:586
 msgid "Step-by-step guides to help you get the most out of DigiBlocks."
 msgstr "Guide passo passo per aiutarti a ottenere il massimo da DigiBlocks."
 
-#: includes/class-digiblocks.php:591
+#: includes/class-digiblocks.php:589
 msgid "View Documentation"
 msgstr "Visualizza la documentazione"
 
-#: includes/class-digiblocks.php:603
+#: includes/class-digiblocks.php:601
 msgid "Expert Support"
 msgstr "Supporto di esperti"
 
-#: includes/class-digiblocks.php:606
+#: includes/class-digiblocks.php:604
 msgid "Get help from our dedicated team whenever you face an issue."
 msgstr "Ricevi aiuto dal nostro team dedicato ogni volta che hai un problema."
 
-#: includes/class-digiblocks.php:609
+#: includes/class-digiblocks.php:607
 msgid "Get Support"
 msgstr "Ottieni supporto"
 
-#: includes/class-digiblocks.php:621
+#: includes/class-digiblocks.php:619
 msgid "Join Community"
 msgstr "Unisciti alla community"
 
-#: includes/class-digiblocks.php:624
+#: includes/class-digiblocks.php:622
 msgid "Connect with other users and developers to share ideas and solutions."
 msgstr "Entra in contatto con altri utenti e sviluppatori per condividere idee e soluzioni."
 
-#: includes/class-digiblocks.php:627
+#: includes/class-digiblocks.php:625
 msgid "Connect with Us"
 msgstr "Entra in contatto con noi"
 
-#: includes/class-digiblocks.php:639
+#: includes/class-digiblocks.php:637
 msgid "Rate DigiBlocks"
 msgstr "Valuta DigiBlocks"
 
-#: includes/class-digiblocks.php:642
+#: includes/class-digiblocks.php:640
 msgid "Enjoying DigiBlocks? Show your support by leaving a review."
 msgstr "Ti piace DigiBlocks? Sostienici lasciando una recensione."
 
-#: includes/class-digiblocks.php:1808 resources/js/agent/editor.js:203 resources/js/agent/editor.js:204
+#: includes/class-digiblocks.php:643
+msgid "Leave a Review"
+msgstr "Lascia una recensione"
+
+#: includes/class-digiblocks.php:1806 resources/js/agent/editor.js:203 resources/js/agent/editor.js:204
 msgid "DigiBlocks Agent"
 msgstr "Agente DigiBlocks"
 
-#: includes/class-digiblocks.php:1809 resources/js/agent/app/shell.js:13
+#: includes/class-digiblocks.php:1807 resources/js/agent/app/shell.js:13
 msgid "Agent"
 msgstr "Agente"
 
-#: includes/class-digiblocks.php:1817 includes/class-digiblocks.php:1818 resources/js/agent/app/blocks-view.js:63 resources/js/agent/app/shell.js:14
+#: includes/class-digiblocks.php:1815 includes/class-digiblocks.php:1816 resources/js/agent/app/blocks-view.js:63 resources/js/agent/app/shell.js:14
 msgid "Blocks"
 msgstr "Blocchi"
 
-#: includes/class-digiblocks.php:1839
+#: includes/class-digiblocks.php:1837
 msgid "You are not allowed to change these settings."
 msgstr "Non hai il permesso di modificare queste impostazioni."
 
-#: includes/class-digiblocks.php:2079
+#: includes/class-digiblocks.php:2076
+msgctxt "icon style"
+msgid "Solid"
+msgstr "Pieno"
+
+#: includes/class-digiblocks.php:2077
 msgid "Regular"
 msgstr "Normale"
 
-#: includes/class-digiblocks.php:2080
+#: includes/class-digiblocks.php:2078
 msgid "Brands"
 msgstr "Brand"
 
-#: includes/class-digiblocks.php:2083
+#: includes/class-digiblocks.php:2081
 msgid "Navigation"
 msgstr "Navigazione"
 
-#: includes/class-digiblocks.php:2084
+#: includes/class-digiblocks.php:2082
 msgid "Social"
 msgstr "Social"
 
-#: includes/class-digiblocks.php:2085
+#: includes/class-digiblocks.php:2083
 msgid "E-commerce"
 msgstr "E-commerce"
 
-#: includes/class-digiblocks.php:2086
+#: includes/class-digiblocks.php:2084
 msgid "Business"
 msgstr "Business"
 
-#: includes/class-digiblocks.php:2087
+#: includes/class-digiblocks.php:2085
 msgid "Users"
 msgstr "Utenti"
 
-#: includes/class-digiblocks.php:2088
+#: includes/class-digiblocks.php:2086
 msgid "Files"
 msgstr "File"
 
-#: includes/class-digiblocks.php:2089
+#: includes/class-digiblocks.php:2087
 msgid "Charts"
 msgstr "Grafici"
 
-#: includes/class-digiblocks.php:2092
+#: includes/class-digiblocks.php:2090
 msgid "Accessibility"
 msgstr "Accessibilità"
 
-#: includes/class-digiblocks.php:2093
+#: includes/class-digiblocks.php:2091
 msgid "Animals"
 msgstr "Animali"
 
-#: includes/class-digiblocks.php:2094
+#: includes/class-digiblocks.php:2092
 msgid "Automotive"
 msgstr "Automobili"
 
-#: includes/class-digiblocks.php:2095
+#: includes/class-digiblocks.php:2093
 msgid "Buildings"
 msgstr "Edifici"
 
-#: includes/class-digiblocks.php:2096
+#: includes/class-digiblocks.php:2094
 msgid "Clothing"
 msgstr "Abbigliamento"
 
-#: includes/class-digiblocks.php:2097
+#: includes/class-digiblocks.php:2095
 msgid "Communication"
 msgstr "Comunicazione"
 
-#: includes/class-digiblocks.php:2098
+#: includes/class-digiblocks.php:2096
 msgid "Computers"
 msgstr "Computer"
 
-#: includes/class-digiblocks.php:2099 resources/js/agent/ui.js:206
+#: includes/class-digiblocks.php:2097 resources/js/agent/ui.js:206
 msgid "Design"
 msgstr "Design"
 
-#: includes/class-digiblocks.php:2100
+#: includes/class-digiblocks.php:2098
 msgid "Editors"
 msgstr "Editor"
 
-#: includes/class-digiblocks.php:2101
+#: includes/class-digiblocks.php:2099
 msgid "Energy"
 msgstr "Energia"
 
-#: includes/class-digiblocks.php:2102
+#: includes/class-digiblocks.php:2100
 msgid "Food"
 msgstr "Cibo"
 
-#: includes/class-digiblocks.php:2103
+#: includes/class-digiblocks.php:2101
 msgid "Games"
 msgstr "Giochi"
 
-#: includes/class-digiblocks.php:2104
+#: includes/class-digiblocks.php:2102
 msgid "Hands"
 msgstr "Mani"
 
-#: includes/class-digiblocks.php:2105
+#: includes/class-digiblocks.php:2103
 msgid "Health"
 msgstr "Salute"
 
-#: includes/class-digiblocks.php:2106
+#: includes/class-digiblocks.php:2104
 msgid "Household"
 msgstr "Casa"
 
-#: includes/class-digiblocks.php:2107 resources/js/agent/app/settings-view.js:187
+#: includes/class-digiblocks.php:2105 resources/js/agent/app/settings-view.js:186
 msgid "Maps"
 msgstr "Mappe"
 
-#: includes/class-digiblocks.php:2108
+#: includes/class-digiblocks.php:2106
 msgid "Mathematical"
 msgstr "Matematica"
 
-#: includes/class-digiblocks.php:2109
+#: includes/class-digiblocks.php:2107
 msgid "Media"
 msgstr "Media"
 
-#: includes/class-digiblocks.php:2110
+#: includes/class-digiblocks.php:2108
 msgid "Money"
 msgstr "Denaro"
 
-#: includes/class-digiblocks.php:2111
+#: includes/class-digiblocks.php:2109
 msgid "Music"
 msgstr "Musica"
 
-#: includes/class-digiblocks.php:2112
+#: includes/class-digiblocks.php:2110
 msgid "Nature"
 msgstr "Natura"
 
-#: includes/class-digiblocks.php:2113
+#: includes/class-digiblocks.php:2111
 msgid "Objects"
 msgstr "Oggetti"
 
-#: includes/class-digiblocks.php:2114
+#: includes/class-digiblocks.php:2112
 msgid "Religion"
 msgstr "Religione"
 
-#: includes/class-digiblocks.php:2115
+#: includes/class-digiblocks.php:2113
 msgid "Science"
 msgstr "Scienza"
 
-#: includes/class-digiblocks.php:2116 blocks/forms/edit.js:1518
+#: includes/class-digiblocks.php:2114 blocks/forms/edit.js:1518
 msgid "Security"
 msgstr "Sicurezza"
 
-#: includes/class-digiblocks.php:2117
+#: includes/class-digiblocks.php:2115
 msgid "Shapes"
 msgstr "Forme"
 
-#: includes/class-digiblocks.php:2118
+#: includes/class-digiblocks.php:2116
 msgid "Shopping"
 msgstr "Shopping"
 
-#: includes/class-digiblocks.php:2119
+#: includes/class-digiblocks.php:2117
 msgid "Sports"
 msgstr "Sport"
 
-#: includes/class-digiblocks.php:2120
+#: includes/class-digiblocks.php:2118
 msgid "Technology"
 msgstr "Tecnologia"
 
-#: includes/class-digiblocks.php:2121
+#: includes/class-digiblocks.php:2119
 msgid "Time"
 msgstr "Tempo"
 
-#: includes/class-digiblocks.php:2122
+#: includes/class-digiblocks.php:2120
 msgid "Toggle"
 msgstr "Interruttori"
 
-#: includes/class-digiblocks.php:2123
+#: includes/class-digiblocks.php:2121
 msgid "Transportation"
 msgstr "Trasporti"
 
-#: includes/class-digiblocks.php:2124
+#: includes/class-digiblocks.php:2122
 msgid "Travel"
 msgstr "Viaggi"
 
-#: includes/class-digiblocks.php:2125
+#: includes/class-digiblocks.php:2123
 msgid "Weather"
 msgstr "Meteo"
 
-#: includes/class-digiblocks.php:2126
+#: includes/class-digiblocks.php:2124
 msgid "Writing"
 msgstr "Scrittura"
 
-#: includes/class-digiblocks.php:2203
+#: includes/class-digiblocks.php:2201
 msgid "Saving..."
 msgstr "Salvataggio in corso..."
 
-#: includes/class-digiblocks.php:2204
+#: includes/class-digiblocks.php:2202
 msgid "Settings saved successfully!"
 msgstr "Impostazioni salvate correttamente!"
 
-#: includes/class-digiblocks.php:2205
+#: includes/class-digiblocks.php:2203
 msgid "Error saving settings."
 msgstr "Errore durante il salvataggio delle impostazioni."
 
-#: includes/class-digiblocks.php:2206
+#: includes/class-digiblocks.php:2204
 msgid "Network error occurred. Please try again."
 msgstr "Si è verificato un errore di rete. Riprova."
 
-#: includes/class-digiblocks.php:2210
+#: includes/class-digiblocks.php:2208
 msgid "This will regenerate all DigiBlocks assets including builder elements. This may take a few moments. Continue?"
 msgstr "Verranno rigenerate tutte le risorse di DigiBlocks, compresi gli elementi dei builder. L'operazione potrebbe richiedere qualche istante. Continuare?"
 
-#: includes/class-digiblocks.php:2212
+#: includes/class-digiblocks.php:2210
 msgid "Posts processed: "
 msgstr "Articoli elaborati: "
 
-#: includes/class-digiblocks.php:2213
+#: includes/class-digiblocks.php:2211
 msgid "Builders processed: "
 msgstr "Builder elaborati: "
 
-#: includes/class-digiblocks.php:2214
+#: includes/class-digiblocks.php:2212
 msgid "CSS files: "
 msgstr "File CSS: "
 
-#: includes/class-digiblocks.php:2215
+#: includes/class-digiblocks.php:2213
 msgid "JS files: "
 msgstr "File JS: "
 
-#: includes/class-digiblocks.php:2216
+#: includes/class-digiblocks.php:2214
 msgid "Font files: "
 msgstr "File di font: "
 
-#: includes/class-digiblocks.php:2217
+#: includes/class-digiblocks.php:2215
 msgid "Errors:"
 msgstr "Errori:"
 
-#: includes/class-digiblocks.php:2218
+#: includes/class-digiblocks.php:2216
 msgid "An error occurred while regenerating assets."
 msgstr "Si è verificato un errore durante la rigenerazione delle risorse."
 
-#: includes/class-digiblocks.php:2219
+#: includes/class-digiblocks.php:2217
 msgid "Assets regenerated successfully!"
 msgstr "Risorse rigenerate correttamente!"
 
-#: includes/class-digiblocks.php:2222
+#: includes/class-digiblocks.php:2220
 msgid "Block activated"
 msgstr "Blocco attivato"
 
-#: includes/class-digiblocks.php:2223
+#: includes/class-digiblocks.php:2221
 msgid "Block deactivated"
 msgstr "Blocco disattivato"
 
-#: includes/class-digiblocks.php:2224
+#: includes/class-digiblocks.php:2222
 msgid "Error saving block settings"
 msgstr "Errore durante il salvataggio delle impostazioni dei blocchi"
 
-#: includes/class-digiblocks.php:2227
+#: includes/class-digiblocks.php:2225
 msgid "Installing..."
 msgstr "Installazione in corso..."
 
-#: includes/class-digiblocks.php:2228
+#: includes/class-digiblocks.php:2226
 msgid "Activating..."
 msgstr "Attivazione in corso..."
 
-#: includes/class-digiblocks.php:2234
+#: includes/class-digiblocks.php:2232
 msgid "An error occurred. Please try again."
 msgstr "Si è verificato un errore. Riprova."
 
-#: includes/class-digiblocks.php:2432
+#: includes/class-digiblocks.php:2430
 msgid "Settings updated successfully."
 msgstr "Impostazioni aggiornate correttamente."
 
-#: includes/class-digiblocks.php:2460
+#: includes/class-digiblocks.php:2458
 msgid "Block settings updated successfully."
 msgstr "Impostazioni dei blocchi aggiornate correttamente."
 
+#. translators: %d: number of posts.
+#: includes/class-digiblocks.php:2702
+#, php-format
+msgid "%d post"
+msgid_plural "%d posts"
+msgstr[0] "%d articolo"
+msgstr[1] "%d articoli"
+
+#. translators: %d: number of templates made with the site builder.
+#: includes/class-digiblocks.php:2706
+#, php-format
+msgid "%d builder template"
+msgid_plural "%d builder templates"
+msgstr[0] "%d template del builder"
+msgstr[1] "%d template del builder"
+
+#. translators: %d: number of template parts.
+#: includes/class-digiblocks.php:2710
+#, php-format
+msgid "%d template part"
+msgid_plural "%d template parts"
+msgstr[0] "%d parte del template"
+msgstr[1] "%d parti del template"
+
+#. translators: %d: number of pages such as the search results.
+#: includes/class-digiblocks.php:2714
+#, php-format
+msgid "%d special page"
+msgid_plural "%d special pages"
+msgstr[0] "%d pagina speciale"
+msgstr[1] "%d pagine speciali"
+
+#: includes/class-digiblocks.php:2717
+msgid "0 pages"
+msgstr "0 pagine"
+
 #. translators: 1: what was processed, 2: number of CSS files, 3: number of JS files, 4: number of font files.
-#: includes/class-digiblocks.php:2725
+#: includes/class-digiblocks.php:2723
 #, php-format
 msgid "Successfully regenerated assets for %1$s. Created %2$d CSS files, %3$d JS files, and processed %4$d font files."
 msgstr "Risorse rigenerate correttamente per %1$s. File CSS creati: %2$d, file JS creati: %3$d, file di font elaborati: %4$d."
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2739
+#: includes/class-digiblocks.php:2737
 #, php-format
 msgid "Error regenerating assets: %s"
 msgstr "Errore durante la rigenerazione delle risorse: %s"
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2748
+#: includes/class-digiblocks.php:2746
 #, php-format
 msgid "Fatal error regenerating assets: %s"
 msgstr "Errore irreversibile durante la rigenerazione delle risorse: %s"
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: includes/class-digiblocks.php:3576
+#: includes/class-digiblocks.php:3574
 #, php-format
 msgid "If DigiBlocks helps you, %1$sa review on WordPress.org%2$s helps other people find it."
 msgstr "Se DigiBlocks ti è utile, %1$suna recensione su WordPress.org%2$s aiuta altre persone a trovarlo."
@@ -1720,7 +1747,7 @@ msgstr "Nessuna"
 msgid "Options"
 msgstr "Opzioni"
 
-#: blocks/accordion/edit.js:274 blocks/button/edit.js:198 blocks/call-to-action/edit.js:378 blocks/column/edit.js:267 blocks/container/edit.js:551 blocks/countdown/edit.js:287 blocks/countdown/edit.js:930 blocks/counter/edit.js:329 blocks/faq/edit.js:251 blocks/forms/edit.js:244 blocks/google-map/edit.js:754 blocks/heading/edit.js:220 blocks/icon-box/edit.js:290 blocks/icon-list/edit.js:319 blocks/icon/edit.js:271 blocks/image/edit.js:366 blocks/lottie/edit.js:826 blocks/newsletter/edit.js:208 blocks/pricing-table/edit.js:334 blocks/row/edit.js:258 blocks/separator/edit.js:376 blocks/social-icons/edit.js:256 blocks/table/edit.js:221 blocks/team/edit.js:281 blocks/testimonials/edit.js:203 blocks/text/edit.js:189 resources/js/agent/app/agent-view.js:304 resources/js/agent/app/agent-view.js:305 resources/js/components/typography-control.js:496
+#: blocks/accordion/edit.js:274 blocks/button/edit.js:198 blocks/call-to-action/edit.js:378 blocks/column/edit.js:267 blocks/container/edit.js:551 blocks/countdown/edit.js:287 blocks/countdown/edit.js:930 blocks/counter/edit.js:329 blocks/faq/edit.js:251 blocks/forms/edit.js:244 blocks/google-map/edit.js:754 blocks/heading/edit.js:220 blocks/icon-box/edit.js:290 blocks/icon-list/edit.js:319 blocks/icon/edit.js:271 blocks/image/edit.js:366 blocks/lottie/edit.js:826 blocks/newsletter/edit.js:208 blocks/pricing-table/edit.js:334 blocks/row/edit.js:258 blocks/separator/edit.js:376 blocks/social-icons/edit.js:256 blocks/table/edit.js:221 blocks/team/edit.js:281 blocks/testimonials/edit.js:203 blocks/text/edit.js:189 resources/js/agent/app/agent-view.js:301 resources/js/agent/app/agent-view.js:302 resources/js/components/typography-control.js:496
 msgid "Style"
 msgstr "Stile"
 
@@ -2324,7 +2351,7 @@ msgstr "Spaziatura dei pulsanti"
 msgid "Take Container Height"
 msgstr "Occupa l'altezza del contenitore"
 
-#: blocks/buttons/edit.js:874 resources/js/agent/app/agent-view.js:298
+#: blocks/buttons/edit.js:874 resources/js/agent/app/agent-view.js:295
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -2920,6 +2947,11 @@ msgstr "Cambia layout"
 #: blocks/container/edit.js:1114
 msgid "Select Layout"
 msgstr "Seleziona layout"
+
+#: blocks/container/edit.js:1129
+msgctxt "width of the content"
+msgid "Boxed"
+msgstr "Larghezza limitata"
 
 #: blocks/container/edit.js:1133
 msgid "Full Width"
@@ -4830,6 +4862,11 @@ msgstr "dotlottie"
 msgid "motion"
 msgstr "movimento"
 
+#: blocks/newsletter/edit.js:186 blocks/newsletter/edit.js:756
+msgctxt "layout of a form"
+msgid "Stacked"
+msgstr "Impilato"
+
 #: blocks/newsletter/edit.js:679
 msgid "Configure your newsletter platform in the <a>DigiBlocks settings</a> to enable subscriptions."
 msgstr "Configura la piattaforma per newsletter nelle <a>impostazioni di DigiBlocks</a> per abilitare le iscrizioni."
@@ -5398,6 +5435,12 @@ msgstr "Righe alternate"
 msgid "Borderless"
 msgstr "Senza bordi"
 
+#. translators: 1: number of the row, 2: number of the column.
+#: blocks/table/edit.js:1240
+#, js-format
+msgid "Selected cell: row %1$d, column %2$d"
+msgstr "Cella selezionata: riga %1$d, colonna %2$d"
+
 #: blocks/table/edit.js:1252
 msgid "Add Check"
 msgstr "Aggiungi spunta"
@@ -5617,6 +5660,11 @@ msgstr "Quadrato"
 #: blocks/team/edit.js:296
 msgid "New Team Member"
 msgstr "Nuovo membro del team"
+
+#: blocks/team/edit.js:297 blocks/testimonials/edit.js:233
+msgctxt "job title"
+msgid "Position"
+msgstr "Ruolo"
 
 #: blocks/team/edit.js:298 blocks/team/edit.js:1348
 msgid "Add a short bio about this team member."
@@ -6015,6 +6063,11 @@ msgid "Clean lines, rounded corners, calm spacing."
 msgstr "Linee pulite, angoli arrotondati, spaziatura ariosa."
 
 #: resources/js/agent/app/agent-view.js:32
+msgctxt "style of a page"
+msgid "Bold"
+msgstr "Audace"
+
+#: resources/js/agent/app/agent-view.js:32
 msgid "Large headings, sharp corners, strong contrast."
 msgstr "Titoli grandi, angoli netti, contrasto forte."
 
@@ -6132,84 +6185,84 @@ msgstr "Riprova"
 msgid "Spent on your AI account so far: %s."
 msgstr "Spesa sul tuo account IA finora: %s."
 
-#: resources/js/agent/app/agent-view.js:133
+#: resources/js/agent/app/agent-view.js:132
 msgid "Back to the agent"
 msgstr "Torna all'agente"
 
-#: resources/js/agent/app/agent-view.js:190 resources/js/agent/ui.js:197
+#: resources/js/agent/app/agent-view.js:188 resources/js/agent/ui.js:197
 msgid "Research"
 msgstr "Ricerca"
 
-#: resources/js/agent/app/agent-view.js:216 resources/js/agent/editor.js:86
+#: resources/js/agent/app/agent-view.js:214 resources/js/agent/editor.js:86
 msgid "The AI answer had no usable section, so try again."
 msgstr "La risposta dell'IA non conteneva nessuna sezione utilizzabile. Riprova."
 
-#: resources/js/agent/app/agent-view.js:246 resources/js/agent/app/agent-view.js:263
+#: resources/js/agent/app/agent-view.js:243 resources/js/agent/app/agent-view.js:260
 msgid "Build my site"
 msgstr "Crea il mio sito"
 
-#: resources/js/agent/app/agent-view.js:248
+#: resources/js/agent/app/agent-view.js:245
 msgid "The agent cannot run on this site."
 msgstr "L'agente non può essere eseguito su questo sito."
 
-#: resources/js/agent/app/agent-view.js:250
+#: resources/js/agent/app/agent-view.js:247
 msgid "Your blocks and pages keep working as before, and the Blocks and Settings screens are here as usual."
 msgstr "I tuoi blocchi e le tue pagine continuano a funzionare come prima e le schermate Blocchi e Impostazioni sono qui come sempre."
 
-#: resources/js/agent/app/agent-view.js:264
+#: resources/js/agent/app/agent-view.js:261
 msgid "Describe your site and the DigiBlocks agent writes its pages with your colors and your words, as drafts you approve."
 msgstr "Descrivi il tuo sito e l'agente DigiBlocks ne scrive le pagine con i tuoi colori e le tue parole, come bozze che approvi tu."
 
-#: resources/js/agent/app/agent-view.js:272
+#: resources/js/agent/app/agent-view.js:269
 msgid "What is your site about?"
 msgstr "Di cosa parla il tuo sito?"
 
-#: resources/js/agent/app/agent-view.js:273
+#: resources/js/agent/app/agent-view.js:270
 msgid "Who you are, what you offer, where, and what makes you different, because real details make better pages."
 msgstr "Chi sei, cosa offri, dove operi e cosa ti distingue, perché i dettagli veri danno pagine migliori."
 
-#: resources/js/agent/app/agent-view.js:278
+#: resources/js/agent/app/agent-view.js:275
 msgid "Who is it for? (optional)"
 msgstr "A chi è rivolto? (facoltativo)"
 
-#: resources/js/agent/app/agent-view.js:282 resources/js/agent/app/preview.js:122
+#: resources/js/agent/app/agent-view.js:279 resources/js/agent/app/preview.js:122
 msgid "Pages"
 msgstr "Pagine"
 
-#: resources/js/agent/app/agent-view.js:289
+#: resources/js/agent/app/agent-view.js:286
 msgid "Another page"
 msgstr "Un'altra pagina"
 
-#: resources/js/agent/app/agent-view.js:289
+#: resources/js/agent/app/agent-view.js:286
 msgid "Another page: Portfolio, Menu, Team…"
 msgstr "Un'altra pagina: Portfolio, Menu, Team…"
 
-#: resources/js/agent/app/agent-view.js:316
+#: resources/js/agent/app/agent-view.js:313
 msgid "Main color"
 msgstr "Colore principale"
 
-#: resources/js/agent/app/agent-view.js:322 resources/js/agent/app/agent-view.js:323
+#: resources/js/agent/app/agent-view.js:319 resources/js/agent/app/agent-view.js:320
 msgid "Other color"
 msgstr "Altro colore"
 
-#: resources/js/agent/app/agent-view.js:342
+#: resources/js/agent/app/agent-view.js:339
 msgid "Write at least one sentence about your site to start."
 msgstr "Per iniziare, scrivi almeno una frase sul tuo sito."
 
 #. translators: 1: number of pages, 2: cost.
-#: resources/js/agent/app/agent-view.js:344
+#: resources/js/agent/app/agent-view.js:341
 #, js-format
 msgid "%1$d page, about %2$s in all with the research and the images. The agent only creates drafts and never writes code."
 msgid_plural "%1$d pages, about %2$s in all with the research and the images. The agent only creates drafts and never writes code."
 msgstr[0] "%1$d pagina, circa %2$s in tutto con la ricerca e le immagini. L'agente crea solo bozze e non scrive mai codice."
 msgstr[1] "%1$d pagine, circa %2$s in tutto con la ricerca e le immagini. L'agente crea solo bozze e non scrive mai codice."
 
-#: resources/js/agent/app/agent-view.js:345
+#: resources/js/agent/app/agent-view.js:342
 msgid "Connect your AI and choose its models first, in the AI section."
 msgstr "Prima collega la tua IA e scegli i suoi modelli, nella sezione IA."
 
 #. translators: %d: number of pages.
-#: resources/js/agent/app/agent-view.js:348
+#: resources/js/agent/app/agent-view.js:345
 #, js-format
 msgid "Build %d page"
 msgid_plural "Build %d pages"
@@ -6260,7 +6313,7 @@ msgstr "Tutti i %d blocchi sono nell'editor. Nascondi quelli che non usi mai per
 msgid "Search blocks"
 msgstr "Cerca blocchi"
 
-#: resources/js/agent/app/blocks-view.js:77 resources/js/agent/app/settings-view.js:47
+#: resources/js/agent/app/blocks-view.js:77 resources/js/agent/app/settings-view.js:46
 msgid "Show"
 msgstr "Mostra"
 
@@ -6302,39 +6355,39 @@ msgstr "Mostra tutti"
 msgid "Show %s in the editor"
 msgstr "Mostra %s nell'editor"
 
-#: resources/js/agent/app/optin.js:61
+#: resources/js/agent/app/optin.js:27
 msgid "Want prompts that build better pages?"
 msgstr "Vuoi prompt che creano pagine migliori?"
 
-#: resources/js/agent/app/optin.js:73
+#: resources/js/agent/app/optin.js:41
 msgid "Done, the PDF is on its way, so check your inbox in a few minutes."
 msgstr "Fatto, il PDF è stato inviato: controlla la posta in arrivo tra qualche minuto."
 
-#: resources/js/agent/app/optin.js:90
+#: resources/js/agent/app/optin.js:58
 msgid "Get the free PDF guide \"Prompts that build good pages with the DigiBlocks agent\" by email. You'll also get the DigiHold newsletter, the new articles of the blog every Friday and one email when a Digi plugin ships a new version."
 msgstr "Ricevi via email la guida PDF gratuita \"Prompt per creare buone pagine con l'agente DigiBlocks\". Riceverai anche la newsletter di DigiHold, i nuovi articoli del blog ogni venerdì e un'email quando esce una nuova versione di un plugin Digi."
 
-#: resources/js/agent/app/optin.js:93
+#: resources/js/agent/app/optin.js:61
 msgid "Email address"
 msgstr "Indirizzo email"
 
-#: resources/js/agent/app/optin.js:94
+#: resources/js/agent/app/optin.js:62
 msgid "Yes, send the guide to this address"
 msgstr "Sì, invia la guida a questo indirizzo"
 
-#: resources/js/agent/app/optin.js:97
+#: resources/js/agent/app/optin.js:65
 msgid "Email me the PDF"
 msgstr "Inviami il PDF via email"
 
-#: resources/js/agent/app/optin.js:100
+#: resources/js/agent/app/optin.js:68
 msgid "No thanks"
 msgstr "No, grazie"
 
-#: resources/js/agent/app/optin.js:109
+#: resources/js/agent/app/optin.js:77
 msgid "Only this address and the name of this plugin go to digihold.me, nothing about your site, and every email has a link to stop it."
 msgstr "A digihold.me arrivano solo questo indirizzo e il nome di questo plugin, niente sul tuo sito, e ogni email contiene un link per interrompere l'invio."
 
-#: resources/js/agent/app/optin.js:111
+#: resources/js/agent/app/optin.js:79
 msgid "Privacy policy"
 msgstr "Privacy policy"
 
@@ -6369,278 +6422,278 @@ msgstr "Telefono"
 msgid "Preview of the page %s"
 msgstr "Anteprima della pagina %s"
 
-#: resources/js/agent/app/settings-view.js:20
+#: resources/js/agent/app/settings-view.js:19
 msgid "Unsplash application ID"
 msgstr "ID applicazione Unsplash"
 
-#: resources/js/agent/app/settings-view.js:20
+#: resources/js/agent/app/settings-view.js:19
 msgid "Unsplash access key"
 msgstr "Chiave di accesso Unsplash"
 
-#: resources/js/agent/app/settings-view.js:20
+#: resources/js/agent/app/settings-view.js:19
 msgid "Unsplash secret key (optional)"
 msgstr "Chiave segreta Unsplash (facoltativa)"
 
-#: resources/js/agent/app/settings-view.js:21
+#: resources/js/agent/app/settings-view.js:20
 msgid "Pexels API key"
 msgstr "Chiave API Pexels"
 
-#: resources/js/agent/app/settings-view.js:22
+#: resources/js/agent/app/settings-view.js:21
 msgid "Pixabay API key"
 msgstr "Chiave API Pixabay"
 
-#: resources/js/agent/app/settings-view.js:25
+#: resources/js/agent/app/settings-view.js:24
 msgid "Tags added to each new subscriber, separated by commas."
 msgstr "Tag aggiunti a ogni nuovo iscritto, separati da virgole."
 
-#: resources/js/agent/app/settings-view.js:28 resources/js/agent/app/settings-view.js:29 resources/js/agent/app/settings-view.js:30 resources/js/agent/app/settings-view.js:32 resources/js/agent/app/settings-view.js:33 resources/js/agent/app/settings-view.js:34
+#: resources/js/agent/app/settings-view.js:27 resources/js/agent/app/settings-view.js:28 resources/js/agent/app/settings-view.js:29 resources/js/agent/app/settings-view.js:31 resources/js/agent/app/settings-view.js:32 resources/js/agent/app/settings-view.js:33
 msgid "API key"
 msgstr "Chiave API"
 
-#: resources/js/agent/app/settings-view.js:28 resources/js/agent/app/settings-view.js:29 resources/js/agent/app/settings-view.js:32
+#: resources/js/agent/app/settings-view.js:27 resources/js/agent/app/settings-view.js:28 resources/js/agent/app/settings-view.js:31
 msgid "Tags"
 msgstr "Tag"
 
-#: resources/js/agent/app/settings-view.js:28
+#: resources/js/agent/app/settings-view.js:27
 msgid "Ask each subscriber to confirm their email address"
 msgstr "Chiedi a ogni iscritto di confermare il proprio indirizzo email"
 
-#: resources/js/agent/app/settings-view.js:31
+#: resources/js/agent/app/settings-view.js:30
 msgid "Private API key"
 msgstr "Chiave API privata"
 
-#: resources/js/agent/app/settings-view.js:34
+#: resources/js/agent/app/settings-view.js:33
 msgid "Segment ID"
 msgstr "ID segmento"
 
-#: resources/js/agent/app/settings-view.js:34
+#: resources/js/agent/app/settings-view.js:33
 msgid "Optional. With an ID, each subscriber also joins this segment of your contacts."
 msgstr "Facoltativo. Con un ID, ogni iscritto viene aggiunto anche a questo segmento dei tuoi contatti."
 
-#: resources/js/agent/app/settings-view.js:47
+#: resources/js/agent/app/settings-view.js:46
 msgid "Hide"
 msgstr "Nascondi"
 
-#: resources/js/agent/app/settings-view.js:60 resources/js/agent/mcp.js:49
+#: resources/js/agent/app/settings-view.js:59 resources/js/agent/mcp.js:49
 msgid "Connect AI apps"
 msgstr "Collega le app IA"
 
-#: resources/js/agent/app/settings-view.js:61
+#: resources/js/agent/app/settings-view.js:60
 msgid "Let Claude, Cursor or Codex build pages here with the same blocks and rules. They sign in as a separate Editor account and only write drafts."
 msgstr "Permetti a Claude, Cursor o Codex di creare pagine qui con gli stessi blocchi e le stesse regole. Accedono con un account Editore separato e scrivono solo bozze."
 
-#: resources/js/agent/app/settings-view.js:86
+#: resources/js/agent/app/settings-view.js:85
 msgid "The settings are saved and already apply."
 msgstr "Le impostazioni sono salvate e già attive."
 
-#: resources/js/agent/app/settings-view.js:88
+#: resources/js/agent/app/settings-view.js:87
 msgid "The settings were not saved, so try again."
 msgstr "Le impostazioni non sono state salvate. Riprova."
 
-#: resources/js/agent/app/settings-view.js:94
+#: resources/js/agent/app/settings-view.js:93
 msgid "All the CSS files are rebuilt now."
 msgstr "Tutti i file CSS sono stati rigenerati."
 
-#: resources/js/agent/app/settings-view.js:95
+#: resources/js/agent/app/settings-view.js:94
 msgid "The files were not rebuilt, so try again."
 msgstr "I file non sono stati rigenerati. Riprova."
 
-#: resources/js/agent/app/settings-view.js:104
+#: resources/js/agent/app/settings-view.js:103
 msgid "These settings apply to every DigiBlocks block on the site. Each block also has its own settings in the editor."
 msgstr "Queste impostazioni valgono per tutti i blocchi DigiBlocks del sito. Ogni blocco ha anche le proprie impostazioni nell'editor."
 
-#: resources/js/agent/app/settings-view.js:117
+#: resources/js/agent/app/settings-view.js:116
 msgid "AI spending limit"
 msgstr "Limite di spesa IA"
 
-#: resources/js/agent/app/settings-view.js:118
+#: resources/js/agent/app/settings-view.js:117
 msgid "The agent and the AI images of DigiBlocks Pro use your own AI account. Before each request, DigiBlocks checks that it cannot pass these amounts, and sends nothing if it could."
 msgstr "L'agente e le immagini IA di DigiBlocks Pro usano il tuo account IA. Prima di ogni richiesta, DigiBlocks controlla che il costo non possa superare questi importi e, in caso contrario, non invia nulla."
 
-#: resources/js/agent/app/settings-view.js:121
+#: resources/js/agent/app/settings-view.js:120
 msgid "Most per day"
 msgstr "Massimo al giorno"
 
-#: resources/js/agent/app/settings-view.js:121
+#: resources/js/agent/app/settings-view.js:120
 msgid "5 dollars by default. Set 0 to turn every AI request off."
 msgstr "5 dollari per impostazione predefinita. Imposta 0 per disattivare tutte le richieste all'IA."
 
-#: resources/js/agent/app/settings-view.js:122
+#: resources/js/agent/app/settings-view.js:121
 msgid "Most per month"
 msgstr "Massimo al mese"
 
-#: resources/js/agent/app/settings-view.js:122
+#: resources/js/agent/app/settings-view.js:121
 msgid "20 dollars by default."
 msgstr "20 dollari per impostazione predefinita."
 
 #. translators: 1: spent today, 2: spent this month.
-#: resources/js/agent/app/settings-view.js:125
+#: resources/js/agent/app/settings-view.js:124
 #, js-format
 msgid "Your AI spent %1$s today and %2$s this month."
 msgstr "La tua IA ha speso %1$s oggi e %2$s questo mese."
 
-#: resources/js/agent/app/settings-view.js:133
+#: resources/js/agent/app/settings-view.js:132
 msgid "Page width"
 msgstr "Larghezza della pagina"
 
-#: resources/js/agent/app/settings-view.js:134
+#: resources/js/agent/app/settings-view.js:133
 msgid "How wide the content of a full width container can grow."
 msgstr "Quanto può allargarsi il contenuto di un contenitore a larghezza piena."
 
-#: resources/js/agent/app/settings-view.js:137
+#: resources/js/agent/app/settings-view.js:136
 msgid "Content width"
 msgstr "Larghezza del contenuto"
 
-#: resources/js/agent/app/settings-view.js:138
+#: resources/js/agent/app/settings-view.js:137
 msgid "Largest share of the screen"
 msgstr "Percentuale massima dello schermo"
 
-#: resources/js/agent/app/settings-view.js:138
+#: resources/js/agent/app/settings-view.js:137
 msgid "Keeps some space on the sides of small screens, 90 percent by default."
 msgstr "Lascia un po' di spazio ai lati degli schermi piccoli, 90 per cento per impostazione predefinita."
 
-#: resources/js/agent/app/settings-view.js:144
+#: resources/js/agent/app/settings-view.js:143
 msgid "Speed"
 msgstr "Velocità"
 
-#: resources/js/agent/app/settings-view.js:145
+#: resources/js/agent/app/settings-view.js:144
 msgid "DigiBlocks writes one small CSS file per page when you save the page, so visitors load only the styles that page uses."
 msgstr "DigiBlocks scrive un piccolo file CSS per ogni pagina quando la salvi, così chi visita il sito carica solo gli stili usati da quella pagina."
 
-#: resources/js/agent/app/settings-view.js:148
+#: resources/js/agent/app/settings-view.js:147
 msgid "Serve Google Fonts from this site"
 msgstr "Carica Google Fonts da questo sito"
 
-#: resources/js/agent/app/settings-view.js:148
+#: resources/js/agent/app/settings-view.js:147
 msgid "Fonts are downloaded once and sent by your server instead of Google."
 msgstr "I font vengono scaricati una volta e inviati dal tuo server invece che da Google."
 
-#: resources/js/agent/app/settings-view.js:151
+#: resources/js/agent/app/settings-view.js:150
 msgid "Rebuild the CSS files"
 msgstr "Rigenera i file CSS"
 
-#: resources/js/agent/app/settings-view.js:153
+#: resources/js/agent/app/settings-view.js:152
 msgid "Use it after an update, after changing the fonts setting, or when a page looks unstyled."
 msgstr "Usalo dopo un aggiornamento, dopo aver cambiato l'impostazione dei font o quando una pagina appare senza stile."
 
-#: resources/js/agent/app/settings-view.js:160
+#: resources/js/agent/app/settings-view.js:159
 msgid "Search engines"
 msgstr "Motori di ricerca"
 
-#: resources/js/agent/app/settings-view.js:161
+#: resources/js/agent/app/settings-view.js:160
 msgid "Helps Google show your questions and your page path in its results."
 msgstr "Aiuta Google a mostrare le tue domande e il percorso della pagina nei suoi risultati."
 
-#: resources/js/agent/app/settings-view.js:164
+#: resources/js/agent/app/settings-view.js:163
 msgid "Add structured data to blocks"
 msgstr "Aggiungi dati strutturati ai blocchi"
 
-#: resources/js/agent/app/settings-view.js:164
+#: resources/js/agent/app/settings-view.js:163
 msgid "The FAQ and breadcrumbs blocks then describe themselves to Google. Turn it off if another plugin already does it."
 msgstr "In questo modo i blocchi FAQ e breadcrumb si descrivono da soli a Google. Disattiva l'opzione se un altro plugin lo fa già."
 
-#: resources/js/agent/app/settings-view.js:170
+#: resources/js/agent/app/settings-view.js:169
 msgid "Free photos"
 msgstr "Foto gratuite"
 
-#: resources/js/agent/app/settings-view.js:171
+#: resources/js/agent/app/settings-view.js:170
 msgid "Search free photos from the image block, and let the agent add photos to the pages it writes."
 msgstr "Cerca foto gratuite dal blocco immagine e lascia che l'agente aggiunga foto alle pagine che scrive."
 
-#: resources/js/agent/app/settings-view.js:176
+#: resources/js/agent/app/settings-view.js:175
 msgid "Photo library"
 msgstr "Libreria di foto"
 
-#: resources/js/agent/app/settings-view.js:178
+#: resources/js/agent/app/settings-view.js:177
 msgctxt "photo library"
 msgid "None"
 msgstr "Nessuna"
 
-#: resources/js/agent/app/settings-view.js:188
+#: resources/js/agent/app/settings-view.js:187
 msgid "The Google Map block needs a Google Maps API key from the Google Cloud console."
 msgstr "Il blocco Mappa Google richiede una chiave API di Google Maps dalla console di Google Cloud."
 
-#: resources/js/agent/app/settings-view.js:191
+#: resources/js/agent/app/settings-view.js:190
 msgid "Google Maps API key"
 msgstr "Chiave API di Google Maps"
 
-#: resources/js/agent/app/settings-view.js:192
+#: resources/js/agent/app/settings-view.js:191
 msgid "Map ID (optional)"
 msgstr "ID mappa (facoltativo)"
 
-#: resources/js/agent/app/settings-view.js:192
+#: resources/js/agent/app/settings-view.js:191
 msgid "Needed only to show markers on your maps."
 msgstr "Serve solo per visualizzare gli indicatori sulle tue mappe."
 
-#: resources/js/agent/app/settings-view.js:198
+#: resources/js/agent/app/settings-view.js:197
 msgid "Spam protection for forms"
 msgstr "Protezione antispam per i moduli"
 
-#: resources/js/agent/app/settings-view.js:199
+#: resources/js/agent/app/settings-view.js:198
 msgid "Google reCAPTCHA v3 checks each form sent from the Forms block without bothering visitors."
 msgstr "Google reCAPTCHA v3 controlla ogni modulo inviato dal blocco Moduli senza disturbare chi visita il sito."
 
-#: resources/js/agent/app/settings-view.js:202
+#: resources/js/agent/app/settings-view.js:201
 msgid "Site key"
 msgstr "Chiave del sito"
 
-#: resources/js/agent/app/settings-view.js:203
+#: resources/js/agent/app/settings-view.js:202
 msgid "Secret key"
 msgstr "Chiave segreta"
 
-#: resources/js/agent/app/settings-view.js:210
+#: resources/js/agent/app/settings-view.js:209
 msgid "Where the Newsletter block sends the email addresses it collects."
 msgstr "Dove il blocco Newsletter invia gli indirizzi email che raccoglie."
 
-#: resources/js/agent/app/settings-view.js:215
+#: resources/js/agent/app/settings-view.js:214
 msgid "Email service"
 msgstr "Servizio email"
 
-#: resources/js/agent/app/settings-view.js:237 resources/js/agent/app/shell.js:16
+#: resources/js/agent/app/settings-view.js:236 resources/js/agent/app/shell.js:16
 msgid "AI images"
 msgstr "Immagini IA"
 
-#: resources/js/agent/app/settings-view.js:237
+#: resources/js/agent/app/settings-view.js:236
 msgid "Pro"
 msgstr "Pro"
 
-#: resources/js/agent/app/settings-view.js:239
+#: resources/js/agent/app/settings-view.js:238
 msgid "Make images with AI inside the editor."
 msgstr "Crea immagini con l'IA all'interno dell'editor."
 
-#: resources/js/agent/app/settings-view.js:242
+#: resources/js/agent/app/settings-view.js:241
 msgid "Turn on AI images"
 msgstr "Attiva le immagini IA"
 
-#: resources/js/agent/app/settings-view.js:245
+#: resources/js/agent/app/settings-view.js:244
 msgid "Available in DigiBundle"
 msgstr "Disponibile in DigiBundle"
 
-#: resources/js/agent/app/settings-view.js:253 resources/js/agent/app/settings-view.js:254
+#: resources/js/agent/app/settings-view.js:252 resources/js/agent/app/settings-view.js:253
 msgid "DigiBlocks Pro"
 msgstr "DigiBlocks Pro"
 
-#: resources/js/agent/app/settings-view.js:255
+#: resources/js/agent/app/settings-view.js:254
 msgid "For sites that need navigation, posts and shop blocks."
 msgstr "Per i siti che hanno bisogno di blocchi per navigazione, articoli e negozio."
 
-#: resources/js/agent/app/settings-view.js:256
-msgid "In DigiBundle with 8 other Pro plugins, from $129 a year, with a full refund within 30 days."
-msgstr "In DigiBundle con altri 8 plugin Pro, a partire da 129 $ all'anno, con rimborso completo entro 30 giorni."
+#: resources/js/agent/app/settings-view.js:255
+msgid "In DigiBundle with 11 other Pro plugins, from $129 a year, with a full refund within 30 days."
+msgstr "In DigiBundle con altri 11 plugin Pro, a partire da 129 $ all'anno, con rimborso completo entro 30 giorni."
 
-#: resources/js/agent/app/settings-view.js:259
+#: resources/js/agent/app/settings-view.js:258
 msgid "See DigiBundle"
 msgstr "Scopri DigiBundle"
 
-#: resources/js/agent/app/settings-view.js:262
+#: resources/js/agent/app/settings-view.js:261
 msgid "Hide this box"
 msgstr "Nascondi questo riquadro"
 
-#: resources/js/agent/app/settings-view.js:272
+#: resources/js/agent/app/settings-view.js:269
 msgid "Save changes"
 msgstr "Salva le modifiche"
 
-#: resources/js/agent/app/settings-view.js:274
+#: resources/js/agent/app/settings-view.js:271
 msgid "You have changes that are not saved yet."
 msgstr "Hai modifiche non ancora salvate."
 

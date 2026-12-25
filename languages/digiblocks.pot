@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T11:54:52+00:00\n"
+"POT-Creation-Date: 2026-12-25T14:59:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: digiblocks\n"
@@ -1563,28 +1563,7 @@ msgid "You are not allowed to change these settings."
 msgstr ""
 
 #: includes/class-digiblocks.php:2078
-#: blocks/accordion/edit.js:226
-#: blocks/button/edit.js:172
-#: blocks/call-to-action/edit.js:265
-#: blocks/column/edit.js:244
-#: blocks/container/edit.js:536
-#: blocks/counter/edit.js:284
-#: blocks/faq/edit.js:180
-#: blocks/forms/edit.js:220
-#: blocks/google-map/edit.js:583
-#: blocks/icon-box/edit.js:246
-#: blocks/icon-list/edit.js:281
-#: blocks/icon/edit.js:230
-#: blocks/image/edit.js:309
-#: blocks/lottie/edit.js:811
-#: blocks/newsletter/edit.js:193
-#: blocks/pricing-table/edit.js:308
-#: blocks/row/edit.js:243
-#: blocks/social-icons/edit.js:213
-#: blocks/table/edit.js:184
-#: blocks/team/edit.js:234
-#: blocks/testimonials/edit.js:173
-#: blocks/text/edit.js:150
+msgctxt "icon style"
 msgid "Solid"
 msgstr ""
 
@@ -1851,26 +1830,62 @@ msgstr ""
 msgid "Block settings updated successfully."
 msgstr ""
 
+#. translators: %d: number of posts.
+#: includes/class-digiblocks.php:2704
+#, php-format
+msgid "%d post"
+msgid_plural "%d posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of templates made with the site builder.
+#: includes/class-digiblocks.php:2708
+#, php-format
+msgid "%d builder template"
+msgid_plural "%d builder templates"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of template parts.
+#: includes/class-digiblocks.php:2712
+#, php-format
+msgid "%d template part"
+msgid_plural "%d template parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of pages such as the search results.
+#: includes/class-digiblocks.php:2716
+#, php-format
+msgid "%d special page"
+msgid_plural "%d special pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-digiblocks.php:2719
+msgid "0 pages"
+msgstr ""
+
 #. translators: 1: what was processed, 2: number of CSS files, 3: number of JS files, 4: number of font files.
-#: includes/class-digiblocks.php:2721
+#: includes/class-digiblocks.php:2725
 #, php-format
 msgid "Successfully regenerated assets for %1$s. Created %2$d CSS files, %3$d JS files, and processed %4$d font files."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2735
+#: includes/class-digiblocks.php:2739
 #, php-format
 msgid "Error regenerating assets: %s"
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2744
+#: includes/class-digiblocks.php:2748
 #, php-format
 msgid "Fatal error regenerating assets: %s"
 msgstr ""
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: includes/class-digiblocks.php:3572
+#: includes/class-digiblocks.php:3576
 #, php-format
 msgid "If DigiBlocks helps you, %1$sa review on WordPress.org%2$s helps other people find it."
 msgstr ""
@@ -1882,6 +1897,31 @@ msgstr ""
 #: blocks/accordion/edit.js:141
 #: blocks/accordion/edit.js:1531
 msgid "Add your content here."
+msgstr ""
+
+#: blocks/accordion/edit.js:226
+#: blocks/button/edit.js:172
+#: blocks/call-to-action/edit.js:265
+#: blocks/column/edit.js:244
+#: blocks/container/edit.js:536
+#: blocks/counter/edit.js:284
+#: blocks/faq/edit.js:180
+#: blocks/forms/edit.js:220
+#: blocks/google-map/edit.js:583
+#: blocks/icon-box/edit.js:246
+#: blocks/icon-list/edit.js:281
+#: blocks/icon/edit.js:230
+#: blocks/image/edit.js:309
+#: blocks/lottie/edit.js:811
+#: blocks/newsletter/edit.js:193
+#: blocks/pricing-table/edit.js:308
+#: blocks/row/edit.js:243
+#: blocks/social-icons/edit.js:213
+#: blocks/table/edit.js:184
+#: blocks/team/edit.js:234
+#: blocks/testimonials/edit.js:173
+#: blocks/text/edit.js:150
+msgid "Solid"
 msgstr ""
 
 #: blocks/accordion/edit.js:227
@@ -2223,13 +2263,13 @@ msgstr ""
 #: blocks/social-icons/edit.js:1085
 #: blocks/social-icons/edit.js:1117
 #: blocks/social-icons/edit.js:1348
-#: blocks/table/edit.js:1643
-#: blocks/table/edit.js:1644
-#: blocks/table/edit.js:1736
-#: blocks/table/edit.js:1737
-#: blocks/table/edit.js:1819
-#: blocks/table/edit.js:1820
-#: blocks/table/edit.js:1890
+#: blocks/table/edit.js:1648
+#: blocks/table/edit.js:1649
+#: blocks/table/edit.js:1741
+#: blocks/table/edit.js:1742
+#: blocks/table/edit.js:1824
+#: blocks/table/edit.js:1825
+#: blocks/table/edit.js:1895
 #: blocks/team/edit.js:1501
 #: blocks/team/edit.js:1935
 #: blocks/testimonials/edit.js:970
@@ -2282,13 +2322,13 @@ msgstr ""
 #: blocks/social-icons/edit.js:1087
 #: blocks/social-icons/edit.js:1113
 #: blocks/social-icons/edit.js:1352
-#: blocks/table/edit.js:1653
-#: blocks/table/edit.js:1654
-#: blocks/table/edit.js:1746
-#: blocks/table/edit.js:1747
-#: blocks/table/edit.js:1829
-#: blocks/table/edit.js:1830
-#: blocks/table/edit.js:1894
+#: blocks/table/edit.js:1658
+#: blocks/table/edit.js:1659
+#: blocks/table/edit.js:1751
+#: blocks/table/edit.js:1752
+#: blocks/table/edit.js:1834
+#: blocks/table/edit.js:1835
+#: blocks/table/edit.js:1899
 #: blocks/team/edit.js:1511
 #: blocks/team/edit.js:1939
 #: blocks/testimonials/edit.js:980
@@ -2368,7 +2408,7 @@ msgstr ""
 #: blocks/separator/edit.js:1440
 #: blocks/social-icons/edit.js:270
 #: blocks/social-icons/edit.js:1458
-#: blocks/table/edit.js:2007
+#: blocks/table/edit.js:2012
 #: blocks/team/edit.js:2045
 #: blocks/testimonials/edit.js:217
 #: blocks/testimonials/edit.js:1463
@@ -2496,9 +2536,9 @@ msgstr ""
 #: blocks/row/edit.js:949
 #: blocks/row/edit.js:956
 #: blocks/social-icons/edit.js:869
-#: blocks/table/edit.js:1598
-#: blocks/table/edit.js:1680
-#: blocks/table/edit.js:1774
+#: blocks/table/edit.js:1603
+#: blocks/table/edit.js:1685
+#: blocks/table/edit.js:1779
 #: blocks/team/edit.js:1741
 #: blocks/testimonials/edit.js:1061
 #: blocks/testimonials/edit.js:1103
@@ -2570,8 +2610,8 @@ msgstr ""
 #: blocks/pricing-table/edit.js:2385
 #: blocks/row/edit.js:1344
 #: blocks/social-icons/edit.js:874
-#: blocks/table/edit.js:1527
-#: blocks/table/edit.js:1534
+#: blocks/table/edit.js:1532
+#: blocks/table/edit.js:1539
 #: blocks/team/edit.js:1645
 #: blocks/team/edit.js:1652
 #: blocks/team/edit.js:1746
@@ -2713,7 +2753,7 @@ msgstr ""
 #: blocks/pricing-table/edit.js:2361
 #: blocks/row/edit.js:1321
 #: blocks/social-icons/edit.js:1237
-#: blocks/table/edit.js:1505
+#: blocks/table/edit.js:1510
 #: blocks/team/edit.js:1634
 #: blocks/team/edit.js:1845
 #: blocks/testimonials/edit.js:1208
@@ -2745,7 +2785,7 @@ msgstr ""
 #: blocks/pricing-table/edit.js:2372
 #: blocks/row/edit.js:1332
 #: blocks/social-icons/edit.js:1272
-#: blocks/table/edit.js:1516
+#: blocks/table/edit.js:1521
 #: blocks/team/edit.js:1658
 #: blocks/team/edit.js:1855
 #: blocks/testimonials/edit.js:1267
@@ -2781,7 +2821,7 @@ msgstr ""
 #: blocks/row/edit.js:1352
 #: blocks/separator/edit.js:1149
 #: blocks/social-icons/edit.js:1278
-#: blocks/table/edit.js:1554
+#: blocks/table/edit.js:1559
 #: blocks/team/edit.js:1667
 #: blocks/team/edit.js:1832
 #: blocks/team/edit.js:1862
@@ -2808,7 +2848,7 @@ msgstr ""
 #: blocks/newsletter/edit.js:1137
 #: blocks/pricing-table/edit.js:2332
 #: blocks/row/edit.js:1362
-#: blocks/table/edit.js:1567
+#: blocks/table/edit.js:1572
 #: blocks/team/edit.js:1871
 #: blocks/testimonials/edit.js:1289
 #: blocks/text/edit.js:892
@@ -2835,7 +2875,7 @@ msgstr ""
 #: blocks/newsletter/edit.js:1172
 #: blocks/pricing-table/edit.js:2411
 #: blocks/row/edit.js:1380
-#: blocks/table/edit.js:1844
+#: blocks/table/edit.js:1849
 #: blocks/team/edit.js:1539
 #: blocks/team/edit.js:1889
 #: blocks/testimonials/edit.js:1307
@@ -2893,7 +2933,7 @@ msgstr ""
 #: blocks/pricing-table/edit.js:2421
 #: blocks/row/edit.js:1390
 #: blocks/separator/edit.js:1236
-#: blocks/table/edit.js:1854
+#: blocks/table/edit.js:1859
 #: blocks/team/edit.js:1899
 #: blocks/testimonials/edit.js:1317
 #: blocks/text/edit.js:920
@@ -2945,12 +2985,10 @@ msgstr ""
 #: blocks/separator/edit.js:1307
 #: blocks/social-icons/edit.js:1321
 #: blocks/social-icons/edit.js:1325
-#: blocks/table/edit.js:1863
-#: blocks/table/edit.js:1867
-#: blocks/team/edit.js:297
+#: blocks/table/edit.js:1868
+#: blocks/table/edit.js:1872
 #: blocks/team/edit.js:1908
 #: blocks/team/edit.js:1912
-#: blocks/testimonials/edit.js:233
 #: blocks/testimonials/edit.js:1326
 #: blocks/testimonials/edit.js:1330
 #: blocks/text/edit.js:929
@@ -2991,7 +3029,7 @@ msgstr ""
 #: blocks/separator/edit.js:1310
 #: blocks/social-icons/edit.js:1328
 #: blocks/table/edit.js:193
-#: blocks/table/edit.js:1870
+#: blocks/table/edit.js:1875
 #: blocks/team/edit.js:225
 #: blocks/team/edit.js:1915
 #: blocks/testimonials/edit.js:171
@@ -3032,7 +3070,7 @@ msgstr ""
 #: blocks/row/edit.js:1407
 #: blocks/separator/edit.js:1311
 #: blocks/social-icons/edit.js:1329
-#: blocks/table/edit.js:1871
+#: blocks/table/edit.js:1876
 #: blocks/team/edit.js:1916
 #: blocks/testimonials/edit.js:1334
 #: blocks/text/edit.js:937
@@ -3061,7 +3099,7 @@ msgstr ""
 #: blocks/row/edit.js:1408
 #: blocks/separator/edit.js:1312
 #: blocks/social-icons/edit.js:1330
-#: blocks/table/edit.js:1872
+#: blocks/table/edit.js:1877
 #: blocks/team/edit.js:1917
 #: blocks/testimonials/edit.js:1335
 #: blocks/text/edit.js:938
@@ -3090,7 +3128,7 @@ msgstr ""
 #: blocks/row/edit.js:1409
 #: blocks/separator/edit.js:1313
 #: blocks/social-icons/edit.js:1331
-#: blocks/table/edit.js:1873
+#: blocks/table/edit.js:1878
 #: blocks/team/edit.js:1918
 #: blocks/testimonials/edit.js:1336
 #: blocks/text/edit.js:939
@@ -3119,7 +3157,7 @@ msgstr ""
 #: blocks/row/edit.js:1418
 #: blocks/separator/edit.js:1322
 #: blocks/social-icons/edit.js:1340
-#: blocks/table/edit.js:1882
+#: blocks/table/edit.js:1887
 #: blocks/team/edit.js:1927
 #: blocks/testimonials/edit.js:1345
 #: blocks/text/edit.js:948
@@ -3170,8 +3208,8 @@ msgstr ""
 #: blocks/separator/edit.js:1374
 #: blocks/social-icons/edit.js:1357
 #: blocks/social-icons/edit.js:1392
-#: blocks/table/edit.js:1899
-#: blocks/table/edit.js:1934
+#: blocks/table/edit.js:1904
+#: blocks/table/edit.js:1939
 #: blocks/team/edit.js:1944
 #: blocks/team/edit.js:1979
 #: blocks/testimonials/edit.js:1362
@@ -3204,7 +3242,7 @@ msgstr ""
 #: blocks/row/edit.js:1453
 #: blocks/separator/edit.js:1357
 #: blocks/social-icons/edit.js:1375
-#: blocks/table/edit.js:1917
+#: blocks/table/edit.js:1922
 #: blocks/team/edit.js:1962
 #: blocks/testimonials/edit.js:1380
 #: blocks/text/edit.js:983
@@ -3239,7 +3277,7 @@ msgstr ""
 #: blocks/separator/edit.js:1365
 #: blocks/social-icons/edit.js:1121
 #: blocks/social-icons/edit.js:1383
-#: blocks/table/edit.js:1925
+#: blocks/table/edit.js:1930
 #: blocks/team/edit.js:1970
 #: blocks/testimonials/edit.js:1388
 #: blocks/text/edit.js:991
@@ -3277,7 +3315,7 @@ msgstr ""
 #: blocks/separator/edit.js:1369
 #: blocks/social-icons/edit.js:1109
 #: blocks/social-icons/edit.js:1387
-#: blocks/table/edit.js:1929
+#: blocks/table/edit.js:1934
 #: blocks/team/edit.js:1974
 #: blocks/testimonials/edit.js:1392
 #: blocks/text/edit.js:995
@@ -3309,7 +3347,7 @@ msgstr ""
 #: blocks/row/edit.js:1490
 #: blocks/separator/edit.js:1394
 #: blocks/social-icons/edit.js:1412
-#: blocks/table/edit.js:1954
+#: blocks/table/edit.js:1959
 #: blocks/team/edit.js:1999
 #: blocks/testimonials/edit.js:1417
 #: blocks/text/edit.js:1020
@@ -3338,11 +3376,10 @@ msgstr ""
 #: blocks/row/edit.js:1503
 #: blocks/separator/edit.js:1407
 #: blocks/social-icons/edit.js:1425
-#: blocks/table/edit.js:1967
+#: blocks/table/edit.js:1972
 #: blocks/team/edit.js:2012
 #: blocks/testimonials/edit.js:1430
 #: blocks/text/edit.js:1033
-#: resources/js/components/typography-control.js:507
 msgid "Transform"
 msgstr ""
 
@@ -3370,7 +3407,7 @@ msgstr ""
 #: blocks/row/edit.js:1517
 #: blocks/separator/edit.js:1421
 #: blocks/social-icons/edit.js:1439
-#: blocks/table/edit.js:1981
+#: blocks/table/edit.js:1986
 #: blocks/team/edit.js:2026
 #: blocks/testimonials/edit.js:1444
 #: blocks/text/edit.js:1047
@@ -3399,7 +3436,7 @@ msgstr ""
 #: blocks/row/edit.js:1532
 #: blocks/separator/edit.js:1436
 #: blocks/social-icons/edit.js:1454
-#: blocks/table/edit.js:2003
+#: blocks/table/edit.js:2008
 #: blocks/team/edit.js:2041
 #: blocks/testimonials/edit.js:1459
 #: blocks/text/edit.js:1069
@@ -3428,7 +3465,7 @@ msgstr ""
 #: blocks/row/edit.js:1535
 #: blocks/separator/edit.js:1439
 #: blocks/social-icons/edit.js:1457
-#: blocks/table/edit.js:2006
+#: blocks/table/edit.js:2011
 #: blocks/team/edit.js:2044
 #: blocks/testimonials/edit.js:1462
 #: blocks/text/edit.js:1072
@@ -3457,7 +3494,7 @@ msgstr ""
 #: blocks/row/edit.js:1537
 #: blocks/separator/edit.js:1441
 #: blocks/social-icons/edit.js:1459
-#: blocks/table/edit.js:2008
+#: blocks/table/edit.js:2013
 #: blocks/team/edit.js:2046
 #: blocks/testimonials/edit.js:1464
 #: blocks/text/edit.js:1074
@@ -3487,7 +3524,7 @@ msgstr ""
 #: blocks/row/edit.js:1545
 #: blocks/separator/edit.js:1449
 #: blocks/social-icons/edit.js:1467
-#: blocks/table/edit.js:2016
+#: blocks/table/edit.js:2021
 #: blocks/team/edit.js:2054
 #: blocks/testimonials/edit.js:1472
 #: blocks/text/edit.js:1082
@@ -3516,7 +3553,7 @@ msgstr ""
 #: blocks/row/edit.js:1565
 #: blocks/separator/edit.js:1470
 #: blocks/social-icons/edit.js:1488
-#: blocks/table/edit.js:2037
+#: blocks/table/edit.js:2042
 #: blocks/team/edit.js:2075
 #: blocks/testimonials/edit.js:1493
 #: blocks/text/edit.js:1103
@@ -3546,7 +3583,7 @@ msgstr ""
 #: blocks/separator/edit.js:1479
 #: blocks/social-icons/edit.js:1497
 #: blocks/spacer/edit.js:395
-#: blocks/table/edit.js:2046
+#: blocks/table/edit.js:2051
 #: blocks/team/edit.js:2084
 #: blocks/testimonials/edit.js:1502
 #: blocks/text/edit.js:1112
@@ -3576,7 +3613,7 @@ msgstr ""
 #: blocks/separator/edit.js:1489
 #: blocks/social-icons/edit.js:1507
 #: blocks/spacer/edit.js:405
-#: blocks/table/edit.js:2056
+#: blocks/table/edit.js:2061
 #: blocks/team/edit.js:2094
 #: blocks/testimonials/edit.js:1512
 #: blocks/text/edit.js:1122
@@ -3606,7 +3643,7 @@ msgstr ""
 #: blocks/separator/edit.js:1490
 #: blocks/social-icons/edit.js:1508
 #: blocks/spacer/edit.js:406
-#: blocks/table/edit.js:2057
+#: blocks/table/edit.js:2062
 #: blocks/team/edit.js:2095
 #: blocks/testimonials/edit.js:1513
 #: blocks/text/edit.js:1123
@@ -3636,7 +3673,7 @@ msgstr ""
 #: blocks/separator/edit.js:1494
 #: blocks/social-icons/edit.js:1512
 #: blocks/spacer/edit.js:410
-#: blocks/table/edit.js:2061
+#: blocks/table/edit.js:2066
 #: blocks/team/edit.js:2099
 #: blocks/testimonials/edit.js:1517
 #: blocks/text/edit.js:1127
@@ -3666,7 +3703,7 @@ msgstr ""
 #: blocks/separator/edit.js:1506
 #: blocks/social-icons/edit.js:1524
 #: blocks/spacer/edit.js:422
-#: blocks/table/edit.js:2073
+#: blocks/table/edit.js:2078
 #: blocks/team/edit.js:2111
 #: blocks/testimonials/edit.js:1529
 #: blocks/text/edit.js:1139
@@ -3696,7 +3733,7 @@ msgstr ""
 #: blocks/separator/edit.js:1518
 #: blocks/social-icons/edit.js:1536
 #: blocks/spacer/edit.js:434
-#: blocks/table/edit.js:2085
+#: blocks/table/edit.js:2090
 #: blocks/team/edit.js:2123
 #: blocks/testimonials/edit.js:1541
 #: blocks/text/edit.js:1151
@@ -3725,7 +3762,7 @@ msgstr ""
 #: blocks/row/edit.js:1628
 #: blocks/separator/edit.js:1533
 #: blocks/social-icons/edit.js:1551
-#: blocks/table/edit.js:2100
+#: blocks/table/edit.js:2105
 #: blocks/team/edit.js:2138
 #: blocks/testimonials/edit.js:1556
 #: blocks/text/edit.js:1166
@@ -3755,7 +3792,7 @@ msgstr ""
 #: blocks/separator/edit.js:1540
 #: blocks/social-icons/edit.js:1558
 #: blocks/spacer/edit.js:451
-#: blocks/table/edit.js:2107
+#: blocks/table/edit.js:2112
 #: blocks/team/edit.js:2145
 #: blocks/testimonials/edit.js:1563
 #: blocks/text/edit.js:1173
@@ -3785,7 +3822,7 @@ msgstr ""
 #: blocks/separator/edit.js:1554
 #: blocks/social-icons/edit.js:1574
 #: blocks/spacer/edit.js:467
-#: blocks/table/edit.js:2123
+#: blocks/table/edit.js:2128
 #: blocks/team/edit.js:2161
 #: blocks/testimonials/edit.js:1579
 #: blocks/text/edit.js:1189
@@ -3814,7 +3851,7 @@ msgstr ""
 #: blocks/separator/edit.js:1563
 #: blocks/social-icons/edit.js:1583
 #: blocks/spacer/edit.js:476
-#: blocks/table/edit.js:2132
+#: blocks/table/edit.js:2137
 #: blocks/team/edit.js:2170
 #: blocks/testimonials/edit.js:1588
 #: blocks/text/edit.js:1198
@@ -3844,7 +3881,7 @@ msgstr ""
 #: blocks/separator/edit.js:1574
 #: blocks/social-icons/edit.js:1594
 #: blocks/spacer/edit.js:487
-#: blocks/table/edit.js:2143
+#: blocks/table/edit.js:2148
 #: blocks/team/edit.js:2181
 #: blocks/testimonials/edit.js:1599
 #: blocks/text/edit.js:1209
@@ -3874,7 +3911,7 @@ msgstr ""
 #: blocks/separator/edit.js:1587
 #: blocks/social-icons/edit.js:1609
 #: blocks/spacer/edit.js:502
-#: blocks/table/edit.js:2158
+#: blocks/table/edit.js:2163
 #: blocks/team/edit.js:2196
 #: blocks/testimonials/edit.js:1614
 #: blocks/text/edit.js:1224
@@ -4195,9 +4232,9 @@ msgstr ""
 #: blocks/pricing-table/edit.js:2144
 #: blocks/pricing-table/edit.js:2177
 #: blocks/separator/edit.js:1096
-#: blocks/table/edit.js:1609
-#: blocks/table/edit.js:1702
-#: blocks/table/edit.js:1785
+#: blocks/table/edit.js:1614
+#: blocks/table/edit.js:1707
+#: blocks/table/edit.js:1790
 #: blocks/text/edit.js:624
 #: blocks/text/edit.js:661
 msgid "Text Color"
@@ -4299,7 +4336,7 @@ msgstr ""
 #: blocks/row/edit.js:1521
 #: blocks/separator/edit.js:1425
 #: blocks/social-icons/edit.js:1443
-#: blocks/table/edit.js:1985
+#: blocks/table/edit.js:1990
 #: blocks/team/edit.js:2030
 #: blocks/testimonials/edit.js:1448
 #: blocks/text/edit.js:1051
@@ -4388,12 +4425,12 @@ msgstr ""
 #: blocks/row/edit.js:895
 #: blocks/row/edit.js:907
 #: blocks/social-icons/edit.js:1086
-#: blocks/table/edit.js:1648
-#: blocks/table/edit.js:1649
-#: blocks/table/edit.js:1741
-#: blocks/table/edit.js:1742
-#: blocks/table/edit.js:1824
-#: blocks/table/edit.js:1825
+#: blocks/table/edit.js:1653
+#: blocks/table/edit.js:1654
+#: blocks/table/edit.js:1746
+#: blocks/table/edit.js:1747
+#: blocks/table/edit.js:1829
+#: blocks/table/edit.js:1830
 #: blocks/team/edit.js:1506
 #: blocks/testimonials/edit.js:975
 #: blocks/text/edit.js:719
@@ -5201,7 +5238,7 @@ msgstr ""
 #: blocks/newsletter/edit.js:1007
 #: blocks/pricing-table/edit.js:2283
 #: blocks/row/edit.js:1317
-#: blocks/table/edit.js:1501
+#: blocks/table/edit.js:1506
 #: blocks/team/edit.js:1841
 msgid "Borders & Radius"
 msgstr ""
@@ -5271,7 +5308,7 @@ msgid "Select Layout"
 msgstr ""
 
 #: blocks/container/edit.js:1129
-#: blocks/faq/edit.js:229
+msgctxt "width of the content"
 msgid "Boxed"
 msgstr ""
 
@@ -5580,8 +5617,6 @@ msgid "clock"
 msgstr ""
 
 #: blocks/counter/edit.js:315
-#: blocks/newsletter/edit.js:186
-#: blocks/newsletter/edit.js:756
 msgid "Stacked"
 msgstr ""
 
@@ -5806,6 +5841,10 @@ msgstr ""
 
 #: blocks/faq/edit.js:224
 msgid "div"
+msgstr ""
+
+#: blocks/faq/edit.js:229
+msgid "Boxed"
 msgstr ""
 
 #: blocks/faq/edit.js:230
@@ -7343,6 +7382,12 @@ msgstr ""
 msgid "motion"
 msgstr ""
 
+#: blocks/newsletter/edit.js:186
+#: blocks/newsletter/edit.js:756
+msgctxt "layout of a form"
+msgid "Stacked"
+msgstr ""
+
 #: blocks/newsletter/edit.js:679
 msgid "Configure your newsletter platform in the <a>DigiBlocks settings</a> to enable subscriptions."
 msgstr ""
@@ -7939,210 +7984,212 @@ msgstr ""
 msgid "Borderless"
 msgstr ""
 
-#: blocks/table/edit.js:1238
-msgid "Selected Cell:"
+#. translators: 1: number of the row, 2: number of the column.
+#: blocks/table/edit.js:1240
+#, js-format
+msgid "Selected cell: row %1$d, column %2$d"
 msgstr ""
 
-#: blocks/table/edit.js:1247
+#: blocks/table/edit.js:1252
 msgid "Add Check"
 msgstr ""
 
-#: blocks/table/edit.js:1259
+#: blocks/table/edit.js:1264
 msgid "Add Warning"
 msgstr ""
 
-#: blocks/table/edit.js:1271
+#: blocks/table/edit.js:1276
 msgid "Add Cross"
 msgstr ""
 
-#: blocks/table/edit.js:1283
+#: blocks/table/edit.js:1288
 msgid "Add Rating"
 msgstr ""
 
-#: blocks/table/edit.js:1297
+#: blocks/table/edit.js:1302
 msgid "Remove Icons"
 msgstr ""
 
-#: blocks/table/edit.js:1313
+#: blocks/table/edit.js:1318
 msgid "Select Rating"
 msgstr ""
 
-#: blocks/table/edit.js:1418
+#: blocks/table/edit.js:1423
 msgid "Table Structure"
 msgstr ""
 
-#: blocks/table/edit.js:1422
+#: blocks/table/edit.js:1427
 msgid "Enable Header Row"
 msgstr ""
 
-#: blocks/table/edit.js:1425
+#: blocks/table/edit.js:1430
 msgid "Display the first row as table header."
 msgstr ""
 
-#: blocks/table/edit.js:1430
+#: blocks/table/edit.js:1435
 msgid "Enable Footer Row"
 msgstr ""
 
-#: blocks/table/edit.js:1433
+#: blocks/table/edit.js:1438
 msgid "Display the last row as table footer."
 msgstr ""
 
-#: blocks/table/edit.js:1438
+#: blocks/table/edit.js:1443
 msgid "First Column as Header"
 msgstr ""
 
-#: blocks/table/edit.js:1441
+#: blocks/table/edit.js:1446
 msgid "Use the first column as a header column."
 msgstr ""
 
-#: blocks/table/edit.js:1449
+#: blocks/table/edit.js:1454
 msgid "Table Presets"
 msgstr ""
 
-#: blocks/table/edit.js:1453
+#: blocks/table/edit.js:1458
 msgid "Table Style Preset"
 msgstr ""
 
-#: blocks/table/edit.js:1465
+#: blocks/table/edit.js:1470
 msgid "Responsive Settings"
 msgstr ""
 
-#: blocks/table/edit.js:1469
+#: blocks/table/edit.js:1474
 msgid "Mobile Behavior"
 msgstr ""
 
-#: blocks/table/edit.js:1475
+#: blocks/table/edit.js:1480
 msgid "How the table should behave on small screens."
 msgstr ""
 
-#: blocks/table/edit.js:1482
+#: blocks/table/edit.js:1487
 msgid "Stack"
 msgstr ""
 
-#: blocks/table/edit.js:1483
+#: blocks/table/edit.js:1488
 msgid "Stack Behavior"
 msgstr ""
 
-#: blocks/table/edit.js:1487
+#: blocks/table/edit.js:1492
 msgid "Scroll"
 msgstr ""
 
-#: blocks/table/edit.js:1488
+#: blocks/table/edit.js:1493
 msgid "Scroll Behavior"
 msgstr ""
 
-#: blocks/table/edit.js:1542
+#: blocks/table/edit.js:1547
 msgid "Border Collapse"
 msgstr ""
 
-#: blocks/table/edit.js:1545
+#: blocks/table/edit.js:1550
 msgid "Collapse"
 msgstr ""
 
-#: blocks/table/edit.js:1546
+#: blocks/table/edit.js:1551
 msgid "Separate"
 msgstr ""
 
-#: blocks/table/edit.js:1581
+#: blocks/table/edit.js:1586
 msgid "Header Styles"
 msgstr ""
 
-#: blocks/table/edit.js:1585
+#: blocks/table/edit.js:1590
 msgid "Header Colors"
 msgstr ""
 
-#: blocks/table/edit.js:1618
+#: blocks/table/edit.js:1623
 msgid "Header Typography"
 msgstr ""
 
-#: blocks/table/edit.js:1631
-#: blocks/table/edit.js:1724
-#: blocks/table/edit.js:1807
+#: blocks/table/edit.js:1636
+#: blocks/table/edit.js:1729
+#: blocks/table/edit.js:1812
 #: blocks/text/edit.js:714
 msgid "Text Alignment"
 msgstr ""
 
-#: blocks/table/edit.js:1663
+#: blocks/table/edit.js:1668
 msgid "Body Styles"
 msgstr ""
 
-#: blocks/table/edit.js:1667
+#: blocks/table/edit.js:1672
 msgid "Body Colors"
 msgstr ""
 
-#: blocks/table/edit.js:1691
+#: blocks/table/edit.js:1696
 msgid "Alternate Row Color"
 msgstr ""
 
-#: blocks/table/edit.js:1711
+#: blocks/table/edit.js:1716
 msgid "Body Typography"
 msgstr ""
 
-#: blocks/table/edit.js:1757
+#: blocks/table/edit.js:1762
 msgid "Footer Styles"
 msgstr ""
 
-#: blocks/table/edit.js:1761
+#: blocks/table/edit.js:1766
 msgid "Footer Colors"
 msgstr ""
 
-#: blocks/table/edit.js:1794
+#: blocks/table/edit.js:1799
 msgid "Footer Typography"
 msgstr ""
 
-#: blocks/table/edit.js:1848
+#: blocks/table/edit.js:1853
 msgid "Cell Padding"
 msgstr ""
 
-#: blocks/table/edit.js:2188
+#: blocks/table/edit.js:2193
 msgid "Header text"
 msgstr ""
 
-#: blocks/table/edit.js:2217
+#: blocks/table/edit.js:2222
 msgid "Cell text"
 msgstr ""
 
-#: blocks/table/edit.js:2241
+#: blocks/table/edit.js:2246
 msgid "Footer text"
 msgstr ""
 
-#: blocks/table/edit.js:2263
+#: blocks/table/edit.js:2268
 msgid "Initializing table..."
 msgstr ""
 
-#: blocks/table/edit.js:2274
+#: blocks/table/edit.js:2279
 msgid "Add Row Before"
 msgstr ""
 
-#: blocks/table/edit.js:2285
+#: blocks/table/edit.js:2290
 msgid "Add Row After"
 msgstr ""
 
-#: blocks/table/edit.js:2296
+#: blocks/table/edit.js:2301
 msgid "Delete Row"
 msgstr ""
 
-#: blocks/table/edit.js:2309
+#: blocks/table/edit.js:2314
 msgid "Add Column Before"
 msgstr ""
 
-#: blocks/table/edit.js:2320
+#: blocks/table/edit.js:2325
 msgid "Add Column After"
 msgstr ""
 
-#: blocks/table/edit.js:2331
+#: blocks/table/edit.js:2336
 msgid "Delete Column"
 msgstr ""
 
-#: blocks/table/edit.js:2358
+#: blocks/table/edit.js:2363
 msgid "Click on any cell to select it and add icons, checks, warnings, crosses, or star ratings."
 msgstr ""
 
-#: blocks/table/edit.js:2374
+#: blocks/table/edit.js:2379
 msgid "Add Row"
 msgstr ""
 
-#: blocks/table/edit.js:2383
+#: blocks/table/edit.js:2388
 msgid "Add Column"
 msgstr ""
 
@@ -8164,6 +8211,12 @@ msgstr ""
 
 #: blocks/team/edit.js:296
 msgid "New Team Member"
+msgstr ""
+
+#: blocks/team/edit.js:297
+#: blocks/testimonials/edit.js:233
+msgctxt "job title"
+msgid "Position"
 msgstr ""
 
 #: blocks/team/edit.js:298
@@ -8583,6 +8636,7 @@ msgid "Clean lines, rounded corners, calm spacing."
 msgstr ""
 
 #: resources/js/agent/app/agent-view.js:32
+msgctxt "style of a page"
 msgid "Bold"
 msgstr ""
 
@@ -9802,6 +9856,11 @@ msgstr ""
 
 #: resources/js/components/typography-control.js:485
 msgid "Weight"
+msgstr ""
+
+#: resources/js/components/typography-control.js:507
+msgctxt "letter case of a text: uppercase, lowercase, capitalize"
+msgid "Transform"
 msgstr ""
 
 #: resources/js/components/typography-control.js:519

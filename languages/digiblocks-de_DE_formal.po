@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DigiBlocks: AI Agent Page Builder with Blocks 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
-"POT-Creation-Date: 2026-12-25T11:54:52+00:00\n"
-"PO-Revision-Date: 2026-12-25T12:36:48+00:00\n"
+"POT-Creation-Date: 2026-12-25T14:59:44+00:00\n"
+"PO-Revision-Date: 2026-12-25T14:59:58+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: de_DE_formal\n"
 "Language: de_DE_formal\n"
@@ -673,7 +673,7 @@ msgstr "Das DigiBlocks-Werkzeug konnte diese Anfrage nicht abschließen."
 
 #: includes/agent/src/Mcp/Access.php:70
 msgid "Application passwords are turned off on this site. They need HTTPS, and a security plugin may block them."
-msgstr "Anwendungspasswörter sind auf dieser Website deaktiviert. Sie erfordern HTTPS, und ein Sicherheits-Plugin kann sie blockieren."
+msgstr "Anwendungspasswörter sind auf dieser Website deaktiviert. Diese Passwörter erfordern HTTPS, und ein Sicherheits-Plugin kann sie blockieren."
 
 #: includes/agent/src/Mcp/Access.php:137
 msgid "A user named digiblocks-agent exists with the Administrator role. Change its role to Editor, then try again."
@@ -1321,7 +1321,7 @@ msgstr "Verwandeln Sie Ihre Website in einen auf Conversions optimierten Onlines
 
 #: includes/class-digiblocks.php:550
 msgid "The fastest WordPress theme ever built—DigiFlash delivers blazing speed with perfect performance scores. Features a powerful Full Site Editing system that lets you create custom <strong>headers</strong>, <strong>footers</strong>, <strong>archives</strong>, and <strong>page templates</strong> with 60+ block patterns. Build lightning-fast, visually stunning websites with zero code and maximum creative control."
-msgstr "Das schnellste WordPress-Theme, das je gebaut wurde: DigiFlash ist rasend schnell und erzielt perfekte Performance-Werte. Mit dem leistungsstarken System für Full Site Editing erstellen Sie individuelle <strong>Header</strong>, <strong>Footer</strong>, <strong>Archive</strong> und <strong>Seiten-Templates</strong> mit über 60 Block-Vorlagen. Bauen Sie blitzschnelle, beeindruckende Websites ohne Code und mit maximaler kreativer Kontrolle."
+msgstr "Das schnellste WordPress-Theme, das je gebaut wurde: DigiFlash ist rasend schnell und erzielt perfekte Performance-Werte. Mit dem leistungsstarken System für die vollständige Website-Bearbeitung erstellen Sie individuelle <strong>Header</strong>, <strong>Footer</strong>, <strong>Archive</strong> und <strong>Seiten-Templates</strong> mit über 60 Block-Vorlagen. Bauen Sie blitzschnelle, beeindruckende Websites ohne Code und mit maximaler kreativer Kontrolle."
 
 #: includes/class-digiblocks.php:576
 msgid "Resources"
@@ -1387,9 +1387,10 @@ msgstr "Blöcke"
 msgid "You are not allowed to change these settings."
 msgstr "Sie dürfen diese Einstellungen nicht ändern."
 
-#: includes/class-digiblocks.php:2078 blocks/accordion/edit.js:226 blocks/button/edit.js:172 blocks/call-to-action/edit.js:265 blocks/column/edit.js:244 blocks/container/edit.js:536 blocks/counter/edit.js:284 blocks/faq/edit.js:180 blocks/forms/edit.js:220 blocks/google-map/edit.js:583 blocks/icon-box/edit.js:246 blocks/icon-list/edit.js:281 blocks/icon/edit.js:230 blocks/image/edit.js:309 blocks/lottie/edit.js:811 blocks/newsletter/edit.js:193 blocks/pricing-table/edit.js:308 blocks/row/edit.js:243 blocks/social-icons/edit.js:213 blocks/table/edit.js:184 blocks/team/edit.js:234 blocks/testimonials/edit.js:173 blocks/text/edit.js:150
+#: includes/class-digiblocks.php:2078
+msgctxt "icon style"
 msgid "Solid"
-msgstr "Durchgezogen"
+msgstr "Gefüllt"
 
 #: includes/class-digiblocks.php:2079
 msgid "Regular"
@@ -1652,25 +1653,25 @@ msgid "Block settings updated successfully."
 msgstr "Block-Einstellungen erfolgreich aktualisiert."
 
 #. translators: 1: what was processed, 2: number of CSS files, 3: number of JS files, 4: number of font files.
-#: includes/class-digiblocks.php:2721
+#: includes/class-digiblocks.php:2725
 #, php-format
 msgid "Successfully regenerated assets for %1$s. Created %2$d CSS files, %3$d JS files, and processed %4$d font files."
 msgstr "Die Assets für %1$s wurden erfolgreich neu erstellt. %2$d CSS-Dateien und %3$d JS-Dateien wurden erstellt und %4$d Schriftdateien verarbeitet."
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2735
+#: includes/class-digiblocks.php:2739
 #, php-format
 msgid "Error regenerating assets: %s"
 msgstr "Fehler beim Neuerstellen der Assets: %s"
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2744
+#: includes/class-digiblocks.php:2748
 #, php-format
 msgid "Fatal error regenerating assets: %s"
 msgstr "Schwerwiegender Fehler beim Neuerstellen der Assets: %s"
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: includes/class-digiblocks.php:3572
+#: includes/class-digiblocks.php:3576
 #, php-format
 msgid "If DigiBlocks helps you, %1$sa review on WordPress.org%2$s helps other people find it."
 msgstr "Hilft Ihnen DigiBlocks? Mit %1$seiner Rezension auf WordPress.org%2$s helfen Sie anderen, es zu finden."
@@ -1682,6 +1683,10 @@ msgstr "Neues Akkordeon-Element"
 #: blocks/accordion/edit.js:141 blocks/accordion/edit.js:1531
 msgid "Add your content here."
 msgstr "Fügen Sie hier Ihren Inhalt hinzu."
+
+#: blocks/accordion/edit.js:226 blocks/button/edit.js:172 blocks/call-to-action/edit.js:265 blocks/column/edit.js:244 blocks/container/edit.js:536 blocks/counter/edit.js:284 blocks/faq/edit.js:180 blocks/forms/edit.js:220 blocks/google-map/edit.js:583 blocks/icon-box/edit.js:246 blocks/icon-list/edit.js:281 blocks/icon/edit.js:230 blocks/image/edit.js:309 blocks/lottie/edit.js:811 blocks/newsletter/edit.js:193 blocks/pricing-table/edit.js:308 blocks/row/edit.js:243 blocks/social-icons/edit.js:213 blocks/table/edit.js:184 blocks/team/edit.js:234 blocks/testimonials/edit.js:173 blocks/text/edit.js:150
+msgid "Solid"
+msgstr "Durchgezogen"
 
 #: blocks/accordion/edit.js:227 blocks/button/edit.js:173 blocks/call-to-action/edit.js:266 blocks/column/edit.js:246 blocks/container/edit.js:538 blocks/counter/edit.js:285 blocks/faq/edit.js:181 blocks/forms/edit.js:221 blocks/google-map/edit.js:584 blocks/icon-box/edit.js:247 blocks/icon-list/edit.js:282 blocks/icon/edit.js:231 blocks/image/edit.js:310 blocks/lottie/edit.js:813 blocks/newsletter/edit.js:195 blocks/pricing-table/edit.js:309 blocks/row/edit.js:245 blocks/social-icons/edit.js:214 blocks/table/edit.js:185 blocks/team/edit.js:235 blocks/testimonials/edit.js:174 blocks/text/edit.js:151
 msgid "Dotted"
@@ -1752,11 +1757,11 @@ msgstr "Auf/Ab"
 msgid "Icon Position"
 msgstr "Icon-Position"
 
-#: blocks/accordion/edit.js:858 blocks/accordion/edit.js:1205 blocks/button/edit.js:1112 blocks/button/edit.js:1555 blocks/buttons/edit.js:556 blocks/call-to-action/edit.js:346 blocks/call-to-action/edit.js:2516 blocks/column/edit.js:1271 blocks/container/edit.js:1838 blocks/countdown/edit.js:1331 blocks/counter/edit.js:1694 blocks/faq/edit.js:213 blocks/faq/edit.js:1975 blocks/forms/edit.js:1475 blocks/forms/edit.js:2040 blocks/google-map/edit.js:1488 blocks/heading/edit.js:1097 blocks/heading/edit.js:1622 blocks/icon-box/edit.js:2088 blocks/icon-box/edit.js:2099 blocks/icon-box/edit.js:2122 blocks/icon-box/edit.js:2719 blocks/icon-list/edit.js:1404 blocks/icon-list/edit.js:1831 blocks/icon/edit.js:1096 blocks/icon/edit.js:1425 blocks/image/edit.js:1303 blocks/image/edit.js:1549 blocks/lottie/edit.js:1006 blocks/lottie/edit.js:1147 blocks/newsletter/edit.js:769 blocks/newsletter/edit.js:1218 blocks/pricing-table/edit.js:302 blocks/pricing-table/edit.js:1893 blocks/pricing-table/edit.js:2457 blocks/row/edit.js:1426 blocks/separator/edit.js:1330 blocks/social-icons/edit.js:1085 blocks/social-icons/edit.js:1117 blocks/social-icons/edit.js:1348 blocks/table/edit.js:1643 blocks/table/edit.js:1644 blocks/table/edit.js:1736 blocks/table/edit.js:1737 blocks/table/edit.js:1819 blocks/table/edit.js:1820 blocks/table/edit.js:1890 blocks/team/edit.js:1501 blocks/team/edit.js:1935 blocks/testimonials/edit.js:970 blocks/testimonials/edit.js:1353 blocks/text/edit.js:718 blocks/text/edit.js:956 resources/js/components/dimension-control.js:355 resources/js/components/dimension-control.js:378 resources/js/components/transform-control.js:407
+#: blocks/accordion/edit.js:858 blocks/accordion/edit.js:1205 blocks/button/edit.js:1112 blocks/button/edit.js:1555 blocks/buttons/edit.js:556 blocks/call-to-action/edit.js:346 blocks/call-to-action/edit.js:2516 blocks/column/edit.js:1271 blocks/container/edit.js:1838 blocks/countdown/edit.js:1331 blocks/counter/edit.js:1694 blocks/faq/edit.js:213 blocks/faq/edit.js:1975 blocks/forms/edit.js:1475 blocks/forms/edit.js:2040 blocks/google-map/edit.js:1488 blocks/heading/edit.js:1097 blocks/heading/edit.js:1622 blocks/icon-box/edit.js:2088 blocks/icon-box/edit.js:2099 blocks/icon-box/edit.js:2122 blocks/icon-box/edit.js:2719 blocks/icon-list/edit.js:1404 blocks/icon-list/edit.js:1831 blocks/icon/edit.js:1096 blocks/icon/edit.js:1425 blocks/image/edit.js:1303 blocks/image/edit.js:1549 blocks/lottie/edit.js:1006 blocks/lottie/edit.js:1147 blocks/newsletter/edit.js:769 blocks/newsletter/edit.js:1218 blocks/pricing-table/edit.js:302 blocks/pricing-table/edit.js:1893 blocks/pricing-table/edit.js:2457 blocks/row/edit.js:1426 blocks/separator/edit.js:1330 blocks/social-icons/edit.js:1085 blocks/social-icons/edit.js:1117 blocks/social-icons/edit.js:1348 blocks/table/edit.js:1648 blocks/table/edit.js:1649 blocks/table/edit.js:1741 blocks/table/edit.js:1742 blocks/table/edit.js:1824 blocks/table/edit.js:1825 blocks/table/edit.js:1895 blocks/team/edit.js:1501 blocks/team/edit.js:1935 blocks/testimonials/edit.js:970 blocks/testimonials/edit.js:1353 blocks/text/edit.js:718 blocks/text/edit.js:956 resources/js/components/dimension-control.js:355 resources/js/components/dimension-control.js:378 resources/js/components/transform-control.js:407
 msgid "Left"
 msgstr "Links"
 
-#: blocks/accordion/edit.js:862 blocks/accordion/edit.js:1209 blocks/button/edit.js:1116 blocks/button/edit.js:1559 blocks/buttons/edit.js:560 blocks/call-to-action/edit.js:348 blocks/call-to-action/edit.js:2520 blocks/column/edit.js:1275 blocks/container/edit.js:1842 blocks/countdown/edit.js:1335 blocks/counter/edit.js:1698 blocks/faq/edit.js:212 blocks/faq/edit.js:1979 blocks/forms/edit.js:1483 blocks/forms/edit.js:2044 blocks/google-map/edit.js:1492 blocks/heading/edit.js:1099 blocks/heading/edit.js:1626 blocks/icon-box/edit.js:2090 blocks/icon-box/edit.js:2101 blocks/icon-box/edit.js:2124 blocks/icon-box/edit.js:2723 blocks/icon-list/edit.js:1412 blocks/icon-list/edit.js:1835 blocks/icon/edit.js:1098 blocks/icon/edit.js:1429 blocks/image/edit.js:1311 blocks/image/edit.js:1553 blocks/lottie/edit.js:1014 blocks/lottie/edit.js:1151 blocks/newsletter/edit.js:771 blocks/newsletter/edit.js:1222 blocks/pricing-table/edit.js:301 blocks/pricing-table/edit.js:1901 blocks/pricing-table/edit.js:2461 blocks/row/edit.js:1430 blocks/separator/edit.js:1334 blocks/social-icons/edit.js:1087 blocks/social-icons/edit.js:1113 blocks/social-icons/edit.js:1352 blocks/table/edit.js:1653 blocks/table/edit.js:1654 blocks/table/edit.js:1746 blocks/table/edit.js:1747 blocks/table/edit.js:1829 blocks/table/edit.js:1830 blocks/table/edit.js:1894 blocks/team/edit.js:1511 blocks/team/edit.js:1939 blocks/testimonials/edit.js:980 blocks/testimonials/edit.js:1357 blocks/text/edit.js:720 blocks/text/edit.js:960 resources/js/components/dimension-control.js:333 resources/js/components/dimension-control.js:376 resources/js/components/transform-control.js:409
+#: blocks/accordion/edit.js:862 blocks/accordion/edit.js:1209 blocks/button/edit.js:1116 blocks/button/edit.js:1559 blocks/buttons/edit.js:560 blocks/call-to-action/edit.js:348 blocks/call-to-action/edit.js:2520 blocks/column/edit.js:1275 blocks/container/edit.js:1842 blocks/countdown/edit.js:1335 blocks/counter/edit.js:1698 blocks/faq/edit.js:212 blocks/faq/edit.js:1979 blocks/forms/edit.js:1483 blocks/forms/edit.js:2044 blocks/google-map/edit.js:1492 blocks/heading/edit.js:1099 blocks/heading/edit.js:1626 blocks/icon-box/edit.js:2090 blocks/icon-box/edit.js:2101 blocks/icon-box/edit.js:2124 blocks/icon-box/edit.js:2723 blocks/icon-list/edit.js:1412 blocks/icon-list/edit.js:1835 blocks/icon/edit.js:1098 blocks/icon/edit.js:1429 blocks/image/edit.js:1311 blocks/image/edit.js:1553 blocks/lottie/edit.js:1014 blocks/lottie/edit.js:1151 blocks/newsletter/edit.js:771 blocks/newsletter/edit.js:1222 blocks/pricing-table/edit.js:301 blocks/pricing-table/edit.js:1901 blocks/pricing-table/edit.js:2461 blocks/row/edit.js:1430 blocks/separator/edit.js:1334 blocks/social-icons/edit.js:1087 blocks/social-icons/edit.js:1113 blocks/social-icons/edit.js:1352 blocks/table/edit.js:1658 blocks/table/edit.js:1659 blocks/table/edit.js:1751 blocks/table/edit.js:1752 blocks/table/edit.js:1834 blocks/table/edit.js:1835 blocks/table/edit.js:1899 blocks/team/edit.js:1511 blocks/team/edit.js:1939 blocks/testimonials/edit.js:980 blocks/testimonials/edit.js:1357 blocks/text/edit.js:720 blocks/text/edit.js:960 resources/js/components/dimension-control.js:333 resources/js/components/dimension-control.js:376 resources/js/components/transform-control.js:409
 msgid "Right"
 msgstr "Rechts"
 
@@ -1768,7 +1773,7 @@ msgstr "Icon-Größe"
 msgid "Colors"
 msgstr "Farben"
 
-#: blocks/accordion/edit.js:906 blocks/accordion/edit.js:1315 blocks/button/edit.js:212 blocks/button/edit.js:1665 blocks/buttons/edit.js:666 blocks/call-to-action/edit.js:392 blocks/call-to-action/edit.js:2626 blocks/column/edit.js:1134 blocks/column/edit.js:1397 blocks/container/edit.js:1701 blocks/container/edit.js:1948 blocks/countdown/edit.js:301 blocks/countdown/edit.js:1441 blocks/counter/edit.js:343 blocks/counter/edit.js:1804 blocks/faq/edit.js:265 blocks/faq/edit.js:2085 blocks/forms/edit.js:2150 blocks/google-map/edit.js:1598 blocks/heading/edit.js:234 blocks/heading/edit.js:1732 blocks/icon-box/edit.js:304 blocks/icon-box/edit.js:2836 blocks/icon-list/edit.js:333 blocks/icon-list/edit.js:1943 blocks/icon/edit.js:285 blocks/icon/edit.js:1542 blocks/image/edit.js:380 blocks/image/edit.js:1666 blocks/lottie/edit.js:1257 blocks/newsletter/edit.js:222 blocks/newsletter/edit.js:1328 blocks/pricing-table/edit.js:2574 blocks/row/edit.js:1293 blocks/row/edit.js:1536 blocks/separator/edit.js:1440 blocks/social-icons/edit.js:270 blocks/social-icons/edit.js:1458 blocks/table/edit.js:2007 blocks/team/edit.js:2045 blocks/testimonials/edit.js:217 blocks/testimonials/edit.js:1463 blocks/text/edit.js:203 blocks/text/edit.js:761 blocks/text/edit.js:1073 resources/js/components/box-shadow-control.js:39 resources/js/components/transform-control.js:83
+#: blocks/accordion/edit.js:906 blocks/accordion/edit.js:1315 blocks/button/edit.js:212 blocks/button/edit.js:1665 blocks/buttons/edit.js:666 blocks/call-to-action/edit.js:392 blocks/call-to-action/edit.js:2626 blocks/column/edit.js:1134 blocks/column/edit.js:1397 blocks/container/edit.js:1701 blocks/container/edit.js:1948 blocks/countdown/edit.js:301 blocks/countdown/edit.js:1441 blocks/counter/edit.js:343 blocks/counter/edit.js:1804 blocks/faq/edit.js:265 blocks/faq/edit.js:2085 blocks/forms/edit.js:2150 blocks/google-map/edit.js:1598 blocks/heading/edit.js:234 blocks/heading/edit.js:1732 blocks/icon-box/edit.js:304 blocks/icon-box/edit.js:2836 blocks/icon-list/edit.js:333 blocks/icon-list/edit.js:1943 blocks/icon/edit.js:285 blocks/icon/edit.js:1542 blocks/image/edit.js:380 blocks/image/edit.js:1666 blocks/lottie/edit.js:1257 blocks/newsletter/edit.js:222 blocks/newsletter/edit.js:1328 blocks/pricing-table/edit.js:2574 blocks/row/edit.js:1293 blocks/row/edit.js:1536 blocks/separator/edit.js:1440 blocks/social-icons/edit.js:270 blocks/social-icons/edit.js:1458 blocks/table/edit.js:2012 blocks/team/edit.js:2045 blocks/testimonials/edit.js:217 blocks/testimonials/edit.js:1463 blocks/text/edit.js:203 blocks/text/edit.js:761 blocks/text/edit.js:1073 resources/js/components/box-shadow-control.js:39 resources/js/components/transform-control.js:83
 msgid "Normal"
 msgstr "Normal"
 
@@ -1804,7 +1809,7 @@ msgstr "Icon-Farbe (aktiv)"
 msgid "Background Colors"
 msgstr "Hintergrundfarben"
 
-#: blocks/accordion/edit.js:971 blocks/button/edit.js:1350 blocks/call-to-action/edit.js:1815 blocks/call-to-action/edit.js:2213 blocks/call-to-action/edit.js:2220 blocks/column/edit.js:900 blocks/column/edit.js:907 blocks/container/edit.js:1357 blocks/container/edit.js:1364 blocks/counter/edit.js:1025 blocks/faq/edit.js:1319 blocks/faq/edit.js:1368 blocks/faq/edit.js:1405 blocks/faq/edit.js:1533 blocks/forms/edit.js:1772 blocks/forms/edit.js:1823 blocks/heading/edit.js:1434 blocks/icon-box/edit.js:1302 blocks/icon-box/edit.js:1413 blocks/icon-box/edit.js:1479 blocks/icon-box/edit.js:1527 blocks/icon-box/edit.js:1582 blocks/icon-box/edit.js:1723 blocks/icon-box/edit.js:1767 blocks/icon-box/edit.js:1907 blocks/icon-list/edit.js:1742 blocks/icon/edit.js:767 blocks/icon/edit.js:892 blocks/icon/edit.js:936 blocks/icon/edit.js:962 blocks/lottie/edit.js:1038 blocks/newsletter/edit.js:915 blocks/pricing-table/edit.js:1954 blocks/pricing-table/edit.js:2122 blocks/pricing-table/edit.js:2166 blocks/row/edit.js:949 blocks/row/edit.js:956 blocks/social-icons/edit.js:869 blocks/table/edit.js:1598 blocks/table/edit.js:1680 blocks/table/edit.js:1774 blocks/team/edit.js:1741 blocks/testimonials/edit.js:1061 blocks/testimonials/edit.js:1103 blocks/text/edit.js:635 blocks/text/edit.js:672
+#: blocks/accordion/edit.js:971 blocks/button/edit.js:1350 blocks/call-to-action/edit.js:1815 blocks/call-to-action/edit.js:2213 blocks/call-to-action/edit.js:2220 blocks/column/edit.js:900 blocks/column/edit.js:907 blocks/container/edit.js:1357 blocks/container/edit.js:1364 blocks/counter/edit.js:1025 blocks/faq/edit.js:1319 blocks/faq/edit.js:1368 blocks/faq/edit.js:1405 blocks/faq/edit.js:1533 blocks/forms/edit.js:1772 blocks/forms/edit.js:1823 blocks/heading/edit.js:1434 blocks/icon-box/edit.js:1302 blocks/icon-box/edit.js:1413 blocks/icon-box/edit.js:1479 blocks/icon-box/edit.js:1527 blocks/icon-box/edit.js:1582 blocks/icon-box/edit.js:1723 blocks/icon-box/edit.js:1767 blocks/icon-box/edit.js:1907 blocks/icon-list/edit.js:1742 blocks/icon/edit.js:767 blocks/icon/edit.js:892 blocks/icon/edit.js:936 blocks/icon/edit.js:962 blocks/lottie/edit.js:1038 blocks/newsletter/edit.js:915 blocks/pricing-table/edit.js:1954 blocks/pricing-table/edit.js:2122 blocks/pricing-table/edit.js:2166 blocks/row/edit.js:949 blocks/row/edit.js:956 blocks/social-icons/edit.js:869 blocks/table/edit.js:1603 blocks/table/edit.js:1685 blocks/table/edit.js:1779 blocks/team/edit.js:1741 blocks/testimonials/edit.js:1061 blocks/testimonials/edit.js:1103 blocks/text/edit.js:635 blocks/text/edit.js:672
 msgid "Background Color"
 msgstr "Hintergrundfarbe"
 
@@ -1824,7 +1829,7 @@ msgstr "Textfarbe des Inhalts"
 msgid "Border Colors"
 msgstr "Randfarben"
 
-#: blocks/accordion/edit.js:1002 blocks/button/edit.js:1458 blocks/call-to-action/edit.js:2112 blocks/call-to-action/edit.js:2119 blocks/column/edit.js:1185 blocks/container/edit.js:1752 blocks/countdown/edit.js:1171 blocks/counter/edit.js:1471 blocks/counter/edit.js:1588 blocks/counter/edit.js:1594 blocks/faq/edit.js:1868 blocks/forms/edit.js:1899 blocks/forms/edit.js:1906 blocks/google-map/edit.js:1409 blocks/google-map/edit.js:1415 blocks/icon-box/edit.js:1344 blocks/icon-box/edit.js:1356 blocks/icon-box/edit.js:1424 blocks/icon-box/edit.js:1538 blocks/icon-box/edit.js:1624 blocks/icon-box/edit.js:1636 blocks/icon-box/edit.js:1809 blocks/icon-box/edit.js:1821 blocks/icon-box/edit.js:1918 blocks/icon-box/edit.js:2555 blocks/icon-box/edit.js:2567 blocks/icon-list/edit.js:1666 blocks/icon/edit.js:809 blocks/icon/edit.js:821 blocks/icon/edit.js:903 blocks/icon/edit.js:1320 blocks/icon/edit.js:1332 blocks/image/edit.js:1373 blocks/image/edit.js:1380 blocks/lottie/edit.js:1043 blocks/newsletter/edit.js:920 blocks/pricing-table/edit.js:2304 blocks/pricing-table/edit.js:2311 blocks/pricing-table/edit.js:2385 blocks/row/edit.js:1344 blocks/social-icons/edit.js:874 blocks/table/edit.js:1527 blocks/table/edit.js:1534 blocks/team/edit.js:1645 blocks/team/edit.js:1652 blocks/team/edit.js:1746 blocks/testimonials/edit.js:1251 blocks/testimonials/edit.js:1260 blocks/text/edit.js:683 blocks/text/edit.js:832 blocks/text/edit.js:844
+#: blocks/accordion/edit.js:1002 blocks/button/edit.js:1458 blocks/call-to-action/edit.js:2112 blocks/call-to-action/edit.js:2119 blocks/column/edit.js:1185 blocks/container/edit.js:1752 blocks/countdown/edit.js:1171 blocks/counter/edit.js:1471 blocks/counter/edit.js:1588 blocks/counter/edit.js:1594 blocks/faq/edit.js:1868 blocks/forms/edit.js:1899 blocks/forms/edit.js:1906 blocks/google-map/edit.js:1409 blocks/google-map/edit.js:1415 blocks/icon-box/edit.js:1344 blocks/icon-box/edit.js:1356 blocks/icon-box/edit.js:1424 blocks/icon-box/edit.js:1538 blocks/icon-box/edit.js:1624 blocks/icon-box/edit.js:1636 blocks/icon-box/edit.js:1809 blocks/icon-box/edit.js:1821 blocks/icon-box/edit.js:1918 blocks/icon-box/edit.js:2555 blocks/icon-box/edit.js:2567 blocks/icon-list/edit.js:1666 blocks/icon/edit.js:809 blocks/icon/edit.js:821 blocks/icon/edit.js:903 blocks/icon/edit.js:1320 blocks/icon/edit.js:1332 blocks/image/edit.js:1373 blocks/image/edit.js:1380 blocks/lottie/edit.js:1043 blocks/newsletter/edit.js:920 blocks/pricing-table/edit.js:2304 blocks/pricing-table/edit.js:2311 blocks/pricing-table/edit.js:2385 blocks/row/edit.js:1344 blocks/social-icons/edit.js:874 blocks/table/edit.js:1532 blocks/table/edit.js:1539 blocks/team/edit.js:1645 blocks/team/edit.js:1652 blocks/team/edit.js:1746 blocks/testimonials/edit.js:1251 blocks/testimonials/edit.js:1260 blocks/text/edit.js:683 blocks/text/edit.js:832 blocks/text/edit.js:844
 msgid "Border Color"
 msgstr "Randfarbe"
 
@@ -1884,23 +1889,23 @@ msgstr "Typografie des Inhalts"
 msgid "Border & Shadow"
 msgstr "Rand und Schatten"
 
-#: blocks/accordion/edit.js:1108 blocks/button/edit.js:1411 blocks/call-to-action/edit.js:2404 blocks/column/edit.js:1162 blocks/container/edit.js:1729 blocks/counter/edit.js:1439 blocks/counter/edit.js:1549 blocks/faq/edit.js:1813 blocks/forms/edit.js:1876 blocks/google-map/edit.js:1371 blocks/icon-box/edit.js:1312 blocks/icon-box/edit.js:1592 blocks/icon-box/edit.js:1777 blocks/icon-box/edit.js:2523 blocks/icon-list/edit.js:1639 blocks/icon/edit.js:777 blocks/icon/edit.js:1277 blocks/image/edit.js:1331 blocks/lottie/edit.js:1056 blocks/pricing-table/edit.js:2287 blocks/pricing-table/edit.js:2361 blocks/row/edit.js:1321 blocks/social-icons/edit.js:1237 blocks/table/edit.js:1505 blocks/team/edit.js:1634 blocks/team/edit.js:1845 blocks/testimonials/edit.js:1208 blocks/text/edit.js:800
+#: blocks/accordion/edit.js:1108 blocks/button/edit.js:1411 blocks/call-to-action/edit.js:2404 blocks/column/edit.js:1162 blocks/container/edit.js:1729 blocks/counter/edit.js:1439 blocks/counter/edit.js:1549 blocks/faq/edit.js:1813 blocks/forms/edit.js:1876 blocks/google-map/edit.js:1371 blocks/icon-box/edit.js:1312 blocks/icon-box/edit.js:1592 blocks/icon-box/edit.js:1777 blocks/icon-box/edit.js:2523 blocks/icon-list/edit.js:1639 blocks/icon/edit.js:777 blocks/icon/edit.js:1277 blocks/image/edit.js:1331 blocks/lottie/edit.js:1056 blocks/pricing-table/edit.js:2287 blocks/pricing-table/edit.js:2361 blocks/row/edit.js:1321 blocks/social-icons/edit.js:1237 blocks/table/edit.js:1510 blocks/team/edit.js:1634 blocks/team/edit.js:1845 blocks/testimonials/edit.js:1208 blocks/text/edit.js:800
 msgid "Border Style"
 msgstr "Randstil"
 
-#: blocks/accordion/edit.js:1119 blocks/button/edit.js:1466 blocks/call-to-action/edit.js:2415 blocks/column/edit.js:1173 blocks/container/edit.js:1740 blocks/countdown/edit.js:1255 blocks/counter/edit.js:1482 blocks/counter/edit.js:1600 blocks/faq/edit.js:1888 blocks/forms/edit.js:1887 blocks/google-map/edit.js:1421 blocks/icon-box/edit.js:1366 blocks/icon-box/edit.js:1646 blocks/icon-box/edit.js:1831 blocks/icon-box/edit.js:2577 blocks/icon-list/edit.js:1687 blocks/icon/edit.js:831 blocks/icon/edit.js:1342 blocks/image/edit.js:1387 blocks/lottie/edit.js:1066 blocks/pricing-table/edit.js:2298 blocks/pricing-table/edit.js:2372 blocks/row/edit.js:1332 blocks/social-icons/edit.js:1272 blocks/table/edit.js:1516 blocks/team/edit.js:1658 blocks/team/edit.js:1855 blocks/testimonials/edit.js:1267 blocks/text/edit.js:854
+#: blocks/accordion/edit.js:1119 blocks/button/edit.js:1466 blocks/call-to-action/edit.js:2415 blocks/column/edit.js:1173 blocks/container/edit.js:1740 blocks/countdown/edit.js:1255 blocks/counter/edit.js:1482 blocks/counter/edit.js:1600 blocks/faq/edit.js:1888 blocks/forms/edit.js:1887 blocks/google-map/edit.js:1421 blocks/icon-box/edit.js:1366 blocks/icon-box/edit.js:1646 blocks/icon-box/edit.js:1831 blocks/icon-box/edit.js:2577 blocks/icon-list/edit.js:1687 blocks/icon/edit.js:831 blocks/icon/edit.js:1342 blocks/image/edit.js:1387 blocks/lottie/edit.js:1066 blocks/pricing-table/edit.js:2298 blocks/pricing-table/edit.js:2372 blocks/row/edit.js:1332 blocks/social-icons/edit.js:1272 blocks/table/edit.js:1521 blocks/team/edit.js:1658 blocks/team/edit.js:1855 blocks/testimonials/edit.js:1267 blocks/text/edit.js:854
 msgid "Border Width"
 msgstr "Randbreite"
 
-#: blocks/accordion/edit.js:1125 blocks/button/edit.js:1474 blocks/call-to-action/edit.js:1836 blocks/call-to-action/edit.js:2033 blocks/call-to-action/edit.js:2423 blocks/column/edit.js:1193 blocks/container/edit.js:1760 blocks/countdown/edit.js:1244 blocks/counter/edit.js:1488 blocks/counter/edit.js:1606 blocks/faq/edit.js:1894 blocks/forms/edit.js:1912 blocks/google-map/edit.js:1427 blocks/heading/edit.js:1299 blocks/icon-box/edit.js:1373 blocks/icon-box/edit.js:1655 blocks/icon-box/edit.js:1840 blocks/icon-box/edit.js:2586 blocks/icon-list/edit.js:1693 blocks/icon/edit.js:838 blocks/icon/edit.js:1349 blocks/image/edit.js:1396 blocks/lottie/edit.js:1073 blocks/pricing-table/edit.js:2319 blocks/pricing-table/edit.js:2350 blocks/row/edit.js:1352 blocks/separator/edit.js:1149 blocks/social-icons/edit.js:1278 blocks/table/edit.js:1554 blocks/team/edit.js:1667 blocks/team/edit.js:1832 blocks/team/edit.js:1862 blocks/testimonials/edit.js:1274 blocks/text/edit.js:863
+#: blocks/accordion/edit.js:1125 blocks/button/edit.js:1474 blocks/call-to-action/edit.js:1836 blocks/call-to-action/edit.js:2033 blocks/call-to-action/edit.js:2423 blocks/column/edit.js:1193 blocks/container/edit.js:1760 blocks/countdown/edit.js:1244 blocks/counter/edit.js:1488 blocks/counter/edit.js:1606 blocks/faq/edit.js:1894 blocks/forms/edit.js:1912 blocks/google-map/edit.js:1427 blocks/heading/edit.js:1299 blocks/icon-box/edit.js:1373 blocks/icon-box/edit.js:1655 blocks/icon-box/edit.js:1840 blocks/icon-box/edit.js:2586 blocks/icon-list/edit.js:1693 blocks/icon/edit.js:838 blocks/icon/edit.js:1349 blocks/image/edit.js:1396 blocks/lottie/edit.js:1073 blocks/pricing-table/edit.js:2319 blocks/pricing-table/edit.js:2350 blocks/row/edit.js:1352 blocks/separator/edit.js:1149 blocks/social-icons/edit.js:1278 blocks/table/edit.js:1559 blocks/team/edit.js:1667 blocks/team/edit.js:1832 blocks/team/edit.js:1862 blocks/testimonials/edit.js:1274 blocks/text/edit.js:863
 msgid "Border Radius"
 msgstr "Eckenradius"
 
-#: blocks/accordion/edit.js:1140 blocks/button/edit.js:1487 blocks/call-to-action/edit.js:2436 blocks/column/edit.js:1207 blocks/container/edit.js:1774 blocks/countdown/edit.js:1265 blocks/counter/edit.js:1630 blocks/faq/edit.js:1911 blocks/forms/edit.js:1927 blocks/google-map/edit.js:1442 blocks/icon-box/edit.js:2646 blocks/icon-list/edit.js:1767 blocks/icon/edit.js:1380 blocks/image/edit.js:1429 blocks/lottie/edit.js:1083 blocks/newsletter/edit.js:1137 blocks/pricing-table/edit.js:2332 blocks/row/edit.js:1362 blocks/table/edit.js:1567 blocks/team/edit.js:1871 blocks/testimonials/edit.js:1289 blocks/text/edit.js:892
+#: blocks/accordion/edit.js:1140 blocks/button/edit.js:1487 blocks/call-to-action/edit.js:2436 blocks/column/edit.js:1207 blocks/container/edit.js:1774 blocks/countdown/edit.js:1265 blocks/counter/edit.js:1630 blocks/faq/edit.js:1911 blocks/forms/edit.js:1927 blocks/google-map/edit.js:1442 blocks/icon-box/edit.js:2646 blocks/icon-list/edit.js:1767 blocks/icon/edit.js:1380 blocks/image/edit.js:1429 blocks/lottie/edit.js:1083 blocks/newsletter/edit.js:1137 blocks/pricing-table/edit.js:2332 blocks/row/edit.js:1362 blocks/table/edit.js:1572 blocks/team/edit.js:1871 blocks/testimonials/edit.js:1289 blocks/text/edit.js:892
 msgid "Box Shadow"
 msgstr "Box-Schatten"
 
-#: blocks/accordion/edit.js:1159 blocks/button/edit.js:1509 blocks/buttons/edit.js:510 blocks/call-to-action/edit.js:2470 blocks/column/edit.js:1225 blocks/container/edit.js:1792 blocks/countdown/edit.js:1285 blocks/counter/edit.js:1237 blocks/counter/edit.js:1648 blocks/faq/edit.js:1929 blocks/forms/edit.js:1994 blocks/heading/edit.js:1277 blocks/heading/edit.js:1576 blocks/icon-box/edit.js:2673 blocks/icon-list/edit.js:1785 blocks/image/edit.js:1503 blocks/lottie/edit.js:1101 blocks/newsletter/edit.js:1172 blocks/pricing-table/edit.js:2411 blocks/row/edit.js:1380 blocks/table/edit.js:1844 blocks/team/edit.js:1539 blocks/team/edit.js:1889 blocks/testimonials/edit.js:1307 blocks/text/edit.js:910
+#: blocks/accordion/edit.js:1159 blocks/button/edit.js:1509 blocks/buttons/edit.js:510 blocks/call-to-action/edit.js:2470 blocks/column/edit.js:1225 blocks/container/edit.js:1792 blocks/countdown/edit.js:1285 blocks/counter/edit.js:1237 blocks/counter/edit.js:1648 blocks/faq/edit.js:1929 blocks/forms/edit.js:1994 blocks/heading/edit.js:1277 blocks/heading/edit.js:1576 blocks/icon-box/edit.js:2673 blocks/icon-list/edit.js:1785 blocks/image/edit.js:1503 blocks/lottie/edit.js:1101 blocks/newsletter/edit.js:1172 blocks/pricing-table/edit.js:2411 blocks/row/edit.js:1380 blocks/table/edit.js:1849 blocks/team/edit.js:1539 blocks/team/edit.js:1889 blocks/testimonials/edit.js:1307 blocks/text/edit.js:910
 msgid "Spacing"
 msgstr "Abstand"
 
@@ -1908,127 +1913,127 @@ msgstr "Abstand"
 msgid "Padding"
 msgstr "Innenabstand"
 
-#: blocks/accordion/edit.js:1169 blocks/button/edit.js:1519 blocks/buttons/edit.js:520 blocks/call-to-action/edit.js:2480 blocks/column/edit.js:1235 blocks/container/edit.js:1802 blocks/countdown/edit.js:1295 blocks/counter/edit.js:1658 blocks/faq/edit.js:1939 blocks/forms/edit.js:2004 blocks/heading/edit.js:1586 blocks/icon-box/edit.js:1673 blocks/icon-box/edit.js:2683 blocks/icon-list/edit.js:1795 blocks/icon/edit.js:858 blocks/image/edit.js:1513 blocks/lottie/edit.js:1111 blocks/newsletter/edit.js:1182 blocks/pricing-table/edit.js:2421 blocks/row/edit.js:1390 blocks/separator/edit.js:1236 blocks/table/edit.js:1854 blocks/team/edit.js:1899 blocks/testimonials/edit.js:1317 blocks/text/edit.js:920
+#: blocks/accordion/edit.js:1169 blocks/button/edit.js:1519 blocks/buttons/edit.js:520 blocks/call-to-action/edit.js:2480 blocks/column/edit.js:1235 blocks/container/edit.js:1802 blocks/countdown/edit.js:1295 blocks/counter/edit.js:1658 blocks/faq/edit.js:1939 blocks/forms/edit.js:2004 blocks/heading/edit.js:1586 blocks/icon-box/edit.js:1673 blocks/icon-box/edit.js:2683 blocks/icon-list/edit.js:1795 blocks/icon/edit.js:858 blocks/image/edit.js:1513 blocks/lottie/edit.js:1111 blocks/newsletter/edit.js:1182 blocks/pricing-table/edit.js:2421 blocks/row/edit.js:1390 blocks/separator/edit.js:1236 blocks/table/edit.js:1859 blocks/team/edit.js:1899 blocks/testimonials/edit.js:1317 blocks/text/edit.js:920
 msgid "Margin"
 msgstr "Außenabstand"
 
-#: blocks/accordion/edit.js:1178 blocks/accordion/edit.js:1182 blocks/button/edit.js:1528 blocks/button/edit.js:1532 blocks/buttons/edit.js:529 blocks/buttons/edit.js:533 blocks/call-to-action/edit.js:2489 blocks/call-to-action/edit.js:2493 blocks/column/edit.js:1244 blocks/column/edit.js:1248 blocks/container/edit.js:1811 blocks/container/edit.js:1815 blocks/countdown/edit.js:1304 blocks/countdown/edit.js:1308 blocks/counter/edit.js:1667 blocks/counter/edit.js:1671 blocks/faq/edit.js:1948 blocks/faq/edit.js:1952 blocks/forms/edit.js:2013 blocks/forms/edit.js:2017 blocks/google-map/edit.js:1461 blocks/google-map/edit.js:1465 blocks/heading/edit.js:1197 blocks/heading/edit.js:1595 blocks/heading/edit.js:1599 blocks/icon-box/edit.js:2692 blocks/icon-box/edit.js:2696 blocks/icon-list/edit.js:1804 blocks/icon-list/edit.js:1808 blocks/icon/edit.js:1398 blocks/icon/edit.js:1402 blocks/image/edit.js:1522 blocks/image/edit.js:1526 blocks/lottie/edit.js:1120 blocks/lottie/edit.js:1124 blocks/newsletter/edit.js:1191 blocks/newsletter/edit.js:1195 blocks/pricing-table/edit.js:2430 blocks/pricing-table/edit.js:2434 blocks/row/edit.js:1399 blocks/row/edit.js:1403 blocks/separator/edit.js:1303 blocks/separator/edit.js:1307 blocks/social-icons/edit.js:1321 blocks/social-icons/edit.js:1325 blocks/table/edit.js:1863 blocks/table/edit.js:1867 blocks/team/edit.js:297 blocks/team/edit.js:1908 blocks/team/edit.js:1912 blocks/testimonials/edit.js:233 blocks/testimonials/edit.js:1326 blocks/testimonials/edit.js:1330 blocks/text/edit.js:929 blocks/text/edit.js:933 resources/js/components/box-shadow-control.js:173
+#: blocks/accordion/edit.js:1178 blocks/accordion/edit.js:1182 blocks/button/edit.js:1528 blocks/button/edit.js:1532 blocks/buttons/edit.js:529 blocks/buttons/edit.js:533 blocks/call-to-action/edit.js:2489 blocks/call-to-action/edit.js:2493 blocks/column/edit.js:1244 blocks/column/edit.js:1248 blocks/container/edit.js:1811 blocks/container/edit.js:1815 blocks/countdown/edit.js:1304 blocks/countdown/edit.js:1308 blocks/counter/edit.js:1667 blocks/counter/edit.js:1671 blocks/faq/edit.js:1948 blocks/faq/edit.js:1952 blocks/forms/edit.js:2013 blocks/forms/edit.js:2017 blocks/google-map/edit.js:1461 blocks/google-map/edit.js:1465 blocks/heading/edit.js:1197 blocks/heading/edit.js:1595 blocks/heading/edit.js:1599 blocks/icon-box/edit.js:2692 blocks/icon-box/edit.js:2696 blocks/icon-list/edit.js:1804 blocks/icon-list/edit.js:1808 blocks/icon/edit.js:1398 blocks/icon/edit.js:1402 blocks/image/edit.js:1522 blocks/image/edit.js:1526 blocks/lottie/edit.js:1120 blocks/lottie/edit.js:1124 blocks/newsletter/edit.js:1191 blocks/newsletter/edit.js:1195 blocks/pricing-table/edit.js:2430 blocks/pricing-table/edit.js:2434 blocks/row/edit.js:1399 blocks/row/edit.js:1403 blocks/separator/edit.js:1303 blocks/separator/edit.js:1307 blocks/social-icons/edit.js:1321 blocks/social-icons/edit.js:1325 blocks/table/edit.js:1868 blocks/table/edit.js:1872 blocks/team/edit.js:1908 blocks/team/edit.js:1912 blocks/testimonials/edit.js:1326 blocks/testimonials/edit.js:1330 blocks/text/edit.js:929 blocks/text/edit.js:933 resources/js/components/box-shadow-control.js:173
 msgid "Position"
 msgstr "Position"
 
-#: blocks/accordion/edit.js:1185 blocks/button/edit.js:170 blocks/button/edit.js:1535 blocks/buttons/edit.js:536 blocks/call-to-action/edit.js:2496 blocks/column/edit.js:1251 blocks/container/edit.js:1818 blocks/countdown/edit.js:238 blocks/countdown/edit.js:1311 blocks/counter/edit.js:282 blocks/counter/edit.js:1674 blocks/faq/edit.js:178 blocks/faq/edit.js:1955 blocks/forms/edit.js:2020 blocks/google-map/edit.js:603 blocks/google-map/edit.js:1468 blocks/heading/edit.js:1602 blocks/icon-box/edit.js:244 blocks/icon-box/edit.js:2699 blocks/icon-list/edit.js:279 blocks/icon-list/edit.js:1811 blocks/icon/edit.js:228 blocks/icon/edit.js:1405 blocks/image/edit.js:1223 blocks/image/edit.js:1529 blocks/lottie/edit.js:1127 blocks/newsletter/edit.js:1198 blocks/pricing-table/edit.js:2437 blocks/row/edit.js:1406 blocks/separator/edit.js:1310 blocks/social-icons/edit.js:1328 blocks/table/edit.js:193 blocks/table/edit.js:1870 blocks/team/edit.js:225 blocks/team/edit.js:1915 blocks/testimonials/edit.js:171 blocks/testimonials/edit.js:1333 blocks/text/edit.js:148 blocks/text/edit.js:936 resources/js/components/typography-control.js:25 resources/js/components/typography-control.js:218 resources/js/components/typography-control.js:232 resources/js/components/typography-control.js:302 resources/js/components/typography-control.js:351 resources/js/components/typography-control.js:377 resources/js/components/typography-control.js:394 resources/js/components/typography-control.js:401 resources/js/components/typography-control.js:410
+#: blocks/accordion/edit.js:1185 blocks/button/edit.js:170 blocks/button/edit.js:1535 blocks/buttons/edit.js:536 blocks/call-to-action/edit.js:2496 blocks/column/edit.js:1251 blocks/container/edit.js:1818 blocks/countdown/edit.js:238 blocks/countdown/edit.js:1311 blocks/counter/edit.js:282 blocks/counter/edit.js:1674 blocks/faq/edit.js:178 blocks/faq/edit.js:1955 blocks/forms/edit.js:2020 blocks/google-map/edit.js:603 blocks/google-map/edit.js:1468 blocks/heading/edit.js:1602 blocks/icon-box/edit.js:244 blocks/icon-box/edit.js:2699 blocks/icon-list/edit.js:279 blocks/icon-list/edit.js:1811 blocks/icon/edit.js:228 blocks/icon/edit.js:1405 blocks/image/edit.js:1223 blocks/image/edit.js:1529 blocks/lottie/edit.js:1127 blocks/newsletter/edit.js:1198 blocks/pricing-table/edit.js:2437 blocks/row/edit.js:1406 blocks/separator/edit.js:1310 blocks/social-icons/edit.js:1328 blocks/table/edit.js:193 blocks/table/edit.js:1875 blocks/team/edit.js:225 blocks/team/edit.js:1915 blocks/testimonials/edit.js:171 blocks/testimonials/edit.js:1333 blocks/text/edit.js:148 blocks/text/edit.js:936 resources/js/components/typography-control.js:25 resources/js/components/typography-control.js:218 resources/js/components/typography-control.js:232 resources/js/components/typography-control.js:302 resources/js/components/typography-control.js:351 resources/js/components/typography-control.js:377 resources/js/components/typography-control.js:394 resources/js/components/typography-control.js:401 resources/js/components/typography-control.js:410
 msgid "Default"
 msgstr "Standard"
 
-#: blocks/accordion/edit.js:1186 blocks/button/edit.js:1536 blocks/buttons/edit.js:537 blocks/call-to-action/edit.js:2497 blocks/column/edit.js:1252 blocks/container/edit.js:1819 blocks/countdown/edit.js:1312 blocks/counter/edit.js:1675 blocks/faq/edit.js:1956 blocks/forms/edit.js:2021 blocks/google-map/edit.js:1469 blocks/heading/edit.js:1603 blocks/icon-box/edit.js:2700 blocks/icon-list/edit.js:1812 blocks/icon/edit.js:1406 blocks/image/edit.js:1530 blocks/lottie/edit.js:1128 blocks/newsletter/edit.js:1199 blocks/pricing-table/edit.js:2438 blocks/row/edit.js:1407 blocks/separator/edit.js:1311 blocks/social-icons/edit.js:1329 blocks/table/edit.js:1871 blocks/team/edit.js:1916 blocks/testimonials/edit.js:1334 blocks/text/edit.js:937
+#: blocks/accordion/edit.js:1186 blocks/button/edit.js:1536 blocks/buttons/edit.js:537 blocks/call-to-action/edit.js:2497 blocks/column/edit.js:1252 blocks/container/edit.js:1819 blocks/countdown/edit.js:1312 blocks/counter/edit.js:1675 blocks/faq/edit.js:1956 blocks/forms/edit.js:2021 blocks/google-map/edit.js:1469 blocks/heading/edit.js:1603 blocks/icon-box/edit.js:2700 blocks/icon-list/edit.js:1812 blocks/icon/edit.js:1406 blocks/image/edit.js:1530 blocks/lottie/edit.js:1128 blocks/newsletter/edit.js:1199 blocks/pricing-table/edit.js:2438 blocks/row/edit.js:1407 blocks/separator/edit.js:1311 blocks/social-icons/edit.js:1329 blocks/table/edit.js:1876 blocks/team/edit.js:1916 blocks/testimonials/edit.js:1334 blocks/text/edit.js:937
 msgid "Relative"
 msgstr "Relativ"
 
-#: blocks/accordion/edit.js:1187 blocks/button/edit.js:1537 blocks/buttons/edit.js:538 blocks/call-to-action/edit.js:2498 blocks/column/edit.js:1253 blocks/container/edit.js:1820 blocks/countdown/edit.js:1313 blocks/counter/edit.js:1676 blocks/faq/edit.js:1957 blocks/forms/edit.js:2022 blocks/google-map/edit.js:1470 blocks/heading/edit.js:1604 blocks/icon-box/edit.js:2701 blocks/icon-list/edit.js:1813 blocks/icon/edit.js:1407 blocks/image/edit.js:1531 blocks/lottie/edit.js:1129 blocks/newsletter/edit.js:1200 blocks/pricing-table/edit.js:2439 blocks/row/edit.js:1408 blocks/separator/edit.js:1312 blocks/social-icons/edit.js:1330 blocks/table/edit.js:1872 blocks/team/edit.js:1917 blocks/testimonials/edit.js:1335 blocks/text/edit.js:938
+#: blocks/accordion/edit.js:1187 blocks/button/edit.js:1537 blocks/buttons/edit.js:538 blocks/call-to-action/edit.js:2498 blocks/column/edit.js:1253 blocks/container/edit.js:1820 blocks/countdown/edit.js:1313 blocks/counter/edit.js:1676 blocks/faq/edit.js:1957 blocks/forms/edit.js:2022 blocks/google-map/edit.js:1470 blocks/heading/edit.js:1604 blocks/icon-box/edit.js:2701 blocks/icon-list/edit.js:1813 blocks/icon/edit.js:1407 blocks/image/edit.js:1531 blocks/lottie/edit.js:1129 blocks/newsletter/edit.js:1200 blocks/pricing-table/edit.js:2439 blocks/row/edit.js:1408 blocks/separator/edit.js:1312 blocks/social-icons/edit.js:1330 blocks/table/edit.js:1877 blocks/team/edit.js:1917 blocks/testimonials/edit.js:1335 blocks/text/edit.js:938
 msgid "Absolute"
 msgstr "Absolut"
 
-#: blocks/accordion/edit.js:1188 blocks/button/edit.js:1538 blocks/buttons/edit.js:539 blocks/call-to-action/edit.js:2499 blocks/column/edit.js:1254 blocks/container/edit.js:1821 blocks/countdown/edit.js:1314 blocks/counter/edit.js:1677 blocks/faq/edit.js:1958 blocks/forms/edit.js:2023 blocks/google-map/edit.js:1471 blocks/heading/edit.js:1605 blocks/icon-box/edit.js:2702 blocks/icon-list/edit.js:1814 blocks/icon/edit.js:1408 blocks/image/edit.js:1532 blocks/lottie/edit.js:1130 blocks/newsletter/edit.js:1201 blocks/pricing-table/edit.js:2440 blocks/row/edit.js:1409 blocks/separator/edit.js:1313 blocks/social-icons/edit.js:1331 blocks/table/edit.js:1873 blocks/team/edit.js:1918 blocks/testimonials/edit.js:1336 blocks/text/edit.js:939
+#: blocks/accordion/edit.js:1188 blocks/button/edit.js:1538 blocks/buttons/edit.js:539 blocks/call-to-action/edit.js:2499 blocks/column/edit.js:1254 blocks/container/edit.js:1821 blocks/countdown/edit.js:1314 blocks/counter/edit.js:1677 blocks/faq/edit.js:1958 blocks/forms/edit.js:2023 blocks/google-map/edit.js:1471 blocks/heading/edit.js:1605 blocks/icon-box/edit.js:2702 blocks/icon-list/edit.js:1814 blocks/icon/edit.js:1408 blocks/image/edit.js:1532 blocks/lottie/edit.js:1130 blocks/newsletter/edit.js:1201 blocks/pricing-table/edit.js:2440 blocks/row/edit.js:1409 blocks/separator/edit.js:1313 blocks/social-icons/edit.js:1331 blocks/table/edit.js:1878 blocks/team/edit.js:1918 blocks/testimonials/edit.js:1336 blocks/text/edit.js:939
 msgid "Fixed"
 msgstr "Fixiert"
 
-#: blocks/accordion/edit.js:1197 blocks/button/edit.js:1547 blocks/buttons/edit.js:548 blocks/call-to-action/edit.js:2508 blocks/column/edit.js:1263 blocks/container/edit.js:1830 blocks/countdown/edit.js:1323 blocks/counter/edit.js:1686 blocks/faq/edit.js:1967 blocks/forms/edit.js:2032 blocks/google-map/edit.js:1480 blocks/heading/edit.js:1614 blocks/icon-box/edit.js:2711 blocks/icon-list/edit.js:1823 blocks/icon/edit.js:1417 blocks/image/edit.js:1541 blocks/lottie/edit.js:1139 blocks/newsletter/edit.js:1210 blocks/pricing-table/edit.js:2449 blocks/row/edit.js:1418 blocks/separator/edit.js:1322 blocks/social-icons/edit.js:1340 blocks/table/edit.js:1882 blocks/team/edit.js:1927 blocks/testimonials/edit.js:1345 blocks/text/edit.js:948
+#: blocks/accordion/edit.js:1197 blocks/button/edit.js:1547 blocks/buttons/edit.js:548 blocks/call-to-action/edit.js:2508 blocks/column/edit.js:1263 blocks/container/edit.js:1830 blocks/countdown/edit.js:1323 blocks/counter/edit.js:1686 blocks/faq/edit.js:1967 blocks/forms/edit.js:2032 blocks/google-map/edit.js:1480 blocks/heading/edit.js:1614 blocks/icon-box/edit.js:2711 blocks/icon-list/edit.js:1823 blocks/icon/edit.js:1417 blocks/image/edit.js:1541 blocks/lottie/edit.js:1139 blocks/newsletter/edit.js:1210 blocks/pricing-table/edit.js:2449 blocks/row/edit.js:1418 blocks/separator/edit.js:1322 blocks/social-icons/edit.js:1340 blocks/table/edit.js:1887 blocks/team/edit.js:1927 blocks/testimonials/edit.js:1345 blocks/text/edit.js:948
 msgid "Horizontal Orientation"
 msgstr "Horizontale Ausrichtung"
 
-#: blocks/accordion/edit.js:1214 blocks/accordion/edit.js:1249 blocks/button/edit.js:1564 blocks/button/edit.js:1599 blocks/buttons/edit.js:565 blocks/buttons/edit.js:600 blocks/call-to-action/edit.js:2525 blocks/call-to-action/edit.js:2560 blocks/column/edit.js:1280 blocks/column/edit.js:1315 blocks/container/edit.js:1847 blocks/container/edit.js:1882 blocks/countdown/edit.js:1340 blocks/countdown/edit.js:1375 blocks/counter/edit.js:1703 blocks/counter/edit.js:1738 blocks/faq/edit.js:1984 blocks/faq/edit.js:2019 blocks/forms/edit.js:2049 blocks/forms/edit.js:2084 blocks/google-map/edit.js:1497 blocks/google-map/edit.js:1532 blocks/heading/edit.js:1631 blocks/heading/edit.js:1666 blocks/icon-box/edit.js:2728 blocks/icon-box/edit.js:2763 blocks/icon-list/edit.js:1840 blocks/icon-list/edit.js:1875 blocks/icon/edit.js:1434 blocks/icon/edit.js:1469 blocks/image/edit.js:1558 blocks/image/edit.js:1593 blocks/lottie/edit.js:1156 blocks/lottie/edit.js:1191 blocks/newsletter/edit.js:1227 blocks/newsletter/edit.js:1262 blocks/pricing-table/edit.js:2466 blocks/pricing-table/edit.js:2501 blocks/row/edit.js:1435 blocks/row/edit.js:1470 blocks/separator/edit.js:1339 blocks/separator/edit.js:1374 blocks/social-icons/edit.js:1357 blocks/social-icons/edit.js:1392 blocks/table/edit.js:1899 blocks/table/edit.js:1934 blocks/team/edit.js:1944 blocks/team/edit.js:1979 blocks/testimonials/edit.js:1362 blocks/testimonials/edit.js:1397 blocks/text/edit.js:965 blocks/text/edit.js:1000 resources/js/components/transform-control.js:220
+#: blocks/accordion/edit.js:1214 blocks/accordion/edit.js:1249 blocks/button/edit.js:1564 blocks/button/edit.js:1599 blocks/buttons/edit.js:565 blocks/buttons/edit.js:600 blocks/call-to-action/edit.js:2525 blocks/call-to-action/edit.js:2560 blocks/column/edit.js:1280 blocks/column/edit.js:1315 blocks/container/edit.js:1847 blocks/container/edit.js:1882 blocks/countdown/edit.js:1340 blocks/countdown/edit.js:1375 blocks/counter/edit.js:1703 blocks/counter/edit.js:1738 blocks/faq/edit.js:1984 blocks/faq/edit.js:2019 blocks/forms/edit.js:2049 blocks/forms/edit.js:2084 blocks/google-map/edit.js:1497 blocks/google-map/edit.js:1532 blocks/heading/edit.js:1631 blocks/heading/edit.js:1666 blocks/icon-box/edit.js:2728 blocks/icon-box/edit.js:2763 blocks/icon-list/edit.js:1840 blocks/icon-list/edit.js:1875 blocks/icon/edit.js:1434 blocks/icon/edit.js:1469 blocks/image/edit.js:1558 blocks/image/edit.js:1593 blocks/lottie/edit.js:1156 blocks/lottie/edit.js:1191 blocks/newsletter/edit.js:1227 blocks/newsletter/edit.js:1262 blocks/pricing-table/edit.js:2466 blocks/pricing-table/edit.js:2501 blocks/row/edit.js:1435 blocks/row/edit.js:1470 blocks/separator/edit.js:1339 blocks/separator/edit.js:1374 blocks/social-icons/edit.js:1357 blocks/social-icons/edit.js:1392 blocks/table/edit.js:1904 blocks/table/edit.js:1939 blocks/team/edit.js:1944 blocks/team/edit.js:1979 blocks/testimonials/edit.js:1362 blocks/testimonials/edit.js:1397 blocks/text/edit.js:965 blocks/text/edit.js:1000 resources/js/components/transform-control.js:220
 msgid "Offset"
 msgstr "Versatz"
 
-#: blocks/accordion/edit.js:1232 blocks/button/edit.js:1582 blocks/buttons/edit.js:583 blocks/call-to-action/edit.js:2543 blocks/column/edit.js:1298 blocks/container/edit.js:1865 blocks/countdown/edit.js:1358 blocks/counter/edit.js:1721 blocks/faq/edit.js:2002 blocks/forms/edit.js:2067 blocks/google-map/edit.js:1515 blocks/heading/edit.js:1649 blocks/icon-box/edit.js:2746 blocks/icon-list/edit.js:1858 blocks/icon/edit.js:1452 blocks/image/edit.js:1576 blocks/lottie/edit.js:1174 blocks/newsletter/edit.js:1245 blocks/pricing-table/edit.js:2484 blocks/row/edit.js:1453 blocks/separator/edit.js:1357 blocks/social-icons/edit.js:1375 blocks/table/edit.js:1917 blocks/team/edit.js:1962 blocks/testimonials/edit.js:1380 blocks/text/edit.js:983
+#: blocks/accordion/edit.js:1232 blocks/button/edit.js:1582 blocks/buttons/edit.js:583 blocks/call-to-action/edit.js:2543 blocks/column/edit.js:1298 blocks/container/edit.js:1865 blocks/countdown/edit.js:1358 blocks/counter/edit.js:1721 blocks/faq/edit.js:2002 blocks/forms/edit.js:2067 blocks/google-map/edit.js:1515 blocks/heading/edit.js:1649 blocks/icon-box/edit.js:2746 blocks/icon-list/edit.js:1858 blocks/icon/edit.js:1452 blocks/image/edit.js:1576 blocks/lottie/edit.js:1174 blocks/newsletter/edit.js:1245 blocks/pricing-table/edit.js:2484 blocks/row/edit.js:1453 blocks/separator/edit.js:1357 blocks/social-icons/edit.js:1375 blocks/table/edit.js:1922 blocks/team/edit.js:1962 blocks/testimonials/edit.js:1380 blocks/text/edit.js:983
 msgid "Vertical Orientation"
 msgstr "Vertikale Ausrichtung"
 
-#: blocks/accordion/edit.js:1240 blocks/button/edit.js:1590 blocks/buttons/edit.js:591 blocks/call-to-action/edit.js:353 blocks/call-to-action/edit.js:2551 blocks/column/edit.js:1306 blocks/container/edit.js:1258 blocks/container/edit.js:1873 blocks/countdown/edit.js:249 blocks/countdown/edit.js:1366 blocks/counter/edit.js:1729 blocks/faq/edit.js:2010 blocks/forms/edit.js:2075 blocks/google-map/edit.js:1523 blocks/heading/edit.js:1210 blocks/heading/edit.js:1657 blocks/icon-box/edit.js:2754 blocks/icon-list/edit.js:1866 blocks/icon/edit.js:1460 blocks/image/edit.js:1584 blocks/lottie/edit.js:1182 blocks/newsletter/edit.js:1253 blocks/pricing-table/edit.js:2492 blocks/row/edit.js:1461 blocks/separator/edit.js:1240 blocks/separator/edit.js:1365 blocks/social-icons/edit.js:1121 blocks/social-icons/edit.js:1383 blocks/table/edit.js:1925 blocks/team/edit.js:1970 blocks/testimonials/edit.js:1388 blocks/text/edit.js:991 resources/js/components/dimension-control.js:322 resources/js/components/dimension-control.js:375 resources/js/components/transform-control.js:418
+#: blocks/accordion/edit.js:1240 blocks/button/edit.js:1590 blocks/buttons/edit.js:591 blocks/call-to-action/edit.js:353 blocks/call-to-action/edit.js:2551 blocks/column/edit.js:1306 blocks/container/edit.js:1258 blocks/container/edit.js:1873 blocks/countdown/edit.js:249 blocks/countdown/edit.js:1366 blocks/counter/edit.js:1729 blocks/faq/edit.js:2010 blocks/forms/edit.js:2075 blocks/google-map/edit.js:1523 blocks/heading/edit.js:1210 blocks/heading/edit.js:1657 blocks/icon-box/edit.js:2754 blocks/icon-list/edit.js:1866 blocks/icon/edit.js:1460 blocks/image/edit.js:1584 blocks/lottie/edit.js:1182 blocks/newsletter/edit.js:1253 blocks/pricing-table/edit.js:2492 blocks/row/edit.js:1461 blocks/separator/edit.js:1240 blocks/separator/edit.js:1365 blocks/social-icons/edit.js:1121 blocks/social-icons/edit.js:1383 blocks/table/edit.js:1930 blocks/team/edit.js:1970 blocks/testimonials/edit.js:1388 blocks/text/edit.js:991 resources/js/components/dimension-control.js:322 resources/js/components/dimension-control.js:375 resources/js/components/transform-control.js:418
 msgid "Top"
 msgstr "Oben"
 
-#: blocks/accordion/edit.js:1244 blocks/button/edit.js:1594 blocks/buttons/edit.js:595 blocks/call-to-action/edit.js:355 blocks/call-to-action/edit.js:2555 blocks/column/edit.js:1310 blocks/container/edit.js:1260 blocks/container/edit.js:1877 blocks/countdown/edit.js:248 blocks/countdown/edit.js:1370 blocks/counter/edit.js:1733 blocks/faq/edit.js:2014 blocks/forms/edit.js:2079 blocks/google-map/edit.js:1527 blocks/heading/edit.js:1206 blocks/heading/edit.js:1661 blocks/icon-box/edit.js:2758 blocks/icon-list/edit.js:1870 blocks/icon/edit.js:1464 blocks/image/edit.js:1588 blocks/lottie/edit.js:1186 blocks/newsletter/edit.js:1257 blocks/pricing-table/edit.js:2496 blocks/row/edit.js:1465 blocks/separator/edit.js:1259 blocks/separator/edit.js:1369 blocks/social-icons/edit.js:1109 blocks/social-icons/edit.js:1387 blocks/table/edit.js:1929 blocks/team/edit.js:1974 blocks/testimonials/edit.js:1392 blocks/text/edit.js:995 resources/js/components/dimension-control.js:344 resources/js/components/dimension-control.js:377 resources/js/components/transform-control.js:420
+#: blocks/accordion/edit.js:1244 blocks/button/edit.js:1594 blocks/buttons/edit.js:595 blocks/call-to-action/edit.js:355 blocks/call-to-action/edit.js:2555 blocks/column/edit.js:1310 blocks/container/edit.js:1260 blocks/container/edit.js:1877 blocks/countdown/edit.js:248 blocks/countdown/edit.js:1370 blocks/counter/edit.js:1733 blocks/faq/edit.js:2014 blocks/forms/edit.js:2079 blocks/google-map/edit.js:1527 blocks/heading/edit.js:1206 blocks/heading/edit.js:1661 blocks/icon-box/edit.js:2758 blocks/icon-list/edit.js:1870 blocks/icon/edit.js:1464 blocks/image/edit.js:1588 blocks/lottie/edit.js:1186 blocks/newsletter/edit.js:1257 blocks/pricing-table/edit.js:2496 blocks/row/edit.js:1465 blocks/separator/edit.js:1259 blocks/separator/edit.js:1369 blocks/social-icons/edit.js:1109 blocks/social-icons/edit.js:1387 blocks/table/edit.js:1934 blocks/team/edit.js:1974 blocks/testimonials/edit.js:1392 blocks/text/edit.js:995 resources/js/components/dimension-control.js:344 resources/js/components/dimension-control.js:377 resources/js/components/transform-control.js:420
 msgid "Bottom"
 msgstr "Unten"
 
-#: blocks/accordion/edit.js:1269 blocks/button/edit.js:1619 blocks/buttons/edit.js:620 blocks/call-to-action/edit.js:2580 blocks/column/edit.js:1335 blocks/container/edit.js:1902 blocks/countdown/edit.js:1395 blocks/counter/edit.js:1758 blocks/faq/edit.js:2039 blocks/forms/edit.js:2104 blocks/google-map/edit.js:1552 blocks/heading/edit.js:1686 blocks/icon-box/edit.js:2783 blocks/icon-list/edit.js:1895 blocks/icon/edit.js:1489 blocks/image/edit.js:1613 blocks/lottie/edit.js:1211 blocks/newsletter/edit.js:1282 blocks/pricing-table/edit.js:2521 blocks/row/edit.js:1490 blocks/separator/edit.js:1394 blocks/social-icons/edit.js:1412 blocks/table/edit.js:1954 blocks/team/edit.js:1999 blocks/testimonials/edit.js:1417 blocks/text/edit.js:1020
+#: blocks/accordion/edit.js:1269 blocks/button/edit.js:1619 blocks/buttons/edit.js:620 blocks/call-to-action/edit.js:2580 blocks/column/edit.js:1335 blocks/container/edit.js:1902 blocks/countdown/edit.js:1395 blocks/counter/edit.js:1758 blocks/faq/edit.js:2039 blocks/forms/edit.js:2104 blocks/google-map/edit.js:1552 blocks/heading/edit.js:1686 blocks/icon-box/edit.js:2783 blocks/icon-list/edit.js:1895 blocks/icon/edit.js:1489 blocks/image/edit.js:1613 blocks/lottie/edit.js:1211 blocks/newsletter/edit.js:1282 blocks/pricing-table/edit.js:2521 blocks/row/edit.js:1490 blocks/separator/edit.js:1394 blocks/social-icons/edit.js:1412 blocks/table/edit.js:1959 blocks/team/edit.js:1999 blocks/testimonials/edit.js:1417 blocks/text/edit.js:1020
 msgid "Z-Index"
 msgstr "Z-Index"
 
-#: blocks/accordion/edit.js:1282 blocks/button/edit.js:1632 blocks/buttons/edit.js:633 blocks/call-to-action/edit.js:2593 blocks/column/edit.js:1348 blocks/container/edit.js:1915 blocks/countdown/edit.js:1408 blocks/counter/edit.js:1771 blocks/faq/edit.js:2052 blocks/forms/edit.js:2117 blocks/google-map/edit.js:1565 blocks/heading/edit.js:1699 blocks/icon-box/edit.js:2796 blocks/icon-list/edit.js:1908 blocks/icon/edit.js:1502 blocks/image/edit.js:1626 blocks/lottie/edit.js:1224 blocks/newsletter/edit.js:1295 blocks/pricing-table/edit.js:2534 blocks/row/edit.js:1503 blocks/separator/edit.js:1407 blocks/social-icons/edit.js:1425 blocks/table/edit.js:1967 blocks/team/edit.js:2012 blocks/testimonials/edit.js:1430 blocks/text/edit.js:1033 resources/js/components/typography-control.js:507
+#: blocks/accordion/edit.js:1282 blocks/button/edit.js:1632 blocks/buttons/edit.js:633 blocks/call-to-action/edit.js:2593 blocks/column/edit.js:1348 blocks/container/edit.js:1915 blocks/countdown/edit.js:1408 blocks/counter/edit.js:1771 blocks/faq/edit.js:2052 blocks/forms/edit.js:2117 blocks/google-map/edit.js:1565 blocks/heading/edit.js:1699 blocks/icon-box/edit.js:2796 blocks/icon-list/edit.js:1908 blocks/icon/edit.js:1502 blocks/image/edit.js:1626 blocks/lottie/edit.js:1224 blocks/newsletter/edit.js:1295 blocks/pricing-table/edit.js:2534 blocks/row/edit.js:1503 blocks/separator/edit.js:1407 blocks/social-icons/edit.js:1425 blocks/table/edit.js:1972 blocks/team/edit.js:2012 blocks/testimonials/edit.js:1430 blocks/text/edit.js:1033
 msgid "Transform"
 msgstr "Transformation"
 
-#: blocks/accordion/edit.js:1296 blocks/accordion/edit.js:1300 blocks/button/edit.js:1646 blocks/buttons/edit.js:647 blocks/call-to-action/edit.js:2607 blocks/column/edit.js:1378 blocks/container/edit.js:1929 blocks/countdown/edit.js:1422 blocks/counter/edit.js:1785 blocks/faq/edit.js:2066 blocks/forms/edit.js:2131 blocks/google-map/edit.js:1579 blocks/heading/edit.js:1713 blocks/icon-box/edit.js:2810 blocks/icon-list/edit.js:1922 blocks/icon/edit.js:1516 blocks/image/edit.js:1640 blocks/lottie/edit.js:920 blocks/lottie/edit.js:1238 blocks/newsletter/edit.js:1309 blocks/pricing-table/edit.js:2548 blocks/row/edit.js:1517 blocks/separator/edit.js:1421 blocks/social-icons/edit.js:1439 blocks/table/edit.js:1981 blocks/team/edit.js:2026 blocks/testimonials/edit.js:1444 blocks/text/edit.js:1047
+#: blocks/accordion/edit.js:1296 blocks/accordion/edit.js:1300 blocks/button/edit.js:1646 blocks/buttons/edit.js:647 blocks/call-to-action/edit.js:2607 blocks/column/edit.js:1378 blocks/container/edit.js:1929 blocks/countdown/edit.js:1422 blocks/counter/edit.js:1785 blocks/faq/edit.js:2066 blocks/forms/edit.js:2131 blocks/google-map/edit.js:1579 blocks/heading/edit.js:1713 blocks/icon-box/edit.js:2810 blocks/icon-list/edit.js:1922 blocks/icon/edit.js:1516 blocks/image/edit.js:1640 blocks/lottie/edit.js:920 blocks/lottie/edit.js:1238 blocks/newsletter/edit.js:1309 blocks/pricing-table/edit.js:2548 blocks/row/edit.js:1517 blocks/separator/edit.js:1421 blocks/social-icons/edit.js:1439 blocks/table/edit.js:1986 blocks/team/edit.js:2026 blocks/testimonials/edit.js:1444 blocks/text/edit.js:1047
 msgid "Animation"
 msgstr "Animation"
 
-#: blocks/accordion/edit.js:1311 blocks/button/edit.js:1661 blocks/buttons/edit.js:662 blocks/call-to-action/edit.js:2622 blocks/column/edit.js:1393 blocks/container/edit.js:1944 blocks/countdown/edit.js:1437 blocks/counter/edit.js:1800 blocks/faq/edit.js:2081 blocks/forms/edit.js:2146 blocks/google-map/edit.js:1594 blocks/heading/edit.js:1728 blocks/icon-box/edit.js:2832 blocks/icon-list/edit.js:1939 blocks/icon/edit.js:1538 blocks/image/edit.js:1662 blocks/lottie/edit.js:1253 blocks/newsletter/edit.js:1324 blocks/pricing-table/edit.js:2570 blocks/row/edit.js:1532 blocks/separator/edit.js:1436 blocks/social-icons/edit.js:1454 blocks/table/edit.js:2003 blocks/team/edit.js:2041 blocks/testimonials/edit.js:1459 blocks/text/edit.js:1069
+#: blocks/accordion/edit.js:1311 blocks/button/edit.js:1661 blocks/buttons/edit.js:662 blocks/call-to-action/edit.js:2622 blocks/column/edit.js:1393 blocks/container/edit.js:1944 blocks/countdown/edit.js:1437 blocks/counter/edit.js:1800 blocks/faq/edit.js:2081 blocks/forms/edit.js:2146 blocks/google-map/edit.js:1594 blocks/heading/edit.js:1728 blocks/icon-box/edit.js:2832 blocks/icon-list/edit.js:1939 blocks/icon/edit.js:1538 blocks/image/edit.js:1662 blocks/lottie/edit.js:1253 blocks/newsletter/edit.js:1324 blocks/pricing-table/edit.js:2570 blocks/row/edit.js:1532 blocks/separator/edit.js:1436 blocks/social-icons/edit.js:1454 blocks/table/edit.js:2008 blocks/team/edit.js:2041 blocks/testimonials/edit.js:1459 blocks/text/edit.js:1069
 msgid "Animation Duration"
 msgstr "Animationsdauer"
 
-#: blocks/accordion/edit.js:1314 blocks/button/edit.js:1664 blocks/buttons/edit.js:665 blocks/call-to-action/edit.js:2625 blocks/column/edit.js:1396 blocks/container/edit.js:1947 blocks/countdown/edit.js:1440 blocks/counter/edit.js:1803 blocks/faq/edit.js:2084 blocks/forms/edit.js:2149 blocks/google-map/edit.js:1597 blocks/heading/edit.js:1731 blocks/icon-box/edit.js:2835 blocks/icon-list/edit.js:1942 blocks/icon/edit.js:1541 blocks/image/edit.js:1665 blocks/lottie/edit.js:1256 blocks/newsletter/edit.js:1327 blocks/pricing-table/edit.js:2573 blocks/row/edit.js:1535 blocks/separator/edit.js:1439 blocks/social-icons/edit.js:1457 blocks/table/edit.js:2006 blocks/team/edit.js:2044 blocks/testimonials/edit.js:1462 blocks/text/edit.js:1072
+#: blocks/accordion/edit.js:1314 blocks/button/edit.js:1664 blocks/buttons/edit.js:665 blocks/call-to-action/edit.js:2625 blocks/column/edit.js:1396 blocks/container/edit.js:1947 blocks/countdown/edit.js:1440 blocks/counter/edit.js:1803 blocks/faq/edit.js:2084 blocks/forms/edit.js:2149 blocks/google-map/edit.js:1597 blocks/heading/edit.js:1731 blocks/icon-box/edit.js:2835 blocks/icon-list/edit.js:1942 blocks/icon/edit.js:1541 blocks/image/edit.js:1665 blocks/lottie/edit.js:1256 blocks/newsletter/edit.js:1327 blocks/pricing-table/edit.js:2573 blocks/row/edit.js:1535 blocks/separator/edit.js:1439 blocks/social-icons/edit.js:1457 blocks/table/edit.js:2011 blocks/team/edit.js:2044 blocks/testimonials/edit.js:1462 blocks/text/edit.js:1072
 msgid "Slow"
 msgstr "Langsam"
 
-#: blocks/accordion/edit.js:1316 blocks/button/edit.js:1666 blocks/buttons/edit.js:667 blocks/call-to-action/edit.js:2627 blocks/column/edit.js:1398 blocks/container/edit.js:1949 blocks/countdown/edit.js:1442 blocks/counter/edit.js:1805 blocks/faq/edit.js:2086 blocks/forms/edit.js:2151 blocks/google-map/edit.js:1599 blocks/heading/edit.js:1733 blocks/icon-box/edit.js:2837 blocks/icon-list/edit.js:1944 blocks/icon/edit.js:1543 blocks/image/edit.js:1667 blocks/lottie/edit.js:1258 blocks/newsletter/edit.js:1329 blocks/pricing-table/edit.js:2575 blocks/row/edit.js:1537 blocks/separator/edit.js:1441 blocks/social-icons/edit.js:1459 blocks/table/edit.js:2008 blocks/team/edit.js:2046 blocks/testimonials/edit.js:1464 blocks/text/edit.js:1074
+#: blocks/accordion/edit.js:1316 blocks/button/edit.js:1666 blocks/buttons/edit.js:667 blocks/call-to-action/edit.js:2627 blocks/column/edit.js:1398 blocks/container/edit.js:1949 blocks/countdown/edit.js:1442 blocks/counter/edit.js:1805 blocks/faq/edit.js:2086 blocks/forms/edit.js:2151 blocks/google-map/edit.js:1599 blocks/heading/edit.js:1733 blocks/icon-box/edit.js:2837 blocks/icon-list/edit.js:1944 blocks/icon/edit.js:1543 blocks/image/edit.js:1667 blocks/lottie/edit.js:1258 blocks/newsletter/edit.js:1329 blocks/pricing-table/edit.js:2575 blocks/row/edit.js:1537 blocks/separator/edit.js:1441 blocks/social-icons/edit.js:1459 blocks/table/edit.js:2013 blocks/team/edit.js:2046 blocks/testimonials/edit.js:1464 blocks/text/edit.js:1074
 msgid "Fast"
 msgstr "Schnell"
 
-#: blocks/accordion/edit.js:1324 blocks/button/edit.js:1674 blocks/buttons/edit.js:675 blocks/call-to-action/edit.js:2635 blocks/column/edit.js:1406 blocks/container/edit.js:1957 blocks/countdown/edit.js:1450 blocks/counter/edit.js:1531 blocks/counter/edit.js:1813 blocks/faq/edit.js:2094 blocks/forms/edit.js:2159 blocks/google-map/edit.js:1607 blocks/heading/edit.js:1741 blocks/icon-box/edit.js:2845 blocks/icon-list/edit.js:1952 blocks/icon/edit.js:1551 blocks/image/edit.js:1675 blocks/lottie/edit.js:1266 blocks/newsletter/edit.js:1337 blocks/pricing-table/edit.js:2583 blocks/row/edit.js:1545 blocks/separator/edit.js:1449 blocks/social-icons/edit.js:1467 blocks/table/edit.js:2016 blocks/team/edit.js:2054 blocks/testimonials/edit.js:1472 blocks/text/edit.js:1082
+#: blocks/accordion/edit.js:1324 blocks/button/edit.js:1674 blocks/buttons/edit.js:675 blocks/call-to-action/edit.js:2635 blocks/column/edit.js:1406 blocks/container/edit.js:1957 blocks/countdown/edit.js:1450 blocks/counter/edit.js:1531 blocks/counter/edit.js:1813 blocks/faq/edit.js:2094 blocks/forms/edit.js:2159 blocks/google-map/edit.js:1607 blocks/heading/edit.js:1741 blocks/icon-box/edit.js:2845 blocks/icon-list/edit.js:1952 blocks/icon/edit.js:1551 blocks/image/edit.js:1675 blocks/lottie/edit.js:1266 blocks/newsletter/edit.js:1337 blocks/pricing-table/edit.js:2583 blocks/row/edit.js:1545 blocks/separator/edit.js:1449 blocks/social-icons/edit.js:1467 blocks/table/edit.js:2021 blocks/team/edit.js:2054 blocks/testimonials/edit.js:1472 blocks/text/edit.js:1082
 msgid "Animation Delay (ms)"
 msgstr "Animationsverzögerung (ms)"
 
-#: blocks/accordion/edit.js:1345 blocks/button/edit.js:1695 blocks/buttons/edit.js:696 blocks/call-to-action/edit.js:2656 blocks/column/edit.js:1427 blocks/container/edit.js:1978 blocks/countdown/edit.js:1472 blocks/counter/edit.js:1834 blocks/faq/edit.js:2115 blocks/forms/edit.js:2180 blocks/google-map/edit.js:1628 blocks/heading/edit.js:1762 blocks/icon-box/edit.js:2866 blocks/icon-list/edit.js:1972 blocks/icon/edit.js:1572 blocks/image/edit.js:1696 blocks/lottie/edit.js:1287 blocks/newsletter/edit.js:1358 blocks/pricing-table/edit.js:2604 blocks/row/edit.js:1565 blocks/separator/edit.js:1470 blocks/social-icons/edit.js:1488 blocks/table/edit.js:2037 blocks/team/edit.js:2075 blocks/testimonials/edit.js:1493 blocks/text/edit.js:1103
+#: blocks/accordion/edit.js:1345 blocks/button/edit.js:1695 blocks/buttons/edit.js:696 blocks/call-to-action/edit.js:2656 blocks/column/edit.js:1427 blocks/container/edit.js:1978 blocks/countdown/edit.js:1472 blocks/counter/edit.js:1834 blocks/faq/edit.js:2115 blocks/forms/edit.js:2180 blocks/google-map/edit.js:1628 blocks/heading/edit.js:1762 blocks/icon-box/edit.js:2866 blocks/icon-list/edit.js:1972 blocks/icon/edit.js:1572 blocks/image/edit.js:1696 blocks/lottie/edit.js:1287 blocks/newsletter/edit.js:1358 blocks/pricing-table/edit.js:2604 blocks/row/edit.js:1565 blocks/separator/edit.js:1470 blocks/social-icons/edit.js:1488 blocks/table/edit.js:2042 blocks/team/edit.js:2075 blocks/testimonials/edit.js:1493 blocks/text/edit.js:1103
 msgid "Preview Animation"
 msgstr "Animation ansehen"
 
-#: blocks/accordion/edit.js:1354 blocks/button/edit.js:1704 blocks/buttons/edit.js:705 blocks/call-to-action/edit.js:2665 blocks/column/edit.js:1436 blocks/container/edit.js:1987 blocks/countdown/edit.js:1481 blocks/counter/edit.js:1843 blocks/faq/edit.js:2124 blocks/forms/edit.js:2189 blocks/google-map/edit.js:1637 blocks/heading/edit.js:1771 blocks/icon-box/edit.js:2875 blocks/icon-list/edit.js:1981 blocks/icon/edit.js:1581 blocks/image/edit.js:1705 blocks/lottie/edit.js:1296 blocks/newsletter/edit.js:1367 blocks/pricing-table/edit.js:2613 blocks/row/edit.js:1574 blocks/separator/edit.js:1479 blocks/social-icons/edit.js:1497 blocks/spacer/edit.js:395 blocks/table/edit.js:2046 blocks/team/edit.js:2084 blocks/testimonials/edit.js:1502 blocks/text/edit.js:1112
+#: blocks/accordion/edit.js:1354 blocks/button/edit.js:1704 blocks/buttons/edit.js:705 blocks/call-to-action/edit.js:2665 blocks/column/edit.js:1436 blocks/container/edit.js:1987 blocks/countdown/edit.js:1481 blocks/counter/edit.js:1843 blocks/faq/edit.js:2124 blocks/forms/edit.js:2189 blocks/google-map/edit.js:1637 blocks/heading/edit.js:1771 blocks/icon-box/edit.js:2875 blocks/icon-list/edit.js:1981 blocks/icon/edit.js:1581 blocks/image/edit.js:1705 blocks/lottie/edit.js:1296 blocks/newsletter/edit.js:1367 blocks/pricing-table/edit.js:2613 blocks/row/edit.js:1574 blocks/separator/edit.js:1479 blocks/social-icons/edit.js:1497 blocks/spacer/edit.js:395 blocks/table/edit.js:2051 blocks/team/edit.js:2084 blocks/testimonials/edit.js:1502 blocks/text/edit.js:1112
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: blocks/accordion/edit.js:1364 blocks/button/edit.js:1714 blocks/buttons/edit.js:715 blocks/call-to-action/edit.js:2675 blocks/column/edit.js:1446 blocks/container/edit.js:1997 blocks/countdown/edit.js:1491 blocks/counter/edit.js:1853 blocks/faq/edit.js:2134 blocks/forms/edit.js:2199 blocks/google-map/edit.js:1647 blocks/heading/edit.js:1781 blocks/icon-box/edit.js:2885 blocks/icon-list/edit.js:1991 blocks/icon/edit.js:1591 blocks/image/edit.js:1715 blocks/lottie/edit.js:1306 blocks/newsletter/edit.js:1377 blocks/pricing-table/edit.js:2623 blocks/row/edit.js:1584 blocks/separator/edit.js:1489 blocks/social-icons/edit.js:1507 blocks/spacer/edit.js:405 blocks/table/edit.js:2056 blocks/team/edit.js:2094 blocks/testimonials/edit.js:1512 blocks/text/edit.js:1122
+#: blocks/accordion/edit.js:1364 blocks/button/edit.js:1714 blocks/buttons/edit.js:715 blocks/call-to-action/edit.js:2675 blocks/column/edit.js:1446 blocks/container/edit.js:1997 blocks/countdown/edit.js:1491 blocks/counter/edit.js:1853 blocks/faq/edit.js:2134 blocks/forms/edit.js:2199 blocks/google-map/edit.js:1647 blocks/heading/edit.js:1781 blocks/icon-box/edit.js:2885 blocks/icon-list/edit.js:1991 blocks/icon/edit.js:1591 blocks/image/edit.js:1715 blocks/lottie/edit.js:1306 blocks/newsletter/edit.js:1377 blocks/pricing-table/edit.js:2623 blocks/row/edit.js:1584 blocks/separator/edit.js:1489 blocks/social-icons/edit.js:1507 blocks/spacer/edit.js:405 blocks/table/edit.js:2061 blocks/team/edit.js:2094 blocks/testimonials/edit.js:1512 blocks/text/edit.js:1122
 msgid "Editor Note:"
 msgstr "Hinweis zum Editor:"
 
-#: blocks/accordion/edit.js:1365 blocks/button/edit.js:1715 blocks/buttons/edit.js:716 blocks/call-to-action/edit.js:2676 blocks/column/edit.js:1447 blocks/container/edit.js:1998 blocks/countdown/edit.js:1492 blocks/counter/edit.js:1854 blocks/faq/edit.js:2135 blocks/forms/edit.js:2200 blocks/google-map/edit.js:1648 blocks/heading/edit.js:1782 blocks/icon-box/edit.js:2886 blocks/icon-list/edit.js:1992 blocks/icon/edit.js:1592 blocks/image/edit.js:1716 blocks/lottie/edit.js:1307 blocks/newsletter/edit.js:1378 blocks/pricing-table/edit.js:2624 blocks/row/edit.js:1585 blocks/separator/edit.js:1490 blocks/social-icons/edit.js:1508 blocks/spacer/edit.js:406 blocks/table/edit.js:2057 blocks/team/edit.js:2095 blocks/testimonials/edit.js:1513 blocks/text/edit.js:1123
+#: blocks/accordion/edit.js:1365 blocks/button/edit.js:1715 blocks/buttons/edit.js:716 blocks/call-to-action/edit.js:2676 blocks/column/edit.js:1447 blocks/container/edit.js:1998 blocks/countdown/edit.js:1492 blocks/counter/edit.js:1854 blocks/faq/edit.js:2135 blocks/forms/edit.js:2200 blocks/google-map/edit.js:1648 blocks/heading/edit.js:1782 blocks/icon-box/edit.js:2886 blocks/icon-list/edit.js:1992 blocks/icon/edit.js:1592 blocks/image/edit.js:1716 blocks/lottie/edit.js:1307 blocks/newsletter/edit.js:1378 blocks/pricing-table/edit.js:2624 blocks/row/edit.js:1585 blocks/separator/edit.js:1490 blocks/social-icons/edit.js:1508 blocks/spacer/edit.js:406 blocks/table/edit.js:2062 blocks/team/edit.js:2095 blocks/testimonials/edit.js:1513 blocks/text/edit.js:1123
 msgid "Hidden elements appear with reduced opacity in the editor for easy editing. Visibility changes only take effect on the frontend."
 msgstr "Ausgeblendete Elemente werden im Editor mit reduzierter Deckkraft angezeigt, damit Sie sie leicht bearbeiten können. Änderungen der Sichtbarkeit wirken sich nur im Frontend aus."
 
-#: blocks/accordion/edit.js:1369 blocks/button/edit.js:1719 blocks/buttons/edit.js:720 blocks/call-to-action/edit.js:2680 blocks/column/edit.js:1451 blocks/container/edit.js:2002 blocks/countdown/edit.js:1496 blocks/counter/edit.js:1858 blocks/faq/edit.js:2139 blocks/forms/edit.js:2204 blocks/google-map/edit.js:1652 blocks/heading/edit.js:1786 blocks/icon-box/edit.js:2890 blocks/icon-list/edit.js:1996 blocks/icon/edit.js:1596 blocks/image/edit.js:1720 blocks/lottie/edit.js:1311 blocks/newsletter/edit.js:1382 blocks/pricing-table/edit.js:2628 blocks/row/edit.js:1589 blocks/separator/edit.js:1494 blocks/social-icons/edit.js:1512 blocks/spacer/edit.js:410 blocks/table/edit.js:2061 blocks/team/edit.js:2099 blocks/testimonials/edit.js:1517 blocks/text/edit.js:1127
+#: blocks/accordion/edit.js:1369 blocks/button/edit.js:1719 blocks/buttons/edit.js:720 blocks/call-to-action/edit.js:2680 blocks/column/edit.js:1451 blocks/container/edit.js:2002 blocks/countdown/edit.js:1496 blocks/counter/edit.js:1858 blocks/faq/edit.js:2139 blocks/forms/edit.js:2204 blocks/google-map/edit.js:1652 blocks/heading/edit.js:1786 blocks/icon-box/edit.js:2890 blocks/icon-list/edit.js:1996 blocks/icon/edit.js:1596 blocks/image/edit.js:1720 blocks/lottie/edit.js:1311 blocks/newsletter/edit.js:1382 blocks/pricing-table/edit.js:2628 blocks/row/edit.js:1589 blocks/separator/edit.js:1494 blocks/social-icons/edit.js:1512 blocks/spacer/edit.js:410 blocks/table/edit.js:2066 blocks/team/edit.js:2099 blocks/testimonials/edit.js:1517 blocks/text/edit.js:1127
 msgid "Hide on Desktop"
 msgstr "Auf Desktops ausblenden"
 
-#: blocks/accordion/edit.js:1381 blocks/button/edit.js:1731 blocks/buttons/edit.js:732 blocks/call-to-action/edit.js:2692 blocks/column/edit.js:1463 blocks/container/edit.js:2014 blocks/countdown/edit.js:1508 blocks/counter/edit.js:1870 blocks/faq/edit.js:2151 blocks/forms/edit.js:2216 blocks/google-map/edit.js:1664 blocks/heading/edit.js:1798 blocks/icon-box/edit.js:2902 blocks/icon-list/edit.js:2008 blocks/icon/edit.js:1608 blocks/image/edit.js:1732 blocks/lottie/edit.js:1323 blocks/newsletter/edit.js:1394 blocks/pricing-table/edit.js:2640 blocks/row/edit.js:1601 blocks/separator/edit.js:1506 blocks/social-icons/edit.js:1524 blocks/spacer/edit.js:422 blocks/table/edit.js:2073 blocks/team/edit.js:2111 blocks/testimonials/edit.js:1529 blocks/text/edit.js:1139
+#: blocks/accordion/edit.js:1381 blocks/button/edit.js:1731 blocks/buttons/edit.js:732 blocks/call-to-action/edit.js:2692 blocks/column/edit.js:1463 blocks/container/edit.js:2014 blocks/countdown/edit.js:1508 blocks/counter/edit.js:1870 blocks/faq/edit.js:2151 blocks/forms/edit.js:2216 blocks/google-map/edit.js:1664 blocks/heading/edit.js:1798 blocks/icon-box/edit.js:2902 blocks/icon-list/edit.js:2008 blocks/icon/edit.js:1608 blocks/image/edit.js:1732 blocks/lottie/edit.js:1323 blocks/newsletter/edit.js:1394 blocks/pricing-table/edit.js:2640 blocks/row/edit.js:1601 blocks/separator/edit.js:1506 blocks/social-icons/edit.js:1524 blocks/spacer/edit.js:422 blocks/table/edit.js:2078 blocks/team/edit.js:2111 blocks/testimonials/edit.js:1529 blocks/text/edit.js:1139
 msgid "Hide on Tablet"
 msgstr "Auf Tablets ausblenden"
 
-#: blocks/accordion/edit.js:1393 blocks/button/edit.js:1743 blocks/buttons/edit.js:744 blocks/call-to-action/edit.js:2704 blocks/column/edit.js:1475 blocks/container/edit.js:2026 blocks/countdown/edit.js:1520 blocks/counter/edit.js:1882 blocks/faq/edit.js:2163 blocks/forms/edit.js:2228 blocks/google-map/edit.js:1676 blocks/heading/edit.js:1810 blocks/icon-box/edit.js:2914 blocks/icon-list/edit.js:2020 blocks/icon/edit.js:1620 blocks/image/edit.js:1744 blocks/lottie/edit.js:1335 blocks/newsletter/edit.js:1406 blocks/pricing-table/edit.js:2652 blocks/row/edit.js:1613 blocks/separator/edit.js:1518 blocks/social-icons/edit.js:1536 blocks/spacer/edit.js:434 blocks/table/edit.js:2085 blocks/team/edit.js:2123 blocks/testimonials/edit.js:1541 blocks/text/edit.js:1151
+#: blocks/accordion/edit.js:1393 blocks/button/edit.js:1743 blocks/buttons/edit.js:744 blocks/call-to-action/edit.js:2704 blocks/column/edit.js:1475 blocks/container/edit.js:2026 blocks/countdown/edit.js:1520 blocks/counter/edit.js:1882 blocks/faq/edit.js:2163 blocks/forms/edit.js:2228 blocks/google-map/edit.js:1676 blocks/heading/edit.js:1810 blocks/icon-box/edit.js:2914 blocks/icon-list/edit.js:2020 blocks/icon/edit.js:1620 blocks/image/edit.js:1744 blocks/lottie/edit.js:1335 blocks/newsletter/edit.js:1406 blocks/pricing-table/edit.js:2652 blocks/row/edit.js:1613 blocks/separator/edit.js:1518 blocks/social-icons/edit.js:1536 blocks/spacer/edit.js:434 blocks/table/edit.js:2090 blocks/team/edit.js:2123 blocks/testimonials/edit.js:1541 blocks/text/edit.js:1151
 msgid "Hide on Mobile"
 msgstr "Auf Mobilgeräten ausblenden"
 
-#: blocks/accordion/edit.js:1408 blocks/button/edit.js:1758 blocks/buttons/edit.js:759 blocks/call-to-action/edit.js:2719 blocks/column/edit.js:1490 blocks/container/edit.js:2041 blocks/countdown/edit.js:1535 blocks/counter/edit.js:1897 blocks/faq/edit.js:2178 blocks/forms/edit.js:2243 blocks/google-map/edit.js:1691 blocks/heading/edit.js:1825 blocks/icon-box/edit.js:2929 blocks/icon-list/edit.js:2035 blocks/icon/edit.js:1635 blocks/image/edit.js:1759 blocks/lottie/edit.js:1350 blocks/newsletter/edit.js:1421 blocks/pricing-table/edit.js:2667 blocks/row/edit.js:1628 blocks/separator/edit.js:1533 blocks/social-icons/edit.js:1551 blocks/table/edit.js:2100 blocks/team/edit.js:2138 blocks/testimonials/edit.js:1556 blocks/text/edit.js:1166
+#: blocks/accordion/edit.js:1408 blocks/button/edit.js:1758 blocks/buttons/edit.js:759 blocks/call-to-action/edit.js:2719 blocks/column/edit.js:1490 blocks/container/edit.js:2041 blocks/countdown/edit.js:1535 blocks/counter/edit.js:1897 blocks/faq/edit.js:2178 blocks/forms/edit.js:2243 blocks/google-map/edit.js:1691 blocks/heading/edit.js:1825 blocks/icon-box/edit.js:2929 blocks/icon-list/edit.js:2035 blocks/icon/edit.js:1635 blocks/image/edit.js:1759 blocks/lottie/edit.js:1350 blocks/newsletter/edit.js:1421 blocks/pricing-table/edit.js:2667 blocks/row/edit.js:1628 blocks/separator/edit.js:1533 blocks/social-icons/edit.js:1551 blocks/table/edit.js:2105 blocks/team/edit.js:2138 blocks/testimonials/edit.js:1556 blocks/text/edit.js:1166
 msgid "Additional"
 msgstr "Weitere Einstellungen"
 
-#: blocks/accordion/edit.js:1415 blocks/button/edit.js:1765 blocks/buttons/edit.js:766 blocks/call-to-action/edit.js:2726 blocks/column/edit.js:1497 blocks/container/edit.js:2048 blocks/countdown/edit.js:1542 blocks/counter/edit.js:1904 blocks/faq/edit.js:2185 blocks/forms/edit.js:2250 blocks/google-map/edit.js:1698 blocks/heading/edit.js:1832 blocks/icon-box/edit.js:2936 blocks/icon-list/edit.js:2044 blocks/icon/edit.js:1642 blocks/image/edit.js:1766 blocks/lottie/edit.js:1357 blocks/newsletter/edit.js:1428 blocks/pricing-table/edit.js:2674 blocks/row/edit.js:1634 blocks/separator/edit.js:1540 blocks/social-icons/edit.js:1558 blocks/spacer/edit.js:451 blocks/table/edit.js:2107 blocks/team/edit.js:2145 blocks/testimonials/edit.js:1563 blocks/text/edit.js:1173
+#: blocks/accordion/edit.js:1415 blocks/button/edit.js:1765 blocks/buttons/edit.js:766 blocks/call-to-action/edit.js:2726 blocks/column/edit.js:1497 blocks/container/edit.js:2048 blocks/countdown/edit.js:1542 blocks/counter/edit.js:1904 blocks/faq/edit.js:2185 blocks/forms/edit.js:2250 blocks/google-map/edit.js:1698 blocks/heading/edit.js:1832 blocks/icon-box/edit.js:2936 blocks/icon-list/edit.js:2044 blocks/icon/edit.js:1642 blocks/image/edit.js:1766 blocks/lottie/edit.js:1357 blocks/newsletter/edit.js:1428 blocks/pricing-table/edit.js:2674 blocks/row/edit.js:1634 blocks/separator/edit.js:1540 blocks/social-icons/edit.js:1558 blocks/spacer/edit.js:451 blocks/table/edit.js:2112 blocks/team/edit.js:2145 blocks/testimonials/edit.js:1563 blocks/text/edit.js:1173
 msgid "HTML anchor"
 msgstr "HTML-Anker"
 
-#: blocks/accordion/edit.js:1431 blocks/button/edit.js:1781 blocks/buttons/edit.js:782 blocks/call-to-action/edit.js:2740 blocks/column/edit.js:1513 blocks/container/edit.js:2064 blocks/countdown/edit.js:1558 blocks/counter/edit.js:1920 blocks/faq/edit.js:2201 blocks/forms/edit.js:2266 blocks/google-map/edit.js:1712 blocks/heading/edit.js:1848 blocks/icon-box/edit.js:2952 blocks/icon-list/edit.js:2065 blocks/icon/edit.js:1658 blocks/image/edit.js:1782 blocks/lottie/edit.js:1373 blocks/newsletter/edit.js:1444 blocks/pricing-table/edit.js:2690 blocks/row/edit.js:1650 blocks/separator/edit.js:1554 blocks/social-icons/edit.js:1574 blocks/spacer/edit.js:467 blocks/table/edit.js:2123 blocks/team/edit.js:2161 blocks/testimonials/edit.js:1579 blocks/text/edit.js:1189
+#: blocks/accordion/edit.js:1431 blocks/button/edit.js:1781 blocks/buttons/edit.js:782 blocks/call-to-action/edit.js:2740 blocks/column/edit.js:1513 blocks/container/edit.js:2064 blocks/countdown/edit.js:1558 blocks/counter/edit.js:1920 blocks/faq/edit.js:2201 blocks/forms/edit.js:2266 blocks/google-map/edit.js:1712 blocks/heading/edit.js:1848 blocks/icon-box/edit.js:2952 blocks/icon-list/edit.js:2065 blocks/icon/edit.js:1658 blocks/image/edit.js:1782 blocks/lottie/edit.js:1373 blocks/newsletter/edit.js:1444 blocks/pricing-table/edit.js:2690 blocks/row/edit.js:1650 blocks/separator/edit.js:1554 blocks/social-icons/edit.js:1574 blocks/spacer/edit.js:467 blocks/table/edit.js:2128 blocks/team/edit.js:2161 blocks/testimonials/edit.js:1579 blocks/text/edit.js:1189
 msgid "Enter a word or two — without spaces — to make a unique web address just for this block, called an \"anchor\". Then, you'll be able to link directly to this section of your page."
 msgstr "Geben Sie ein oder zwei Wörter ohne Leerzeichen ein, um eine eindeutige Webadresse nur für diesen Block zu erstellen, den sogenannten „Anker“. Dann können Sie direkt auf diesen Abschnitt Ihrer Seite verlinken."
 
-#: blocks/accordion/edit.js:1440 blocks/button/edit.js:1790 blocks/buttons/edit.js:791 blocks/call-to-action/edit.js:2749 blocks/column/edit.js:1522 blocks/container/edit.js:2073 blocks/countdown/edit.js:1567 blocks/counter/edit.js:1929 blocks/faq/edit.js:2210 blocks/forms/edit.js:2275 blocks/google-map/edit.js:1721 blocks/heading/edit.js:1857 blocks/icon-box/edit.js:2961 blocks/icon/edit.js:1667 blocks/image/edit.js:1791 blocks/lottie/edit.js:1382 blocks/newsletter/edit.js:1453 blocks/pricing-table/edit.js:2699 blocks/row/edit.js:1659 blocks/separator/edit.js:1563 blocks/social-icons/edit.js:1583 blocks/spacer/edit.js:476 blocks/table/edit.js:2132 blocks/team/edit.js:2170 blocks/testimonials/edit.js:1588 blocks/text/edit.js:1198
+#: blocks/accordion/edit.js:1440 blocks/button/edit.js:1790 blocks/buttons/edit.js:791 blocks/call-to-action/edit.js:2749 blocks/column/edit.js:1522 blocks/container/edit.js:2073 blocks/countdown/edit.js:1567 blocks/counter/edit.js:1929 blocks/faq/edit.js:2210 blocks/forms/edit.js:2275 blocks/google-map/edit.js:1721 blocks/heading/edit.js:1857 blocks/icon-box/edit.js:2961 blocks/icon/edit.js:1667 blocks/image/edit.js:1791 blocks/lottie/edit.js:1382 blocks/newsletter/edit.js:1453 blocks/pricing-table/edit.js:2699 blocks/row/edit.js:1659 blocks/separator/edit.js:1563 blocks/social-icons/edit.js:1583 blocks/spacer/edit.js:476 blocks/table/edit.js:2137 blocks/team/edit.js:2170 blocks/testimonials/edit.js:1588 blocks/text/edit.js:1198
 msgid "Learn more about anchors"
 msgstr "Mehr über Anker erfahren"
 
-#: blocks/accordion/edit.js:1451 blocks/button/edit.js:1801 blocks/buttons/edit.js:802 blocks/call-to-action/edit.js:2760 blocks/column/edit.js:1533 blocks/container/edit.js:2084 blocks/countdown/edit.js:1578 blocks/counter/edit.js:1940 blocks/faq/edit.js:2221 blocks/forms/edit.js:2286 blocks/google-map/edit.js:1732 blocks/heading/edit.js:1868 blocks/icon-box/edit.js:2972 blocks/icon-list/edit.js:2078 blocks/icon/edit.js:1678 blocks/image/edit.js:1802 blocks/lottie/edit.js:1393 blocks/newsletter/edit.js:1464 blocks/pricing-table/edit.js:2710 blocks/row/edit.js:1669 blocks/separator/edit.js:1574 blocks/social-icons/edit.js:1594 blocks/spacer/edit.js:487 blocks/table/edit.js:2143 blocks/team/edit.js:2181 blocks/testimonials/edit.js:1599 blocks/text/edit.js:1209
+#: blocks/accordion/edit.js:1451 blocks/button/edit.js:1801 blocks/buttons/edit.js:802 blocks/call-to-action/edit.js:2760 blocks/column/edit.js:1533 blocks/container/edit.js:2084 blocks/countdown/edit.js:1578 blocks/counter/edit.js:1940 blocks/faq/edit.js:2221 blocks/forms/edit.js:2286 blocks/google-map/edit.js:1732 blocks/heading/edit.js:1868 blocks/icon-box/edit.js:2972 blocks/icon-list/edit.js:2078 blocks/icon/edit.js:1678 blocks/image/edit.js:1802 blocks/lottie/edit.js:1393 blocks/newsletter/edit.js:1464 blocks/pricing-table/edit.js:2710 blocks/row/edit.js:1669 blocks/separator/edit.js:1574 blocks/social-icons/edit.js:1594 blocks/spacer/edit.js:487 blocks/table/edit.js:2148 blocks/team/edit.js:2181 blocks/testimonials/edit.js:1599 blocks/text/edit.js:1209
 msgid "Additional CSS class(es)"
 msgstr "Zusätzliche CSS-Klasse(n)"
 
-#: blocks/accordion/edit.js:1466 blocks/button/edit.js:1816 blocks/buttons/edit.js:817 blocks/call-to-action/edit.js:2773 blocks/column/edit.js:1548 blocks/container/edit.js:2099 blocks/countdown/edit.js:1593 blocks/counter/edit.js:1955 blocks/faq/edit.js:2236 blocks/forms/edit.js:2301 blocks/google-map/edit.js:1745 blocks/heading/edit.js:1883 blocks/icon-box/edit.js:2987 blocks/icon-list/edit.js:2101 blocks/icon/edit.js:1693 blocks/image/edit.js:1817 blocks/lottie/edit.js:1408 blocks/newsletter/edit.js:1479 blocks/pricing-table/edit.js:2725 blocks/row/edit.js:1684 blocks/separator/edit.js:1587 blocks/social-icons/edit.js:1609 blocks/spacer/edit.js:502 blocks/table/edit.js:2158 blocks/team/edit.js:2196 blocks/testimonials/edit.js:1614 blocks/text/edit.js:1224
+#: blocks/accordion/edit.js:1466 blocks/button/edit.js:1816 blocks/buttons/edit.js:817 blocks/call-to-action/edit.js:2773 blocks/column/edit.js:1548 blocks/container/edit.js:2099 blocks/countdown/edit.js:1593 blocks/counter/edit.js:1955 blocks/faq/edit.js:2236 blocks/forms/edit.js:2301 blocks/google-map/edit.js:1745 blocks/heading/edit.js:1883 blocks/icon-box/edit.js:2987 blocks/icon-list/edit.js:2101 blocks/icon/edit.js:1693 blocks/image/edit.js:1817 blocks/lottie/edit.js:1408 blocks/newsletter/edit.js:1479 blocks/pricing-table/edit.js:2725 blocks/row/edit.js:1684 blocks/separator/edit.js:1587 blocks/social-icons/edit.js:1609 blocks/spacer/edit.js:502 blocks/table/edit.js:2163 blocks/team/edit.js:2196 blocks/testimonials/edit.js:1614 blocks/text/edit.js:1224
 msgid "Separate multiple classes with spaces."
 msgstr "Trennen Sie mehrere Klassen durch Leerzeichen."
 
@@ -2200,7 +2205,7 @@ msgstr "Normale Farben"
 msgid "Hover Colors"
 msgstr "Farben bei Mauszeigerkontakt"
 
-#: blocks/button/edit.js:1340 blocks/call-to-action/edit.js:1820 blocks/call-to-action/edit.js:2087 blocks/faq/edit.js:1308 blocks/faq/edit.js:1357 blocks/faq/edit.js:1394 blocks/faq/edit.js:1522 blocks/forms/edit.js:1777 blocks/forms/edit.js:1828 blocks/heading/edit.js:1429 blocks/icon-box/edit.js:1468 blocks/icon-box/edit.js:1516 blocks/icon-box/edit.js:1571 blocks/icon-box/edit.js:1712 blocks/icon-box/edit.js:1756 blocks/icon-box/edit.js:1896 blocks/icon-list/edit.js:1613 blocks/pricing-table/edit.js:1965 blocks/pricing-table/edit.js:2144 blocks/pricing-table/edit.js:2177 blocks/separator/edit.js:1096 blocks/table/edit.js:1609 blocks/table/edit.js:1702 blocks/table/edit.js:1785 blocks/text/edit.js:624 blocks/text/edit.js:661
+#: blocks/button/edit.js:1340 blocks/call-to-action/edit.js:1820 blocks/call-to-action/edit.js:2087 blocks/faq/edit.js:1308 blocks/faq/edit.js:1357 blocks/faq/edit.js:1394 blocks/faq/edit.js:1522 blocks/forms/edit.js:1777 blocks/forms/edit.js:1828 blocks/heading/edit.js:1429 blocks/icon-box/edit.js:1468 blocks/icon-box/edit.js:1516 blocks/icon-box/edit.js:1571 blocks/icon-box/edit.js:1712 blocks/icon-box/edit.js:1756 blocks/icon-box/edit.js:1896 blocks/icon-list/edit.js:1613 blocks/pricing-table/edit.js:1965 blocks/pricing-table/edit.js:2144 blocks/pricing-table/edit.js:2177 blocks/separator/edit.js:1096 blocks/table/edit.js:1614 blocks/table/edit.js:1707 blocks/table/edit.js:1790 blocks/text/edit.js:624 blocks/text/edit.js:661
 msgid "Text Color"
 msgstr "Textfarbe"
 
@@ -2264,7 +2269,7 @@ msgstr "Die Hintergrundfarbe bei Mauszeigerkontakt wird zusammen mit diesem Effe
 msgid "Box Style"
 msgstr "Box-Stil"
 
-#: blocks/button/edit.js:1650 blocks/buttons/edit.js:651 blocks/call-to-action/edit.js:2611 blocks/column/edit.js:1382 blocks/container/edit.js:1933 blocks/countdown/edit.js:1426 blocks/counter/edit.js:1789 blocks/faq/edit.js:2070 blocks/forms/edit.js:2135 blocks/google-map/edit.js:1583 blocks/heading/edit.js:1717 blocks/icon-box/edit.js:2814 blocks/icon-list/edit.js:1926 blocks/icon/edit.js:1520 blocks/image/edit.js:1644 blocks/lottie/edit.js:1242 blocks/newsletter/edit.js:1313 blocks/pricing-table/edit.js:2552 blocks/row/edit.js:1521 blocks/separator/edit.js:1425 blocks/social-icons/edit.js:1443 blocks/table/edit.js:1985 blocks/team/edit.js:2030 blocks/testimonials/edit.js:1448 blocks/text/edit.js:1051
+#: blocks/button/edit.js:1650 blocks/buttons/edit.js:651 blocks/call-to-action/edit.js:2611 blocks/column/edit.js:1382 blocks/container/edit.js:1933 blocks/countdown/edit.js:1426 blocks/counter/edit.js:1789 blocks/faq/edit.js:2070 blocks/forms/edit.js:2135 blocks/google-map/edit.js:1583 blocks/heading/edit.js:1717 blocks/icon-box/edit.js:2814 blocks/icon-list/edit.js:1926 blocks/icon/edit.js:1520 blocks/image/edit.js:1644 blocks/lottie/edit.js:1242 blocks/newsletter/edit.js:1313 blocks/pricing-table/edit.js:2552 blocks/row/edit.js:1521 blocks/separator/edit.js:1425 blocks/social-icons/edit.js:1443 blocks/table/edit.js:1990 blocks/team/edit.js:2030 blocks/testimonials/edit.js:1448 blocks/text/edit.js:1051
 msgid "Animation Effect"
 msgstr "Animationseffekt"
 
@@ -2296,7 +2301,7 @@ msgstr "Inhalt ausrichten"
 msgid "Start"
 msgstr "Anfang"
 
-#: blocks/buttons/edit.js:456 blocks/buttons/edit.js:468 blocks/call-to-action/edit.js:347 blocks/call-to-action/edit.js:354 blocks/column/edit.js:824 blocks/column/edit.js:836 blocks/container/edit.js:1234 blocks/container/edit.js:1246 blocks/forms/edit.js:1479 blocks/heading/edit.js:1098 blocks/icon-box/edit.js:2089 blocks/icon-box/edit.js:2100 blocks/icon-box/edit.js:2123 blocks/icon-list/edit.js:1408 blocks/icon/edit.js:1097 blocks/image/edit.js:1307 blocks/lottie/edit.js:1010 blocks/newsletter/edit.js:770 blocks/pricing-table/edit.js:1897 blocks/row/edit.js:895 blocks/row/edit.js:907 blocks/social-icons/edit.js:1086 blocks/table/edit.js:1648 blocks/table/edit.js:1649 blocks/table/edit.js:1741 blocks/table/edit.js:1742 blocks/table/edit.js:1824 blocks/table/edit.js:1825 blocks/team/edit.js:1506 blocks/testimonials/edit.js:975 blocks/text/edit.js:719 resources/js/components/transform-control.js:408 resources/js/components/transform-control.js:419
+#: blocks/buttons/edit.js:456 blocks/buttons/edit.js:468 blocks/call-to-action/edit.js:347 blocks/call-to-action/edit.js:354 blocks/column/edit.js:824 blocks/column/edit.js:836 blocks/container/edit.js:1234 blocks/container/edit.js:1246 blocks/forms/edit.js:1479 blocks/heading/edit.js:1098 blocks/icon-box/edit.js:2089 blocks/icon-box/edit.js:2100 blocks/icon-box/edit.js:2123 blocks/icon-list/edit.js:1408 blocks/icon/edit.js:1097 blocks/image/edit.js:1307 blocks/lottie/edit.js:1010 blocks/newsletter/edit.js:770 blocks/pricing-table/edit.js:1897 blocks/row/edit.js:895 blocks/row/edit.js:907 blocks/social-icons/edit.js:1086 blocks/table/edit.js:1653 blocks/table/edit.js:1654 blocks/table/edit.js:1746 blocks/table/edit.js:1747 blocks/table/edit.js:1829 blocks/table/edit.js:1830 blocks/team/edit.js:1506 blocks/testimonials/edit.js:975 blocks/text/edit.js:719 resources/js/components/transform-control.js:408 resources/js/components/transform-control.js:419
 msgid "Center"
 msgstr "Zentriert"
 
@@ -2853,7 +2858,7 @@ msgstr "Differenz"
 msgid "Exclusion"
 msgstr "Ausschluss"
 
-#: blocks/column/edit.js:1158 blocks/container/edit.js:1725 blocks/lottie/edit.js:1052 blocks/newsletter/edit.js:1007 blocks/pricing-table/edit.js:2283 blocks/row/edit.js:1317 blocks/table/edit.js:1501 blocks/team/edit.js:1841
+#: blocks/column/edit.js:1158 blocks/container/edit.js:1725 blocks/lottie/edit.js:1052 blocks/newsletter/edit.js:1007 blocks/pricing-table/edit.js:2283 blocks/row/edit.js:1317 blocks/table/edit.js:1506 blocks/team/edit.js:1841
 msgid "Borders & Radius"
 msgstr "Ränder und Radius"
 
@@ -2921,9 +2926,10 @@ msgstr "Layout ändern"
 msgid "Select Layout"
 msgstr "Layout auswählen"
 
-#: blocks/container/edit.js:1129 blocks/faq/edit.js:229
+#: blocks/container/edit.js:1129
+msgctxt "width of the content"
 msgid "Boxed"
-msgstr "Als Box"
+msgstr "Begrenzt"
 
 #: blocks/container/edit.js:1133
 msgid "Full Width"
@@ -3194,7 +3200,7 @@ msgstr "Timer"
 msgid "clock"
 msgstr "Uhr"
 
-#: blocks/counter/edit.js:315 blocks/newsletter/edit.js:186 blocks/newsletter/edit.js:756
+#: blocks/counter/edit.js:315
 msgid "Stacked"
 msgstr "Gestapelt"
 
@@ -3340,7 +3346,7 @@ msgstr "Zähler"
 
 #: blocks/counter/index.js:29
 msgid "number"
-msgstr "Nummer"
+msgstr "Zahl"
 
 #: blocks/counter/index.js:29
 msgid "stats"
@@ -3401,6 +3407,10 @@ msgstr "p"
 #: blocks/faq/edit.js:224
 msgid "div"
 msgstr "div"
+
+#: blocks/faq/edit.js:229
+msgid "Boxed"
+msgstr "Als Box"
 
 #: blocks/faq/edit.js:230
 msgid "Classic"
@@ -5398,207 +5408,203 @@ msgstr "Gestreift"
 msgid "Borderless"
 msgstr "Randlos"
 
-#: blocks/table/edit.js:1238
-msgid "Selected Cell:"
-msgstr "Ausgewählte Zelle:"
-
-#: blocks/table/edit.js:1247
+#: blocks/table/edit.js:1252
 msgid "Add Check"
 msgstr "Häkchen hinzufügen"
 
-#: blocks/table/edit.js:1259
+#: blocks/table/edit.js:1264
 msgid "Add Warning"
 msgstr "Warnung hinzufügen"
 
-#: blocks/table/edit.js:1271
+#: blocks/table/edit.js:1276
 msgid "Add Cross"
 msgstr "Kreuz hinzufügen"
 
-#: blocks/table/edit.js:1283
+#: blocks/table/edit.js:1288
 msgid "Add Rating"
 msgstr "Bewertung hinzufügen"
 
-#: blocks/table/edit.js:1297
+#: blocks/table/edit.js:1302
 msgid "Remove Icons"
 msgstr "Icons entfernen"
 
-#: blocks/table/edit.js:1313
+#: blocks/table/edit.js:1318
 msgid "Select Rating"
 msgstr "Bewertung auswählen"
 
-#: blocks/table/edit.js:1418
+#: blocks/table/edit.js:1423
 msgid "Table Structure"
 msgstr "Tabellenstruktur"
 
-#: blocks/table/edit.js:1422
+#: blocks/table/edit.js:1427
 msgid "Enable Header Row"
 msgstr "Kopfzeile aktivieren"
 
-#: blocks/table/edit.js:1425
+#: blocks/table/edit.js:1430
 msgid "Display the first row as table header."
 msgstr "Zeigt die erste Zeile als Kopfzeile der Tabelle an."
 
-#: blocks/table/edit.js:1430
+#: blocks/table/edit.js:1435
 msgid "Enable Footer Row"
 msgstr "Fußzeile aktivieren"
 
-#: blocks/table/edit.js:1433
+#: blocks/table/edit.js:1438
 msgid "Display the last row as table footer."
 msgstr "Zeigt die letzte Zeile als Fußzeile der Tabelle an."
 
-#: blocks/table/edit.js:1438
+#: blocks/table/edit.js:1443
 msgid "First Column as Header"
 msgstr "Erste Spalte als Kopfspalte"
 
-#: blocks/table/edit.js:1441
+#: blocks/table/edit.js:1446
 msgid "Use the first column as a header column."
 msgstr "Verwendet die erste Spalte als Kopfspalte."
 
-#: blocks/table/edit.js:1449
+#: blocks/table/edit.js:1454
 msgid "Table Presets"
 msgstr "Tabellenvorgaben"
 
-#: blocks/table/edit.js:1453
+#: blocks/table/edit.js:1458
 msgid "Table Style Preset"
 msgstr "Vorgabe für den Tabellenstil"
 
-#: blocks/table/edit.js:1465
+#: blocks/table/edit.js:1470
 msgid "Responsive Settings"
 msgstr "Responsive Einstellungen"
 
-#: blocks/table/edit.js:1469
+#: blocks/table/edit.js:1474
 msgid "Mobile Behavior"
 msgstr "Verhalten auf Mobilgeräten"
 
-#: blocks/table/edit.js:1475
+#: blocks/table/edit.js:1480
 msgid "How the table should behave on small screens."
 msgstr "Wie sich die Tabelle auf kleinen Bildschirmen verhalten soll."
 
-#: blocks/table/edit.js:1482
+#: blocks/table/edit.js:1487
 msgid "Stack"
 msgstr "Stapeln"
 
-#: blocks/table/edit.js:1483
+#: blocks/table/edit.js:1488
 msgid "Stack Behavior"
 msgstr "Stapelverhalten"
 
-#: blocks/table/edit.js:1487
+#: blocks/table/edit.js:1492
 msgid "Scroll"
 msgstr "Scrollen"
 
-#: blocks/table/edit.js:1488
+#: blocks/table/edit.js:1493
 msgid "Scroll Behavior"
 msgstr "Scrollverhalten"
 
-#: blocks/table/edit.js:1542
+#: blocks/table/edit.js:1547
 msgid "Border Collapse"
 msgstr "Zellränder"
 
-#: blocks/table/edit.js:1545
+#: blocks/table/edit.js:1550
 msgid "Collapse"
 msgstr "Zusammengefasst"
 
-#: blocks/table/edit.js:1546
+#: blocks/table/edit.js:1551
 msgid "Separate"
 msgstr "Getrennt"
 
-#: blocks/table/edit.js:1581
+#: blocks/table/edit.js:1586
 msgid "Header Styles"
 msgstr "Stile der Kopfzeile"
 
-#: blocks/table/edit.js:1585
+#: blocks/table/edit.js:1590
 msgid "Header Colors"
 msgstr "Farben der Kopfzeile"
 
-#: blocks/table/edit.js:1618
+#: blocks/table/edit.js:1623
 msgid "Header Typography"
 msgstr "Typografie der Kopfzeile"
 
-#: blocks/table/edit.js:1631 blocks/table/edit.js:1724 blocks/table/edit.js:1807 blocks/text/edit.js:714
+#: blocks/table/edit.js:1636 blocks/table/edit.js:1729 blocks/table/edit.js:1812 blocks/text/edit.js:714
 msgid "Text Alignment"
 msgstr "Textausrichtung"
 
-#: blocks/table/edit.js:1663
+#: blocks/table/edit.js:1668
 msgid "Body Styles"
 msgstr "Stile des Tabellenkörpers"
 
-#: blocks/table/edit.js:1667
+#: blocks/table/edit.js:1672
 msgid "Body Colors"
 msgstr "Farben des Tabellenkörpers"
 
-#: blocks/table/edit.js:1691
+#: blocks/table/edit.js:1696
 msgid "Alternate Row Color"
 msgstr "Farbe der abwechselnden Zeilen"
 
-#: blocks/table/edit.js:1711
+#: blocks/table/edit.js:1716
 msgid "Body Typography"
 msgstr "Typografie des Tabellenkörpers"
 
-#: blocks/table/edit.js:1757
+#: blocks/table/edit.js:1762
 msgid "Footer Styles"
 msgstr "Stile der Fußzeile"
 
-#: blocks/table/edit.js:1761
+#: blocks/table/edit.js:1766
 msgid "Footer Colors"
 msgstr "Farben der Fußzeile"
 
-#: blocks/table/edit.js:1794
+#: blocks/table/edit.js:1799
 msgid "Footer Typography"
 msgstr "Typografie der Fußzeile"
 
-#: blocks/table/edit.js:1848
+#: blocks/table/edit.js:1853
 msgid "Cell Padding"
 msgstr "Innenabstand der Zellen"
 
-#: blocks/table/edit.js:2188
+#: blocks/table/edit.js:2193
 msgid "Header text"
 msgstr "Text der Kopfzeile"
 
-#: blocks/table/edit.js:2217
+#: blocks/table/edit.js:2222
 msgid "Cell text"
 msgstr "Zellentext"
 
-#: blocks/table/edit.js:2241
+#: blocks/table/edit.js:2246
 msgid "Footer text"
 msgstr "Text der Fußzeile"
 
-#: blocks/table/edit.js:2263
+#: blocks/table/edit.js:2268
 msgid "Initializing table..."
 msgstr "Tabelle wird initialisiert …"
 
-#: blocks/table/edit.js:2274
+#: blocks/table/edit.js:2279
 msgid "Add Row Before"
 msgstr "Zeile davor hinzufügen"
 
-#: blocks/table/edit.js:2285
+#: blocks/table/edit.js:2290
 msgid "Add Row After"
 msgstr "Zeile danach hinzufügen"
 
-#: blocks/table/edit.js:2296
+#: blocks/table/edit.js:2301
 msgid "Delete Row"
 msgstr "Zeile löschen"
 
-#: blocks/table/edit.js:2309
+#: blocks/table/edit.js:2314
 msgid "Add Column Before"
 msgstr "Spalte davor hinzufügen"
 
-#: blocks/table/edit.js:2320
+#: blocks/table/edit.js:2325
 msgid "Add Column After"
 msgstr "Spalte danach hinzufügen"
 
-#: blocks/table/edit.js:2331
+#: blocks/table/edit.js:2336
 msgid "Delete Column"
 msgstr "Spalte löschen"
 
-#: blocks/table/edit.js:2358
+#: blocks/table/edit.js:2363
 msgid "Click on any cell to select it and add icons, checks, warnings, crosses, or star ratings."
 msgstr "Klicken Sie auf eine Zelle, um sie auszuwählen und Icons, Häkchen, Warnungen, Kreuze oder Sternebewertungen hinzuzufügen."
 
-#: blocks/table/edit.js:2374
+#: blocks/table/edit.js:2379
 msgid "Add Row"
 msgstr "Zeile hinzufügen"
 
-#: blocks/table/edit.js:2383
+#: blocks/table/edit.js:2388
 msgid "Add Column"
 msgstr "Spalte hinzufügen"
 
@@ -6019,8 +6025,9 @@ msgid "Clean lines, rounded corners, calm spacing."
 msgstr "Klare Linien, abgerundete Ecken, ausgewogene Abstände."
 
 #: resources/js/agent/app/agent-view.js:32
+msgctxt "style of a page"
 msgid "Bold"
-msgstr "Fett"
+msgstr "Markant"
 
 #: resources/js/agent/app/agent-view.js:32
 msgid "Large headings, sharp corners, strong contrast."
@@ -7203,6 +7210,11 @@ msgstr "Schriftgröße"
 #: resources/js/components/typography-control.js:485
 msgid "Weight"
 msgstr "Stärke"
+
+#: resources/js/components/typography-control.js:507
+msgctxt "letter case of a text: uppercase, lowercase, capitalize"
+msgid "Transform"
+msgstr "Schreibweise"
 
 #: resources/js/components/typography-control.js:519
 msgid "Decoration"

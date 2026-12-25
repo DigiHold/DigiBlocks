@@ -80,9 +80,6 @@ class DigiBlocks {
 		// Get blocks data.
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-blocks-data.php';
 
-		// Review notice
-		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-review-notice.php';
-
 		// Spending limit of every paid AI call, also used by DigiBlocks Pro.
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-ai-budget.php';
 

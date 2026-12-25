@@ -753,7 +753,7 @@ const NewsletterEdit = ({ attributes, setAttributes, clientId }) => {
                             >
                                 <ToggleGroupControlOption 
                                     value="stacked" 
-                                    label={__("Stacked", "digiblocks")}
+                                    label={_x("Stacked", "layout of a form", "digiblocks")}
                                 />
                                 <ToggleGroupControlOption 
                                     value="inline" 

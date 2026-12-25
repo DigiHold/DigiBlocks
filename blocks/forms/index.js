@@ -8,6 +8,33 @@ import FormsEdit from './edit';
 import FormsSave from './save';
 
 
+const fields = [
+    {
+        id: 'name',
+        type: 'text',
+        label: 'Name',
+        placeholder: 'Enter your name',
+        required: true,
+        width: 100
+    },
+    {
+        id: 'email',
+        type: 'email',
+        label: 'Email',
+        placeholder: 'Enter your email',
+        required: true,
+        width: 100
+    },
+    {
+        id: 'message',
+        type: 'textarea',
+        label: 'Message',
+        placeholder: 'Enter your message',
+        required: true,
+        width: 100
+    }
+];
+
 /**
  * Register Forms block
  */
@@ -54,7 +81,7 @@ registerBlockType('digiblocks/forms', {
 		},
         formName: {
 			type: 'string',
-			default: __('Contact Form', 'digiblocks')
+			default: 'Contact Form'
 		},
         recipientEmail: {
 			type: 'string',
@@ -62,15 +89,15 @@ registerBlockType('digiblocks/forms', {
 		},
         emailSubject: {
 			type: 'string',
-			default: __('New form submission', 'digiblocks')
+			default: 'New form submission'
 		},
         successMessage: {
 			type: 'string',
-			default: __('Thank you for your submission!', 'digiblocks')
+			default: 'Thank you for your submission!'
 		},
         errorMessage: {
 			type: 'string',
-			default: __('There was an error submitting the form. Please try again.', 'digiblocks')
+			default: 'There was an error submitting the form. Please try again.'
 		},
         enableRecaptcha: {
 			type: 'boolean',
@@ -102,7 +129,7 @@ registerBlockType('digiblocks/forms', {
 		},
         submitButtonText: {
 			type: 'string',
-			default: __('Submit', 'digiblocks')
+			default: 'Submit'
 		},
         buttonAlign: {
 			type: 'string',
@@ -286,32 +313,7 @@ registerBlockType('digiblocks/forms', {
         },
         fields: {
             type: 'array',
-            default: [
-                {
-                    id: 'name',
-                    type: 'text',
-                    label: __('Name', 'digiblocks'),
-                    placeholder: __('Enter your name', 'digiblocks'),
-                    required: true,
-                    width: 100
-                },
-                {
-                    id: 'email',
-                    type: 'email',
-                    label: __('Email', 'digiblocks'),
-                    placeholder: __('Enter your email', 'digiblocks'),
-                    required: true,
-                    width: 100
-                },
-                {
-                    id: 'message',
-                    type: 'textarea',
-                    label: __('Message', 'digiblocks'),
-                    placeholder: __('Enter your message', 'digiblocks'),
-                    required: true,
-                    width: 100
-                }
-            ]
+            default: fields
         },
         position: {
             type: 'string',
@@ -432,6 +434,26 @@ registerBlockType('digiblocks/forms', {
 			viewportWidth: 450
 		}
 	},
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                formName: __('Contact Form', 'digiblocks'),
+                emailSubject: __('New form submission', 'digiblocks'),
+                successMessage: __('Thank you for your submission!', 'digiblocks'),
+                errorMessage: __('There was an error submitting the form. Please try again.', 'digiblocks'),
+                submitButtonText: __('Submit', 'digiblocks'),
+                fields: [
+                    { ...fields[0], label: __('Name', 'digiblocks'), placeholder: __('Enter your name', 'digiblocks') },
+                    { ...fields[1], label: __('Email', 'digiblocks'), placeholder: __('Enter your email', 'digiblocks') },
+                    { ...fields[2], label: __('Message', 'digiblocks'), placeholder: __('Enter your message', 'digiblocks') },
+                ],
+            },
+        },
+    ],
     edit: FormsEdit,
     save: FormsSave
 });

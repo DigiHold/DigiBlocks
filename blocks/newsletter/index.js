@@ -68,7 +68,7 @@ registerBlockType('digiblocks/newsletter', {
         },
         title: {
             type: 'string',
-            default: __('Subscribe to our Newsletter', 'digiblocks')
+            default: 'Subscribe to our Newsletter'
         },
         showTitle: {
             type: 'boolean',
@@ -76,7 +76,7 @@ registerBlockType('digiblocks/newsletter', {
         },
         description: {
             type: 'string',
-            default: __('Stay updated with our latest news and offers', 'digiblocks')
+            default: 'Stay updated with our latest news and offers'
         },
         showDescription: {
             type: 'boolean',
@@ -84,15 +84,15 @@ registerBlockType('digiblocks/newsletter', {
         },
         emailPlaceholder: {
             type: 'string',
-            default: __('Enter your email address', 'digiblocks')
+            default: 'Enter your email address'
         },
         namePlaceholder: {
             type: 'string',
-            default: __('Enter your name', 'digiblocks')
+            default: 'Enter your name'
         },
         buttonText: {
             type: 'string',
-            default: __('Subscribe', 'digiblocks')
+            default: 'Subscribe'
         },
         showNameField: {
             type: 'boolean',
@@ -100,11 +100,11 @@ registerBlockType('digiblocks/newsletter', {
         },
         successMessage: {
             type: 'string',
-            default: __('Thank you for subscribing!', 'digiblocks')
+            default: 'Thank you for subscribing!'
         },
         errorMessage: {
             type: 'string',
-            default: __('Something went wrong. Please try again.', 'digiblocks')
+            default: 'Something went wrong. Please try again.'
         },
         titleColor: {
             type: 'string',
@@ -496,6 +496,23 @@ registerBlockType('digiblocks/newsletter', {
             buttonText: __('Subscribe', 'digiblocks'),
         },
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                title: __('Subscribe to our Newsletter', 'digiblocks'),
+                description: __('Stay updated with our latest news and offers', 'digiblocks'),
+                emailPlaceholder: __('Enter your email address', 'digiblocks'),
+                namePlaceholder: __('Enter your name', 'digiblocks'),
+                buttonText: __('Subscribe', 'digiblocks'),
+                successMessage: __('Thank you for subscribing!', 'digiblocks'),
+                errorMessage: __('Something went wrong. Please try again.', 'digiblocks'),
+            },
+        },
+    ],
     edit: NewsletterEdit,
     save: NewsletterSave,
 });

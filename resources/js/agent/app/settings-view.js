@@ -8,7 +8,7 @@ import { McpCard } from '../mcp';
 import { useStatus } from '../ui';
 import { usd } from '../api';
 
-const { __, sprintf } = window.wp.i18n;
+const { __, _x, sprintf } = window.wp.i18n;
 const { useState } = window.wp.element;
 const { Button, Notice, SelectControl, TextControl, ToggleControl, __experimentalNumberControl: NumberControl } = window.wp.components;
 const apiFetch = window.wp.apiFetch;
@@ -175,7 +175,7 @@ export const SettingsView = () => {
 						__nextHasNoMarginBottom
 						label={ __( 'Photo library', 'digiblocks' ) }
 						value={ values.image_api_provider || '' }
-						options={ [ { value: '', label: __( 'None', 'digiblocks' ) }, { value: 'unsplash', label: 'Unsplash' }, { value: 'pexels', label: 'Pexels' }, { value: 'pixabay', label: 'Pixabay' } ] }
+						options={ [ { value: '', label: _x( 'None', 'photo library', 'digiblocks' ) }, { value: 'unsplash', label: 'Unsplash' }, { value: 'pexels', label: 'Pexels' }, { value: 'pixabay', label: 'Pixabay' } ] }
 						onChange={ set( 'image_api_provider' ) }
 					/>
 					{ ( PHOTO_FIELDS[ values.image_api_provider ] || [] ).map( field ) }

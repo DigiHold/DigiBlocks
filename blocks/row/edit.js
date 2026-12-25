@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const {
     useBlockProps,
     useInnerBlocksProps,
@@ -194,7 +194,7 @@ const RowEdit = ({ attributes, setAttributes, clientId }) => {
 
     // Animation options
     const animationOptions = [
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
         ...Object.keys(animations).map((animation) => ({
             label: animation
                 .replace(/-/g, " ")
@@ -852,7 +852,7 @@ const RowEdit = ({ attributes, setAttributes, clientId }) => {
 								options={[
 									{ label: __("Auto", "digiblocks"), value: "auto" },
 									{ label: __("Full", "digiblocks"), value: "full" },
-									{ label: __("Custom", "digiblocks"), value: "custom" }
+									{ label: _x("Custom", "size", "digiblocks"), value: "custom" }
 								]}
 							/>
 

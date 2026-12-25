@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const {
     useBlockProps,
     RichText,
@@ -274,7 +274,7 @@ const CallToActionEdit = ({ attributes, setAttributes, clientId }) => {
 
     // Animation options
     const animationOptions = [
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
         ...Object.keys(animations).map((animation) => ({
             label: animation
                 .replace(/-/g, " ")
@@ -287,7 +287,7 @@ const CallToActionEdit = ({ attributes, setAttributes, clientId }) => {
     const styleOptions = [
         { label: __("Basic", "digiblocks"), value: "basic" },
         { label: __("Split", "digiblocks"), value: "split" },
-        { label: __("Cover", "digiblocks"), value: "cover" },
+        { label: _x("Cover", "layout", "digiblocks"), value: "cover" },
         { label: __("Box", "digiblocks"), value: "box" },
         { label: __("Modern", "digiblocks"), value: "modern" },
         { label: __("Gradient", "digiblocks"), value: "gradient" },

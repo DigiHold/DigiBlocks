@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const { RangeControl, TabPanel, ToggleControl, __experimentalToggleGroupControl: ToggleGroupControl, __experimentalToggleGroupControlOption: ToggleGroupControlOption } = wp.components;
 const { PanelColorSettings } = wp.blockEditor;
 
@@ -181,11 +181,11 @@ const BoxShadowControl = ({
                             >
                                 <ToggleGroupControlOption 
                                     value="outset" 
-                                    label={__('Outset', 'digiblocks')} 
+                                    label={_x('Outset', 'box shadow', 'digiblocks')} 
                                 />
                                 <ToggleGroupControlOption 
                                     value="inset" 
-                                    label={__('Inset', 'digiblocks')} 
+                                    label={_x('Inset', 'box shadow', 'digiblocks')} 
                                 />
                             </ToggleGroupControl>
                         </div>

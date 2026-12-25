@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const {
     useBlockProps,
     InspectorControls,
@@ -318,7 +318,7 @@ const ImageEdit = ({ attributes, setAttributes, clientId }) => {
 
     // Hover effect options
     const hoverEffectOptions = [
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
         { label: __("Zoom In", "digiblocks"), value: "zoom-in" },
         { label: __("Zoom Out", "digiblocks"), value: "zoom-out" },
         { label: __("Grayscale to Color", "digiblocks"), value: "grayscale" },
@@ -332,12 +332,12 @@ const ImageEdit = ({ attributes, setAttributes, clientId }) => {
         { label: __("Cover", "digiblocks"), value: "cover" },
         { label: __("Contain", "digiblocks"), value: "contain" },
         { label: __("Fill", "digiblocks"), value: "fill" },
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
     ];
 
     // Animation options
     const animationOptions = [
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
         ...Object.keys(animations).map((animation) => ({
             label: animation
                 .replace(/-/g, " ")

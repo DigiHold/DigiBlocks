@@ -1918,6 +1918,7 @@ class DigiBlocks {
 			DIGIBLOCKS_VERSION,
 			true
 		);
+		wp_set_script_translations( 'digiblocks-globals', 'digiblocks', DIGIBLOCKS_PLUGIN_DIR . 'languages' );
 
 		// Enqueue individual block scripts with dependencies
 		$this->enqueue_block_scripts();

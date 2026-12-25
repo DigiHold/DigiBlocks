@@ -8,6 +8,78 @@ import TeamEdit from './edit';
 import TeamSave from './save';
 
 
+const members = [
+    {
+        id: 'team-member-1',
+        name: 'John Doe',
+        position: 'CEO & Founder',
+        bio: 'John has over 15 years of experience in the industry and leads our team with vision and expertise.',
+        image: {
+            url: '',
+            id: '',
+            alt: ''
+        },
+        socials: [
+            {
+                id: 'social-1',
+                network: 'facebook',
+                url: 'https://facebook.com'
+            },
+            {
+                id: 'social-2',
+                network: 'twitter',
+                url: 'https://twitter.com'
+            }
+        ]
+    },
+    {
+        id: 'team-member-2',
+        name: 'Jane Smith',
+        position: 'Creative Director',
+        bio: 'Jane brings creativity and innovation to every project with her background in design and marketing.',
+        image: {
+            url: '',
+            id: '',
+            alt: ''
+        },
+        socials: [
+            {
+                id: 'social-3',
+                network: 'linkedin',
+                url: 'https://linkedin.com'
+            },
+            {
+                id: 'social-4',
+                network: 'instagram',
+                url: 'https://instagram.com'
+            }
+        ]
+    },
+    {
+        id: 'team-member-3',
+        name: 'Mike Johnson',
+        position: 'Lead Developer',
+        bio: 'Mike is our technical expert, specializing in cutting-edge technologies and solving complex problems.',
+        image: {
+            url: '',
+            id: '',
+            alt: ''
+        },
+        socials: [
+            {
+                id: 'social-5',
+                network: 'github',
+                url: 'https://github.com'
+            },
+            {
+                id: 'social-6',
+                network: 'dribbble',
+                url: 'https://dribbble.com'
+            }
+        ]
+    }
+];
+
 /**
  * Register Team block
  */
@@ -56,77 +128,7 @@ registerBlockType('digiblocks/team', {
         },
         members: {
             type: 'array',
-            default: [
-                {
-                    id: 'team-member-1',
-                    name: __('John Doe', 'digiblocks'),
-                    position: __('CEO & Founder', 'digiblocks'),
-                    bio: __('John has over 15 years of experience in the industry and leads our team with vision and expertise.', 'digiblocks'),
-                    image: {
-                        url: '',
-                        id: '',
-                        alt: ''
-                    },
-                    socials: [
-                        {
-                            id: 'social-1',
-                            network: 'facebook',
-                            url: 'https://facebook.com'
-                        },
-                        {
-                            id: 'social-2',
-                            network: 'twitter',
-                            url: 'https://twitter.com'
-                        }
-                    ]
-                },
-                {
-                    id: 'team-member-2',
-                    name: __('Jane Smith', 'digiblocks'),
-                    position: __('Creative Director', 'digiblocks'),
-                    bio: __('Jane brings creativity and innovation to every project with her background in design and marketing.', 'digiblocks'),
-                    image: {
-                        url: '',
-                        id: '',
-                        alt: ''
-                    },
-                    socials: [
-                        {
-                            id: 'social-3',
-                            network: 'linkedin',
-                            url: 'https://linkedin.com'
-                        },
-                        {
-                            id: 'social-4',
-                            network: 'instagram',
-                            url: 'https://instagram.com'
-                        }
-                    ]
-                },
-                {
-                    id: 'team-member-3',
-                    name: __('Mike Johnson', 'digiblocks'),
-                    position: __('Lead Developer', 'digiblocks'),
-                    bio: __('Mike is our technical expert, specializing in cutting-edge technologies and solving complex problems.', 'digiblocks'),
-                    image: {
-                        url: '',
-                        id: '',
-                        alt: ''
-                    },
-                    socials: [
-                        {
-                            id: 'social-5',
-                            network: 'github',
-                            url: 'https://github.com'
-                        },
-                        {
-                            id: 'social-6',
-                            network: 'dribbble',
-                            url: 'https://dribbble.com'
-                        }
-                    ]
-                }
-            ]
+            default: members
         },
         columns: {
             type: 'object',
@@ -504,6 +506,21 @@ registerBlockType('digiblocks/team', {
             }
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                members: [
+                    { ...members[0], name: __('John Doe', 'digiblocks'), position: __('CEO & Founder', 'digiblocks'), bio: __('John has over 15 years of experience in the industry and leads our team with vision and expertise.', 'digiblocks') },
+                    { ...members[1], name: __('Jane Smith', 'digiblocks'), position: __('Creative Director', 'digiblocks'), bio: __('Jane brings creativity and innovation to every project with her background in design and marketing.', 'digiblocks') },
+                    { ...members[2], name: __('Mike Johnson', 'digiblocks'), position: __('Lead Developer', 'digiblocks'), bio: __('Mike is our technical expert, specializing in cutting-edge technologies and solving complex problems.', 'digiblocks') },
+                ],
+            },
+        },
+    ],
     edit: TeamEdit,
     save: TeamSave,
 });

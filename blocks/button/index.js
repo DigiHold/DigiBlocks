@@ -53,7 +53,7 @@ registerBlockType('digiblocks/button', {
         },
         text: {
             type: 'string',
-            default: __('Button', 'digiblocks')
+            default: 'Button'
         },
         url: {
             type: 'string',
@@ -338,6 +338,17 @@ registerBlockType('digiblocks/button', {
             textColor: '#ffffff'
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                text: __('Button', 'digiblocks'),
+            },
+        },
+    ],
     edit: ButtonEdit,
     save: ButtonSave,
 });

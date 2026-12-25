@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const {
     useBlockProps,
     useInnerBlocksProps,
@@ -118,7 +118,7 @@ const ButtonsEdit = ({ attributes, setAttributes, clientId }) => {
 
     // Animation options
     const animationOptions = [
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
         ...Object.keys(animations).map((animation) => ({
             label: animation
                 .replace(/-/g, " ")
@@ -834,7 +834,7 @@ const ButtonsEdit = ({ attributes, setAttributes, clientId }) => {
     // Inner blocks props
     const ALLOWED_BLOCKS = ['digiblocks/button'];
     const BUTTON_TEMPLATE = [
-        ['digiblocks/button', {}],
+        ['digiblocks/button', { text: __('Button', 'digiblocks') }],
     ];
 
     const innerBlocksProps = useInnerBlocksProps(blockProps, {
@@ -867,7 +867,7 @@ const ButtonsEdit = ({ attributes, setAttributes, clientId }) => {
 						isSmall
 						icon="plus"
 						onClick={() => {
-							const buttonBlock = wp.blocks.createBlock('digiblocks/button');
+							const buttonBlock = wp.blocks.createBlock('digiblocks/button', { text: __('Button', 'digiblocks') });
 							wp.data.dispatch('core/block-editor').insertBlock(buttonBlock, undefined, clientId);
 						}}
 					>

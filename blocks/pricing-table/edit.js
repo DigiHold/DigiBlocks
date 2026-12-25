@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const {
     useBlockProps,
     RichText,
@@ -313,7 +313,7 @@ const PricingTableEdit = ({ attributes, setAttributes, clientId }) => {
 
     // Animation options
     const animationOptions = [
-        { label: __("None", "digiblocks"), value: "none" },
+        { label: _x("None", "animation", "digiblocks"), value: "none" },
         ...Object.keys(animations).map((animation) => ({
             label: animation
                 .replace(/-/g, " ")

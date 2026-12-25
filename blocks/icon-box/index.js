@@ -120,15 +120,15 @@ registerBlockType('digiblocks/icon-box', {
 		},
 		badgeText: {
 			type: 'string',
-			default: __('Popular', 'digiblocks')
+			default: 'Popular'
 		},
 		title: {
 			type: 'string',
-			default: __('Feature Title', 'digiblocks')
+			default: 'Feature Title'
 		},
 		content: {
 			type: 'string',
-			default: __('Add your feature description here. Explain what makes this feature special.', 'digiblocks')
+			default: 'Add your feature description here. Explain what makes this feature special.'
 		},
 		iconPadding: {
 			type: 'object',
@@ -268,7 +268,7 @@ registerBlockType('digiblocks/icon-box', {
 		},
 		buttonText: {
 			type: 'string',
-			default: __('Learn More', 'digiblocks')
+			default: 'Learn More'
 		},
 		buttonIconSource: {
 			type: 'string',
@@ -808,6 +808,20 @@ registerBlockType('digiblocks/icon-box', {
 		},
 		viewportWidth: 400
 	},
+	// The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+	variations: [
+		{
+			name: 'default',
+			isDefault: true,
+			scope: ['inserter'],
+			attributes: {
+				badgeText: __('Popular', 'digiblocks'),
+				title: __('Feature Title', 'digiblocks'),
+				content: __('Add your feature description here. Explain what makes this feature special.', 'digiblocks'),
+				buttonText: __('Learn More', 'digiblocks'),
+			},
+		},
+	],
 	edit: IconBoxEdit,
 	save: IconBoxSave,
 });

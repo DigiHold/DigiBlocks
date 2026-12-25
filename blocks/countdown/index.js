@@ -76,19 +76,19 @@ registerBlockType('digiblocks/countdown', {
         },
         daysLabel: {
             type: 'string',
-            default: __('Days', 'digiblocks')
+            default: 'Days'
         },
         hoursLabel: {
             type: 'string',
-            default: __('Hours', 'digiblocks')
+            default: 'Hours'
         },
         minutesLabel: {
             type: 'string',
-            default: __('Minutes', 'digiblocks')
+            default: 'Minutes'
         },
         secondsLabel: {
             type: 'string',
-            default: __('Seconds', 'digiblocks')
+            default: 'Seconds'
         },
         digitColor: {
             type: 'string',
@@ -238,7 +238,7 @@ registerBlockType('digiblocks/countdown', {
         },
         expiredMessage: {
             type: 'string',
-            default: __("Time's up!", 'digiblocks')
+            default: "Time's up!"
         },
         animation: {
             type: 'string',
@@ -367,6 +367,21 @@ registerBlockType('digiblocks/countdown', {
 			}
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                daysLabel: __('Days', 'digiblocks'),
+                hoursLabel: __('Hours', 'digiblocks'),
+                minutesLabel: __('Minutes', 'digiblocks'),
+                secondsLabel: __('Seconds', 'digiblocks'),
+                expiredMessage: __("Time's up!", 'digiblocks'),
+            },
+        },
+    ],
     edit: CountdownEdit,
     save: CountdownSave,
 });

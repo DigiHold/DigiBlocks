@@ -8,6 +8,29 @@ import TestimonialsEdit from './edit';
 import TestimonialsSave from './save';
 
 
+const testimonials = [
+    {
+        id: 'testimonial-1',
+        name: 'John Doe',
+        position: 'CEO',
+        company: 'Tech Innovations Inc.',
+        content: 'This product has completely transformed our business operations. The support team is incredibly responsive and helpful.',
+        imageUrl: '',
+        imageId: '',
+        rating: 5
+    },
+    {
+        id: 'testimonial-2',
+        name: 'Sarah Johnson',
+        position: 'Marketing Director',
+        company: 'Creative Solutions',
+        content: 'I cannot recommend this service enough. The quality and attention to detail exceeded our expectations.',
+        imageUrl: '',
+        imageId: '',
+        rating: 5
+    }
+];
+
 /**
  * Register Testimonials block
  */
@@ -57,28 +80,7 @@ registerBlockType('digiblocks/testimonials', {
         },
         testimonials: {
             type: 'array',
-            default: [
-                {
-                    id: 'testimonial-1',
-                    name: __('John Doe', 'digiblocks'),
-                    position: __('CEO', 'digiblocks'),
-                    company: __('Tech Innovations Inc.', 'digiblocks'),
-                    content: __('This product has completely transformed our business operations. The support team is incredibly responsive and helpful.', 'digiblocks'),
-                    imageUrl: '',
-                    imageId: '',
-                    rating: 5
-                },
-                {
-                    id: 'testimonial-2',
-                    name: __('Sarah Johnson', 'digiblocks'),
-                    position: __('Marketing Director', 'digiblocks'),
-                    company: __('Creative Solutions', 'digiblocks'),
-                    content: __('I cannot recommend this service enough. The quality and attention to detail exceeded our expectations.', 'digiblocks'),
-                    imageUrl: '',
-                    imageId: '',
-                    rating: 5
-                }
-            ]
+            default: testimonials
         },
         columns: {
             type: 'object',
@@ -395,6 +397,20 @@ registerBlockType('digiblocks/testimonials', {
         },
         viewportWidth: 800
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                testimonials: [
+                    { ...testimonials[0], name: __('John Doe', 'digiblocks'), position: __('CEO', 'digiblocks'), company: __('Tech Innovations Inc.', 'digiblocks'), content: __('This product has completely transformed our business operations. The support team is incredibly responsive and helpful.', 'digiblocks') },
+                    { ...testimonials[1], name: __('Sarah Johnson', 'digiblocks'), position: __('Marketing Director', 'digiblocks'), company: __('Creative Solutions', 'digiblocks'), content: __('I cannot recommend this service enough. The quality and attention to detail exceeded our expectations.', 'digiblocks') },
+                ],
+            },
+        },
+    ],
     edit: TestimonialsEdit,
     save: TestimonialsSave,
 });

@@ -64,11 +64,11 @@ registerBlockType('digiblocks/call-to-action', {
 		},
         title: {
             type: 'string',
-            default: __('Ready to Get Started?', 'digiblocks')
+            default: 'Ready to Get Started?'
         },
         content: {
             type: 'string',
-            default: __('Join thousands of satisfied customers who have already taken the next step. Sign up today and experience the difference.', 'digiblocks')
+            default: 'Join thousands of satisfied customers who have already taken the next step. Sign up today and experience the difference.'
         },
         headingTag: {
             type: 'string',
@@ -382,6 +382,19 @@ registerBlockType('digiblocks/call-to-action', {
             backgroundColor: '#f5f5f5',
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                title: __('Ready to Get Started?', 'digiblocks'),
+                content: __('Join thousands of satisfied customers who have already taken the next step. Sign up today and experience the difference.', 'digiblocks'),
+                ribbonText: __('Special Offer', 'digiblocks'),
+            },
+        },
+    ],
     edit: CallToActionEdit,
     save: CallToActionSave,
 });

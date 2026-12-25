@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const { 
     RangeControl, 
     TabPanel, 
@@ -273,7 +273,7 @@ const TransformControl = ({
 
                 <div className="digiblocks-control-popup__options">
                     <div className="digiblocks-control-popup__options--action-wrapper">
-                        <span className="digiblocks-control-label">{__('Scale', 'digiblocks')}</span>
+                        <span className="digiblocks-control-label">{_x('Scale', 'size factor', 'digiblocks')}</span>
                         <button 
                             type="button" 
                             aria-pressed={isScaleOpen}
@@ -300,7 +300,7 @@ const TransformControl = ({
 
                             {currentValue.keepProportions ? (
                                 <ResponsiveRangeControl
-                                    label={__('Scale', 'digiblocks')}
+                                    label={_x('Scale', 'size factor', 'digiblocks')}
                                     value={currentValue.scale}
                                     onChange={(value) => updateTransformProperty(tab, 'scale', value)}
                                     min={0}

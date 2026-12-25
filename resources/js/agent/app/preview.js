@@ -9,7 +9,7 @@ import { buildSections } from '../recipes';
 import { makeTokens } from '../tokens';
 import { cleanSection } from '../validate';
 
-const { __, sprintf } = window.wp.i18n;
+const { __, _x, sprintf } = window.wp.i18n;
 const { useEffect, useLayoutEffect, useRef, useState } = window.wp.element;
 const { Button, Spinner } = window.wp.components;
 const { SVG, Path } = window.wp.primitives;
@@ -128,7 +128,7 @@ export const Preview = ( { siteName, about = '', audience = '', pages = [], pres
 				</div>
 				<div className="dbx-preview__devices">
 					<Button icon={ DESKTOP } label={ __( 'Desktop', 'digiblocks' ) } isPressed={ 'desktop' === device } onClick={ () => setDevice( 'desktop' ) } size="compact" />
-					<Button icon={ MOBILE } label={ __( 'Phone', 'digiblocks' ) } isPressed={ 'phone' === device } onClick={ () => setDevice( 'phone' ) } size="compact" />
+					<Button icon={ MOBILE } label={ _x( 'Phone', 'device', 'digiblocks' ) } isPressed={ 'phone' === device } onClick={ () => setDevice( 'phone' ) } size="compact" />
 				</div>
 			</div>
 			<div className="dbx-preview__page" ref={ frame }>

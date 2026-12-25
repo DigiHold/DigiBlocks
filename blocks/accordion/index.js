@@ -8,6 +8,21 @@ import AccordionEdit from './edit';
 import AccordionSave from './save';
 
 
+const items = [
+	{
+		id: 'item-1',
+		title: 'Accordion Item 1',
+		content: 'Add your content here. Edit or remove this text inline or in the module Content settings.',
+		isOpen: true
+	},
+	{
+		id: 'item-2',
+		title: 'Accordion Item 2',
+		content: 'Add your content here. Edit or remove this text inline or in the module Content settings.',
+		isOpen: false
+	}
+];
+
 /**
  * Register Accordion block
  */
@@ -57,20 +72,7 @@ registerBlockType('digiblocks/accordion', {
 		},
 		items: {
 			type: 'array',
-			default: [
-				{
-					id: 'item-1',
-					title: __('Accordion Item 1', 'digiblocks'),
-					content: __('Add your content here. Edit or remove this text inline or in the module Content settings.', 'digiblocks'),
-					isOpen: true
-				},
-				{
-					id: 'item-2',
-					title: __('Accordion Item 2', 'digiblocks'),
-					content: __('Add your content here. Edit or remove this text inline or in the module Content settings.', 'digiblocks'),
-					isOpen: false
-				}
-			]
+			default: items
 		},
 		titleColor: {
 			type: 'string',
@@ -339,6 +341,20 @@ registerBlockType('digiblocks/accordion', {
             ]
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                items: [
+                    { ...items[0], title: __('Accordion Item 1', 'digiblocks'), content: __('Add your content here. Edit or remove this text inline or in the module Content settings.', 'digiblocks') },
+                    { ...items[1], title: __('Accordion Item 2', 'digiblocks'), content: __('Add your content here. Edit or remove this text inline or in the module Content settings.', 'digiblocks') },
+                ],
+            },
+        },
+    ],
     edit: AccordionEdit,
     save: AccordionSave,
 });

@@ -8,6 +8,21 @@ import FAQEdit from './edit';
 import FAQSave from './save';
 
 
+const items = [
+    {
+        id: 'faq-item-1',
+        title: 'What is a frequently asked question?',
+        content: 'A frequently asked question (FAQ) is a question that is commonly asked by users or customers. FAQs are typically displayed in a list with their answers to help visitors find information quickly.',
+        isOpen: true
+    },
+    {
+        id: 'faq-item-2',
+        title: 'How do I add more questions and answers?',
+        content: 'Simply click the "Add FAQ Item" button below to add more questions and answers to your FAQ section. You can also reorder, edit, or remove existing items using the control buttons.',
+        isOpen: false
+    }
+];
+
 /**
  * Register FAQ block
  */
@@ -57,20 +72,7 @@ registerBlockType('digiblocks/faq', {
         },
         items: {
             type: 'array',
-            default: [
-                {
-                    id: 'faq-item-1',
-                    title: __('What is a frequently asked question?', 'digiblocks'),
-                    content: __('A frequently asked question (FAQ) is a question that is commonly asked by users or customers. FAQs are typically displayed in a list with their answers to help visitors find information quickly.', 'digiblocks'),
-                    isOpen: true
-                },
-                {
-                    id: 'faq-item-2',
-                    title: __('How do I add more questions and answers?', 'digiblocks'),
-                    content: __('Simply click the "Add FAQ Item" button below to add more questions and answers to your FAQ section. You can also reorder, edit, or remove existing items using the control buttons.', 'digiblocks'),
-                    isOpen: false
-                }
-            ]
+            default: items
         },
         titleColor: {
             type: 'string',
@@ -383,6 +385,20 @@ registerBlockType('digiblocks/faq', {
             backgroundColor: '#ffffff'
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                items: [
+                    { ...items[0], title: __('What is a frequently asked question?', 'digiblocks'), content: __('A frequently asked question (FAQ) is a question that is commonly asked by users or customers. FAQs are typically displayed in a list with their answers to help visitors find information quickly.', 'digiblocks') },
+                    { ...items[1], title: __('How do I add more questions and answers?', 'digiblocks'), content: __('Simply click the "Add FAQ Item" button below to add more questions and answers to your FAQ section. You can also reorder, edit, or remove existing items using the control buttons.', 'digiblocks') },
+                ],
+            },
+        },
+    ],
     edit: FAQEdit,
     save: FAQSave,
 });

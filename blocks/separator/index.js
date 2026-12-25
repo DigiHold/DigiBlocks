@@ -271,6 +271,17 @@ registerBlockType('digiblocks/separator', {
 			textColor: '#333333'
 		}
 	},
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                content: __('Separator', 'digiblocks'),
+            },
+        },
+    ],
     edit: SeparatorEdit,
     save: SeparatorSave,
 });

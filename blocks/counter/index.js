@@ -529,6 +529,18 @@ registerBlockType('digiblocks/counter', {
             backgroundColor: '#ffffff'
         }
     },
+    // The defaults above stay in English, because the saved pages rely on them. A new block starts with these texts.
+    variations: [
+        {
+            name: 'default',
+            isDefault: true,
+            scope: ['inserter'],
+            attributes: {
+                title: __('Counter Title', 'digiblocks'),
+                description: __('Add description here.', 'digiblocks'),
+            },
+        },
+    ],
     edit: CounterEdit,
     save: CounterSave,
 });

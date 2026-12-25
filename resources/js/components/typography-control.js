@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-const { __ } = wp.i18n;
+const { __, _x } = wp.i18n;
 const { SelectControl } = wp.components;
 const { useState, useEffect, useRef } = wp.element;
 
@@ -399,7 +399,7 @@ const TypographyControl = ({ label, value, onChange, defaults = {} }) => {
     // Text transform options
     const textTransformOptions = [
         { label: __('Default', 'digiblocks'), value: '' },
-        { label: __('None', 'digiblocks'), value: 'none' },
+        { label: _x('None', 'text style', 'digiblocks'), value: 'none' },
         { label: __('Capitalize', 'digiblocks'), value: 'capitalize' },
         { label: __('Uppercase', 'digiblocks'), value: 'uppercase' },
         { label: __('Lowercase', 'digiblocks'), value: 'lowercase' },
@@ -408,7 +408,7 @@ const TypographyControl = ({ label, value, onChange, defaults = {} }) => {
     // Text decoration options
     const textDecorationOptions = [
         { label: __('Default', 'digiblocks'), value: '' },
-        { label: __('None', 'digiblocks'), value: 'none' },
+        { label: _x('None', 'text style', 'digiblocks'), value: 'none' },
         { label: __('Underline', 'digiblocks'), value: 'underline' },
         { label: __('Overline', 'digiblocks'), value: 'overline' },
         { label: __('Line Through', 'digiblocks'), value: 'line-through' },

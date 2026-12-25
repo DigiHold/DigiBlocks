@@ -19,7 +19,7 @@ const {
     __experimentalToggleGroupControl: ToggleGroupControl,
     __experimentalToggleGroupControlOption: ToggleGroupControlOption,
 } = wp.components;
-const { useState, useEffect, useRef } = wp.element;
+const { useState, useEffect, useRef, createInterpolateElement } = wp.element;
 
 /**
  * Internal dependencies
@@ -675,17 +675,10 @@ const NewsletterEdit = ({ attributes, setAttributes, clientId }) => {
 								isDismissible={false}
 								className="digiblocks-notice components-base-control"
 							>
-								<>
-									{__('Configure your newsletter platform in ', 'digiblocks')}
-									<a 
-										href="/wp-admin/admin.php?page=digiblocks-settings" 
-										target="_blank" 
-										rel="noopener noreferrer"
-									>
-										{__('DigiBlocks Settings', 'digiblocks')}
-									</a>
-									{__(' to enable subscriptions.', 'digiblocks')}
-								</>
+								{createInterpolateElement(
+									__('Configure your newsletter platform in the <a>DigiBlocks settings</a> to enable subscriptions.', 'digiblocks'),
+									{ a: <a href="/wp-admin/admin.php?page=digiblocks-settings" target="_blank" rel="noopener noreferrer" /> }
+								)}
 							</Notice>
 
                             <ToggleControl

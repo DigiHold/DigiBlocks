@@ -2004,6 +2004,7 @@ class DigiBlocks {
 							DIGIBLOCKS_VERSION,
 							true
 						);
+						wp_set_script_translations( $script_handle, 'digiblocks', DIGIBLOCKS_PLUGIN_DIR . 'languages' );
 					}
 				}
 			}
@@ -2247,7 +2248,7 @@ class DigiBlocks {
 		// The editor declares the DigiBlocks category itself; this screen has to do it before the blocks register.
 		wp_add_inline_script( 'wp-blocks', 'wp.blocks.setCategories( wp.blocks.getCategories().concat( [ { slug: "digiblocks", title: "DigiBlocks" } ] ) );' );
 		wp_enqueue_script( 'digiblocks-admin-app', DIGIBLOCKS_PLUGIN_URL . 'assets/js/agent/admin.js', array( 'wp-element', 'wp-components', 'wp-data', 'wp-api-fetch', 'wp-blocks', 'wp-block-editor', 'wp-i18n', 'wp-hooks', 'wp-dom-ready', 'digiblocks-globals' ), DIGIBLOCKS_VERSION, true );
-		wp_set_script_translations( 'digiblocks-admin-app', 'digiblocks' );
+		wp_set_script_translations( 'digiblocks-admin-app', 'digiblocks', DIGIBLOCKS_PLUGIN_DIR . 'languages' );
 
 		$inactive = (array) get_option( 'digiblocks_inactive_blocks', array() );
 		$blocks   = array();

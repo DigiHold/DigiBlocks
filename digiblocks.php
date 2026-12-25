@@ -7,6 +7,7 @@
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiblocks
  * Text Domain: digiblocks
+ * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL v2 or later
@@ -36,6 +37,18 @@ if ( ! defined( 'DIGIBLOCKS_PLUGIN_FILE' ) ) {
 if ( ! defined( 'DIGIBLOCKS_PLUGIN_BASENAME' ) ) {
 	define( 'DIGIBLOCKS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 }
+
+// WordPress 6.8 and newer finds the translations of the languages folder by itself, older versions need this call.
+add_action(
+	'init',
+	static function () {
+		if ( version_compare( get_bloginfo( 'version' ), '6.8', '<' ) ) {
+			load_plugin_textdomain( 'digiblocks', false, dirname( DIGIBLOCKS_PLUGIN_BASENAME ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
+		}
+	},
+	0
+);
+
 $upload_dir = wp_upload_dir();
 if ( ! defined( 'DIGIBLOCKS_ASSETS_DIR' ) ) {
 	define( 'DIGIBLOCKS_ASSETS_DIR', $upload_dir['basedir'] . '/digiblocks' );

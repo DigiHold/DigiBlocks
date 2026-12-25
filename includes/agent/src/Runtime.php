@@ -36,6 +36,7 @@ final class Runtime {
 			DIGIBLOCKS_VERSION,
 			true
 		);
+		wp_set_script_translations( self::HANDLE, 'digiblocks', DIGIBLOCKS_PLUGIN_DIR . 'languages' );
 		wp_localize_script( self::HANDLE, 'digiBlocksAgent', Plugin::data() );
 
 		$scripts = wp_scripts();
@@ -55,7 +56,7 @@ final class Runtime {
 				'handle' => $handle,
 				'src'    => '' === $src ? '' : add_query_arg( 'ver', rawurlencode( $version ), $src ),
 				'data'   => (string) $scripts->get_data( $handle, 'data' ),
-				'before' => implode( "\n", array_filter( (array) $scripts->get_data( $handle, 'before' ), 'is_string' ) ),
+				'before' => trim( (string) $scripts->print_translations( $handle, false ) . "\n" . implode( "\n", array_filter( (array) $scripts->get_data( $handle, 'before' ), 'is_string' ) ) ),
 				'after'  => implode( "\n", array_filter( (array) $scripts->get_data( $handle, 'after' ), 'is_string' ) ),
 			);
 		}

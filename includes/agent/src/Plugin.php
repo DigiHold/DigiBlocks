@@ -51,7 +51,7 @@ final class Plugin {
 		wp_enqueue_script( 'digiblocks-agent-editor', DIGIBLOCKS_PLUGIN_URL . 'assets/js/agent/editor.js', array_merge( self::asset( 'editor' ), array( 'wp-plugins', 'wp-editor', 'digiblocks-globals' ) ), DIGIBLOCKS_VERSION, true );
 		wp_enqueue_style( 'digiblocks-agent', DIGIBLOCKS_PLUGIN_URL . 'assets/css/admin/agent.css', array(), DIGIBLOCKS_VERSION );
 		wp_localize_script( 'digiblocks-agent-editor', 'digiBlocksAgent', self::data() );
-		wp_set_script_translations( 'digiblocks-agent-editor', 'digiblocks' );
+		wp_set_script_translations( 'digiblocks-agent-editor', 'digiblocks', DIGIBLOCKS_PLUGIN_DIR . 'languages' );
 	}
 
 	/**

@@ -504,7 +504,7 @@ const TypographyControl = ({ label, value, onChange, defaults = {} }) => {
 
                     <div className="digiblocks-select-control digiblocks-select-control--layout-inline">
                         <SelectControl
-                            label={__('Transform', 'digiblocks')}
+                            label={_x('Transform', 'letter case of a text: uppercase, lowercase, capitalize', 'digiblocks')}
                             value={values.textTransform}
                             options={textTransformOptions}
                             onChange={(newValue) => updateTypographyValue('textTransform', newValue)}

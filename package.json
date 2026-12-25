@@ -1,6 +1,6 @@
 {
     "name": "digiblocks",
-    "version": "1.0.0",
+    "version": "1.4.0",
     "description": "A collection of beautiful custom Gutenberg blocks for WordPress.",
     "scripts": {
         "clean": "rm -rf assets/css/admin/* assets/js/admin/* assets/js/blocks/* assets/js/globals.js assets/css/animations/*",

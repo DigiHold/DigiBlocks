@@ -1,7 +1,7 @@
 # DigiBlocks: AI Agent Page Builder with Blocks 1.3.0, es_ES
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiBlocks: AI Agent Page Builder with Blocks 1.3.0\n"
+"Project-Id-Version: DigiBlocks: AI Agent Page Builder with Blocks 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
 "POT-Creation-Date: 2026-12-25T16:18:17+00:00\n"
 "PO-Revision-Date: 2026-12-25T16:41:50+00:00\n"

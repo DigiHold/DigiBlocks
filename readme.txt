@@ -4,7 +4,7 @@ Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ Describe your site and the DigiBlocks agent builds its pages with your colors. C
 Tell DigiBlocks what your site is about in a few sentences, and its AI agent writes and designs your pages for you. A bakery or a law firm gets a home page with its hero, its services, its questions and its contact form, in the colors and the fonts of its theme.
 
 The DigiBlocks agent built every page of the bike brand site in the screenshots. It made each section out of DigiBlocks blocks, from the headline behind the bike to the table that compares the two models, and nobody placed a block on these pages by hand. Its words and its photographs come from AI too. Every page arrives as a draft made of normal blocks, so you can change any word or any color before you publish.
+
+The [DigiBlocks page](https://digihold.me/wordpress-gutenberg-blocks/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks) shows the plugin in pictures and compares the free version with Pro in a table.
 
 = Describe your site, the agent builds it =
 
@@ -79,6 +81,8 @@ Timeline tells your story or your process step by step, and the agent builds it 
 = Pro: AI images inside the editor =
 
 Describe the picture you need and [AI Image](https://digihold.me/docs/digiblocks/ai-image-block/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks) draws it with your OpenAI account, then saves it in your media library. These images count in the same spending limit as the agent.
+
+DigiBlocks Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks), one license for the Pro version of all 14 Digi products, 12 plugins and 2 themes. You can compare the free version with Pro on the [DigiBlocks page](https://digihold.me/wordpress-gutenberg-blocks/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks).
 
 == Installation ==
 
@@ -169,6 +173,18 @@ Only when you tick the box of the email offer and click its button, the plugin s
 10. DigiBlocks Pro, the Posts block showing the latest articles.
 
 == Changelog ==
+
+= 1.4.0 =
+* Added: DigiBlocks is translated into French, German, Spanish and Italian, in the block editor, on its screens and in the texts visitors see.
+* Added: Resend is one of the services of the Newsletter block. New subscribers become contacts, and they join a segment when you enter its ID.
+* Added: The settings can offer a free PDF guide of prompts for the agent. Your address goes to digihold.me only when you tick the box and ask, and one click on No thanks closes the offer for every Digi plugin of the site.
+* Added: Without DigiBlocks Pro, the settings show a box about DigiBundle that each admin can hide, and one Pro option appears locked with a link to it.
+* Updated: Support opens the WordPress.org forum, or the support page of your digihold.me account while a license covers this site. The same link is in the row of the plugin.
+* Fixed: Saved blocks stay valid in the editor when the language of the site changes.
+* Fixed: The Newsletter block shows the success message you wrote in its settings.
+* Fixed: A Separator saved by an older version no longer writes PHP warnings in the log.
+* Fixed: The list of blocks shows the whole description of each block.
+* Removed: The notice that asked for a review on WordPress.org.
 
 = 1.3.0 - December 10, 2026 =
 * Updated: The agent designs pages in a new, more modern style. Features become a grid of uneven tiles with photographs and large figures, the closing call to action is a rounded tile, a single testimonial is set large, and plans that share the same lines become a comparison table.

@@ -720,10 +720,7 @@
 }
 
 .dbx-blocks__text span {
-	overflow: hidden;
 	color: var(--dbx-muted);
-	white-space: nowrap;
-	text-overflow: ellipsis;
 }
 
 .dbx-blocks li.is-off .dbx-blocks__text,

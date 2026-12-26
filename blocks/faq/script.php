@@ -13,9 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Get block attributes
 $id                = isset( $attrs['id'] ) ? $attrs['id'] : 'digi-block';
 $allowMultipleOpen = isset( $attrs['allowMultipleOpen'] ) ? $attrs['allowMultipleOpen'] : false;
-$schemaType        = isset( $attrs['schemaType'] ) ? $attrs['schemaType'] : 'FAQPage';
-$schemaName        = isset( $attrs['schemaName'] ) ? $attrs['schemaName'] : '';
-$items             = isset( $attrs['items'] ) ? $attrs['items'] : array();
 $iconType          = isset( $attrs['iconType'] ) ? $attrs['iconType'] : 'plusMinus';
 
 // JavaScript Output
@@ -172,80 +169,4 @@ ob_start();
 })();
 
 <?php
-// Generate JSON-LD Schema markup if enabled
-if ( digiblocks_is_schema_enabled() && ! empty( $items ) ) :
-    // Prepare FAQ schema data
-    $schema_data = array();
-    
-    if ( 'FAQPage' === $schemaType ) {
-        $schema_data = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'FAQPage',
-            'mainEntity' => array()
-        );
-        
-        foreach ( $items as $item ) {
-            $question = wp_strip_all_tags( $item['title'] );
-			$answer   = wp_strip_all_tags( $item['content'] );
-            
-            if ( empty( $question ) || empty( $answer ) ) {
-                continue;
-            }
-            
-            $schema_data['mainEntity'][] = array(
-                '@type' => 'Question',
-                'name' => $question,
-                'acceptedAnswer' => array(
-                    '@type' => 'Answer',
-                    'text' => $answer
-                )
-            );
-        }
-    } elseif ( 'QAPage' === $schemaType ) {
-        $schema_data = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'QAPage',
-            'mainEntity' => array(
-                '@type' => 'Question',
-                'name' => !empty($schemaName) ? $schemaName : wp_strip_all_tags($items[0]['title']),
-				'text' => wp_strip_all_tags($items[0]['title']),
-                'answerCount' => count($items),
-                'suggestedAnswer' => array()
-            )
-        );
-        
-        foreach ( $items as $item ) {
-            $question = wp_strip_all_tags( $item['title'] );
-			$answer = wp_strip_all_tags( $item['content'] );
-            
-            if ( empty( $question ) || empty( $answer ) ) {
-                continue;
-            }
-            
-            $schema_data['mainEntity']['suggestedAnswer'][] = array(
-                '@type' => 'Answer',
-                'text' => $answer
-            );
-        }
-    }
-    
-    // Output schema if we have valid data
-    if ( !empty( $schema_data ) && (
-        ( 'FAQPage' === $schemaType && !empty( $schema_data['mainEntity'] ) ) ||
-        ( 'QAPage' === $schemaType && !empty( $schema_data['mainEntity']['suggestedAnswer'] ) )
-    ) ) :
-		?>
-		// Add Schema Markup
-		document.addEventListener('DOMContentLoaded', function() {
-			const schemaData = <?php echo wp_json_encode($schema_data); ?>;
-			const schemaScript = document.createElement('script');
-			schemaScript.id = 'digiblocks-faq-schema-<?php echo esc_js($id); ?>';
-			schemaScript.type = 'application/ld+json';
-			schemaScript.textContent = JSON.stringify(schemaData);
-			document.head.appendChild(schemaScript);
-		});
-		<?php
-    endif;
-endif;
-
 $digiblocks_js_output = ob_get_clean();

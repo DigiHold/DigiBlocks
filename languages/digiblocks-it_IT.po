@@ -1,10 +1,10 @@
-# DigiBlocks: AI Agent Page Builder with Blocks 1.3.0, it_IT
+# DigiBlocks: AI Page Builder, MCP and Block Library 1.4.1, it_IT
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiBlocks: AI Agent Page Builder with Blocks 1.4.0\n"
+"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
-"POT-Creation-Date: 2026-12-25T16:18:17+00:00\n"
-"PO-Revision-Date: 2026-12-25T16:41:50+00:00\n"
+"POT-Creation-Date: 2026-12-26T19:00:31+00:00\n"
+"PO-Revision-Date: 2026-12-26T19:01:18+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -16,8 +16,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: digiblocks.php
-msgid "DigiBlocks: AI Agent Page Builder with Blocks"
-msgstr "DigiBlocks: AI Agent Page Builder with Blocks"
+msgid "DigiBlocks: AI Page Builder, MCP and Block Library"
+msgstr "DigiBlocks: AI Page Builder, MCP and Block Library"
 
 #. Plugin URI of the plugin
 #: digiblocks.php
@@ -43,7 +43,7 @@ msgstr "https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_cam
 msgid "Dashboard"
 msgstr "Bacheca"
 
-#: admin/dashboard.php:26 admin/settings.php:37 includes/class-digiblocks.php:1824 includes/class-digiblocks.php:1825 resources/js/agent/app/settings-view.js:102 resources/js/agent/app/shell.js:15
+#: admin/dashboard.php:26 admin/settings.php:37 includes/class-digiblocks.php:1826 includes/class-digiblocks.php:1827 resources/js/agent/app/settings-view.js:102 resources/js/agent/app/shell.js:15
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -107,11 +107,11 @@ msgstr "Gestione risorse"
 msgid "Regenerate all DigiBlocks CSS, JavaScript, and typography files. This will scan all posts and recreate asset files."
 msgstr "Rigenera tutti i file CSS, JavaScript e di tipografia di DigiBlocks. Verrà eseguita una scansione di tutti gli articoli e i file delle risorse verranno ricreati."
 
-#: admin/settings.php:68 includes/class-digiblocks.php:2207
+#: admin/settings.php:68 includes/class-digiblocks.php:2209
 msgid "Regenerate All Assets"
 msgstr "Rigenera tutte le risorse"
 
-#: admin/settings.php:76 includes/class-digiblocks.php:2209
+#: admin/settings.php:76 includes/class-digiblocks.php:2211
 msgid "Regenerating assets..."
 msgstr "Rigenerazione delle risorse in corso..."
 
@@ -537,7 +537,7 @@ msgstr "Inserisci un numero valido."
 msgid "Popular"
 msgstr "Popolare"
 
-#: blocks/icon-box/styles.php:152 includes/class-digiblocks-install.php:101 includes/class-digiblocks-install.php:154 includes/class-digiblocks.php:2231 blocks/buttons/index.js:208 blocks/icon-box/index.js:821
+#: blocks/icon-box/styles.php:152 includes/class-digiblocks-install.php:101 includes/class-digiblocks-install.php:154 includes/class-digiblocks.php:2233 blocks/buttons/index.js:208 blocks/icon-box/index.js:821
 msgid "Learn More"
 msgstr "Approfondisci"
 
@@ -659,7 +659,7 @@ msgstr "Google non ha restituito nessuna immagine."
 msgid "OpenAI returned no image."
 msgstr "OpenAI non ha restituito nessuna immagine."
 
-#: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:395 includes/class-digiblocks.php:1795 includes/class-digiblocks.php:1796
+#: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:397 includes/class-digiblocks.php:1797 includes/class-digiblocks.php:1798
 msgid "DigiBlocks"
 msgstr "DigiBlocks"
 
@@ -1093,19 +1093,19 @@ msgstr "Impossibile salvare l'immagine"
 msgid "Unknown"
 msgstr "Sconosciuto"
 
-#: includes/class-digiblocks-install.php:108 includes/class-digiblocks.php:2229
+#: includes/class-digiblocks-install.php:108 includes/class-digiblocks.php:2231
 msgid "Activate Plugin"
 msgstr "Attiva plugin"
 
-#: includes/class-digiblocks-install.php:114 includes/class-digiblocks.php:2227
+#: includes/class-digiblocks-install.php:114 includes/class-digiblocks.php:2229
 msgid "Install Plugin"
 msgstr "Installa plugin"
 
-#: includes/class-digiblocks-install.php:161 includes/class-digiblocks.php:2230
+#: includes/class-digiblocks-install.php:161 includes/class-digiblocks.php:2232
 msgid "Activate Theme"
 msgstr "Attiva tema"
 
-#: includes/class-digiblocks-install.php:167 includes/class-digiblocks.php:2228
+#: includes/class-digiblocks-install.php:167 includes/class-digiblocks.php:2230
 msgid "Install Theme"
 msgstr "Installa tema"
 
@@ -1265,381 +1265,381 @@ msgstr "Controlla l'indirizzo email e riprova."
 msgid "The email couldn't be sent, so please try again in a minute."
 msgstr "Impossibile inviare l'email: riprova tra un minuto."
 
-#: includes/class-digiblocks.php:404
+#: includes/class-digiblocks.php:406
 msgid "DigiBlocks DigiCommerce"
 msgstr "DigiBlocks DigiCommerce"
 
-#: includes/class-digiblocks.php:413
+#: includes/class-digiblocks.php:415
 msgid "DigiBlocks WooCommerce"
 msgstr "DigiBlocks WooCommerce"
 
-#: includes/class-digiblocks.php:421
+#: includes/class-digiblocks.php:423
 msgid "DigiBlocks Theme"
 msgstr "Tema DigiBlocks"
 
-#: includes/class-digiblocks.php:489
+#: includes/class-digiblocks.php:491
 msgid "Want More Features?"
 msgstr "Vuoi più funzionalità?"
 
-#: includes/class-digiblocks.php:491
+#: includes/class-digiblocks.php:493
 msgid "Unlock the full potential of DigiBlocks"
 msgstr "Sfrutta tutto il potenziale di DigiBlocks"
 
-#: includes/class-digiblocks.php:497
+#: includes/class-digiblocks.php:499
 msgid "DigiBlocks Pro supercharges your website with powerful blocks designed specifically for WooCommerce and DigiCommerce. Build stunning product pages, shopping carts, and complete e-commerce experiences with ease. Plus, we're constantly adding new blocks and features to keep your site ahead of the curve."
 msgstr "DigiBlocks Pro potenzia il tuo sito web con blocchi efficaci pensati appositamente per WooCommerce e DigiCommerce. Crea con facilità splendide pagine prodotto, carrelli ed esperienze e-commerce complete. Inoltre aggiungiamo continuamente nuovi blocchi e funzionalità per mantenere il tuo sito sempre un passo avanti."
 
-#: includes/class-digiblocks.php:500
+#: includes/class-digiblocks.php:502
 msgid "Get DigiBlocks Pro"
 msgstr "Ottieni DigiBlocks Pro"
 
-#: includes/class-digiblocks.php:513
+#: includes/class-digiblocks.php:515
 msgid "Grow Your Business"
 msgstr "Fai crescere la tua attività"
 
-#: includes/class-digiblocks.php:522
+#: includes/class-digiblocks.php:524
 msgid "Transform your site into a conversion-optimized ecommerce designed specifically for selling <strong>digital products</strong>, <strong>booking services</strong>, and delivering <strong>online courses</strong>. Lightning-fast checkout, secure digital delivery, and professional payment processing built to maximize your revenue and scale your digital business."
 msgstr "Trasforma il tuo sito in un e-commerce ottimizzato per le conversioni, pensato appositamente per vendere <strong>prodotti digitali</strong> e <strong>servizi su prenotazione</strong> e per erogare <strong>corsi online</strong>. Pagamento rapidissimo, consegna digitale sicura e gestione professionale dei pagamenti, per massimizzare i ricavi e far crescere la tua attività digitale."
 
-#: includes/class-digiblocks.php:548
+#: includes/class-digiblocks.php:550
 msgid "The fastest WordPress theme ever built—DigiFlash delivers blazing speed with perfect performance scores. Features a powerful Full Site Editing system that lets you create custom <strong>headers</strong>, <strong>footers</strong>, <strong>archives</strong>, and <strong>page templates</strong> with 60+ block patterns. Build lightning-fast, visually stunning websites with zero code and maximum creative control."
 msgstr "Il tema WordPress più veloce mai realizzato: DigiFlash offre una velocità straordinaria con punteggi perfetti nelle prestazioni. Include un potente sistema Full Site Editing che ti permette di creare <strong>header</strong>, <strong>footer</strong>, <strong>archivi</strong> e <strong>template di pagina</strong> personalizzati con oltre 60 pattern di blocchi. Crea siti web rapidissimi e di grande impatto visivo, senza scrivere codice e con il massimo controllo creativo."
 
-#: includes/class-digiblocks.php:574
+#: includes/class-digiblocks.php:576
 msgid "Resources"
 msgstr "Risorse"
 
-#: includes/class-digiblocks.php:583 resources/js/agent/app/shell.js:32
+#: includes/class-digiblocks.php:585 resources/js/agent/app/shell.js:32
 msgid "Documentation"
 msgstr "Documentazione"
 
-#: includes/class-digiblocks.php:586
+#: includes/class-digiblocks.php:588
 msgid "Step-by-step guides to help you get the most out of DigiBlocks."
 msgstr "Guide passo passo per aiutarti a ottenere il massimo da DigiBlocks."
 
-#: includes/class-digiblocks.php:589
+#: includes/class-digiblocks.php:591
 msgid "View Documentation"
 msgstr "Visualizza la documentazione"
 
-#: includes/class-digiblocks.php:601
+#: includes/class-digiblocks.php:603
 msgid "Expert Support"
 msgstr "Supporto di esperti"
 
-#: includes/class-digiblocks.php:604
+#: includes/class-digiblocks.php:606
 msgid "Get help from our dedicated team whenever you face an issue."
 msgstr "Ricevi aiuto dal nostro team dedicato ogni volta che hai un problema."
 
-#: includes/class-digiblocks.php:607
+#: includes/class-digiblocks.php:609
 msgid "Get Support"
 msgstr "Ottieni supporto"
 
-#: includes/class-digiblocks.php:619
+#: includes/class-digiblocks.php:621
 msgid "Join Community"
 msgstr "Unisciti alla community"
 
-#: includes/class-digiblocks.php:622
+#: includes/class-digiblocks.php:624
 msgid "Connect with other users and developers to share ideas and solutions."
 msgstr "Entra in contatto con altri utenti e sviluppatori per condividere idee e soluzioni."
 
-#: includes/class-digiblocks.php:625
+#: includes/class-digiblocks.php:627
 msgid "Connect with Us"
 msgstr "Entra in contatto con noi"
 
-#: includes/class-digiblocks.php:637
+#: includes/class-digiblocks.php:639
 msgid "Rate DigiBlocks"
 msgstr "Valuta DigiBlocks"
 
-#: includes/class-digiblocks.php:640
+#: includes/class-digiblocks.php:642
 msgid "Enjoying DigiBlocks? Show your support by leaving a review."
 msgstr "Ti piace DigiBlocks? Sostienici lasciando una recensione."
 
-#: includes/class-digiblocks.php:643
+#: includes/class-digiblocks.php:645
 msgid "Leave a Review"
 msgstr "Lascia una recensione"
 
-#: includes/class-digiblocks.php:1806 resources/js/agent/editor.js:203 resources/js/agent/editor.js:204
+#: includes/class-digiblocks.php:1808 resources/js/agent/editor.js:203 resources/js/agent/editor.js:204
 msgid "DigiBlocks Agent"
 msgstr "Agente DigiBlocks"
 
-#: includes/class-digiblocks.php:1807 resources/js/agent/app/shell.js:13
+#: includes/class-digiblocks.php:1809 resources/js/agent/app/shell.js:13
 msgid "Agent"
 msgstr "Agente"
 
-#: includes/class-digiblocks.php:1815 includes/class-digiblocks.php:1816 resources/js/agent/app/blocks-view.js:63 resources/js/agent/app/shell.js:14
+#: includes/class-digiblocks.php:1817 includes/class-digiblocks.php:1818 resources/js/agent/app/blocks-view.js:63 resources/js/agent/app/shell.js:14
 msgid "Blocks"
 msgstr "Blocchi"
 
-#: includes/class-digiblocks.php:1837
+#: includes/class-digiblocks.php:1839
 msgid "You are not allowed to change these settings."
 msgstr "Non hai il permesso di modificare queste impostazioni."
 
-#: includes/class-digiblocks.php:2076
+#: includes/class-digiblocks.php:2078
 msgctxt "icon style"
 msgid "Solid"
 msgstr "Pieno"
 
-#: includes/class-digiblocks.php:2077
+#: includes/class-digiblocks.php:2079
 msgid "Regular"
 msgstr "Normale"
 
-#: includes/class-digiblocks.php:2078
+#: includes/class-digiblocks.php:2080
 msgid "Brands"
 msgstr "Brand"
 
-#: includes/class-digiblocks.php:2081
+#: includes/class-digiblocks.php:2083
 msgid "Navigation"
 msgstr "Navigazione"
 
-#: includes/class-digiblocks.php:2082
+#: includes/class-digiblocks.php:2084
 msgid "Social"
 msgstr "Social"
 
-#: includes/class-digiblocks.php:2083
+#: includes/class-digiblocks.php:2085
 msgid "E-commerce"
 msgstr "E-commerce"
 
-#: includes/class-digiblocks.php:2084
+#: includes/class-digiblocks.php:2086
 msgid "Business"
 msgstr "Business"
 
-#: includes/class-digiblocks.php:2085
+#: includes/class-digiblocks.php:2087
 msgid "Users"
 msgstr "Utenti"
 
-#: includes/class-digiblocks.php:2086
+#: includes/class-digiblocks.php:2088
 msgid "Files"
 msgstr "File"
 
-#: includes/class-digiblocks.php:2087
+#: includes/class-digiblocks.php:2089
 msgid "Charts"
 msgstr "Grafici"
 
-#: includes/class-digiblocks.php:2090
+#: includes/class-digiblocks.php:2092
 msgid "Accessibility"
 msgstr "Accessibilità"
 
-#: includes/class-digiblocks.php:2091
+#: includes/class-digiblocks.php:2093
 msgid "Animals"
 msgstr "Animali"
 
-#: includes/class-digiblocks.php:2092
+#: includes/class-digiblocks.php:2094
 msgid "Automotive"
 msgstr "Automobili"
 
-#: includes/class-digiblocks.php:2093
+#: includes/class-digiblocks.php:2095
 msgid "Buildings"
 msgstr "Edifici"
 
-#: includes/class-digiblocks.php:2094
+#: includes/class-digiblocks.php:2096
 msgid "Clothing"
 msgstr "Abbigliamento"
 
-#: includes/class-digiblocks.php:2095
+#: includes/class-digiblocks.php:2097
 msgid "Communication"
 msgstr "Comunicazione"
 
-#: includes/class-digiblocks.php:2096
+#: includes/class-digiblocks.php:2098
 msgid "Computers"
 msgstr "Computer"
 
-#: includes/class-digiblocks.php:2097 resources/js/agent/ui.js:206
+#: includes/class-digiblocks.php:2099 resources/js/agent/ui.js:206
 msgid "Design"
 msgstr "Design"
 
-#: includes/class-digiblocks.php:2098
+#: includes/class-digiblocks.php:2100
 msgid "Editors"
 msgstr "Editor"
 
-#: includes/class-digiblocks.php:2099
+#: includes/class-digiblocks.php:2101
 msgid "Energy"
 msgstr "Energia"
 
-#: includes/class-digiblocks.php:2100
+#: includes/class-digiblocks.php:2102
 msgid "Food"
 msgstr "Cibo"
 
-#: includes/class-digiblocks.php:2101
+#: includes/class-digiblocks.php:2103
 msgid "Games"
 msgstr "Giochi"
 
-#: includes/class-digiblocks.php:2102
+#: includes/class-digiblocks.php:2104
 msgid "Hands"
 msgstr "Mani"
 
-#: includes/class-digiblocks.php:2103
+#: includes/class-digiblocks.php:2105
 msgid "Health"
 msgstr "Salute"
 
-#: includes/class-digiblocks.php:2104
+#: includes/class-digiblocks.php:2106
 msgid "Household"
 msgstr "Casa"
 
-#: includes/class-digiblocks.php:2105 resources/js/agent/app/settings-view.js:186
+#: includes/class-digiblocks.php:2107 resources/js/agent/app/settings-view.js:186
 msgid "Maps"
 msgstr "Mappe"
 
-#: includes/class-digiblocks.php:2106
+#: includes/class-digiblocks.php:2108
 msgid "Mathematical"
 msgstr "Matematica"
 
-#: includes/class-digiblocks.php:2107
+#: includes/class-digiblocks.php:2109
 msgid "Media"
 msgstr "Media"
 
-#: includes/class-digiblocks.php:2108
+#: includes/class-digiblocks.php:2110
 msgid "Money"
 msgstr "Denaro"
 
-#: includes/class-digiblocks.php:2109
+#: includes/class-digiblocks.php:2111
 msgid "Music"
 msgstr "Musica"
 
-#: includes/class-digiblocks.php:2110
+#: includes/class-digiblocks.php:2112
 msgid "Nature"
 msgstr "Natura"
 
-#: includes/class-digiblocks.php:2111
+#: includes/class-digiblocks.php:2113
 msgid "Objects"
 msgstr "Oggetti"
 
-#: includes/class-digiblocks.php:2112
+#: includes/class-digiblocks.php:2114
 msgid "Religion"
 msgstr "Religione"
 
-#: includes/class-digiblocks.php:2113
+#: includes/class-digiblocks.php:2115
 msgid "Science"
 msgstr "Scienza"
 
-#: includes/class-digiblocks.php:2114 blocks/forms/edit.js:1518
+#: includes/class-digiblocks.php:2116 blocks/forms/edit.js:1518
 msgid "Security"
 msgstr "Sicurezza"
 
-#: includes/class-digiblocks.php:2115
+#: includes/class-digiblocks.php:2117
 msgid "Shapes"
 msgstr "Forme"
 
-#: includes/class-digiblocks.php:2116
+#: includes/class-digiblocks.php:2118
 msgid "Shopping"
 msgstr "Shopping"
 
-#: includes/class-digiblocks.php:2117
+#: includes/class-digiblocks.php:2119
 msgid "Sports"
 msgstr "Sport"
 
-#: includes/class-digiblocks.php:2118
+#: includes/class-digiblocks.php:2120
 msgid "Technology"
 msgstr "Tecnologia"
 
-#: includes/class-digiblocks.php:2119
+#: includes/class-digiblocks.php:2121
 msgid "Time"
 msgstr "Tempo"
 
-#: includes/class-digiblocks.php:2120
+#: includes/class-digiblocks.php:2122
 msgid "Toggle"
 msgstr "Interruttori"
 
-#: includes/class-digiblocks.php:2121
+#: includes/class-digiblocks.php:2123
 msgid "Transportation"
 msgstr "Trasporti"
 
-#: includes/class-digiblocks.php:2122
+#: includes/class-digiblocks.php:2124
 msgid "Travel"
 msgstr "Viaggi"
 
-#: includes/class-digiblocks.php:2123
+#: includes/class-digiblocks.php:2125
 msgid "Weather"
 msgstr "Meteo"
 
-#: includes/class-digiblocks.php:2124
+#: includes/class-digiblocks.php:2126
 msgid "Writing"
 msgstr "Scrittura"
 
-#: includes/class-digiblocks.php:2201
+#: includes/class-digiblocks.php:2203
 msgid "Saving..."
 msgstr "Salvataggio in corso..."
 
-#: includes/class-digiblocks.php:2202
+#: includes/class-digiblocks.php:2204
 msgid "Settings saved successfully!"
 msgstr "Impostazioni salvate correttamente!"
 
-#: includes/class-digiblocks.php:2203
+#: includes/class-digiblocks.php:2205
 msgid "Error saving settings."
 msgstr "Errore durante il salvataggio delle impostazioni."
 
-#: includes/class-digiblocks.php:2204
+#: includes/class-digiblocks.php:2206
 msgid "Network error occurred. Please try again."
 msgstr "Si è verificato un errore di rete. Riprova."
 
-#: includes/class-digiblocks.php:2208
+#: includes/class-digiblocks.php:2210
 msgid "This will regenerate all DigiBlocks assets including builder elements. This may take a few moments. Continue?"
 msgstr "Verranno rigenerate tutte le risorse di DigiBlocks, compresi gli elementi dei builder. L'operazione potrebbe richiedere qualche istante. Continuare?"
 
-#: includes/class-digiblocks.php:2210
+#: includes/class-digiblocks.php:2212
 msgid "Posts processed: "
 msgstr "Articoli elaborati: "
 
-#: includes/class-digiblocks.php:2211
+#: includes/class-digiblocks.php:2213
 msgid "Builders processed: "
 msgstr "Builder elaborati: "
 
-#: includes/class-digiblocks.php:2212
+#: includes/class-digiblocks.php:2214
 msgid "CSS files: "
 msgstr "File CSS: "
 
-#: includes/class-digiblocks.php:2213
+#: includes/class-digiblocks.php:2215
 msgid "JS files: "
 msgstr "File JS: "
 
-#: includes/class-digiblocks.php:2214
+#: includes/class-digiblocks.php:2216
 msgid "Font files: "
 msgstr "File di font: "
 
-#: includes/class-digiblocks.php:2215
+#: includes/class-digiblocks.php:2217
 msgid "Errors:"
 msgstr "Errori:"
 
-#: includes/class-digiblocks.php:2216
+#: includes/class-digiblocks.php:2218
 msgid "An error occurred while regenerating assets."
 msgstr "Si è verificato un errore durante la rigenerazione delle risorse."
 
-#: includes/class-digiblocks.php:2217
+#: includes/class-digiblocks.php:2219
 msgid "Assets regenerated successfully!"
 msgstr "Risorse rigenerate correttamente!"
 
-#: includes/class-digiblocks.php:2220
+#: includes/class-digiblocks.php:2222
 msgid "Block activated"
 msgstr "Blocco attivato"
 
-#: includes/class-digiblocks.php:2221
+#: includes/class-digiblocks.php:2223
 msgid "Block deactivated"
 msgstr "Blocco disattivato"
 
-#: includes/class-digiblocks.php:2222
+#: includes/class-digiblocks.php:2224
 msgid "Error saving block settings"
 msgstr "Errore durante il salvataggio delle impostazioni dei blocchi"
 
-#: includes/class-digiblocks.php:2225
+#: includes/class-digiblocks.php:2227
 msgid "Installing..."
 msgstr "Installazione in corso..."
 
-#: includes/class-digiblocks.php:2226
+#: includes/class-digiblocks.php:2228
 msgid "Activating..."
 msgstr "Attivazione in corso..."
 
-#: includes/class-digiblocks.php:2232
+#: includes/class-digiblocks.php:2234
 msgid "An error occurred. Please try again."
 msgstr "Si è verificato un errore. Riprova."
 
-#: includes/class-digiblocks.php:2430
+#: includes/class-digiblocks.php:2432
 msgid "Settings updated successfully."
 msgstr "Impostazioni aggiornate correttamente."
 
-#: includes/class-digiblocks.php:2458
+#: includes/class-digiblocks.php:2460
 msgid "Block settings updated successfully."
 msgstr "Impostazioni dei blocchi aggiornate correttamente."
 
 #. translators: %d: number of posts.
-#: includes/class-digiblocks.php:2702
+#: includes/class-digiblocks.php:2704
 #, php-format
 msgid "%d post"
 msgid_plural "%d posts"
@@ -1647,7 +1647,7 @@ msgstr[0] "%d articolo"
 msgstr[1] "%d articoli"
 
 #. translators: %d: number of templates made with the site builder.
-#: includes/class-digiblocks.php:2706
+#: includes/class-digiblocks.php:2708
 #, php-format
 msgid "%d builder template"
 msgid_plural "%d builder templates"
@@ -1655,7 +1655,7 @@ msgstr[0] "%d template del builder"
 msgstr[1] "%d template del builder"
 
 #. translators: %d: number of template parts.
-#: includes/class-digiblocks.php:2710
+#: includes/class-digiblocks.php:2712
 #, php-format
 msgid "%d template part"
 msgid_plural "%d template parts"
@@ -1663,37 +1663,37 @@ msgstr[0] "%d parte del template"
 msgstr[1] "%d parti del template"
 
 #. translators: %d: number of pages such as the search results.
-#: includes/class-digiblocks.php:2714
+#: includes/class-digiblocks.php:2716
 #, php-format
 msgid "%d special page"
 msgid_plural "%d special pages"
 msgstr[0] "%d pagina speciale"
 msgstr[1] "%d pagine speciali"
 
-#: includes/class-digiblocks.php:2717
+#: includes/class-digiblocks.php:2719
 msgid "0 pages"
 msgstr "0 pagine"
 
 #. translators: 1: what was processed, 2: number of CSS files, 3: number of JS files, 4: number of font files.
-#: includes/class-digiblocks.php:2723
+#: includes/class-digiblocks.php:2725
 #, php-format
 msgid "Successfully regenerated assets for %1$s. Created %2$d CSS files, %3$d JS files, and processed %4$d font files."
 msgstr "Risorse rigenerate correttamente per %1$s. File CSS creati: %2$d, file JS creati: %3$d, file di font elaborati: %4$d."
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2737
+#: includes/class-digiblocks.php:2739
 #, php-format
 msgid "Error regenerating assets: %s"
 msgstr "Errore durante la rigenerazione delle risorse: %s"
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2746
+#: includes/class-digiblocks.php:2748
 #, php-format
 msgid "Fatal error regenerating assets: %s"
 msgstr "Errore irreversibile durante la rigenerazione delle risorse: %s"
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: includes/class-digiblocks.php:3574
+#: includes/class-digiblocks.php:3576
 #, php-format
 msgid "If DigiBlocks helps you, %1$sa review on WordPress.org%2$s helps other people find it."
 msgstr "Se DigiBlocks ti è utile, %1$suna recensione su WordPress.org%2$s aiuta altre persone a trovarlo."

@@ -4,7 +4,7 @@ Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,13 @@ Only when you tick the box of the email offer and click its button, the plugin s
 10. DigiBlocks Pro, the Posts block showing the latest articles.
 
 == Changelog ==
+
+= 1.4.1 - December 26, 2026 =
+* Fixed: The questions of the FAQ block are now declared in the HTML of the page, so search engines and AI assistants that run no JavaScript can read them.
+* Fixed: A page declares its questions once, even with several FAQ blocks or with FAQ data already pasted in its content.
+* Fixed: Two paragraphs of an answer keep a space between them in that data.
+* Updated: After the update, DigiBlocks removes the former FAQ data from the scripts it generated before.
+* Updated: The plugin has the same name on your site as on WordPress.org.
 
 = 1.4.0 - December 26, 2026 =
 * Added: DigiBlocks is translated into French, German, Spanish and Italian, in the block editor, on its screens and in the texts visitors see.

@@ -23,6 +23,8 @@ export default defineConfig( {
 	},
 	use: {
 		baseURL: SITE,
+		// CHANNEL=chrome runs the installed Chrome, when the browsers of Playwright are not on this computer.
+		channel: process.env.CHANNEL,
 		deviceScaleFactor: 1,
 		reducedMotion: 'reduce',
 	},

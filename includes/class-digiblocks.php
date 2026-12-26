@@ -85,6 +85,8 @@ class DigiBlocks {
 
 		// Initialize schema markup
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-schema-markup.php';
+		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-faq-schema.php';
+		DigiBlocks_FAQ_Schema::register();
 
 		// Plugin/theme install and activation handlers.
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-install.php';

@@ -2,7 +2,9 @@
 
 Read this first. Finished steps are deleted from this file as the work goes, so everything listed is still to do.
 
-Released on 2026-12-26: DigiBlocks 1.4.0 on WordPress.org (SVN r3892518, tag 1.4.0), and DigiBlocks Pro in the shop of digihold.me.
+Released on 2026-12-26: DigiBlocks 1.4.1 on WordPress.org (SVN r3894119, tag 1.4.1) and on digihold.me, a few hours after 1.4.0 (r3892518). DigiBlocks Pro 1.2.0 is in the shop of digihold.me and did not change.
+
+FAQ data since 1.4.1: `includes/class-digiblocks-faq-schema.php` reads the questions while the blocks render and prints one FAQPage in `wp_footer`, never in the generated scripts. It prints none when the content of the page already declares one. On the first visit after the update it removes the former data from the scripts in `uploads/digiblocks/`. The checks are in `tests/faq-schema.php` (`wp eval-file`), because the FAQ pages of the corpus keep the example questions, which DigiBlocks doesn't declare.
 
 ## Goal (owner, 2026-12-06)
 
@@ -41,7 +43,7 @@ The repositories hold the published code plus changes made after the last releas
 
 - `corpus/*.json`: pages saved by the real editor under free 1.1.1 and Pro 1.0.5, kept in git. Two per block: `defaults` (the block as inserted, empty text fields filled) and `toggled` (every boolean flipped, colors set, tablet and phone values on responsive numbers). `make-corpus.mjs` builds them, `load-corpus.php` puts them back into an empty database.
 - `record.spec.mjs` (Playwright): for each page, the front end HTML, the generated CSS and JS, a screenshot at 1440, 820 and 390 pixels, and in the editor the invalid blocks, the crashed blocks, the JavaScript errors and the content after a resave. `MODE=baseline` writes the records in `records/<theme>/`, any other run compares and fails on the first difference. Report in `tests/safety/report/html`.
-- `update-test.sh`: `prepare`, `install published|new free|pro|both`, `baseline <theme>`, `compare <theme>`. `build-zips.sh` packages the working tree like the published zips.
+- `update-test.sh`: `prepare`, `install published|new free|pro|both`, `baseline <theme>`, `compare <theme>`. `build-zips.sh` calls the release script of DigiHold, so it tests the committed code in the package sites receive. `CHANNEL=chrome` runs the installed Chrome when the browsers of Playwright are missing. DigiCommerce has to be off on the tests site, since it replaces the login page.
 - A full update test: `install published both`, `baseline`, `install new both`, `compare`. Mixed versions: `install new free` alone then `compare`, and the reverse.
 
 ## Update test of 2026-12-06 (published versions to the working tree)

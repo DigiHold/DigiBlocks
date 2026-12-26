@@ -1,4 +1,4 @@
-=== DigiBlocks: AI Agent Page Builder with Blocks ===
+=== DigiBlocks: AI Page Builder, MCP and Block Library ===
 Contributors: digihold
 Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0

@@ -3,7 +3,7 @@
  * Plugin Name: DigiBlocks: AI Page Builder, MCP and Block Library
  * Plugin URI: https://digihold.me/wordpress-gutenberg-blocks/
  * Description: Describe your site and the DigiBlocks agent builds its pages with your colors, as drafts you approve. Claude, Cursor or Codex can build with the same blocks over MCP.
- * Version: 1.4.1
+ * Version: 1.4.2
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiblocks
  * Text Domain: digiblocks
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define constants.
 if ( ! defined( 'DIGIBLOCKS_VERSION' ) ) {
-	define( 'DIGIBLOCKS_VERSION', '1.4.1' );
+	define( 'DIGIBLOCKS_VERSION', '1.4.2' );
 }
 if ( ! defined( 'DIGIBLOCKS_PLUGIN_DIR' ) ) {
 	define( 'DIGIBLOCKS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -62,6 +62,10 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/class-digiblocks.php';
 
 // Helpers functions.
 require_once plugin_dir_path( __FILE__ ) . 'includes/helpers.php';
+
+// The AI of the site, through the AI Client of WordPress 7.0 and newer.
+require_once plugin_dir_path( __FILE__ ) . 'includes/ai/autoload.php';
+\DigiBlocks\Ai\Connection::register();
 
 // The agent: loads only where WordPress and PHP can run it.
 require_once plugin_dir_path( __FILE__ ) . 'includes/agent/bootstrap.php';

@@ -4,7 +4,7 @@ Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,7 +117,7 @@ No, it only writes the content and the settings of DigiBlocks blocks, the same d
 
 = Where is my AI key kept, and who sees it? =
 
-WordPress keeps it on its Connectors screen. DigiBlocks reads it on your server only when it calls the AI, and never sends it to the browser.
+WordPress keeps it on its Connectors screen and adds it to each AI request on your server. DigiBlocks only asks WordPress whether a key is there, and the browser never gets it.
 
 = What happens to the pages I already built? =
 
@@ -133,7 +133,7 @@ DigiBlocks only contacts the services below, and only for the features you turn 
 
 = AI services (Anthropic Claude, OpenAI, Google Gemini) =
 
-When you use the agent, DigiBlocks sends a request to the AI company whose key you saved on the Connectors screen of WordPress, at api.anthropic.com, api.openai.com or generativelanguage.googleapis.com. The request holds what you typed about your site, the names and addresses of your pages, the title of the page being written and, when you change a section, the content of that section and your instruction. When you build pages, the research model also searches the web with the search tool of its company (Claude web search, OpenAI web search or Grounding with Google Search), with search words the model picks from what you typed, and those searches count on your AI account. When you pick an image model, DigiBlocks sends the description of each photo, written from the page plan and your main color, to Google (generativelanguage.googleapis.com) or OpenAI (api.openai.com), then saves the image it gets back in your media library. Nothing is sent until you click Build, Write the page, Change the section or Add a section. Read the Anthropic [terms](https://www.anthropic.com/legal/commercial-terms) and [privacy policy](https://www.anthropic.com/legal/privacy). Read the OpenAI [terms](https://openai.com/policies/services-agreement/) and [privacy policy](https://openai.com/policies/privacy-policy/). Read the Google Gemini API [terms](https://ai.google.dev/gemini-api/terms) and [privacy policy](https://policies.google.com/privacy).
+When you use the agent, DigiBlocks sends a request, through the AI Client of WordPress, to the AI company whose key you saved on the Connectors screen, at api.anthropic.com, api.openai.com or generativelanguage.googleapis.com. The request holds what you typed about your site, the names and addresses of your pages, the title of the page being written and, when you change a section, the content of that section and your instruction. When you build pages, the research model also searches the web with the search tool of its company (Claude web search, OpenAI web search or Grounding with Google Search), with search words the model picks from what you typed, and those searches count on your AI account. When you pick an image model, DigiBlocks sends the description of each photo, written from the page plan and your main color, to Google (generativelanguage.googleapis.com) or OpenAI (api.openai.com), then saves the image it gets back in your media library. Nothing is sent until you click Build, Write the page, Change the section or Add a section. Read the Anthropic [terms](https://www.anthropic.com/legal/commercial-terms) and [privacy policy](https://www.anthropic.com/legal/privacy). Read the OpenAI [terms](https://openai.com/policies/services-agreement/) and [privacy policy](https://openai.com/policies/privacy-policy/). Read the Google Gemini API [terms](https://ai.google.dev/gemini-api/terms) and [privacy policy](https://policies.google.com/privacy).
 
 = Free photos (Unsplash, Pexels, Pixabay) =
 
@@ -173,6 +173,10 @@ Only when you tick the box of the email offer and click its button, the plugin s
 10. DigiBlocks Pro, the Posts block showing the latest articles.
 
 == Changelog ==
+
+= 1.4.2 - December 27, 2026 =
+* Updated: The agent sends every AI request through the AI Client of WordPress. WordPress reads the key you saved on the Connectors screen, and DigiBlocks never does. You have nothing to set up again.
+* Updated: DigiBlocks includes the official AI provider packages of WordPress for Claude, OpenAI and Gemini, so you still need no other plugin.
 
 = 1.4.1 - December 26, 2026 =
 * Fixed: The questions of the FAQ block are now declared in the HTML of the page, so search engines and AI assistants that run no JavaScript can read them.

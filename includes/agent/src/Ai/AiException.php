@@ -43,25 +43,6 @@ final class AiException extends \RuntimeException {
 	}
 
 	/**
-	 * Maps an error of the WordPress AI Client.
-	 *
-	 * @param string    $vendor Vendor name.
-	 * @param \WP_Error $error  Error.
-	 */
-	public static function from_wp_error( string $vendor, \WP_Error $error ): self {
-		$data    = $error->get_error_data();
-		$status  = is_array( $data ) ? (int) ( $data['status'] ?? 0 ) : 0;
-		$message = Http::redact( $error->get_error_message() );
-		if ( $status < 400 && 1 === preg_match( '/\b(401|402|403|429|500|502|503|504|529)\b/', $message . ' ' . (string) $error->get_error_code(), $m ) ) {
-			$status = (int) $m[1];
-		}
-		if ( $status < 400 && 1 === preg_match( '/timed out|error 28|could not resolve|connection/i', $message ) ) {
-			return self::from_status( $vendor, 0, $message );
-		}
-		return self::from_status( $vendor, $status >= 400 ? $status : 400, $message );
-	}
-
-	/**
 	 * Maps an HTTP status.
 	 *
 	 * @param string $vendor Vendor name.

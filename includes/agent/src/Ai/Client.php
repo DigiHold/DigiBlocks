@@ -1,10 +1,7 @@
 <?php
 /**
- * Sends one prompt to the AI the user chose, with the user's own key.
- *
- * The WordPress AI Client handles the call when the vendor's provider plugin
- * is active. Otherwise the vendor is called directly with the key saved in
- * Settings > Connectors.
+ * Sends one prompt to the AI the user chose, through the WordPress AI Client,
+ * which holds the key saved in Settings > Connectors.
  *
  * @package DigiBlocks
  */
@@ -14,13 +11,13 @@ declare(strict_types=1);
 namespace DigiBlocks\Agent\Ai;
 
 use DigiBlocks\Agent\Models;
-use WordPress\AiClient\AiClient;
+use DigiBlocks\Ai\Connection;
+use DigiBlocks\Ai\Request;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Request shapes read on 2026-12-05 for DigiAgent: Anthropic Messages with
- * structured outputs, OpenAI Responses, Gemini generateContent.
+ * Every request is held against the spending limits before it is sent, then settled at its real cost.
  */
 final class Client {
 
@@ -30,27 +27,21 @@ final class Client {
 		'google'    => 'Gemini',
 	);
 
-	private const ANTHROPIC = 'https://api.anthropic.com/v1/'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Fallback only: the WordPress AI Client is used whenever the vendor's provider plugin is active.
-	private const OPENAI    = 'https://api.openai.com/v1/'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Fallback only, see above.
-	private const GEMINI    = 'https://generativelanguage.googleapis.com/v1beta/'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Fallback only, see above.
-
 	/**
-	 * Constructor.
-	 *
-	 * @param Http $http HTTP client.
+	 * Statuses of a busy service or of a connection that failed, for which a request may be sent again.
 	 */
+	private const RETRY = array( 0, 429, 503, 529 );
+
 	/**
 	 * Input tokens one web search can add to a request, for the most a request can cost.
 	 */
 	private const SEARCH_TOKENS = 10000;
 
-	public function __construct( private Http $http = new Http() ) {}
-
 	/**
 	 * Reserves the most a request can cost against the spending limits, before it is sent.
 	 *
 	 * @param float $max_cost Dollars.
-	 * @return array<string, mixed> Reservation for spent() or send().
+	 * @return array<string, mixed> Reservation for DigiBlocks_AI_Budget::settle().
 	 * @throws AiException When a limit would be passed: nothing is sent.
 	 */
 	private static function hold( float $max_cost ): array {
@@ -62,24 +53,64 @@ final class Client {
 	}
 
 	/**
-	 * Sends a request held by hold(). When the service surely did not charge it, the reservation is given back.
+	 * Sends a request and returns its answers. A request the service surely did not work on is sent again, twice at most.
 	 *
-	 * @param array<string, mixed>  $hold    Reservation.
-	 * @param string                $url     URL.
-	 * @param array<mixed>          $body    Body.
-	 * @param array<string, string> $headers Headers.
-	 * @param string                $vendor  Vendor name for errors.
-	 * @return array<mixed>
+	 * @param string               $vendor Vendor.
+	 * @param array<string, mixed> $ask    Model, prompt, system, max_tokens and options.
+	 * @param callable             $most   Gives the most the next request can cost, from the answers received.
+	 * @param callable             $cost   Gives what an answer cost, or null when it does not say.
+	 * @param int                  $turns  Most requests, for a turn the service may pause.
+	 * @return list<array<mixed>>
 	 * @throws AiException On failure.
 	 */
-	private function send( array $hold, string $url, array $body, array $headers, string $vendor ): array {
-		try {
-			return $this->http->post_json( $url, $body, $headers, $vendor );
-		} catch ( AiException $e ) {
-			if ( $e->not_billed() ) {
-				\DigiBlocks_AI_Budget::settle( $hold, 0.0 );
+	private static function send( string $vendor, array $ask, callable $most, callable $cost, int $turns = 1 ): array {
+		$hold          = array();
+		$settle        = static function ( array $answer ) use ( &$hold, $cost ): void {
+			$spent = $cost( $answer );
+			// Without usage figures, the whole reservation stays counted.
+			if ( null !== $spent ) {
+				\DigiBlocks_AI_Budget::settle( $hold, $spent );
 			}
-			throw $e;
+			$hold = array();
+		};
+		$ask['before'] = static function ( int $answers, array $replies ) use ( &$hold, $settle, $most, $turns ): bool {
+			if ( $answers > 0 ) {
+				$settle( end( $replies ) );
+			}
+			if ( $answers >= $turns ) {
+				return false;
+			}
+			if ( array() === $hold ) {
+				$hold = self::hold( $most( $replies ) );
+			}
+			return true;
+		};
+		$name          = self::VENDORS[ $vendor ];
+		for ( $attempt = 1; ; $attempt++ ) {
+			$reply = Request::send(
+				$ask + array(
+					'vendor'  => $vendor,
+					'agent'   => 'DigiBlocks/' . DIGIBLOCKS_VERSION,
+					'timeout' => 300,
+				)
+			);
+			if ( $reply['status'] >= 200 && $reply['status'] < 300 ) {
+				if ( array() !== $hold ) {
+					$settle( $reply['data'] );
+				}
+				return $reply['replies'];
+			}
+			$detail = Connection::hide( '' !== $reply['error'] ? $reply['error'] : (string) wp_json_encode( $reply['data'] ) );
+			$error  = $reply['sent'] ? AiException::from_status( $name, $reply['status'], $detail ) : new AiException( 'config', esc_html( $detail ), true );
+			// A timeout, a 500, 502 or 504 may have been billed. A resumed turn is not started again, since its first answers were.
+			if ( ! $error->not_billed() || $attempt > 2 || count( $reply['replies'] ) > 1 || ! $reply['sent'] || ! in_array( $reply['status'], self::RETRY, true ) ) {
+				if ( $error->not_billed() ) {
+					\DigiBlocks_AI_Budget::settle( $hold, 0.0 );
+				}
+				throw $error;
+			}
+			$wait = $reply['wait'] > 0 ? $reply['wait'] : ( 1 === $attempt ? 2 : 8 );
+			sleep( min( $wait, 20 ) );
 		}
 	}
 
@@ -98,19 +129,39 @@ final class Client {
 	}
 
 	/**
-	 * Records what a text request really cost. Without usage figures, the whole reservation stays counted.
+	 * What a text request really cost, or null when the answer has no usage figures.
 	 *
-	 * @param array<string, mixed> $hold       Reservation.
-	 * @param string               $vendor     Vendor.
-	 * @param string               $model      Model.
-	 * @param int                  $tokens_in  Input tokens.
-	 * @param int                  $tokens_out Output tokens.
-	 * @param int                  $searches   Web searches.
+	 * @param string                                             $vendor Vendor.
+	 * @param string                                             $model  Model.
+	 * @param array{tokens_in:int, tokens_out:int, searches:int} $usage  What usage() read.
 	 */
-	private static function spent( array $hold, string $vendor, string $model, int $tokens_in, int $tokens_out, int $searches = 0 ): void {
-		if ( $tokens_in + $tokens_out > 0 ) {
-			\DigiBlocks_AI_Budget::settle( $hold, Models::ceiling( $vendor, $model, $tokens_in, $tokens_out ) + Models::search_cost( $vendor, $searches ) );
+	private static function spent( string $vendor, string $model, array $usage ): ?float {
+		return $usage['tokens_in'] + $usage['tokens_out'] > 0 ? Models::ceiling( $vendor, $model, $usage['tokens_in'], $usage['tokens_out'] ) + Models::search_cost( $vendor, $usage['searches'] ) : null;
+	}
+
+	/**
+	 * Tokens and web searches of an answer.
+	 *
+	 * @param string       $vendor Vendor.
+	 * @param array<mixed> $data   Answer.
+	 * @return array{tokens_in:int, tokens_out:int, searches:int}
+	 */
+	private static function usage( string $vendor, array $data ): array {
+		if ( 'google' === $vendor ) {
+			$usage = (array) ( $data['usageMetadata'] ?? array() );
+			return array(
+				'tokens_in'  => (int) ( $usage['promptTokenCount'] ?? 0 ) + (int) ( $usage['toolUsePromptTokenCount'] ?? 0 ),
+				'tokens_out' => (int) ( $usage['candidatesTokenCount'] ?? 0 ) + (int) ( $usage['thoughtsTokenCount'] ?? 0 ),
+				'searches'   => count( (array) ( $data['candidates'][0]['groundingMetadata']['webSearchQueries'] ?? array() ) ),
+			);
 		}
+		return array(
+			'tokens_in'  => (int) ( $data['usage']['input_tokens'] ?? 0 ),
+			'tokens_out' => (int) ( $data['usage']['output_tokens'] ?? 0 ),
+			'searches'   => 'openai' === $vendor
+				? count( array_filter( (array) ( $data['output'] ?? array() ), static fn( $item ): bool => is_array( $item ) && 'web_search_call' === ( $item['type'] ?? '' ) ) )
+				: (int) ( $data['usage']['server_tool_use']['web_search_requests'] ?? 0 ),
+		);
 	}
 
 	/**
@@ -125,30 +176,12 @@ final class Client {
 	}
 
 	/**
-	 * API key of a vendor: environment variable, constant, then the Connectors option, like core.
-	 *
-	 * @param string $vendor anthropic, openai or google.
-	 */
-	public static function key( string $vendor ): string {
-		$name = strtoupper( $vendor ) . '_API_KEY';
-		$env  = getenv( $name );
-		if ( is_string( $env ) && '' !== $env ) {
-			return $env;
-		}
-		if ( defined( $name ) && is_string( constant( $name ) ) && '' !== constant( $name ) ) {
-			return (string) constant( $name );
-		}
-		$stored = get_option( "connectors_ai_{$vendor}_api_key", '' );
-		return is_string( $stored ) ? $stored : '';
-	}
-
-	/**
 	 * Vendors with a key.
 	 *
 	 * @return list<string>
 	 */
 	public static function connected(): array {
-		$vendors = array_values( array_filter( array_keys( self::VENDORS ), static fn( string $v ): bool => '' !== self::key( $v ) ) );
+		$vendors = array_values( array_filter( array_keys( self::VENDORS ), array( Connection::class, 'has_key' ) ) );
 		/**
 		 * Filters the AI vendors the agent can use.
 		 *
@@ -189,27 +222,52 @@ final class Client {
 			\DigiBlocks_AI_Budget::settle( $hold, Models::ceiling( $vendor, $model, (int) $fake['tokens_in'], (int) $fake['tokens_out'] ) );
 			return $fake;
 		}
-		$name = self::VENDORS[ $vendor ] ?? $vendor;
-		if ( self::ai_client_ready( $vendor ) ) {
-			return $this->via_ai_client( $vendor, $name, $model, $system, $prompt, $schema, $max_tokens );
+		self::check( $vendor );
+		$options = array();
+		if ( null !== $schema && 'anthropic' === $vendor ) {
+			$options['output_config'] = array(
+				'format' => array(
+					'type'   => 'json_schema',
+					'schema' => $schema,
+				),
+			);
+		} elseif ( null !== $schema && 'openai' === $vendor ) {
+			$options['text'] = array(
+				'format' => array(
+					'type'   => 'json_schema',
+					'name'   => 'digiblocks_page',
+					'schema' => $schema,
+					'strict' => true,
+				),
+			);
+		} elseif ( null !== $schema ) {
+			$options = array(
+				'generationConfig.responseMimeType'   => 'application/json',
+				'generationConfig.responseJsonSchema' => $schema,
+			);
 		}
-		$key = self::key( $vendor );
-		if ( '' === $key ) {
-			/* translators: %s: AI vendor name. */
-			throw new AiException( 'config', sprintf( esc_html__( 'There is no API key for %s. Add it in Settings > Connectors.', 'digiblocks' ), esc_html( $name ) ) );
+		$ask     = compact( 'model', 'system', 'prompt', 'max_tokens', 'options' );
+		$answers = self::send(
+			$vendor,
+			$ask,
+			static fn(): float => self::most( $vendor, $model, $ask, $max_tokens ),
+			static fn( array $answer ): ?float => self::spent( $vendor, $model, self::usage( $vendor, $answer ) )
+		);
+		if ( self::declined( $vendor, $answers[0] ) ) {
+			throw new AiException( 'validation', 'openai' === $vendor ? esc_html__( 'OpenAI declined this request, so describe the page in other words.', 'digiblocks' ) : esc_html__( 'Claude declined this request, so describe the page in other words.', 'digiblocks' ) );
 		}
-		return match ( $vendor ) {
-			'anthropic' => $this->anthropic( $key, $model, $system, $prompt, $schema, $max_tokens ),
-			'openai'    => $this->openai( $key, $model, $system, $prompt, $schema, $max_tokens ),
-			'google'    => $this->gemini( $key, $model, $system, $prompt, $schema, $max_tokens ),
-			default     => throw new AiException( 'config', esc_html__( 'DigiBlocks does not support this AI service.', 'digiblocks' ) ),
-		};
+		$usage = self::usage( $vendor, $answers[0] );
+		return array(
+			'text'       => self::written( $vendor, $answers[0] ),
+			'tokens_in'  => $usage['tokens_in'],
+			'tokens_out' => $usage['tokens_out'],
+			'truncated'  => self::cut( $vendor, $answers[0] ),
+		);
 	}
 
 	/**
-	 * Searches the web, then answers in plain text. Always a direct call: the
-	 * WordPress AI Client has no web tools. Tool shapes read on 2026-12-06 in each
-	 * vendor's documentation.
+	 * Searches the web with the search tool of the vendor, then answers in plain text. Tool shapes read on
+	 * 2026-12-06 in each vendor's documentation.
 	 *
 	 * @param string $vendor     Vendor.
 	 * @param string $model      Model ID.
@@ -236,17 +294,52 @@ final class Client {
 			\DigiBlocks_AI_Budget::settle( $hold, Models::ceiling( $vendor, $model, (int) $fake['tokens_in'], (int) $fake['tokens_out'] ) + Models::search_cost( $vendor, (int) $fake['searches'] ) );
 			return $fake;
 		}
-		$key = self::key( $vendor );
-		if ( '' === $key ) {
-			/* translators: %s: AI vendor name. */
-			throw new AiException( 'config', sprintf( esc_html__( 'There is no API key for %s. Add it in Settings > Connectors.', 'digiblocks' ), esc_html( self::VENDORS[ $vendor ] ?? $vendor ) ) );
+		self::check( $vendor );
+		if ( 'anthropic' === $vendor ) {
+			$options = array(
+				'tools' => array(
+					array(
+						'type'               => 'web_search_20260318',
+						'name'               => 'web_search',
+						'max_uses'           => Models::SEARCHES,
+						'response_inclusion' => 'excluded',
+					),
+				),
+			);
+		} elseif ( 'openai' === $vendor ) {
+			$options = array(
+				'tools'          => array( array( 'type' => 'web_search' ) ),
+				// The web search tool has no limit of its own: this caps every built-in tool call of the answer.
+				'max_tool_calls' => Models::SEARCHES,
+			);
+		} else {
+			// No response schema: search and schema do not mix on every model.
+			$options = array( 'tools' => array( array( 'googleSearch' => (object) array() ) ) );
 		}
-		return match ( $vendor ) {
-			'anthropic' => $this->anthropic_research( $key, $model, $system, $prompt, $max_tokens ),
-			'openai'    => $this->openai_research( $key, $model, $system, $prompt, $max_tokens ),
-			'google'    => $this->gemini_research( $key, $model, $system, $prompt, $max_tokens ),
-			default     => throw new AiException( 'config', esc_html__( 'DigiBlocks does not support this AI service.', 'digiblocks' ) ),
-		};
+		$ask     = compact( 'model', 'system', 'prompt', 'max_tokens', 'options' );
+		$answers = self::send(
+			$vendor,
+			$ask,
+			static fn( array $replies ): float => self::most( $vendor, $model, array( $ask, $replies ), $max_tokens, Models::SEARCHES ),
+			static fn( array $answer ): ?float => self::spent( $vendor, $model, self::usage( $vendor, $answer ) ),
+			// Claude pauses a long turn, and the AI Client resumes it.
+			4
+		);
+		$last = $answers[ count( $answers ) - 1 ];
+		if ( 'anthropic' === $vendor && self::declined( $vendor, $last ) ) {
+			throw new AiException( 'validation', esc_html__( 'Claude declined this request, so describe the site in other words.', 'digiblocks' ) );
+		}
+		if ( 'pause_turn' === ( $last['stop_reason'] ?? '' ) ) {
+			throw new AiException( 'validation', esc_html__( 'The research took too long, so try again.', 'digiblocks' ) );
+		}
+		$usage = array_map( static fn( array $answer ): array => self::usage( $vendor, $answer ), $answers );
+		return array(
+			'text'       => 'anthropic' === $vendor ? self::last_text( (array) ( $last['content'] ?? array() ) ) : self::written( $vendor, $last ),
+			'tokens_in'  => (int) array_sum( array_column( $usage, 'tokens_in' ) ),
+			'tokens_out' => (int) array_sum( array_column( $usage, 'tokens_out' ) ),
+			'searches'   => (int) array_sum( array_column( $usage, 'searches' ) ),
+			'truncated'  => self::cut( $vendor, $last ),
+		);
 	}
 
 	/**
@@ -273,530 +366,144 @@ final class Client {
 				'mime'  => (string) ( $fake['mime'] ?? 'image/png' ),
 			);
 		}
-		$key = self::key( $vendor );
-		if ( '' === $key ) {
-			/* translators: %s: AI vendor name. */
-			throw new AiException( 'config', sprintf( esc_html__( 'There is no API key for %s. Add it in Settings > Connectors.', 'digiblocks' ), esc_html( self::VENDORS[ $vendor ] ?? $vendor ) ) );
+		if ( 'anthropic' === $vendor ) {
+			throw new AiException( 'config', esc_html__( 'This AI service does not make images.', 'digiblocks' ) );
 		}
-		return match ( $vendor ) {
-			'google' => $this->gemini_image( $key, $model, $prompt ),
-			'openai' => $this->openai_image( $key, $model, $prompt ),
-			default  => throw new AiException( 'config', esc_html__( 'This AI service does not make images.', 'digiblocks' ) ),
-		};
-	}
-
-	/**
-	 * Checks a key by listing the vendor's models, which costs nothing.
-	 *
-	 * @param string $vendor Vendor.
-	 * @param string $key    Key.
-	 */
-	public function key_works( string $vendor, string $key ): bool {
-		$request = match ( $vendor ) {
-			'anthropic' => array(
-				self::ANTHROPIC . 'models?limit=1',
-				array(
-					'x-api-key'         => $key,
-					'anthropic-version' => '2026-10-21',
+		self::check( $vendor );
+		// The AI Client asks Gemini for an image by itself.
+		$options = 'google' === $vendor
+			? array(
+				'generationConfig.imageConfig' => array(
+					'aspectRatio' => '16:9',
+					'imageSize'   => '1K',
 				),
-			),
-			'openai'    => array( self::OPENAI . 'models', array( 'Authorization' => 'Bearer ' . $key ) ),
-			default     => array( self::GEMINI . 'models?pageSize=1', array( 'x-goog-api-key' => $key ) ),
-		};
-		$response = $this->http->request( 'GET', $request[0], array( 'headers' => $request[1] ) );
-		// Only a refusal means a bad key: a network error must not delete a good one.
-		return ! in_array( $response['status'], array( 400, 401, 403 ), true );
-	}
-
-	/**
-	 * Whether the WordPress AI Client can serve this vendor.
-	 *
-	 * @param string $vendor Vendor.
-	 */
-	public static function ai_client_ready( string $vendor ): bool {
-		if ( ! function_exists( 'wp_ai_client_prompt' ) || ! function_exists( 'wp_supports_ai' ) || ! wp_supports_ai() || ! class_exists( AiClient::class ) ) {
-			return false;
-		}
-		try {
-			$registry = AiClient::defaultRegistry();
-			return $registry->hasProvider( $vendor ) && $registry->isProviderConfigured( $vendor );
-		} catch ( \Throwable $e ) {
-			return false;
-		}
-	}
-
-	/**
-	 * Call through the WordPress AI Client (method names from core 7.1).
-	 *
-	 * @param string                    $vendor     Vendor.
-	 * @param string                    $name       Vendor name.
-	 * @param string                    $model      Model.
-	 * @param string                    $system     System.
-	 * @param string                    $prompt     Prompt.
-	 * @param array<string, mixed>|null $schema     Schema.
-	 * @param int                       $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function via_ai_client( string $vendor, string $name, string $model, string $system, string $prompt, ?array $schema, int $max_tokens ): array {
-		$builder = wp_ai_client_prompt( $prompt )
-			->using_provider( $vendor )
-			->using_model_preference( $model )
-			->using_system_instruction( $system )
-			->using_max_tokens( $max_tokens );
-		if ( null !== $schema ) {
-			$builder = $builder->as_json_response( $schema );
-		}
-		$hold   = self::hold( self::most( $vendor, $model, compact( 'system', 'prompt', 'schema' ), $max_tokens ) );
-		$result = $builder->generate_text_result();
-		if ( is_wp_error( $result ) ) {
-			$error = AiException::from_wp_error( $name, $result );
-			if ( $error->not_billed() ) {
-				\DigiBlocks_AI_Budget::settle( $hold, 0.0 );
-			}
-			throw $error;
-		}
-		$usage = $result->getTokenUsage();
-		self::spent( $hold, $vendor, $model, (int) $usage->getPromptTokens(), (int) $usage->getCompletionTokens() );
-		$truncated = false;
-		try {
-			$candidate = method_exists( $result, 'getCandidates' ) ? ( $result->getCandidates()[0] ?? null ) : null;
-			$truncated = is_object( $candidate ) && method_exists( $candidate, 'getFinishReason' ) && $candidate->getFinishReason()->isLength();
-		} catch ( \Throwable $e ) {
-			$truncated = false;
-		}
-		return array(
-			'text'       => $result->toText(),
-			'tokens_in'  => $usage->getPromptTokens(),
-			'tokens_out' => $usage->getCompletionTokens(),
-			'truncated'  => $truncated,
-		);
-	}
-
-	/**
-	 * Anthropic Messages API.
-	 *
-	 * @param string                    $key        Key.
-	 * @param string                    $model      Model.
-	 * @param string                    $system     System.
-	 * @param string                    $prompt     Prompt.
-	 * @param array<string, mixed>|null $schema     Schema.
-	 * @param int                       $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function anthropic( string $key, string $model, string $system, string $prompt, ?array $schema, int $max_tokens ): array {
-		$body = array(
-			'model'      => $model,
-			'max_tokens' => $max_tokens,
-			'system'     => $system,
-			'messages'   => array(
-				array(
-					'role'    => 'user',
-					'content' => $prompt,
-				),
-			),
-		);
-		if ( null !== $schema ) {
-			$body['output_config'] = array(
-				'format' => array(
-					'type'   => 'json_schema',
-					'schema' => $schema,
-				),
-			);
-		}
-		$hold = self::hold( self::most( 'anthropic', $model, $body, $max_tokens ) );
-		$data = $this->send(
-			$hold,
-			self::ANTHROPIC . 'messages',
-			$body,
-			array(
-				'x-api-key'         => $key,
-				'anthropic-version' => '2026-10-21',
-			),
-			'Claude'
-		);
-		self::spent( $hold, 'anthropic', $model, (int) ( $data['usage']['input_tokens'] ?? 0 ), (int) ( $data['usage']['output_tokens'] ?? 0 ) );
-		if ( 'refusal' === ( $data['stop_reason'] ?? '' ) ) {
-			throw new AiException( 'validation', esc_html__( 'Claude declined this request, so describe the page in other words.', 'digiblocks' ) );
-		}
-		$text = '';
-		foreach ( (array) ( $data['content'] ?? array() ) as $block ) {
-			if ( is_array( $block ) && 'text' === ( $block['type'] ?? '' ) ) {
-				$text .= (string) $block['text'];
-			}
-		}
-		return array(
-			'text'       => $text,
-			'tokens_in'  => (int) ( $data['usage']['input_tokens'] ?? 0 ),
-			'tokens_out' => (int) ( $data['usage']['output_tokens'] ?? 0 ),
-			'truncated'  => 'max_tokens' === ( $data['stop_reason'] ?? '' ),
-		);
-	}
-
-	/**
-	 * OpenAI Responses API.
-	 *
-	 * @param string                    $key        Key.
-	 * @param string                    $model      Model.
-	 * @param string                    $system     System.
-	 * @param string                    $prompt     Prompt.
-	 * @param array<string, mixed>|null $schema     Schema.
-	 * @param int                       $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function openai( string $key, string $model, string $system, string $prompt, ?array $schema, int $max_tokens ): array {
-		$body = array(
-			'model'             => $model,
-			'instructions'      => $system,
-			'input'             => $prompt,
-			'max_output_tokens' => $max_tokens,
-		);
-		if ( null !== $schema ) {
-			$body['text'] = array(
-				'format' => array(
-					'type'   => 'json_schema',
-					'name'   => 'digiblocks_page',
-					'schema' => $schema,
-					'strict' => true,
-				),
-			);
-		}
-		$hold = self::hold( self::most( 'openai', $model, $body, $max_tokens ) );
-		$data = $this->send( $hold, self::OPENAI . 'responses', $body, array( 'Authorization' => 'Bearer ' . $key ), 'OpenAI' );
-		self::spent( $hold, 'openai', $model, (int) ( $data['usage']['input_tokens'] ?? 0 ), (int) ( $data['usage']['output_tokens'] ?? 0 ) );
-		$text = '';
-		foreach ( (array) ( $data['output'] ?? array() ) as $item ) {
-			foreach ( is_array( $item ) && 'message' === ( $item['type'] ?? '' ) ? (array) ( $item['content'] ?? array() ) : array() as $part ) {
-				if ( is_array( $part ) && 'refusal' === ( $part['type'] ?? '' ) ) {
-					throw new AiException( 'validation', esc_html__( 'OpenAI declined this request, so describe the page in other words.', 'digiblocks' ) );
-				}
-				if ( is_array( $part ) && 'output_text' === ( $part['type'] ?? '' ) ) {
-					$text .= (string) $part['text'];
-				}
-			}
-		}
-		return array(
-			'text'       => $text,
-			'tokens_in'  => (int) ( $data['usage']['input_tokens'] ?? 0 ),
-			'tokens_out' => (int) ( $data['usage']['output_tokens'] ?? 0 ),
-			'truncated'  => 'incomplete' === ( $data['status'] ?? '' ),
-		);
-	}
-
-	/**
-	 * Gemini generateContent. The key goes in a header, never in the URL.
-	 *
-	 * @param string                    $key        Key.
-	 * @param string                    $model      Model.
-	 * @param string                    $system     System.
-	 * @param string                    $prompt     Prompt.
-	 * @param array<string, mixed>|null $schema     Schema.
-	 * @param int                       $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function gemini( string $key, string $model, string $system, string $prompt, ?array $schema, int $max_tokens ): array {
-		$config = array( 'maxOutputTokens' => $max_tokens );
-		if ( null !== $schema ) {
-			$config['responseMimeType']   = 'application/json';
-			$config['responseJsonSchema'] = $schema;
-		}
-		$body  = array(
-			'systemInstruction' => array( 'parts' => array( array( 'text' => $system ) ) ),
-			'contents'          => array(
-				array(
-					'role'  => 'user',
-					'parts' => array( array( 'text' => $prompt ) ),
-				),
-			),
-			'generationConfig'  => $config,
-		);
-		$hold  = self::hold( self::most( 'google', $model, $body, $max_tokens ) );
-		$data  = $this->send( $hold, self::GEMINI . 'models/' . rawurlencode( $model ) . ':generateContent', $body, array( 'x-goog-api-key' => $key ), 'Gemini' );
-		$usage = (array) ( $data['usageMetadata'] ?? array() );
-		self::spent( $hold, 'google', $model, (int) ( $usage['promptTokenCount'] ?? 0 ), (int) ( $usage['candidatesTokenCount'] ?? 0 ) + (int) ( $usage['thoughtsTokenCount'] ?? 0 ) );
-		$text  = '';
-		$parts = (array) ( $data['candidates'][0]['content']['parts'] ?? array() );
-		foreach ( $parts as $part ) {
-			if ( is_array( $part ) && isset( $part['text'] ) && empty( $part['thought'] ) ) {
-				$text .= (string) $part['text'];
-			}
-		}
-		return array(
-			'text'       => $text,
-			'tokens_in'  => (int) ( $usage['promptTokenCount'] ?? 0 ),
-			'tokens_out' => (int) ( $usage['candidatesTokenCount'] ?? 0 ) + (int) ( $usage['thoughtsTokenCount'] ?? 0 ),
-			'truncated'  => 'MAX_TOKENS' === ( $data['candidates'][0]['finishReason'] ?? '' ),
-		);
-	}
-
-	/**
-	 * Claude with the web search tool. A paused turn is sent back unchanged so the server resumes it.
-	 *
-	 * @param string $key        Key.
-	 * @param string $model      Model.
-	 * @param string $system     System.
-	 * @param string $prompt     Prompt.
-	 * @param int    $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, searches:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function anthropic_research( string $key, string $model, string $system, string $prompt, int $max_tokens ): array {
-		$messages = array(
-			array(
-				'role'    => 'user',
-				'content' => $prompt,
-			),
-		);
-		$total    = array(
-			'tokens_in'  => 0,
-			'tokens_out' => 0,
-			'searches'   => 0,
-		);
-		// At most 4 turns, each held against the limits before it is sent.
-		for ( $turn = 0; $turn < 4; $turn++ ) {
-			$body                 = array(
-				'model'      => $model,
-				'max_tokens' => $max_tokens,
-				'system'     => $system,
-				'messages'   => $messages,
-				'tools'      => array(
-					array(
-						'type'               => 'web_search_20260318',
-						'name'               => 'web_search',
-						'max_uses'           => Models::SEARCHES,
-						'response_inclusion' => 'excluded',
-					),
-				),
-			);
-			$hold                 = self::hold( self::most( 'anthropic', $model, $body, $max_tokens, Models::SEARCHES ) );
-			$data                 = $this->send(
-				$hold,
-				self::ANTHROPIC . 'messages',
-				$body,
-				array(
-					'x-api-key'         => $key,
-					'anthropic-version' => '2026-10-21',
-				),
-				'Claude'
-			);
-			$searches             = (int) ( $data['usage']['server_tool_use']['web_search_requests'] ?? 0 );
-			self::spent( $hold, 'anthropic', $model, (int) ( $data['usage']['input_tokens'] ?? 0 ), (int) ( $data['usage']['output_tokens'] ?? 0 ), $searches );
-			$total['tokens_in']  += (int) ( $data['usage']['input_tokens'] ?? 0 );
-			$total['tokens_out'] += (int) ( $data['usage']['output_tokens'] ?? 0 );
-			$total['searches']   += $searches;
-			if ( 'refusal' === ( $data['stop_reason'] ?? '' ) ) {
-				throw new AiException( 'validation', esc_html__( 'Claude declined this request, so describe the site in other words.', 'digiblocks' ) );
-			}
-			if ( 'pause_turn' === ( $data['stop_reason'] ?? '' ) ) {
-				$messages[] = array(
-					'role'    => 'assistant',
-					'content' => (array) ( $data['content'] ?? array() ),
-				);
-				continue;
-			}
-			return array( 'text' => self::last_text( (array) ( $data['content'] ?? array() ), 'type', 'text', 'text' ), 'truncated' => 'max_tokens' === ( $data['stop_reason'] ?? '' ) ) + $total;
-		}
-		throw new AiException( 'validation', esc_html__( 'The research took too long, so try again.', 'digiblocks' ) );
-	}
-
-	/**
-	 * OpenAI Responses with the web search tool.
-	 *
-	 * @param string $key        Key.
-	 * @param string $model      Model.
-	 * @param string $system     System.
-	 * @param string $prompt     Prompt.
-	 * @param int    $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, searches:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function openai_research( string $key, string $model, string $system, string $prompt, int $max_tokens ): array {
-		$body     = array(
-			'model'             => $model,
-			'instructions'      => $system,
-			'input'             => $prompt,
-			'max_output_tokens' => $max_tokens,
-			'tools'             => array( array( 'type' => 'web_search' ) ),
-			// The web search tool has no limit of its own: this caps every built-in tool call of the answer.
-			'max_tool_calls'    => Models::SEARCHES,
-		);
-		$hold     = self::hold( self::most( 'openai', $model, $body, $max_tokens, Models::SEARCHES ) );
-		$data     = $this->send( $hold, self::OPENAI . 'responses', $body, array( 'Authorization' => 'Bearer ' . $key ), 'OpenAI' );
-		$text     = '';
-		$searches = 0;
-		foreach ( (array) ( $data['output'] ?? array() ) as $item ) {
-			if ( ! is_array( $item ) ) {
-				continue;
-			}
-			if ( 'web_search_call' === ( $item['type'] ?? '' ) ) {
-				++$searches;
-			}
-			foreach ( 'message' === ( $item['type'] ?? '' ) ? (array) ( $item['content'] ?? array() ) : array() as $part ) {
-				if ( is_array( $part ) && 'output_text' === ( $part['type'] ?? '' ) ) {
-					$text .= (string) $part['text'];
-				}
-			}
-		}
-		self::spent( $hold, 'openai', $model, (int) ( $data['usage']['input_tokens'] ?? 0 ), (int) ( $data['usage']['output_tokens'] ?? 0 ), $searches );
-		return array(
-			'text'       => $text,
-			'tokens_in'  => (int) ( $data['usage']['input_tokens'] ?? 0 ),
-			'tokens_out' => (int) ( $data['usage']['output_tokens'] ?? 0 ),
-			'searches'   => $searches,
-			'truncated'  => 'incomplete' === ( $data['status'] ?? '' ),
-		);
-	}
-
-	/**
-	 * Gemini generateContent grounded with Google Search. No response schema: search and schema do not mix on every model.
-	 *
-	 * @param string $key        Key.
-	 * @param string $model      Model.
-	 * @param string $system     System.
-	 * @param string $prompt     Prompt.
-	 * @param int    $max_tokens Limit.
-	 * @return array{text:string, tokens_in:int, tokens_out:int, searches:int, truncated:bool}
-	 * @throws AiException On failure.
-	 */
-	private function gemini_research( string $key, string $model, string $system, string $prompt, int $max_tokens ): array {
-		$body  = array(
-			'systemInstruction' => array( 'parts' => array( array( 'text' => $system ) ) ),
-			'contents'          => array(
-				array(
-					'role'  => 'user',
-					'parts' => array( array( 'text' => $prompt ) ),
-				),
-			),
-			'tools'             => array( array( 'googleSearch' => (object) array() ) ),
-			'generationConfig'  => array( 'maxOutputTokens' => $max_tokens ),
-		);
-		$hold  = self::hold( self::most( 'google', $model, $body, $max_tokens, Models::SEARCHES ) );
-		$data  = $this->send( $hold, self::GEMINI . 'models/' . rawurlencode( $model ) . ':generateContent', $body, array( 'x-goog-api-key' => $key ), 'Gemini' );
-		$usage = (array) ( $data['usageMetadata'] ?? array() );
-		self::spent( $hold, 'google', $model, (int) ( $usage['promptTokenCount'] ?? 0 ) + (int) ( $usage['toolUsePromptTokenCount'] ?? 0 ), (int) ( $usage['candidatesTokenCount'] ?? 0 ) + (int) ( $usage['thoughtsTokenCount'] ?? 0 ), count( (array) ( $data['candidates'][0]['groundingMetadata']['webSearchQueries'] ?? array() ) ) );
-		$text  = '';
-		$parts = (array) ( $data['candidates'][0]['content']['parts'] ?? array() );
-		foreach ( $parts as $part ) {
-			if ( is_array( $part ) && isset( $part['text'] ) && empty( $part['thought'] ) ) {
-				$text .= (string) $part['text'];
-			}
-		}
-		return array(
-			'text'       => $text,
-			'tokens_in'  => (int) ( $usage['promptTokenCount'] ?? 0 ) + (int) ( $usage['toolUsePromptTokenCount'] ?? 0 ),
-			'tokens_out' => (int) ( $usage['candidatesTokenCount'] ?? 0 ) + (int) ( $usage['thoughtsTokenCount'] ?? 0 ),
-			'searches'   => count( (array) ( $data['candidates'][0]['groundingMetadata']['webSearchQueries'] ?? array() ) ),
-			'truncated'  => 'MAX_TOKENS' === ( $data['candidates'][0]['finishReason'] ?? '' ),
-		);
-	}
-
-	/**
-	 * Gemini image, 16:9 (request shape of DigiAgent, read on 2026-12-05).
-	 *
-	 * @param string $key    Key.
-	 * @param string $model  Model.
-	 * @param string $prompt Prompt.
-	 * @return array{bytes:string, mime:string}
-	 * @throws AiException On failure.
-	 */
-	private function gemini_image( string $key, string $model, string $prompt ): array {
-		$hold = self::hold( self::most_image( 'google', $model ) );
-		$data = $this->send(
-			$hold,
-			self::GEMINI . 'models/' . rawurlencode( $model ) . ':generateContent',
-			array(
-				'contents'         => array( array( 'parts' => array( array( 'text' => $prompt ) ) ) ),
-				'generationConfig' => array(
-					'responseModalities' => array( 'IMAGE' ),
-					'imageConfig'        => array(
-						'aspectRatio' => '16:9',
-						'imageSize'   => '1K',
-					),
-				),
-			),
-			array( 'x-goog-api-key' => $key ),
-			'Gemini'
-		);
-		\DigiBlocks_AI_Budget::settle( $hold, Models::image_cost( 'google', $model ) );
-		foreach ( (array) ( $data['candidates'][0]['content']['parts'] ?? array() ) as $part ) {
-			if ( is_array( $part ) && isset( $part['inlineData']['data'] ) ) {
-				// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- The API returns the image as base64.
-				$bytes = base64_decode( (string) $part['inlineData']['data'], true );
-				if ( false !== $bytes && '' !== $bytes ) {
-					return array(
-						'bytes' => $bytes,
-						'mime'  => (string) ( $part['inlineData']['mimeType'] ?? 'image/png' ),
-					);
-				}
-			}
-		}
-		if ( 'IMAGE_SAFETY' === ( $data['candidates'][0]['finishReason'] ?? '' ) ) {
-			throw new AiException( 'validation', esc_html__( 'Google refused this image description for safety reasons.', 'digiblocks' ) );
-		}
-		throw new AiException( 'validation', esc_html__( 'Google returned no image.', 'digiblocks' ) );
-	}
-
-	/**
-	 * OpenAI image, 1536 by 1024 in JPEG (request shape of DigiAgent, read on 2026-12-05).
-	 *
-	 * @param string $key    Key.
-	 * @param string $model  Model.
-	 * @param string $prompt Prompt.
-	 * @return array{bytes:string, mime:string}
-	 * @throws AiException On failure.
-	 */
-	private function openai_image( string $key, string $model, string $prompt ): array {
-		$hold = self::hold( self::most_image( 'openai', $model ) );
-		$data = $this->send(
-			$hold,
-			self::OPENAI . 'images/generations',
-			array(
-				'model'              => $model,
-				'prompt'             => $prompt,
+			)
+			: array(
 				'size'               => '1536x1024',
 				'quality'            => 'medium',
 				'output_format'      => 'jpeg',
 				'output_compression' => 90,
 				'n'                  => 1,
+			);
+		$data    = self::send(
+			$vendor,
+			array(
+				'image'   => true,
+				'model'   => $model,
+				'prompt'  => $prompt,
+				'options' => $options,
 			),
-			array( 'Authorization' => 'Bearer ' . $key ),
-			'OpenAI'
-		);
-		// The listed price is for a square image, this one is 1536 pixels wide.
-		\DigiBlocks_AI_Budget::settle( $hold, 1.5 * Models::image_cost( 'openai', $model ) );
-		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- The API returns the image as base64.
-		$bytes = base64_decode( (string) ( $data['data'][0]['b64_json'] ?? '' ), true );
-		if ( false === $bytes || '' === $bytes ) {
-			throw new AiException( 'validation', esc_html__( 'OpenAI returned no image.', 'digiblocks' ) );
+			static fn(): float => self::most_image( $vendor, $model ),
+			// The listed price of OpenAI is for a square image, this one is 1536 pixels wide.
+			static fn(): float => ( 'openai' === $vendor ? 1.5 : 1 ) * Models::image_cost( $vendor, $model )
+		)[0];
+		if ( 'openai' === $vendor ) {
+			$found = array( array( 'data' => $data['data'][0]['b64_json'] ?? '' ) );
+		} else {
+			$found = array_column( array_filter( (array) ( $data['candidates'][0]['content']['parts'] ?? array() ), 'is_array' ), 'inlineData' );
 		}
-		return array(
-			'bytes' => $bytes,
-			'mime'  => 'image/jpeg',
-		);
+		foreach ( $found as $file ) {
+			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- The API returns the image as base64.
+			$bytes = base64_decode( (string) ( $file['data'] ?? '' ), true );
+			if ( false !== $bytes && '' !== $bytes ) {
+				return array(
+					'bytes' => $bytes,
+					'mime'  => 'openai' === $vendor ? 'image/jpeg' : (string) ( $file['mimeType'] ?? 'image/png' ),
+				);
+			}
+		}
+		if ( 'IMAGE_SAFETY' === ( $data['candidates'][0]['finishReason'] ?? '' ) ) {
+			throw new AiException( 'validation', esc_html__( 'Google refused this image description for safety reasons.', 'digiblocks' ) );
+		}
+		throw new AiException( 'validation', 'openai' === $vendor ? esc_html__( 'OpenAI returned no image.', 'digiblocks' ) : esc_html__( 'Google returned no image.', 'digiblocks' ) );
 	}
 
 	/**
-	 * Text of the blocks after the last block of another kind: the answer, without what the model said before searching.
+	 * Refuses a vendor DigiBlocks does not know or that has no key.
+	 *
+	 * @param string $vendor Vendor.
+	 * @throws AiException When the vendor cannot answer.
+	 */
+	private static function check( string $vendor ): void {
+		if ( ! isset( self::VENDORS[ $vendor ] ) ) {
+			throw new AiException( 'config', esc_html__( 'DigiBlocks does not support this AI service.', 'digiblocks' ) );
+		}
+		if ( ! Connection::has_key( $vendor ) ) {
+			/* translators: %s: AI vendor name. */
+			throw new AiException( 'config', sprintf( esc_html__( 'There is no API key for %s. Add it in Settings > Connectors.', 'digiblocks' ), esc_html( self::VENDORS[ $vendor ] ) ) );
+		}
+	}
+
+	/**
+	 * Whether the vendor refused to write the text.
+	 *
+	 * @param string       $vendor Vendor.
+	 * @param array<mixed> $data   Answer.
+	 */
+	private static function declined( string $vendor, array $data ): bool {
+		return 'openai' === $vendor ? in_array( 'refusal', array_column( self::pieces( $vendor, $data ), 'type' ), true ) : 'refusal' === ( $data['stop_reason'] ?? '' );
+	}
+
+	/**
+	 * Whether the output limit cut the text.
+	 *
+	 * @param string       $vendor Vendor.
+	 * @param array<mixed> $data   Answer.
+	 */
+	private static function cut( string $vendor, array $data ): bool {
+		if ( 'google' === $vendor ) {
+			return 'MAX_TOKENS' === ( $data['candidates'][0]['finishReason'] ?? '' );
+		}
+		return 'openai' === $vendor ? 'incomplete' === ( $data['status'] ?? '' ) : 'max_tokens' === ( $data['stop_reason'] ?? '' );
+	}
+
+	/**
+	 * Text of an answer, without what the model thought.
+	 *
+	 * @param string       $vendor Vendor.
+	 * @param array<mixed> $data   Answer.
+	 */
+	private static function written( string $vendor, array $data ): string {
+		$text = '';
+		foreach ( self::pieces( $vendor, $data ) as $piece ) {
+			$is_text = 'google' === $vendor ? empty( $piece['thought'] ) : in_array( $piece['type'] ?? '', array( 'text', 'output_text' ), true );
+			$text   .= $is_text ? (string) ( $piece['text'] ?? '' ) : '';
+		}
+		return $text;
+	}
+
+	/**
+	 * Pieces an answer is made of.
+	 *
+	 * @param string       $vendor Vendor.
+	 * @param array<mixed> $data   Answer.
+	 * @return list<array<mixed>>
+	 */
+	private static function pieces( string $vendor, array $data ): array {
+		if ( 'openai' === $vendor ) {
+			$pieces = array();
+			foreach ( (array) ( $data['output'] ?? array() ) as $item ) {
+				if ( is_array( $item ) && 'message' === ( $item['type'] ?? '' ) ) {
+					$pieces = array_merge( $pieces, array_values( (array) ( $item['content'] ?? array() ) ) );
+				}
+			}
+		} else {
+			$pieces = (array) ( 'google' === $vendor ? $data['candidates'][0]['content']['parts'] ?? array() : $data['content'] ?? array() );
+		}
+		return array_values( array_filter( $pieces, 'is_array' ) );
+	}
+
+	/**
+	 * Text of the blocks after the last block of another kind: the answer, without what Claude said before searching.
 	 *
 	 * @param array<mixed> $blocks Content blocks.
-	 * @param string       $type   Key holding the block type.
-	 * @param string       $kind   Type of a text block.
-	 * @param string       $field  Key holding the text.
 	 */
-	private static function last_text( array $blocks, string $type, string $kind, string $field ): string {
+	private static function last_text( array $blocks ): string {
 		$text = '';
 		foreach ( $blocks as $block ) {
-			if ( ! is_array( $block ) ) {
-				continue;
+			if ( is_array( $block ) ) {
+				$text = 'text' === ( $block['type'] ?? '' ) ? $text . (string) ( $block['text'] ?? '' ) : '';
 			}
-			if ( $kind !== ( $block[ $type ] ?? '' ) ) {
-				$text = '';
-				continue;
-			}
-			$text .= (string) ( $block[ $field ] ?? '' );
 		}
 		return trim( $text );
 	}

@@ -20,7 +20,6 @@ final class Plugin {
 	 * Registers the hooks.
 	 */
 	public static function register(): void {
-		Connectors::register();
 		Pending::register();
 		Preview::register();
 		Mcp\Abilities::register();

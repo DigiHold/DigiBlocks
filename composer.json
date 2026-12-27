@@ -1,0 +1,20 @@
+{
+	"name": "digihold/digiblocks",
+	"description": "An AI agent that builds WordPress pages with DigiBlocks blocks, as drafts you approve.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4",
+		"wordpress/ai-provider-for-anthropic": "^1.0",
+		"wordpress/ai-provider-for-google": "^1.3",
+		"wordpress/ai-provider-for-openai": "^1.3"
+	},
+	"config": {
+		"autoloader-suffix": "DigiBlocks",
+		"platform": {
+			"php": "7.4.33"
+		},
+		"prepend-autoloader": false,
+		"sort-packages": true
+	}
+}

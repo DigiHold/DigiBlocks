@@ -1,10 +1,10 @@
-# DigiBlocks: AI Page Builder, MCP and Block Library 1.4.1, it_IT
+# DigiBlocks: AI Page Builder, MCP and Block Library 1.4.2, it_IT
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.4.1\n"
+"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.4.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
-"POT-Creation-Date: 2026-12-26T19:00:31+00:00\n"
-"PO-Revision-Date: 2026-12-26T19:01:18+00:00\n"
+"POT-Creation-Date: 2026-12-27T10:53:44+00:00\n"
+"PO-Revision-Date: 2026-12-27T10:55:01+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: it_IT\n"
 "Language: it_IT\n"
@@ -557,7 +557,7 @@ msgstr "Iscrizione non riuscita. Riprova."
 msgid "Network error. Please check your connection and try again."
 msgstr "Errore di rete. Controlla la connessione e riprova."
 
-#: digiblocks.php:101 resources/js/agent/app/shell.js:35
+#: digiblocks.php:105 resources/js/agent/app/shell.js:35
 msgid "Support"
 msgstr "Supporto"
 
@@ -576,88 +576,88 @@ msgid "AI features are turned off on this site, so the agent cannot run."
 msgstr "Le funzionalità IA sono disattivate su questo sito, quindi l'agente non può funzionare."
 
 #. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/AiException.php:76
+#: includes/agent/src/Ai/AiException.php:57
 #, php-format
 msgid "%s took too long to answer, so try again in a moment."
 msgstr "%s ha impiegato troppo tempo a rispondere: riprova tra poco."
 
 #. translators: 1: AI vendor name, 2: network error.
-#: includes/agent/src/Ai/AiException.php:80
+#: includes/agent/src/Ai/AiException.php:61
 #, php-format
 msgid "Could not reach %1$s: %2$s"
 msgstr "Impossibile raggiungere %1$s: %2$s"
 
 #. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/AiException.php:84
+#: includes/agent/src/Ai/AiException.php:65
 #, php-format
 msgid "%s refused the API key, so copy it again from your account and save it in Settings > Connectors."
 msgstr "%s ha rifiutato la chiave API: copiala di nuovo dal tuo account e salvala in Impostazioni > Connettori."
 
 #. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/AiException.php:88
+#: includes/agent/src/Ai/AiException.php:69
 #, php-format
 msgid "Your %s account has no credit left. Add credit on its billing page."
 msgstr "Il tuo account %s non ha più credito. Aggiungi credito nella sua pagina di fatturazione."
 
 #. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/AiException.php:92
+#: includes/agent/src/Ai/AiException.php:73
 #, php-format
 msgid "%s is limiting requests right now, so try again in a minute."
 msgstr "%s sta limitando le richieste in questo momento: riprova tra un minuto."
 
 #. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/AiException.php:96
+#: includes/agent/src/Ai/AiException.php:77
 #, php-format
 msgid "%s is overloaded right now, so try again in a minute."
 msgstr "%s è sovraccarico in questo momento: riprova tra un minuto."
 
 #. translators: 1: AI vendor name, 2: HTTP status, 3: vendor error text.
-#: includes/agent/src/Ai/AiException.php:99
+#: includes/agent/src/Ai/AiException.php:80
 #, php-format
 msgid "%1$s rejected the request (HTTP %2$d): %3$s"
 msgstr "%1$s ha respinto la richiesta (HTTP %2$d): %3$s"
 
-#. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/Client.php:199 includes/agent/src/Ai/Client.php:242 includes/agent/src/Ai/Client.php:279
-#, php-format
-msgid "There is no API key for %s. Add it in Settings > Connectors."
-msgstr "Non c'è nessuna chiave API per %s. Aggiungila in Impostazioni > Connettori."
-
-#: includes/agent/src/Ai/Client.php:205 includes/agent/src/Ai/Client.php:248
-msgid "DigiBlocks does not support this AI service."
-msgstr "DigiBlocks non supporta questo servizio IA."
-
-#: includes/agent/src/Ai/Client.php:284
-msgid "This AI service does not make images."
-msgstr "Questo servizio IA non crea immagini."
-
-#: includes/agent/src/Ai/Client.php:421
-msgid "Claude declined this request, so describe the page in other words."
-msgstr "Claude ha rifiutato questa richiesta: descrivi la pagina con altre parole."
-
-#: includes/agent/src/Ai/Client.php:473
+#: includes/agent/src/Ai/Client.php:257
 msgid "OpenAI declined this request, so describe the page in other words."
 msgstr "OpenAI ha rifiutato questa richiesta: descrivi la pagina con altre parole."
 
-#: includes/agent/src/Ai/Client.php:591
+#: includes/agent/src/Ai/Client.php:257
+msgid "Claude declined this request, so describe the page in other words."
+msgstr "Claude ha rifiutato questa richiesta: descrivi la pagina con altre parole."
+
+#: includes/agent/src/Ai/Client.php:330
 msgid "Claude declined this request, so describe the site in other words."
 msgstr "Claude ha rifiutato questa richiesta: descrivi il sito con altre parole."
 
-#: includes/agent/src/Ai/Client.php:602
+#: includes/agent/src/Ai/Client.php:333
 msgid "The research took too long, so try again."
 msgstr "La ricerca ha richiesto troppo tempo: riprova."
 
-#: includes/agent/src/Ai/Client.php:737
+#: includes/agent/src/Ai/Client.php:370
+msgid "This AI service does not make images."
+msgstr "Questo servizio IA non crea immagini."
+
+#: includes/agent/src/Ai/Client.php:416
 msgid "Google refused this image description for safety reasons."
 msgstr "Google ha rifiutato questa descrizione dell'immagine per motivi di sicurezza."
 
-#: includes/agent/src/Ai/Client.php:739
+#: includes/agent/src/Ai/Client.php:418
+msgid "OpenAI returned no image."
+msgstr "OpenAI non ha restituito nessuna immagine."
+
+#: includes/agent/src/Ai/Client.php:418
 msgid "Google returned no image."
 msgstr "Google non ha restituito nessuna immagine."
 
-#: includes/agent/src/Ai/Client.php:773
-msgid "OpenAI returned no image."
-msgstr "OpenAI non ha restituito nessuna immagine."
+#: includes/agent/src/Ai/Client.php:429
+msgid "DigiBlocks does not support this AI service."
+msgstr "DigiBlocks non supporta questo servizio IA."
+
+#. translators: %s: AI vendor name.
+#: includes/agent/src/Ai/Client.php:433
+#, php-format
+msgid "There is no API key for %s. Add it in Settings > Connectors."
+msgstr "Non c'è nessuna chiave API per %s. Aggiungila in Impostazioni > Connettori."
 
 #: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:397 includes/class-digiblocks.php:1797 includes/class-digiblocks.php:1798
 msgid "DigiBlocks"

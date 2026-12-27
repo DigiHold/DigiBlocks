@@ -53,6 +53,17 @@ final class Request {
 	 * @throws \Throwable What before threw, or an error of the site itself during the request.
 	 */
 	public static function send( array $ask ): array {
+		// The AI Client came with WordPress 7.0. Callers ask Connection::available() first, to say it in the language of the site.
+		if ( ! function_exists( 'wp_ai_client_prompt' ) ) {
+			return array(
+				'status'  => 0,
+				'data'    => array(),
+				'replies' => array(),
+				'error'   => 'The AI needs WordPress 7.0 or newer.',
+				'wait'    => 0,
+				'sent'    => false,
+			);
+		}
 		$recorder = new Recorder( $ask['before'] ?? null );
 		$agent    = static function () use ( $ask ): string {
 			return $ask['agent'];

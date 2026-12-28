@@ -26,13 +26,14 @@ const target = ( pages ) => pages.find( ( page ) => /contact|reserv|réserv|book
 
 /**
  * Links to the scenes of a site of one page, in the order of the page. Empty when the site has several pages.
+ * The forms and the address have theirs even when the menu does not name them, since buttons lead there.
  *
  * @param {Object} direction Art direction.
- * @return {Array} title, path, type and place of each scene the menu leads to.
+ * @return {Array} title (empty out of the menu), path, type and place of each scene.
  */
 export const sceneLinks = ( direction ) => {
 	const pages = direction?.pages || [];
-	const links = 1 === pages.length ? pages[ 0 ].scenes.map( ( { menu, type }, at ) => ( { title: menu, path: `/#${ slugify( menu ) }`, type, at } ) ).filter( ( one ) => one.title ) : [];
+	const links = 1 === pages.length ? pages[ 0 ].scenes.map( ( { menu, type }, at ) => ( { title: menu, path: `/#${ slugify( menu || type ) }`, type, at } ) ).filter( ( one ) => one.title || [ 'signup', 'reach', 'visit' ].includes( one.type ) ) : [];
 	return links.filter( ( one, i ) => i === links.findIndex( ( other ) => other.path === one.path ) );
 };
 
@@ -53,7 +54,8 @@ export const siteDesign = ( direction, pages, name ) => {
 	const { paper, tint, ink, accent } = L.tones;
 	const { header, footer } = direction.look;
 	const scenes = sceneLinks( direction );
-	const inner = scenes.length ? scenes : pages.filter( ( page ) => ! page.home );
+	const named = scenes.filter( ( one ) => one.title );
+	const inner = scenes.length ? named : pages.filter( ( page ) => ! page.home );
 	const last = scenes.length ? mainScene( direction, scenes ) : target( inner );
 	const contact = direction.contact || {};
 	const phone = contact.phone && `<a href="tel:${ html( contact.phone.replace( /[^+\d]/g, '' ) ) }">${ html( contact.phone ) }</a>`;
@@ -77,7 +79,7 @@ export const siteDesign = ( direction, pages, name ) => {
 				'dgs-footer-top',
 				[
 					paragraph( html( direction.closing || direction.brand?.tagline || name ), 'dgs-footer-line' ),
-					`<!-- wp:list -->\n<ul class="wp-block-list">${ ( scenes.length ? scenes : pages ).map( ( page ) => `<!-- wp:list-item -->\n<li><a href="${ html( page.path ) }">${ html( page.title ) }</a></li>\n<!-- /wp:list-item -->` ).join( '' ) }</ul>\n<!-- /wp:list -->`,
+					`<!-- wp:list -->\n<ul class="wp-block-list">${ ( named.length ? named : pages ).map( ( page ) => `<!-- wp:list-item -->\n<li><a href="${ html( page.path ) }">${ html( page.title ) }</a></li>\n<!-- /wp:list-item -->` ).join( '' ) }</ul>\n<!-- /wp:list -->`,
 					details.length ? group( 'dgs-footer-contact', details.map( ( one ) => paragraph( one ) ).join( '\n\n' ) ) : '',
 				]
 					.filter( Boolean )

@@ -306,9 +306,15 @@ final class Direction {
 		foreach ( $direction['pages'] as $page ) {
 			$lines[] = 'Page ' . $page['title'] . ': ' . implode( ', ', array_column( $page['scenes'], 'type' ) );
 		}
-		$menu = 1 === count( $direction['pages'] ) ? array_filter( array_column( $direction['pages'][0]['scenes'], 'menu' ) ) : array();
-		if ( array() !== $menu ) {
-			$lines[] = 'The site has one page, so every button and link leads to one of its scenes: ' . implode( ', ', array_map( static fn( string $word ): string => $word . ' (/#' . sanitize_title( $word ) . ')', $menu ) );
+		$links = array();
+		foreach ( 1 === count( $direction['pages'] ) ? $direction['pages'][0]['scenes'] : array() as $scene ) {
+			$word = (string) ( $scene['menu'] ?? '' );
+			if ( '' !== $word || in_array( $scene['type'], array( 'signup', 'reach', 'visit' ), true ) ) {
+				$links[] = trim( $word . ' ' . $scene['type'] ) . ' (/#' . sanitize_title( '' !== $word ? $word : $scene['type'] ) . ')';
+			}
+		}
+		if ( array() !== $links ) {
+			$lines[] = 'The site has one page, so every button and link leads to one of its scenes, the one its words promise: ' . implode( ', ', $links );
 		}
 		$plan = self::plan( $title );
 		if ( null !== $plan ) {

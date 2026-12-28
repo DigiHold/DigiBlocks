@@ -166,7 +166,7 @@ Only when you tick the box of the email offer and click its button, the plugin s
 == Screenshots ==
 
 1. A home page built by the DigiBlocks agent, with the headline set behind the product photograph.
-2. The Agent screen after one request, with the brief it wrote and the pages it built, scored and corrected.
+2. The Agent screen after one request, with the finished site, the button that publishes it and what the agent still needs to know.
 3. In the editor, ask the agent to change a section in plain words.
 4. Features as a grid of uneven tiles, with photographs next to large figures.
 5. A photograph the width of the page, with its words set in the empty half.

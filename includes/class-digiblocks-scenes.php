@@ -316,7 +316,7 @@ final class DigiBlocks_Scenes {
 	 */
 	public static function image( string $html, array $block ): string {
 		$id = (int) ( $block['attrs']['imageId'] ?? 0 );
-		if ( ! $id || 0 !== strpos( (string) ( $block['attrs']['customClasses'] ?? '' ), 'dgs-photo' ) ) {
+		if ( ! $id || 0 !== strpos( (string) ( $block['attrs']['customClasses'] ?? '' ), 'dgs-photo' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 			return $html;
 		}
 		$source = wp_get_attachment_image_src( $id, 'full' );

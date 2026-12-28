@@ -592,6 +592,12 @@
 	white-space: pre-line;
 }
 
+.dbx-brief h3 {
+	margin: 0 0 6px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
 .dbx-brief .dbx-brief__concept {
 	max-width: none;
 	padding: 40px;

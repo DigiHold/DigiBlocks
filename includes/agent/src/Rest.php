@@ -466,7 +466,7 @@ final class Rest {
 			}
 		}
 		$measured = array_map( static fn( $line ): string => self::clip( sanitize_text_field( (string) $line ), 300 ), (array) $request['measured'] );
-		return self::ask( Prompts::review_system(), Prompts::review( self::clip( (string) $request['title'], 120 ), $sections, $measured ), Prompts::review_schema(), 24000, $captures );
+		return self::ask( Prompts::review_system(), Prompts::review( self::stored_brief()['about'], self::clip( (string) $request['title'], 120 ), $sections, $measured ), Prompts::review_schema(), 24000, $captures );
 	}
 
 	/**

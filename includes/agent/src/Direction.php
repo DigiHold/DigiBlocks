@@ -216,14 +216,14 @@ final class Direction {
 				$plan[] = array(
 					'type'    => $type,
 					'tone'    => isset( Prompts::scene_tones()[ $scene['tone'] ?? '' ] ) ? $scene['tone'] : 'paper',
-					'purpose' => $line( $scene['purpose'] ?? '', 300 ),
+					'purpose' => $line( $scene['purpose'] ?? '', 900 ),
 					'menu'    => $line( $scene['menu'] ?? '', 24 ),
 				);
 			}
 			if ( array() !== $plan ) {
 				$pages[] = array(
 					'title'  => $title,
-					'goal'   => $line( $page['goal'] ?? '', 400 ),
+					'goal'   => $line( $page['goal'] ?? '', 800 ),
 					'home'   => 0 === $i,
 					'scenes' => $plan,
 				);
@@ -263,9 +263,9 @@ final class Direction {
 				'invented' => ! empty( $brand['invented'] ),
 				'tagline'  => $line( $brand['tagline'] ?? '', 140 ),
 			),
-			'brief'       => $text( $raw['brief'] ?? '', 4000 ),
+			'brief'       => $text( $raw['brief'] ?? '', 12000 ),
 			'concept'     => $line( $raw['concept'] ?? '', 400 ),
-			'signature'   => $line( $raw['signature'] ?? '', 300 ),
+			'signature'   => $line( $raw['signature'] ?? '', 800 ),
 			'photography' => $line( $raw['photography'] ?? '', 1600 ),
 			'subject'     => $line( $raw['subject'] ?? '', 900 ),
 			'closing'     => $line( $raw['closing'] ?? '', 140 ),

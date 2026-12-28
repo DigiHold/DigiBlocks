@@ -134,6 +134,17 @@ const Step = ( { title, state, text, children } ) => (
 	</li>
 );
 
+/** The brief cut at its empty lines. A short first line without a full stop is the title of what follows. */
+const briefBlocks = ( brief ) =>
+	String( brief || '' )
+		.split( /\n\s*\n/ )
+		.map( ( one ) => one.trim() )
+		.filter( Boolean )
+		.map( ( one ) => {
+			const [ first, ...rest ] = one.split( '\n' );
+			return first.length < 70 && ! /[.!?;,]$/.test( first ) ? { title: first.replace( /:$/, '' ).trim(), text: rest.join( '\n' ).trim() } : { title: '', text: one };
+		} );
+
 /** The brief the agent wrote from the few words of the owner. */
 const Brief = ( { direction } ) => {
 	const { look } = direction;
@@ -142,7 +153,12 @@ const Brief = ( { direction } ) => {
 			<p className="dbx-brief__concept" style={ { background: look.palette.deep || look.palette.ink, color: look.palette.ground } }>
 				{ direction.concept }
 			</p>
-			<p>{ direction.brief }</p>
+			{ briefBlocks( direction.brief ).map( ( { title, text }, i ) => (
+				<div key={ i }>
+					{ title && <h3>{ title }</h3> }
+					{ text && <p>{ text }</p> }
+				</div>
+			) ) }
 			<dl>
 				<dt>{ __( 'Signature', 'digiblocks' ) }</dt>
 				<dd>{ direction.signature }</dd>

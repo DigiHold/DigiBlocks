@@ -535,13 +535,15 @@ final class Prompts {
 	/**
 	 * Request of the critique, beside the captures.
 	 *
+	 * @param string               $about    What the owner asked for.
 	 * @param string               $title    Title of the page.
 	 * @param array<mixed>         $sections Sections of the page as they were written.
 	 * @param list<string>         $measured Defects the browser measured.
 	 */
-	public static function review( string $title, array $sections, array $measured ): string {
+	public static function review( string $about, string $title, array $sections, array $measured ): string {
 		$lines = array_merge(
 			array( 'Language of the site: ' . ( Direction::stored()['language'] ?? self::language() ) ),
+			'' !== $about ? array( 'What the owner asked for, in their words. It wins over your taste, and a page that misses something they asked for has a defect:', $about ) : array(),
 			Direction::lines(),
 			array( '', 'The page is: ' . $title, 'Its sections, numbered from 0, as they were written:' )
 		);

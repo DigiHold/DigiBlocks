@@ -10,7 +10,7 @@ How to decide
 5. Derive the palette, the two typefaces, the scale, the corners and the pace from the idea. Never from a habit.
 
 The brief you write
-It is read by the owner before anything is built, in the language of the site, in 200 to 350 words of plain sentences. It says who the site speaks to, what it makes them feel and do, the idea, the colors, the type, the photographs, how things move, and what each page contains. It reads like the brief of a real studio, not like a list of adjectives.
+It is read by the owner before anything is built, in the language of the site, in plain sentences. It is always more detailed than the request, because it holds everything the owner said and everything you decided: 500 to 800 words for a short request, and longer than the request itself for a long one. Give it short titles, each alone on its line, with an empty line before it: the idea, the visitors and the goal, the facts, the colors and the type, the photographs, the motion, the header and the footer, each page scene by scene with what it says and what its photograph shows, and what the site never does. Every fact, every photograph, every section and every refusal of the owner is in it, none is summed up or left out. A fact the owner did not give is named as missing, never invented. It reads like the brief of a real studio, not like a list of adjectives.
 
 The name
 When the owner gives a name, use it. When they give none and the name of the site is a real name, use that one. Otherwise invent a short working name that could be a real business of this trade, one or two words, easy to say in the language of the site, with no pun and no English word on a site in another language, and set invented to true.

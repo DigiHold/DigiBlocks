@@ -4,14 +4,15 @@
  * layout comes from the classes of resources/css/scenes.css, and the classes
  * that start with dgm ask resources/js/scenes.js for motion on the site.
  */
-import { fit, type } from './look';
+import { luminance } from './color';
+import { broad, fit, type } from './look';
 import { block, dims, esc, font, rv, size } from './make';
 import { catalog, safeLink } from './validate';
 
 const { __ } = window.wp.i18n;
 
 /** Scenes that keep their own ground from edge to edge: the scene before them keeps the space under it. */
-const BLEED = [ 'cinema', 'split', 'panorama', 'pair', 'chapters', 'index', 'finale', 'stack', 'closing' ];
+const BLEED = [ 'cinema', 'triptych', 'orbit', 'reel', 'split', 'panorama', 'pair', 'chapters', 'index', 'finale', 'stack', 'closing' ];
 
 export const isBleed = ( name ) => BLEED.includes( name );
 
@@ -30,6 +31,27 @@ const tidy = ( text, isHeadline = false ) =>
 		.replace( /(\d) (?=(?:[a-zµ°%€$£]{1,4}|minutes?|heures?|hours?)\b)/gi, '$1\u00a0' )
 		.replace( / ([!?:;»])/g, '\u00a0$1' )
 		.replace( /\s+(\S{1,12})$/, ( match, last, at ) => ( ! isHeadline && at > 24 ? `\u00a0${ last }` : match ) );
+
+/** Words cut in a number of lines, as even as they allow. */
+const even = ( words, count ) => {
+	if ( count < 2 ) {
+		return [ words.join( ' ' ) ];
+	}
+	let best = null;
+	for ( let i = 1; i <= words.length - count + 1; i++ ) {
+		const lines = [ words.slice( 0, i ).join( ' ' ), ...even( words.slice( i ), count - 1 ) ];
+		const long = Math.max( ...lines.map( broad ) );
+		best = ! best || long < best.long ? { lines, long } : best;
+	}
+	return best.lines;
+};
+
+/** Size of words set one under the other: the longest one holds in the width, all of them in the height. */
+const column = ( words, L, share, tall ) => {
+	const longest = Math.max( ...words.map( broad ), 3 );
+	const vw = ( room, most ) => Math.round( Math.min( most, room / ( longest * L.display.width * 1.1 ) ) * 100 ) / 100;
+	return { desktop: { value: `min(${ vw( share, 20 ) }vw, ${ Math.round( tall / ( words.length * 1.1 ) ) }svh)`, unit: null }, tablet: { value: vw( 74, 20 ), unit: 'vw' }, mobile: { value: vw( 84, 23 ), unit: 'vw' } };
+};
 
 /** Two lines of about the same length. */
 const halves = ( text ) => {
@@ -186,12 +208,107 @@ const SCENES = {
 			return as( 'title', s, t, L, ctx );
 		}
 		const p = L.tones.photo;
-		return scene( s, L.tones.ink, L, 'dgs-opener dgs-screen', [
+		const layout = s.layout || 'low';
+		const words = String( s.heading ).trim().split( /\s+/ );
+		const parts = halves( s.heading );
+		const head = {
+			low: { sizes: fit( s.heading, L, { share: 88, lines: 2, cap: 11.5 } ) },
+			high: { sizes: fit( s.heading, L, { share: 92, lines: 2, cap: 12.5 } ) },
+			middle: { align: 'center', sizes: fit( s.heading, L, { share: 82, lines: 3, cap: 10 } ) },
+			tower: { sizes: column( words, L, 58, 78 ), html: words.map( ( word ) => tidy( word, true ) ).join( '<br>' ) },
+			apart: { sizes: fit( parts.reduce( ( a, b ) => ( b.length > a.length ? b : a ) ), L, { share: 66, phone: 86, lines: 1, phoneLines: 2, cap: 11 } ), html: parts.map( ( part ) => `<span>${ tidy( part, true ) }</span>` ).join( ' ' ), classes: 'dgm-apart' },
+			corner: { sizes: fit( s.heading, L, { share: 36, tablet: 60, lines: 4, cap: 5.4, phoneCap: 13, phoneLines: 3 } ) },
+		}[ layout ];
+		const align = 'middle' === layout ? 'center' : 'left';
+		return scene( s, L.tones.ink, L, `dgs-opener dgs-screen dgs-lay-${ layout }`, [
 			cell( photo( s.media, 'dgm-drift' ), 'dgs-back dgs-veil' ),
-			cell( title( s.heading, 'giant', p, L, { level: ctx.level, sizes: fit( s.heading, L, { share: 88, lines: 2, cap: 11.5 } ), classes: 'dgm-lines' } ), 'dgs-head' ),
+			cell( title( s.heading, 'giant', p, L, { level: ctx.level, classes: 'dgm-lines', ...head } ), 'dgs-head' ),
+			cell( say( s.text, 'lead', p, L, { classes: 'dgm-lines', align } ), 'dgs-words' ),
+			cell( actions( s.buttons, p, L, ctx, { align: [ 'low', 'high' ].includes( layout ) ? 'right' : align } ), 'dgs-do' ),
+		], { pad: FLAT } );
+	},
+
+	letters: ( s, t, L, ctx ) => {
+		if ( ! s.media ) {
+			return as( 'title', s, t, L, ctx );
+		}
+		const lines = String( s.heading ).trim().length > 10 ? halves( s.heading ) : [ String( s.heading ).trim() ];
+		const longest = Math.max( ...lines.map( broad ), 3 );
+		const vw = ( room, most ) => Math.round( Math.min( most, room / ( longest * L.display.width * 1.08 ) ) * 100 ) / 100;
+		const sizes = { desktop: { value: `min(${ vw( 93, 40 ) }vw, ${ Math.round( 62 / lines.length ) }svh)`, unit: null }, tablet: { value: vw( 86, 40 ), unit: 'vw' }, mobile: { value: vw( 81, 44 ), unit: 'vw' } };
+		return scene( s, t, L, `dgs-opener dgs-cut-${ luminance( t.bg ) < 0.3 ? 'light' : 'dark' }`, [
+			cell( title( s.heading, 'giant', t, L, { level: ctx.level, sizes, html: `<span class="dgs-cut" style="background-image:url(${ esc( s.media.url ) })">${ lines.map( ( line ) => tidy( line, true ) ).join( '<br>' ) }</span>`, classes: 'dgm-cut' } ), 'dgs-head' ),
+			cell( say( s.text, 'lead', t, L, { classes: 'dgm-lines' } ), 'dgs-words' ),
+			cell( actions( s.buttons, t, L, ctx, { align: 'right' } ), 'dgs-do' ),
+			cell( photo( s.media ), 'dgs-wide dgm-grow' ),
+		], { pad: [ 40, 32, 28 ] } );
+	},
+
+	triptych: ( s, t, L, ctx ) => {
+		const photos = withPhoto( s );
+		if ( photos.length < 3 ) {
+			return as( 'title', s, t, L, ctx );
+		}
+		const p = L.tones.photo;
+		return scene( s, L.tones.ink, L, 'dgs-opener dgs-screen dgm-triptych', [
+			photos.map( ( item, i ) => cell( photo( item.media, 'dgm-drift' ), `dgs-back dgs-veil dgs-third dgs-third-${ i + 1 } dgm-open` ) ),
+			cell( title( s.heading, 'giant', p, L, { level: ctx.level, align: 'center', sizes: fit( s.heading, L, { share: 94, lines: 1, phoneLines: 3, cap: 17 } ), classes: 'dgm-lines' } ), 'dgs-head' ),
 			cell( say( s.text, 'lead', p, L, { classes: 'dgm-lines' } ), 'dgs-words' ),
 			cell( actions( s.buttons, p, L, ctx, { align: 'right' } ), 'dgs-do' ),
 		], { pad: FLAT } );
+	},
+
+	wall: ( s, t, L, ctx ) => {
+		if ( ! s.media ) {
+			return as( 'title', s, t, L, ctx );
+		}
+		// Fewer lines make wider words, more lines make taller ones: the wall keeps the largest.
+		const words = String( s.heading ).trim().split( /\s+/ );
+		const tall = L.display.upper && ACCENT.test( s.heading ) ? 1.14 : 0.96;
+		const walls = [ 1, 2, 3, 4 ].filter( ( count ) => count <= words.length ).map( ( count ) => {
+			const lines = even( words, count );
+			// The photograph takes the place the shortest line leaves.
+			const short = lines.reduce( ( best, line, i ) => ( broad( line ) < broad( lines[ best ] ) ? i : best ), 0 );
+			const vw = 93 / ( Math.max( ...lines.map( ( line, i ) => broad( line ) + ( i === short ? 1.5 / L.display.width : 0 ) ) ) * L.display.width * 1.08 );
+			const svh = 58 / ( count * tall );
+			return { lines, short, vw, svh, size: Math.min( vw * 1.6, svh ) };
+		} );
+		const { lines, short, vw, svh } = walls.reduce( ( best, one ) => ( one.size > best.size ? one : best ) );
+		const sizes = { ...fit( s.heading, L, { phoneCap: 24, phoneLines: 5 } ), desktop: { value: `min(${ vw.toFixed( 2 ) }vw, ${ svh.toFixed( 1 ) }svh)`, unit: null }, tablet: { value: Math.round( Math.min( vw, 26 ) * 100 ) / 100, unit: 'vw' } };
+		const image = `<img class="wp-image-${ Number( s.media.id ) || 0 }" src="${ esc( s.media.url ) }" alt=""/>`;
+		return scene( s, t, L, 'dgs-opener', [
+			cell( title( s.heading, 'giant', t, L, { level: ctx.level, sizes, html: lines.map( ( line, i ) => `<span class="dgs-brick"><span>${ tidy( line, true ) }${ i < lines.length - 1 ? ' ' : '' }</span>${ i === short ? image : '' }</span>` ).join( '' ), classes: 'dgm-wall' } ), 'dgs-head' ),
+			cell( say( s.text, 'lead', t, L, { classes: 'dgm-lines' } ), 'dgs-words' ),
+			cell( actions( s.buttons, t, L, ctx, { align: 'right' } ), 'dgs-do' ),
+		], { pad: [ 32, 28, 24 ], below: [ 56, 48, 40 ] } );
+	},
+
+	orbit: ( s, t, L, ctx ) => {
+		const photos = withPhoto( s );
+		if ( photos.length < 4 ) {
+			return as( photos.length > 2 ? 'collage' : 'title', s, t, L, ctx );
+		}
+		return scene( s, t, L, 'dgs-opener dgm-orbit', [
+			photos.map( ( item, i ) => cell( photo( item.media ), `dgs-moon dgs-moon-${ i + 1 } dgm-open` ) ),
+			cell( [
+				title( s.heading, 'giant', t, L, { level: ctx.level, align: 'center', sizes: fit( s.heading, L, { share: 58, tablet: 62, lines: 3, cap: 8.6 } ), classes: 'dgm-lines' } ),
+				say( s.text, 'lead', t, L, { classes: 'dgm-lines', align: 'center' } ),
+				actions( s.buttons, t, L, ctx, { align: 'center' } ),
+			], 'dgs-core' ),
+		], { pad: FLAT } );
+	},
+
+	reel: ( s, t, L, ctx ) => {
+		const photos = withPhoto( s );
+		if ( photos.length < 4 ) {
+			return as( photos.length > 2 ? 'collage' : 'title', s, t, L, ctx );
+		}
+		return scene( s, t, L, 'dgs-opener', [
+			cell( title( s.heading, 'giant', t, L, { level: ctx.level, sizes: fit( s.heading, L, { share: 92, lines: 2, cap: 9.6 } ), classes: 'dgm-lines' } ), 'dgs-head' ),
+			cell( say( s.text, 'lead', t, L, { classes: 'dgm-lines' } ), 'dgs-words' ),
+			cell( actions( s.buttons, t, L, ctx, { align: 'right' } ), 'dgs-do' ),
+			cell( photos.map( ( item ) => photo( item.media ) ), 'dgs-run dgm-run' ),
+		], { pad: [ 56, 44, 32 ], below: FLAT } );
 	},
 
 	stage: ( s, t, L, ctx ) =>

@@ -171,6 +171,18 @@
 
 	/* What follows the scroll: each entry reads its place, then moves toward it. */
 
+	/* A photograph that opens is clipped to nothing, which an observer can miss: its box is read with the scroll. */
+
+	let closed = [];
+	const openPhotos = () => {
+		const ready = closed.filter( ( element ) => {
+			const box = element.getBoundingClientRect();
+			return box.top < height * ( element.closest( '.dgs-opener' ) ? 1 : 0.88 ) && box.left < window.innerWidth;
+		} );
+		closed = closed.filter( ( element ) => ! ready.includes( element ) );
+		ready.forEach( enter );
+	};
+
 	const tied = [];
 	const follow = ( element, read, write, ease = 0.16 ) => tied.push( { element, read, write, ease, now: null } );
 	let height = window.innerHeight;
@@ -180,6 +192,9 @@
 	all( '.dgm-window' ).forEach( ( element ) => follow( element, ( box ) => clamp( -box.top / ( ( box.height - height ) * 0.82 ) ), ( value ) => element.style.setProperty( '--p', value.toFixed( 4 ) ), 0.24 ) );
 	all( '.dgm-float' ).forEach( ( element ) => follow( element.parentNode, ( box ) => clamp( ( height - box.top ) / ( height + box.height ) ), ( value ) => element.style.setProperty( '--f', value.toFixed( 4 ) ), 0.12 ) );
 	all( '.dgm-land' ).forEach( ( element ) => follow( element.closest( '.dgs' ), ( box ) => clamp( -box.top / height ), ( value ) => element.style.setProperty( '--q', value.toFixed( 4 ) ) ) );
+
+	all( '.dgm-orbit, .dgm-cut, .dgm-apart' ).forEach( ( element ) => follow( element.closest( '.dgs' ), ( box ) => clamp( -box.top / height ), ( value ) => element.style.setProperty( '--q', value.toFixed( 4 ) ) ) );
+	all( '.dgm-wall .dgs-brick' ).forEach( ( element, i ) => element.style.setProperty( '--i', i ) );
 
 	all( '.dgm-lit' ).forEach( ( element ) => {
 		const words = [];
@@ -359,7 +374,38 @@
 		follow( element, ( box ) => ( wide.matches ? clamp( -box.top / Math.max( travel, 1 ) ) : 0 ), ( value ) => element.style.setProperty( '--x', `${ ( -value * travel ).toFixed( 1 ) }px` ), 0.22 );
 	} );
 
-	/* The moving line repeats itself, and scrolls faster with the page. */
+	/* What runs without end goes faster while the page scrolls, and rests out of sight. */
+
+	const loop = ( element, lap, write ) => {
+		let at = 0;
+		let speed = 0;
+		let last = window.scrollY;
+		let time = 0;
+		let live = false;
+		const run = ( now ) => {
+			if ( ! live ) {
+				return;
+			}
+			const passed = Math.min( 50, now - time );
+			time = now;
+			speed += ( Math.abs( window.scrollY - last ) * 0.02 - speed ) * 0.08;
+			last = window.scrollY;
+			// One lap ends where the next one starts, after the space between two pieces.
+			at = ( at + passed * ( 0.07 + speed ) ) % ( lap.nextElementSibling.offsetLeft - lap.offsetLeft );
+			write( at );
+			requestAnimationFrame( run );
+		};
+		new IntersectionObserver( ( entries ) => {
+			const was = live;
+			live = entries[ 0 ].isIntersecting;
+			if ( live && ! was ) {
+				time = performance.now();
+				requestAnimationFrame( run );
+			}
+		} ).observe( element );
+	};
+
+	/* The moving line repeats itself. */
 
 	all( '.dgm-marquee' ).forEach( ( element ) => {
 		const text = textOf( element );
@@ -375,31 +421,27 @@
 			copy.setAttribute( 'aria-hidden', 'true' );
 			text.append( copy );
 		}
-		let at = 0;
-		let speed = 0;
-		let last = window.scrollY;
-		let time = 0;
-		let live = false;
-		const run = ( now ) => {
-			if ( ! live ) {
-				return;
-			}
-			const passed = Math.min( 50, now - time );
-			time = now;
-			speed += ( Math.abs( window.scrollY - last ) * 0.02 - speed ) * 0.08;
-			last = window.scrollY;
-			at = ( at + passed * ( 0.07 + speed ) ) % lap.offsetWidth;
+		loop( element, lap, ( at ) => {
 			text.style.transform = `translate3d(${ -at }px, 0, 0)`;
-			requestAnimationFrame( run );
-		};
-		new IntersectionObserver( ( entries ) => {
-			const was = live;
-			live = entries[ 0 ].isIntersecting;
-			if ( live && ! was ) {
-				time = performance.now();
-				requestAnimationFrame( run );
-			}
-		} ).observe( element );
+		} );
+	} );
+
+	/* So do the photographs of an opening. */
+
+	all( '.dgm-run' ).forEach( ( element ) => {
+		const lap = document.createElement( 'div' );
+		lap.className = 'dgm-lap';
+		lap.append( ...element.children );
+		all( 'img', lap ).forEach( ( image ) => {
+			image.loading = 'eager';
+		} );
+		element.append( lap );
+		const copy = lap.cloneNode( true );
+		copy.setAttribute( 'aria-hidden', 'true' );
+		element.append( copy );
+		loop( element, lap, ( at ) => {
+			lap.style.transform = copy.style.transform = `translate3d(${ -at }px, 0, 0)`;
+		} );
 	} );
 
 	/* Buttons lean toward the pointer. */
@@ -436,6 +478,7 @@
 	const tick = () => {
 		asked = false;
 		let moving = false;
+		openPhotos();
 		// Every place is read before anything is written, so the browser lays the page out once.
 		const boxes = tied.map( ( one ) => one.element.getBoundingClientRect() );
 		tied.forEach( ( one, i ) => {
@@ -475,7 +518,8 @@
 	/* Lines are measured with the real fonts, or after a short wait when they are slow. */
 
 	Promise.race( [ document.fonts ? document.fonts.ready : Promise.resolve(), new Promise( ( done ) => window.setTimeout( done, 1200 ) ) ] ).then( () => {
-		all( '.dgm-lines, .dgm-open, .dgm-land, .dgm-draw, .dgm-count' ).forEach( ( element ) => seen.observe( element ) );
+		all( '.dgm-lines, .dgm-land, .dgm-draw, .dgm-count, .dgm-cut, .dgm-apart, .dgm-wall' ).forEach( ( element ) => seen.observe( element ) );
+		closed = all( '.dgm-open' );
 		const scene = sceneAt( window.location.hash );
 		if ( scene ) {
 			goTo( scene, 'instant' );

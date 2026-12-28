@@ -11,6 +11,8 @@ The agent turns a few words into a whole site: a complete brief (`includes/agent
 - Sites don't look alike: `Direction::table()` draws typefaces, ground, opening, scenes and one of 10 scroll effects for each site, and remembers the last 5 directions.
 - Real tests on testing.local: spa in 4 pages from one sentence (7.6, 6.9, 6.9, 6.2 out of 10, 46 photographs, $3.89), coffee roaster in 3 pages written by an outside Claude through MCP (7.4, 7.0, 6.2, about $2.15).
 - The request of the owner is kept up to 12,000 characters (it was cut at 2,000).
+- First screens: `cinema` has 6 layouts, and `letters`, `triptych`, `wall`, `orbit` and `reel` came in on 2026-12-29, because 4 real sites out of 4 had opened on the same composition. `Direction::openings()` leaves out the openings already used, which the brief option keeps in `openings`, and the photograph is framed for its layout (`rooms` in `scenes.json`). A page takes up to 14 scenes.
+- `.dgm-open` photographs are opened from their box while the page scrolls: Chrome clips an observed element by its own `clip-path`, so some of them never appeared.
 - Existing pages don't change: scenes only load on pages that contain them.
 - Still to do: the owner's 2 tests (massage studio, gym), then on his yes the release (readme texts validated on 2026-12-28, changelog lines to write, `screenshot-2.png` ready in `~/Downloads/digiblocks-wporg/`), the 2 docs pages of `docs/site/` on digihold.me, the npm package `digiblocks-mcp`, and the removal of `node_modules`.
 

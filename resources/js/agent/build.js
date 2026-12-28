@@ -30,6 +30,17 @@ const bare = ( { media, anchor, items, ...section } ) => ( { ...section, ...( it
 /** Every photograph of these sections, by the mark of its description. */
 const photosOf = ( sections ) => new Map( sections.flatMap( ( section ) => [ section, ...( section.items || [] ) ] ).filter( ( one ) => one.media?.url ).map( ( one ) => [ one.media.mark, one.media ] ) );
 
+/** The layouts the art direction planned, since the photographs are framed for them. */
+const withLayouts = ( sections, direction, title ) => {
+	const plan = direction.pages.find( ( page ) => page.title === title )?.scenes || [];
+	sections.forEach( ( section, i ) => {
+		if ( plan[ i ]?.layout && plan[ i ].type === section.type ) {
+			section.layout = plan[ i ].layout;
+		}
+	} );
+	return sections;
+};
+
 /** Gives the scenes of a site of one page the address the menu leads to. */
 const withAnchors = ( sections, direction ) => {
 	sceneLinks( direction ).forEach( ( { path, type, at } ) => {
@@ -183,7 +194,7 @@ export const makeRun = ( wish, from, onChange ) => {
 			add( written.usage.cost );
 			answer = written.answer;
 		}
-		let sections = withAnchors( relink( cleanPage( answer ), state.pages, state.direction ), state.direction );
+		let sections = withAnchors( relink( withLayouts( cleanPage( answer ), state.direction, page.title ), state.pages, state.direction ), state.direction );
 		if ( ! sections.length ) {
 			throw new Error( __( 'The AI answer had no usable section, so try again.', 'digiblocks' ) );
 		}

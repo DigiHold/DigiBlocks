@@ -72,7 +72,7 @@ export const siteDesign = ( direction, pages, name ) => {
 			body: { family: L.body.name, weight: 400 },
 		},
 		radius: { sharp: 0, soft: 10, round: 28 }[ L.corners ] || 0,
-		header: group( `dgs-header dgs-header-${ header } dgs-buttons-${ L.buttons }`, `<!-- wp:site-title {"level":0} /-->\n\n${ menu.length ? `<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex"}} -->\n${ menu.map( link ).join( '\n' ) }\n<!-- /wp:navigation -->` : '' }\n\n${ last ? button( direction.action, last.path ) : '' }` ),
+		header: group( `dgs-header dgs-header-${ header } dgs-buttons-${ L.buttons }`, `<!-- wp:site-title {"level":0} /-->\n\n${ menu.length ? `<!-- wp:navigation {"overlayMenu":"${ 'sign' === header ? 'always' : 'mobile' }","layout":{"type":"flex"}} -->\n${ menu.map( link ).join( '\n' ) }\n<!-- /wp:navigation -->` : '' }\n\n${ last ? button( direction.action, last.path ) : '' }` ),
 		footer: group(
 			`dgs-footer${ 'paper' === footer ? ' dgs-footer-paper' : '' }`,
 			group(

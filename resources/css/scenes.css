@@ -85,6 +85,76 @@
 .dgs.dgs-cinema > .digiblocks-container-inner > .dgs-do { grid-column: 8 / -1; align-self: end; }
 .dgs.dgs-opener .dgs-do .dgs-actions { margin-top: 0; }
 
+/* The same photograph, with its words elsewhere. */
+
+.dgs.dgs-lay-high > .digiblocks-container-inner { grid-template-rows: auto 1fr; align-content: stretch; padding-top: clamp(104px, 8.4vw, 150px); }
+.dgs.dgs-lay-high > .digiblocks-container-inner > .dgs-words { align-self: end; }
+.dgs.dgs-lay-high .dgs-veil.dgs-veil::after { background: linear-gradient(to bottom, rgba(8, 9, 12, 0.72) 0%, rgba(8, 9, 12, 0.42) 30%, rgba(8, 9, 12, 0) 54%), linear-gradient(to top, rgba(8, 9, 12, 0.72) 0%, rgba(8, 9, 12, 0) 34%); }
+.dgs.dgs-lay-middle > .digiblocks-container-inner { align-content: center; }
+.dgs.dgs-lay-middle > .digiblocks-container-inner > .dgs-words { grid-column: 4 / span 6; }
+.dgs.dgs-lay-middle > .digiblocks-container-inner > .dgs-words .digiblocks-text { margin-inline: auto; }
+.dgs.dgs-lay-middle > .digiblocks-container-inner > .dgs-do { grid-column: 1 / -1; margin-top: clamp(28px, 2.8vw, 52px); }
+.dgs.dgs-lay-middle .dgs-veil.dgs-veil::after { background: radial-gradient(ellipse at center, rgba(8, 9, 12, 0.62) 0%, rgba(8, 9, 12, 0.4) 55%, rgba(8, 9, 12, 0.24) 100%); }
+.dgs.dgs-lay-tower > .digiblocks-container-inner { grid-template-rows: 1fr auto; align-content: stretch; padding-top: clamp(104px, 8.4vw, 150px); }
+.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-head { grid-column: 1 / span 8; grid-row: 1 / span 2; align-self: end; margin: 0; }
+.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-words { grid-column: 9 / -1; grid-row: 1; align-self: end; }
+.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-do { grid-column: 9 / -1; grid-row: 2; margin-top: clamp(24px, 2.2vw, 40px); }
+.dgs.dgs-lay-tower .dgs-veil.dgs-veil::after { background: linear-gradient(to right, rgba(8, 9, 12, 0.7) 0%, rgba(8, 9, 12, 0.34) 42%, rgba(8, 9, 12, 0) 70%), linear-gradient(to top, rgba(8, 9, 12, 0.66) 0%, rgba(8, 9, 12, 0) 46%); }
+.dgs.dgs-lay-apart > .digiblocks-container-inner { grid-template-rows: 1fr auto; align-content: stretch; padding-top: clamp(104px, 8.4vw, 150px); }
+.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; grid-row: 1 / span 2; align-self: stretch; margin: 0; }
+.dgs.dgs-lay-apart .dgs-head .digiblocks-heading { flex: 1; display: flex; }
+.dgs.dgs-lay-apart .dgs-head .digiblocks-heading-text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.dgs.dgs-lay-apart .dgs-head .digiblocks-heading-text > span + span { align-self: flex-end; max-width: 66%; text-align: right; }
+.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 4; grid-row: 1; align-self: end; }
+.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-do { grid-column: 1 / span 4; grid-row: 2; margin-top: clamp(22px, 2vw, 36px); }
+.dgs.dgs-lay-apart .dgs-veil.dgs-veil::after { background: linear-gradient(to bottom, rgba(8, 9, 12, 0.6) 0%, rgba(8, 9, 12, 0) 44%), linear-gradient(to top, rgba(8, 9, 12, 0.76) 0%, rgba(8, 9, 12, 0) 48%); }
+.dgs.dgs-lay-corner > .digiblocks-container-inner > .digiblocks-column:not(.dgs-back) { grid-column: 8 / -1; }
+.dgs.dgs-lay-corner > .digiblocks-container-inner > .dgs-do { margin-top: clamp(24px, 2.2vw, 40px); }
+.dgs.dgs-lay-corner .dgs-veil.dgs-veil::after { background: radial-gradient(ellipse 78% 96% at 100% 100%, rgba(8, 9, 12, 0.84) 0%, rgba(8, 9, 12, 0.56) 48%, rgba(8, 9, 12, 0) 100%); }
+
+/* The photograph inside the letters, then whole under them. */
+.dgs.dgs-letters > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; margin-bottom: clamp(20px, 2.2vw, 40px); }
+.dgs.dgs .dgs-cut { display: block; padding: 0.06em 0 0.1em; color: transparent; background-position: 50% 42%; background-size: cover; -webkit-background-clip: text; background-clip: text; }
+.dgs.dgs-letters .dgs-head .digiblocks-heading-text { white-space: nowrap; }
+.dgs.dgs-cut-light .dgs-cut { filter: contrast(0.62) brightness(1.6); }
+.dgs.dgs-cut-dark .dgs-cut { filter: contrast(0.7) brightness(0.62); }
+.dgs.dgs-letters > .digiblocks-container-inner > .dgs-wide { margin-top: clamp(28px, 3vw, 56px); }
+
+/* Three tall photographs from edge to edge, one headline across them. */
+.dgs.dgs-triptych > .digiblocks-container-inner { max-width: none; }
+.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-third { --r: 0px; inset: 0 66.667% 0 0; }
+.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-third-2 { inset: 0 33.333%; }
+.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-third-3 { inset: 0 0 0 66.667%; }
+.dgs.dgs-triptych .dgs-veil.dgs-veil::after { background: linear-gradient(to top, rgba(8, 9, 12, 0.86) 0%, rgba(8, 9, 12, 0.5) 34%, rgba(8, 9, 12, 0) 70%); }
+
+/* Words as a wall, with a photograph inside one line. */
+.dgs.dgs-wall > .digiblocks-container-inner { max-width: none; }
+.dgs.dgs-wall > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; margin-bottom: clamp(24px, 2.6vw, 48px); }
+.dgs.dgs .dgs-brick { display: flex; align-items: center; gap: 0.16em; white-space: nowrap; }
+.dgs.dgs .dgs-brick img { flex: 1; width: 0; min-width: 1.2em; height: 0.74em; margin: 0; object-fit: cover; border-radius: min(var(--r), 0.12em); }
+
+/* A headline alone in the middle, photographs around it out of the edges. */
+.dgs.dgs-orbit > .digiblocks-container-inner { min-height: max(calc(100svh - clamp(72px, 6vw, 96px)), 620px); max-width: none; align-content: center; padding-block: clamp(40px, 5vw, 90px); }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-core { position: relative; z-index: 2; grid-column: 3 / span 8; }
+.dgs.dgs-orbit .dgs-core .digiblocks-text { max-width: 30em; margin-inline: auto; }
+.dgs.dgs-orbit .dgs-core .dgs-actions { margin-top: clamp(24px, 2.4vw, 44px); }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon { position: absolute; z-index: 1; overflow: hidden; border-radius: var(--r); }
+.dgs.dgs-orbit .dgs-moon .dgs-photo { position: absolute; inset: 0; }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-1 { left: -3vw; top: 4%; width: 20vw; aspect-ratio: 4 / 5; }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-2 { left: 6vw; bottom: -11%; width: 18vw; aspect-ratio: 1; }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-3 { right: 27vw; bottom: -17%; width: 20vw; aspect-ratio: 5 / 4; }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-4 { right: -3vw; top: 7%; width: 19vw; aspect-ratio: 3 / 4; }
+.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-5 { right: 3vw; bottom: -13%; width: 16vw; aspect-ratio: 4 / 5; }
+
+/* Tall photographs that run under the headline. */
+.dgs.dgs-reel > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; margin-bottom: clamp(20px, 2.2vw, 40px); }
+.dgs.dgs-reel > .digiblocks-container-inner > .dgs-run { grid-column: 1 / -1; flex-direction: row; flex-wrap: nowrap; gap: var(--gap); width: 100vw; margin: clamp(32px, 3.6vw, 64px) calc(50% - 50vw) 0; padding-inline: var(--g); overflow-x: auto; scrollbar-width: none; }
+.dgs.dgs-reel .dgs-run .dgs-photo { flex: none; width: auto; height: clamp(320px, 52svh, 640px); aspect-ratio: 3 / 4; border-radius: var(--r); }
+
+:is(.dgs.dgs-letters, .dgs.dgs-triptych, .dgs.dgs-wall, .dgs.dgs-reel) > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 6; }
+:is(.dgs.dgs-letters, .dgs.dgs-triptych, .dgs.dgs-wall, .dgs.dgs-reel) > .digiblocks-container-inner > .dgs-do { grid-column: 8 / -1; align-self: end; }
+.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; margin-bottom: clamp(20px, 2.2vw, 40px); }
+
 .dgs.dgs-stage > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; margin-bottom: clamp(28px, 3vw, 56px); }
 .dgs.dgs-stage > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 6; }
 .dgs.dgs-stage > .digiblocks-container-inner > .dgs-do { grid-column: 8 / -1; align-self: end; }
@@ -413,6 +483,26 @@
 	.dgs.dgs-cinema > .digiblocks-container-inner > .dgs-words, .dgs.dgs-stage > .digiblocks-container-inner > .dgs-words, .dgs.dgs-poster > .digiblocks-container-inner > .dgs-words, .dgs.dgs-title > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 10; margin-top: 20px; }
 	.dgs.dgs-cinema > .digiblocks-container-inner > .dgs-do, .dgs.dgs-stage > .digiblocks-container-inner > .dgs-do, .dgs.dgs-poster > .digiblocks-container-inner > .dgs-do { grid-column: 1 / -1; margin-top: 28px; }
 	.dgs.dgs .dgs-do .dgs-actions { justify-content: flex-start; }
+	:is(.dgs.dgs-letters, .dgs.dgs-triptych, .dgs.dgs-wall, .dgs.dgs-reel) > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 10; }
+	:is(.dgs.dgs-letters, .dgs.dgs-triptych, .dgs.dgs-wall, .dgs.dgs-reel) > .digiblocks-container-inner > .dgs-do { grid-column: 1 / -1; margin-top: 28px; }
+	.dgs.dgs-lay-middle > .digiblocks-container-inner > .dgs-words { grid-column: 2 / span 10; }
+	.dgs.dgs-lay-middle .dgs-do .dgs-actions { justify-content: center; }
+	.dgs.dgs-lay-corner > .digiblocks-container-inner > .digiblocks-column:not(.dgs-back) { grid-column: 5 / -1; }
+	.dgs.dgs-lay-tower > .digiblocks-container-inner { grid-template-rows: 1fr auto auto; }
+	.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; grid-row: 1; }
+	.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 10; grid-row: 2; }
+	.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-do { grid-column: 1 / -1; grid-row: 3; }
+	.dgs.dgs-lay-apart > .digiblocks-container-inner { grid-template-rows: 1fr auto auto; }
+	.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-head { grid-row: 1; }
+	.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-words { grid-column: 1 / span 10; grid-row: 2; }
+	.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-do { grid-column: 1 / -1; grid-row: 3; }
+	.dgs.dgs-lay-apart .dgs-head .digiblocks-heading-text > span + span { max-width: 100%; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-core { grid-column: 2 / span 10; padding-inline: 6vw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-1 { left: -5vw; top: 3%; width: 27vw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-2 { left: 4vw; bottom: -5%; width: 27vw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-3 { display: none; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-4 { right: 5vw; top: 2%; width: 23vw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-5 { right: -4vw; bottom: 1%; width: 28vw; }
 	.dgs.dgs-title > .digiblocks-container-inner > .dgs-head { grid-column: 1 / -1; }
 	.dgs.dgs-title > .digiblocks-container-inner > .dgs-strip { aspect-ratio: 16 / 9; }
 	.dgs.dgs-bento > .digiblocks-container-inner > .dgs-tile { grid-column: span 6; min-height: 400px; }
@@ -444,6 +534,35 @@
 	.dgs.dgs > .digiblocks-container-inner > .dgs-wide.dgs-wide:not(.dgs-back) { margin-inline: calc(50% - 50vw); aspect-ratio: 4 / 5; }
 	.dgs.dgs .dgs-wide > :not(.dgs-photo) { max-width: none; }
 	.dgs.dgs-screen > .digiblocks-container-inner { padding-block: 120px 32px; }
+	.dgs.dgs-lay-corner > .digiblocks-container-inner > .digiblocks-column:not(.dgs-back) { grid-column: 1 / -1; }
+	.dgs.dgs-lay-corner .dgs-veil.dgs-veil::after { background: linear-gradient(to top, rgba(8, 9, 12, 0.82) 0%, rgba(8, 9, 12, 0.5) 38%, rgba(8, 9, 12, 0) 66%); }
+	.dgs.dgs-lay-high > .digiblocks-container-inner { grid-template-rows: auto 1fr auto; }
+	/* The narrow screen keeps the side of the photograph where its layout puts the subject. */
+	.dgs.dgs-lay-low .dgs-back img { object-position: 64% 50%; }
+	.dgs.dgs-lay-tower .dgs-back img { object-position: 80% 50%; }
+	.dgs.dgs-lay-corner .dgs-back img { object-position: 24% 50%; }
+	.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-words.dgs-words { grid-row: 2; }
+	.dgs.dgs-lay-tower > .digiblocks-container-inner > .dgs-do.dgs-do { grid-row: 3; }
+	.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-words.dgs-words { grid-row: 2; }
+	.dgs.dgs-lay-apart > .digiblocks-container-inner > .dgs-do.dgs-do { grid-row: 3; }
+	/* Two of the three photographs side by side, the third one under them behind the words. */
+	.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-third { inset: 0 50% 42% 0; }
+	.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-third-2 { inset: 0 0 42% 50%; }
+	.dgs.dgs-triptych > .digiblocks-container-inner > .dgs-third-3 { inset: 58% 0 0; }
+	.dgs.dgs-triptych .dgs-third.dgs-third:not(.dgs-third-3)::after { background: linear-gradient(to top, rgba(8, 9, 12, 0.6) 0%, rgba(8, 9, 12, 0) 40%); }
+	.dgs.dgs-triptych .dgs-third-3.dgs-veil::after { background: rgba(8, 9, 12, 0.66); }
+	.dgs.dgs-triptych .dgs-third-3::before { display: none; }
+	.dgs.dgs-orbit > .digiblocks-container-inner { min-height: calc(100svh - 72px); padding-block: 40svw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon.dgs-moon { margin: 0; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-1 { top: 2%; width: 36vw; aspect-ratio: 1; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-2 { width: 34vw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-4 { top: 3%; width: 27vw; }
+	.dgs.dgs-orbit > .digiblocks-container-inner > .dgs-moon-5 { width: 38vw; aspect-ratio: 1; }
+	.dgs.dgs-reel > .digiblocks-container-inner > .dgs-run.dgs-run { margin-inline: calc(50% - 50vw); }
+	.dgs.dgs-reel .dgs-run .dgs-photo { height: clamp(280px, 44svh, 420px); }
+	/* The wall runs on, and its photograph stands between two words. */
+	.dgs.dgs .dgs-brick { display: inline; white-space: normal; }
+	.dgs.dgs .dgs-brick img { display: inline-block; width: 1.7em; min-width: 0; margin-right: 0.18em; vertical-align: -0.04em; }
 	.dgs.dgs-poster > .digiblocks-container-inner > .dgs-object.dgs-object { width: calc(100% + 24px); margin: -5vw -12px 0 !important; }
 	.dgs.dgs-split > .digiblocks-container-inner { display: flex; flex-direction: column; min-height: 0; padding-block: 0 40px; }
 	.dgs.dgs-split > .digiblocks-container-inner > .dgs-half.dgs-half { position: relative; order: -1; inset: auto; width: 100vw; margin-inline: calc(50% - 50vw); aspect-ratio: 5 / 6; }
@@ -531,6 +650,33 @@
 
 .dgm .dgs.dgs .dgm-drift.dgm-drift img { height: 116%; translate: 0 calc(-6.9% + (var(--q, 0.5) - 0.5) * -13%); will-change: translate; }
 .dgm .dgm-grow .dgs-photo img { scale: calc(1.14 - 0.14 * var(--p, 0)); }
+
+.dgm .dgm-cut:not(.is-in) .dgs-cut { clip-path: inset(0 0 100% 0); translate: 0 18%; }
+.dgm .dgm-cut.is-in .dgs-cut { clip-path: inset(0 0 -10% 0); translate: none; background-position: 50% calc(42% + var(--q, 0) * 40%); transition: clip-path 1.5s cubic-bezier(0.76, 0, 0.18, 1), translate 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.dgm .dgm-apart .digiblocks-heading-text > span { clip-path: inset(-10% 0 -20% 0); transition: clip-path 1.3s cubic-bezier(0.76, 0, 0.18, 1), translate calc(1.3s * (1 - var(--set, 0))) cubic-bezier(0.16, 1, 0.3, 1); translate: calc(var(--q, 0) * -9vw) 0; }
+.dgm .dgm-apart .digiblocks-heading-text > span + span { transition-delay: 0.14s; translate: calc(var(--q, 0) * 9vw) 0; }
+.dgm .dgm-apart:not(.is-in) .digiblocks-heading-text > span { clip-path: inset(-10% 100% -20% 0); translate: -4vw 0; }
+.dgm .dgm-apart:not(.is-in) .digiblocks-heading-text > span + span { clip-path: inset(-10% 0 -20% 100%); translate: 4vw 0; }
+@media (min-width: 768px) {
+	.dgm .dgm-wall .dgs-brick { clip-path: inset(-0.12em 0 -0.2em); }
+	.dgm .dgm-wall .dgs-brick > span { transform: translateY(130%); }
+	.dgm .dgm-wall .dgs-brick > img { clip-path: inset(0 100% 0 0 round min(var(--r), 0.12em)); }
+	.dgm .dgm-wall.is-in .dgs-brick > span { transform: none; transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 0.09s); }
+	.dgm .dgm-wall.is-in .dgs-brick > img { clip-path: inset(0 0 0 0 round min(var(--r), 0.12em)); transition: clip-path 1.3s cubic-bezier(0.76, 0, 0.18, 1) 0.55s; }
+}
+@media (max-width: 767px) {
+	.dgm .dgm-wall:not(.is-in) .dgs-brick { opacity: 0; }
+	.dgm .dgm-wall.is-in .dgs-brick { opacity: 1; transition: opacity 0.9s ease calc(var(--i, 0) * 0.16s); }
+}
+.dgm .dgs-third-2.dgm-open.is-in { transition-delay: 0.14s; }
+.dgm .dgs-third-3.dgm-open.is-in { transition-delay: 0.28s; }
+/* Photographs that move slower than the page only go down, so none leaves the edge it runs out of. */
+.dgm .dgm-orbit .dgs-moon { translate: 0 calc(var(--q, 0) * var(--deep, 12) * 1vh); }
+.dgm .dgm-orbit .dgs-moon-2 { --deep: 26; }
+.dgm .dgm-orbit .dgs-moon-3 { --deep: 18; }
+.dgm .dgm-orbit .dgs-moon-4 { --deep: 34; }
+.dgm .dgs.dgs .dgm-run { overflow: hidden; padding-inline: 0; }
+.dgm .dgm-run .dgm-lap { display: flex; flex: none; gap: var(--gap); will-change: transform; }
 
 .dgm .dgm-land { opacity: 0; translate: 0 16%; }
 .dgm .dgm-land.is-in { opacity: 1; translate: 0 calc(var(--q, 0) * -9%); transition: opacity 0.7s ease 0.25s, translate 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
@@ -687,11 +833,16 @@ header:has(> .dgs-header) { height: clamp(72px, 6vw, 96px); margin: 0; }
 .dgs-top-accent .dgs-header:not(.is-solid):not(.dgs-header-panel) { --on: var(--dgs-on-accent, #fff); --under: var(--dgs-accent); }
 .dgs-header-split.dgs-header .wp-block-site-title { grid-column: 2; grid-row: 1; }
 .dgs-header-split.dgs-header .wp-block-navigation { grid-column: 1; grid-row: 1; justify-self: start; }
+.dgs-header-sign.dgs-header { grid-template-columns: 1fr auto auto; }
+.dgs-header-sign.dgs-header .wp-block-navigation { grid-column: 3; justify-self: end; }
+.dgs-header-sign .wp-block-buttons { grid-column: 2; grid-row: 1; }
+.dgs-header-sign .wp-block-navigation__responsive-container-open svg { width: 34px; height: 34px; }
 .dgs-header-panel.dgs-header { inset: calc(var(--wp-admin--admin-bar--height, 0px) + 14px) clamp(12px, 1.4vw, 24px) auto; --h: 68px; padding: 0 10px 0 24px; background: var(--dgs-ground); border-radius: min(var(--dgs-radius), 18px); --on: var(--dgs-ink) !important; --under: var(--dgs-ground) !important; }
 @media (min-width: 768px) {
 	/* Over a half photograph, what stands on the photograph turns white. */
 	.dgs-over-right .dgs-header:not(.is-solid):not(.dgs-header-panel) .wp-block-buttons { --on: #fff; --under: #111; }
 	.dgs-over-left .dgs-header:not(.is-solid):not(.dgs-header-panel) .wp-block-site-title { color: #fff; }
+	.dgs-over-right .dgs-header-sign:not(.is-solid) .wp-block-navigation { color: #fff; }
 }
 @media (min-width: 992px) {
 	/* A name in the middle would stand across the edge of the half photograph. */

@@ -1,6 +1,6 @@
 WHAT NEVER APPEARS
 
-These marks make a site look generated. None of them is accepted, whatever the brief says.
+These marks make a site look generated. None of them is accepted, unless the owner asks for it in so many words.
 - Three equal cards with an icon, a title and two lines. Any row of identical boxes.
 - A small label in capitals above each heading, a pill with a dot, numbered sections 01, 02, 03.
 - "Welcome to", "Your partner for", "We are passionate about", "Quality at the heart", "Excellence", "Experience" used as a noun for everything, "tailored", "seamless", "journey", and their equivalents in the language of the site.

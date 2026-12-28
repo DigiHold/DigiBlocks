@@ -266,7 +266,7 @@ final class DigiBlocks_Scenes {
 		$blocks = $post ? array_values( array_filter( parse_blocks( $post->post_content ), static fn( array $block ): bool => null !== $block['blockName'] ) ) : array();
 		if ( ! empty( $blocks[0] ) && self::is_scene( $blocks[0] ) ) {
 			$scene = (string) $blocks[0]['attrs']['customClasses'];
-			if ( str_contains( $scene, 'dgs-cinema' ) ) {
+			if ( str_contains( $scene, 'dgs-cinema' ) || str_contains( $scene, 'dgs-triptych' ) ) {
 				$classes[] = 'dgs-over-photo';
 			} elseif ( str_contains( $scene, 'dgs-split' ) ) {
 				$classes[] = str_contains( $scene, 'dgs-to-left' ) ? 'dgs-over-left' : 'dgs-over-right';

@@ -141,6 +141,15 @@ final class Prompts {
 	}
 
 	/**
+	 * Every layout a scene can take, and none for the scenes that have only one.
+	 *
+	 * @return list<string>
+	 */
+	private static function layouts(): array {
+		return array_values( array_unique( array_merge( array( 'none' ), ...array_column( self::scenes(), 'layouts' ) ) ) );
+	}
+
+	/**
 	 * Schema of one scene.
 	 *
 	 * @param list<string> $types Scenes allowed, all of them when empty.
@@ -159,7 +168,7 @@ final class Prompts {
 			array(
 				'type'    => self::word( array() === $types ? array_keys( self::scenes() ) : array_values( array_unique( $types ) ) ),
 				'tone'    => self::word( array_keys( self::scene_tones() ) ),
-				'layout'  => self::word( array( 'left', 'right', 'centered' ) ),
+				'layout'  => self::word( self::layouts() ),
 				'heading' => $string,
 				'text'    => $string,
 				'note'    => $string,
@@ -254,6 +263,7 @@ final class Prompts {
 								self::fields(
 									array(
 										'type'    => self::word( array_keys( self::scenes() ) ),
+										'layout'  => self::word( self::layouts() ),
 										'tone'    => self::word( array_keys( self::scene_tones() ) ),
 										'purpose' => $string,
 										'menu'    => $string,
@@ -439,7 +449,7 @@ final class Prompts {
 		}
 		$scenes = array();
 		foreach ( self::scenes() as $type => $scene ) {
-			$scenes[] = '- ' . $type . ' (' . $scene['role'] . '): ' . $scene['use'];
+			$scenes[] = '- ' . $type . ' (' . $scene['role'] . '): ' . $scene['use'] . ( empty( $scene['layouts'] ) ? '' : ' Layout: ' . $scene['fields']['layout'] . '.' );
 		}
 		$tones = array();
 		foreach ( self::scene_tones() as $tone => $use ) {
@@ -451,7 +461,7 @@ final class Prompts {
 				self::skills( 'direction', 'trades', 'composition', 'typography', 'colour', 'motion', 'slop' ),
 				"THE SCENES YOU CAN USE\n" . implode( "\n", $scenes ) . "\nTones: " . implode( '; ', $tones ) . '.',
 				"THE TYPEFACES YOU CAN USE\n" . implode( "\n", $fonts ),
-				"YOUR ANSWER\nAnswer only with JSON that follows the schema.\n- language: the language the owner writes in, unless they ask for another one. Every text of the site and the brief are in this language.\n- photography: in English, 100 to 150 words, the look shared by all the photographs: the place, the season, the hour, the light, the lens, the grading, the kind of people, the materials.\n- subject: in English, the exact description of the place, the product or the person that comes back in the photographs, so it stays the same everywhere.\n- purpose of a scene: one sentence in the language of the site, precise enough for the writer to know what it says and what its photographs show.\n- closing: the sentence of the footer, under 9 words, in the language of the site.\n- action: the main button of the site, 2 to 4 words, in the language of the site.\n- contact: only what the owner gave, otherwise empty.\n- form: the words of the contact form in the language of the site: name, email and message are the labels above the fields, send is the button, thanks and failure are the sentences shown after it, subscribed is the sentence shown to someone who has just joined the newsletter.\n- passage: how the page moves while it scrolls. Five of them act between two scenes: cover slides the next one over the last, recede does the same while the last one moves back like a card, uncover lifts the scene and shows the next one already in place behind it, melt fades the scene out while the next one arrives, frame makes the next one grow from a card to the full screen. Five act inside the scenes, which then follow each other simply: lift raises each block like a page being stood up, slide brings the blocks from the two sides, lean tilts the photographs with the speed of the scroll, focus brings each block from blur to sharp, slats opens the photographs like a blind. plain has no such effect, for an owner who asks for a still site.\n- reveal: how one photograph replaces another. rise comes from below, side from the right, dissolve melts one into the other, iris opens from the center.\n- header: bar has the name on the left, split has it in the center, panel is a floating bar. footer: deep or paper is its ground.\n- The first page is the home page. When the owner lists pages, plan exactly these, in this order, with their titles. When they ask for a site of one page, plan that page alone, and give every thing they asked for its scene on it. Otherwise choose 3 to 5 pages.\n- menu of a scene and actionTo: only for a site of one page, empty in every other case. menu is the word of the header menu that leads to this scene, 1 or 2 words in the language of the site, on 3 to 5 scenes of the page. actionTo is the menu word of the scene the main button leads to.",
+				"YOUR ANSWER\nAnswer only with JSON that follows the schema.\n- language: the language the owner writes in, unless they ask for another one. Every text of the site and the brief are in this language.\n- photography: in English, 100 to 150 words, the look shared by all the photographs: the place, the season, the hour, the light, the lens, the grading, the kind of people, the materials.\n- subject: in English, the exact description of the place, the product or the person that comes back in the photographs, so it stays the same everywhere.\n- purpose of a scene: one sentence in the language of the site, precise enough for the writer to know what it says and what its photographs show.\n- layout of a scene: one of those the scene lists, none otherwise.\n- closing: the sentence of the footer, under 9 words, in the language of the site.\n- action: the main button of the site, 2 to 4 words, in the language of the site.\n- contact: only what the owner gave, otherwise empty.\n- form: the words of the contact form in the language of the site: name, email and message are the labels above the fields, send is the button, thanks and failure are the sentences shown after it, subscribed is the sentence shown to someone who has just joined the newsletter.\n- passage: how the page moves while it scrolls. Five of them act between two scenes: cover slides the next one over the last, recede does the same while the last one moves back like a card, uncover lifts the scene and shows the next one already in place behind it, melt fades the scene out while the next one arrives, frame makes the next one grow from a card to the full screen. Five act inside the scenes, which then follow each other simply: lift raises each block like a page being stood up, slide brings the blocks from the two sides, lean tilts the photographs with the speed of the scroll, focus brings each block from blur to sharp, slats opens the photographs like a blind. plain has no such effect, for an owner who asks for a still site.\n- reveal: how one photograph replaces another. rise comes from below, side from the right, dissolve melts one into the other, iris opens from the center.\n- header: bar has the name on the left, split has it in the center, panel is a floating bar, sign shows only the name, the button and a sign that opens the menu over the whole screen, never when the owner asks to see the links. footer: deep or paper is its ground.\n- The first page is the home page. When the owner lists pages, plan exactly these, in this order, with their titles. When they ask for a site of one page, plan that page alone, and give every thing they asked for its scene on it. Otherwise choose 3 to 5 pages.\n- menu of a scene and actionTo: only for a site of one page, empty in every other case. menu is the word of the header menu that leads to this scene, 1 or 2 words in the language of the site, on 3 to 5 scenes of the page. actionTo is the menu word of the scene the main button leads to.",
 			)
 		);
 	}
@@ -509,7 +519,7 @@ final class Prompts {
 			'- Respect the lengths: a headline that is too long breaks its scene.',
 			'- Give a photograph (query, shot and alt) everywhere a scene lists one, unless it says optional and the scene is stronger without it.',
 			'- Buttons and links point to the paths of the pages given in the request, like /contact/. When the scene follows from the same page, use the path of the contact page.',
-			'- layout is left or right for the scenes that list it, right otherwise.',
+			'- layout is the one the art direction planned. Without a plan, it is one of those the scene lists, and none for a scene that lists none.',
 			'',
 			'THE SCENES',
 		);
@@ -697,8 +707,9 @@ final class Prompts {
 	 * @param string                                       $ratio     Shape, like 16:9.
 	 * @param bool                                         $cutout    Whether the object is cut out from its ground afterwards.
 	 * @param string                                       $color     Accent color of the site, as hex.
+	 * @param string                                       $room      Where the words stand on the photograph, empty when none do.
 	 */
-	public static function image( array $image, array $direction, string $ratio, bool $cutout, string $color ): string {
+	public static function image( array $image, array $direction, string $ratio, bool $cutout, string $color, string $room = '' ): string {
 		$shot    = '' !== $image['shot'] ? $image['shot'] : $image['query'] . '. ' . $image['alt'];
 		$look    = (string) ( $direction['photography'] ?? '' );
 		$subject = (string) ( $direction['subject'] ?? '' );
@@ -728,8 +739,13 @@ final class Prompts {
 			'3:2'  => 'a horizontal frame of a reportage camera. The subject is large, slightly off center, and the background tells where we are. There is some air on the side the subject looks at or moves toward',
 			'4:3'  => 'a horizontal frame, close to the subject. The lower third of the image stays calm and rather dark, since a few words can be set on it. The subject is in the upper two thirds',
 			'4:5'  => 'a vertical frame. The subject takes most of the height, the camera is close, and the lines of the place lead the eye from the bottom to the top. Nothing important stands against the edges, since the image can be cropped a little',
+			'3:4'  => 'a tall vertical frame. One subject, whole, in the center, with the place readable behind it. Nothing important stands against the edges',
+			'9:16' => 'a very tall and narrow frame. One subject stands from top to bottom in the middle, and the lower third is dark, since a large headline crosses it',
 			'1:1'  => 'a square frame, very close to the subject. One material or one gesture fills the image, with a shallow depth of field',
 		)[ $ratio ] ?? 'a frame that leaves some air around the subject';
+		if ( '' !== $room ) {
+			$framing = 'seen at the full width of a screen, with a readable background. ' . $room;
+		}
 		return implode(
 			"\n\n",
 			array_filter(
@@ -742,7 +758,7 @@ final class Prompts {
 					'THE FRAMING. The shape of the image is ' . $ratio . ', ' . $framing . '. The horizon is level and the vertical lines are vertical. The composition is decided, with one clear subject and no clutter.',
 					'THE CAMERA. Full frame digital camera with a fixed lens, handheld, at the distance and the height given in the shot. The focus is exactly on the subject, the blur behind it is the natural blur of a fast lens, and the highlights roll off softly. The exposure keeps detail in the brightest areas and lets the deepest shadows go dark. The grading is that of a printed magazine: neutral whites, dense blacks, true skin tones, no orange and teal effect and no exaggerated contrast.' . ( '' !== $color ? ' The color ' . $color . ' can come back once in the scene, on a small real object, only if it belongs there.' : '' ),
 					'THE REALITY. Everything in the frame exists and has been used: surfaces have fingerprints, small scratches, folds, crumbs or drops of water, fabric has weight, wood has grain, and objects are not perfectly aligned. The number and the scale of things are plausible. The light has one coherent source and every shadow agrees with it. Reflections show what they should show.',
-					'THE PEOPLE. If someone is in the shot, they are an ordinary person of the trade or a visitor, with natural skin, pores, small wrinkles and hair out of place, dressed for what they do. They are busy, seen from the side, from behind or cropped, and they do not pose, smile at the camera or look into the lens. Each hand has five fingers, is attached to an arm, and holds things the way a real hand does. If nobody is mentioned in the shot, nobody appears.',
+					'THE PEOPLE. If someone is in the shot, their age, their body and their clothes are the ones the shot describes. When it says nothing about them, they are an ordinary person of the trade or a visitor. They are adults unless the shot says otherwise, with natural skin, pores, small wrinkles and hair out of place, dressed for what they do. Unless the shot asks for something else, they are busy, seen from the side, from behind or cropped, and they do not pose, smile at the camera or look into the lens. Each hand has five fingers, is attached to an arm, and holds things the way a real hand does. If nobody is mentioned in the shot, nobody appears.',
 					'NEVER. No text, no letters, no numbers, no sign, no logo, no brand, no label, no watermark, no signature, no frame, no border, no collage and no split image. No illustration, no 3D render, no plastic skin, no glow, no lens flare, no floating dust, no artificial fog. None of the usual stock images: no stack of stones, no orchid on a towel, no candle on a tray, no handshake, no crossed arms, no person pointing at a screen, no white studio with a plant.',
 				)
 			)

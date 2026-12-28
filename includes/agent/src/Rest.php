@@ -341,7 +341,7 @@ final class Rest {
 				'audience' => self::clip( (string) $request['audience'], 400 ),
 				'preset'   => (string) ( $request['preset'] ?? $kept['preset'] ),
 				'brand'    => (string) ( $request['brand'] ?? $kept['brand'] ),
-			) + array_intersect_key( (array) get_option( self::BRIEF, array() ), array_flip( array( 'plan', 'planModel', 'planDate', 'direction' ) ) ),
+			) + array_intersect_key( (array) get_option( self::BRIEF, array() ), array_flip( array( 'plan', 'planModel', 'planDate', 'direction', 'made', 'openings' ) ) ),
 			false
 		);
 		return new \WP_REST_Response( self::stored_brief() );
@@ -575,7 +575,7 @@ final class Rest {
 		$cutout    = ! empty( $slot['cutout'] );
 		$direction = Direction::stored();
 		$color     = (string) ( $direction['look']['palette']['accent'] ?? self::stored_brief()['brand'] );
-		$prompt    = Prompts::image( $asked, $direction, $ratio, $cutout, $color );
+		$prompt    = Prompts::image( $asked, $direction, $ratio, $cutout, $color, (string) ( $slot['rooms'][ (string) $request['layout'] ] ?? '' ) );
 		$reference = $cutout ? '' : self::reference( (int) $request['reference'] );
 		if ( '' !== $reference ) {
 			$prompt .= "\n\nTHE IMAGE GIVEN. It is another photograph of the same shoot. Keep the same place, the same product, the same people and the same light and grading when they appear here, but make a different photograph: another angle, another distance, another moment.";

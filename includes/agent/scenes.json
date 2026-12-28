@@ -32,16 +32,33 @@
 		"cinema": {
 			"label": "Opening: full screen photo",
 			"role": "opener",
-			"use": "One photograph fills the screen under the header, with the headline very large at the bottom left. For a place, an atmosphere, a landscape, a craft: spa, hotel, restaurant, architect, travel.",
+			"use": "One photograph fills the screen under the header, and the words stand on it. The layout decides where, so two sites that open on a photograph never look alike. For a place, an atmosphere, a landscape, a craft, or when the owner asks for a full screen photograph.",
 			"fields": {
-				"heading": "3 to 8 words",
+				"layout": "where the words stand: low (headline at the bottom left), high (headline across the top, the subject stands under it), middle (everything centered), tower (one word per line down the left edge, for 2 to 4 short words), apart (the sentence cut in two, its first half at the top left, the second at the bottom right), corner (a smaller headline in a narrow column at the bottom right, so the photograph speaks first)",
+				"heading": "3 to 8 words, 2 to 4 with tower",
 				"text": "one or two sentences",
 				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
-				"image": "the establishing photograph, with a calm darker area in its lower left third"
+				"image": "the establishing photograph, framed for its layout: a calm, darker area exactly where the words stand, and the face and the body of the subject somewhere else"
 			},
 			"image": {
-				"ratio": "16:9"
-			}
+				"ratio": "16:9",
+				"rooms": {
+					"low": "A large headline is set over the lower third, so that area is calm and dark. The subject stands right of the center, with the face or the main gesture in the upper half",
+					"high": "A large headline is set over the upper 45 percent, so that area is an empty and rather dark wall, sky or ceiling. The whole subject, head included, stays under that line, in the center",
+					"middle": "A large headline is set over the center, so the image is wide, calm and rather dark there, with the subject low or on one side and no face near the center",
+					"tower": "A tall headline is set over the left half, so that half is empty and dark. The subject stands in the right third, seen from the head to the hips, turned toward the empty side",
+					"apart": "Words are set in the upper left corner and in the lower right corner, so both are empty and dark. The subject stands in the exact center",
+					"corner": "Words are set over the lower right quarter, so that quarter is empty and dark. The subject fills the left half, with the face in its upper area"
+				}
+			},
+			"layouts": [
+				"low",
+				"high",
+				"middle",
+				"tower",
+				"apart",
+				"corner"
+			]
 		},
 		"stage": {
 			"label": "Opening: headline then wide photo",
@@ -94,6 +111,94 @@
 			},
 			"itemImage": {
 				"ratio": "4:5"
+			}
+		},
+		"letters": {
+			"label": "Opening: photo in the letters",
+			"role": "opener",
+			"use": "One or two giant words as wide as the screen, and the photograph is seen inside the letters. The same photograph then opens under them. For a name or a word that is strong alone: a brand, an event, a material, a place name.",
+			"fields": {
+				"heading": "1 or 2 words, 4 to 14 letters in all",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "a photograph full of contrast, color and texture from edge to edge, since it is first seen through the letters"
+			},
+			"image": {
+				"ratio": "16:9"
+			}
+		},
+		"triptych": {
+			"label": "Opening: three tall photos",
+			"role": "opener",
+			"use": "Three tall photographs stand side by side and fill the screen from edge to edge, and one headline crosses the three. For people in action, a before and an after, three sides of one trade: sport, dance, a team, a kitchen, fashion.",
+			"fields": {
+				"heading": "2 to 5 words, they cross the three photographs",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link"
+			},
+			"items": {
+				"min": 3,
+				"max": 3,
+				"fields": {
+					"image": "three tall photographs of the same shoot, one subject each, cut at the same height, with a darker lower third"
+				}
+			},
+			"itemImage": {
+				"ratio": "9:16"
+			}
+		},
+		"wall": {
+			"label": "Opening: wall of words",
+			"role": "opener",
+			"use": "The headline fills the whole screen, line after line from edge to edge, and one photograph stands inside a line like a word. For a strong statement: a gym, an agency, a festival, a brand that takes sides.",
+			"fields": {
+				"heading": "3 to 7 short words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "a photograph with one clear subject in its center, readable in a wide and low frame"
+			},
+			"image": {
+				"ratio": "16:9"
+			}
+		},
+		"orbit": {
+			"label": "Opening: photos all around",
+			"role": "opener",
+			"use": "The headline stands alone in the middle of the ground, and five photographs around it run out of the edges of the screen and move at different depths. For a rich world where no single image is enough: a shop, a food market, a hotel, a studio, travel.",
+			"fields": {
+				"heading": "2 to 6 words",
+				"text": "one sentence",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link"
+			},
+			"items": {
+				"min": 5,
+				"max": 5,
+				"fields": {
+					"image": "five photographs that differ in subject and in distance"
+				}
+			},
+			"itemImage": {
+				"ratio": "4:5"
+			}
+		},
+		"reel": {
+			"label": "Opening: running photos",
+			"role": "opener",
+			"use": "The headline at the top on the plain ground, and under it a row of tall photographs that runs without end from one edge of the screen to the other. For dishes, products, works, courses, rooms.",
+			"fields": {
+				"heading": "3 to 7 words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link"
+			},
+			"items": {
+				"min": 5,
+				"max": 6,
+				"fields": {
+					"image": "five or six photographs, one subject each, seen from the same distance"
+				}
+			},
+			"itemImage": {
+				"ratio": "3:4"
 			}
 		},
 		"title": {

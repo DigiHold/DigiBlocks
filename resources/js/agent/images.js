@@ -120,7 +120,7 @@ export const resolveImages = async ( sections, { mode = agentData().images?.avai
 		let media = null;
 		try {
 			if ( 'ai' === mode ) {
-				const made = await makeImage( { query, alt: alt || '', shot, type: type || '', item: !! item, reference } );
+				const made = await makeImage( { query, alt: alt || '', shot, type: type || '', item: !! item, layout: holder.layout || '', reference } );
 				onCost( made.usage?.cost || 0 );
 				media = { id: made.id, url: made.url, alt: made.alt };
 				media = cutout ? await cut( media ) : media;

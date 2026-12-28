@@ -112,7 +112,7 @@ export const cleanSection = ( raw ) => {
  * @return {Array} Sections.
  */
 export const cleanPage = ( answer ) => {
-	const sections = ( Array.isArray( answer?.sections ) ? answer.sections : [] ).map( cleanSection ).filter( Boolean ).slice( 0, 12 );
+	const sections = ( Array.isArray( answer?.sections ) ? answer.sections : [] ).map( cleanSection ).filter( Boolean ).slice( 0, 14 );
 	const hero = sections.findIndex( ( s ) => 'hero' === s.type || 'opener' === catalog.sections[ s.type ].role );
 	if ( hero > 0 ) {
 		sections.unshift( sections.splice( hero, 1 )[ 0 ] );

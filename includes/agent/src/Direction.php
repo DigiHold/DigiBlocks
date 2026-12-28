@@ -34,7 +34,7 @@ final class Direction {
 		'motion'      => array( 'calm', 'lively' ),
 		'passage'     => array( 'cover', 'recede', 'uncover', 'melt', 'frame', 'lift', 'slide', 'lean', 'focus', 'slats', 'plain' ),
 		'reveal'      => array( 'rise', 'side', 'dissolve', 'iris' ),
-		'header'      => array( 'bar', 'split', 'panel' ),
+		'header'      => array( 'bar', 'split', 'panel', 'sign' ),
 		'footer'      => array( 'deep', 'paper' ),
 	);
 
@@ -86,6 +86,10 @@ final class Direction {
 			// What was already proposed, so the next one goes elsewhere.
 			$brief['made'] = array_slice( array_merge( (array) ( $brief['made'] ?? array() ), array( self::summary( $last ) ) ), -5 );
 		}
+		$opening = $direction['pages'][0]['scenes'][0] ?? array();
+		if ( array() !== $opening ) {
+			$brief['openings'] = array_slice( array_values( array_unique( array_merge( (array) ( $brief['openings'] ?? array() ), array( trim( $opening['type'] . ' ' . $opening['layout'] ) ) ) ) ), -8 );
+		}
 		if ( array() === $direction ) {
 			unset( $brief[ self::KEY ] );
 		} else {
@@ -107,7 +111,7 @@ final class Direction {
 			$look['display'],
 			$look['palette']['ground'] ?? '',
 			$look['palette']['accent'] ?? '',
-			implode( ', ', array_column( $direction['pages'][0]['scenes'] ?? array(), 'type' ) )
+			implode( ', ', array_map( static fn( array $scene ): string => trim( $scene['type'] . ' ' . ( $scene['layout'] ?? '' ) ), $direction['pages'][0]['scenes'] ?? array() ) )
 		);
 	}
 
@@ -121,6 +125,17 @@ final class Direction {
 	private static function some( array $names, int $count ): array {
 		shuffle( $names );
 		return array_slice( $names, 0, $count );
+	}
+
+	/**
+	 * The first screens this site can take: the ones it already had are left out.
+	 */
+	private static function openings(): string {
+		$had   = (array) ( ( (array) get_option( Rest::BRIEF, array() ) )['openings'] ?? array() );
+		$left  = static fn( array $names ): array => array_values( array_diff( $names, $had ) ) ?: $names;
+		$own   = self::some( $left( array( 'letters', 'triptych', 'wall', 'orbit', 'reel', 'stage', 'collage', 'poster', 'split left', 'split right' ) ), 3 );
+		$photo = self::some( $left( array( 'cinema high', 'cinema middle', 'cinema tower', 'cinema apart', 'cinema corner' ) ), 2 );
+		return '- Opening of the home page, with its layout: ' . implode( ', or ', $own ) . '. Take cinema only when the owner asks for one full screen photograph, and then ' . implode( ' or ', $photo ) . ', whichever leaves free the place they describe.';
 	}
 
 	/**
@@ -142,7 +157,7 @@ final class Direction {
 			'- Where the idea starts: ' . implode( ', or ', self::some( array( 'a material and what it does with time', 'a gesture of the trade, followed from start to end', 'a tool or an object that nobody notices', 'a sound or a silence', 'a color that belongs to this trade and that no competitor uses', 'the first minute of a visitor', 'what happens before the doors open', 'something cut, opened or seen from very close', 'the place around the building', 'a printed object of the trade, such as a ticket, a label or a card' ), 3 ) ) . '. A ray of light, golden hour or the seasons are the ideas everyone has.',
 			'- Headline faces: ' . implode( ', ', $faces ) . '.',
 			'- Ground: ' . implode( ', or ', self::some( $grounds, 2 ) ) . '.',
-			'- Opening of the home page: ' . implode( ', ', self::some( array( 'poster', 'cinema', 'stage', 'split', 'collage' ), 3 ) ) . '.',
+			self::openings(),
 			'- First great moment of the home page: ' . implode( ' or ', $moments ) . '. Second one: ' . implode( ' or ', self::some( array_values( array_diff( array( 'panorama', 'index', 'rail', 'chapters', 'mosaic' ), $moments ) ), 2 ) ) . '.',
 			'- passage: ' . self::some( array_diff( self::CHOICES['passage'], array( 'plain' ) ), 1 )[0] . '. reveal: ' . self::some( self::CHOICES['reveal'], 1 )[0] . '. header: ' . implode( ' or ', self::some( self::CHOICES['header'], 2 ) ) . '. corners: ' . implode( ' or ', self::some( self::CHOICES['corners'], 2 ) ) . '.',
 		);
@@ -208,13 +223,14 @@ final class Direction {
 				continue;
 			}
 			$plan = array();
-			foreach ( array_slice( (array) ( $page['scenes'] ?? array() ), 0, 11 ) as $scene ) {
+			foreach ( array_slice( (array) ( $page['scenes'] ?? array() ), 0, 14 ) as $scene ) {
 				$type = (string) ( $scene['type'] ?? '' );
 				if ( ! isset( $scenes[ $type ] ) ) {
 					continue;
 				}
 				$plan[] = array(
 					'type'    => $type,
+					'layout'  => in_array( $scene['layout'] ?? '', (array) ( $scenes[ $type ]['layouts'] ?? array() ), true ) ? $scene['layout'] : '',
 					'tone'    => isset( Prompts::scene_tones()[ $scene['tone'] ?? '' ] ) ? $scene['tone'] : 'paper',
 					'purpose' => $line( $scene['purpose'] ?? '', 900 ),
 					'menu'    => $line( $scene['menu'] ?? '', 24 ),
@@ -321,7 +337,7 @@ final class Direction {
 			$lines[] = '';
 			$lines[] = 'Scenes of this page, in this order, with these tones. Write each one, once:';
 			foreach ( $plan['scenes'] as $i => $scene ) {
-				$lines[] = ( $i + 1 ) . '. ' . $scene['type'] . ' on ' . $scene['tone'] . ': ' . $scene['purpose'];
+				$lines[] = ( $i + 1 ) . '. ' . $scene['type'] . ( empty( $scene['layout'] ) ? '' : ' (layout ' . $scene['layout'] . ')' ) . ' on ' . $scene['tone'] . ': ' . $scene['purpose'];
 			}
 		}
 		return $lines;

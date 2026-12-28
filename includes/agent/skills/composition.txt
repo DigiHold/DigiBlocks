@@ -6,8 +6,10 @@ The visitor must feel that the whole site was directed, from the first screen to
 - Every home page has a great moment right after the opening or one scene later: chapters, stack or rail. It has a second one after the middle: panorama or index. Between them, one calm scene.
 - Never place two scenes with the same structure one after the other. Two scenes made of words only never follow each other either.
 - A scene of words only is rare: one manifesto, and what the visitor has to look up, such as prices, questions or opening hours.
-- A home page has 7 to 9 scenes, an inner page has 4 to 6. The only page of a site has 8 to 11, since it says everything, and its great moments are spread from the top to the bottom. An inner page also has one scene that fills the screen or plays with the scroll, and it is not the one of the page before it.
+- A home page has 7 to 9 scenes, an inner page has 4 to 6. The only page of a site has 8 to 11, since it says everything, and up to 14 when the owner lists more sections, since none of theirs is left out, and its great moments are spread from the top to the bottom. An inner page also has one scene that fills the screen or plays with the scroll, and it is not the one of the page before it.
 - Use each kind of scene once on a page. Two pages of the site never share the same order.
+- The first screen is what the visitor judges the site on, and a full screen photograph with its headline at the bottom left is the one every site has. Take the opening on the table for this site, with its layout. When the owner describes the first screen, their words come first: the space they leave empty is where the headline stands, so space above the subject calls for the layout high, and space on one side calls for tower or corner.
+- A headline never stands on the face or the body of the subject. The photograph is framed for its layout, and the empty area is where the words are.
 - The opening of the home page and the opening of the inner pages differ.
 - Keep one ground for most of the page, and let the photographs bring the changes. Change it once or twice, for a reason: a long passage on tint or ink, or a single scene on accent.
 - Put the strongest photograph in the first screen, the second strongest in the great moment, and the quietest at the end.

@@ -54,6 +54,7 @@ Avoid: neon, black and red, words like "beast" or "warrior".
 - **The facts.** Give your prices, hours, address, phone number, team and years in business. The agent uses every fact you give and never invents one.
 - **The pages.** Name them, and say what each one has to do. You can also ask for a site of one page: list its sections in order, and the menu then leads to them.
 - **The style.** Describe materials, light and places instead of adjectives. "Raw concrete, morning light" says more than "modern and professional".
+- **The first screen.** Say what the visitor sees first and where the words stand: "three tall photographs side by side, with one giant word across them", "the woman at the bottom, empty wall above her for the headline". Without this, the agent picks an opening your last sites didn't have.
 - **The photographs.** Describe the place, the hour, the light and the people once, then each photograph you have in mind: what it shows, from how close, and on which page. The agent takes yours first and invents only the others.
 - **The header, the footer and the buttons.** Give the words of the main button and what the footer holds.
 - **What you don't want.** Colors, words and images to avoid are as useful as the ones you like.
@@ -62,7 +63,7 @@ You can write in any language, and the site is written in the same one unless yo
 
 ### Every site is different
 
-Two sites of the same trade don't look alike. For each site the agent starts from other typefaces, another ground color, other kinds of scenes, and other ways for the photographs and the scenes to follow each other. If the first site isn't what you had in mind, send your request again: the agent remembers what it already proposed for this site and goes in another direction. To keep something, such as a color or an effect, name it in your request.
+Two sites of the same trade don't look alike. For each site the agent starts from other typefaces, another ground color, another first screen, other kinds of scenes, and other ways for the photographs and the scenes to follow each other. If the first site isn't what you had in mind, send your request again: the agent remembers what it already proposed for this site and goes in another direction. To keep something, such as a color or an effect, name it in your request.
 
 ## Choose more yourself
 

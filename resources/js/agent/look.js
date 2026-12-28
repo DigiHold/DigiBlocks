@@ -101,6 +101,9 @@ const fluid = ( min, vw, max ) => `clamp(${ Math.round( min ) }px, ${ round( vw 
 
 const FACTOR = { quiet: 0.78, large: 1, monumental: 1.24 };
 
+/** Letters a word is worth: M and W take the room of nearly two. */
+export const broad = ( word ) => word.length + ( word.match( /[mw]/gi ) || [] ).length * 0.7;
+
 /**
  * Size of a headline that has to fill a width: the longest word always fits, and the sentence holds in a few lines.
  *
@@ -109,12 +112,12 @@ const FACTOR = { quiet: 0.78, large: 1, monumental: 1.24 };
  * @param {Object} box   share of the screen width it can take on desktop, tablet and phone for the one on these screens, lines on desktop and on a phone, cap in vw.
  * @return {Object} Font size for the three screens.
  */
-export const fit = ( text, look, { share = 88, tablet = Math.max( share, 88 ), phone = 88, lines = 2, phoneLines = 4, cap = 12 } = {} ) => {
+export const fit = ( text, look, { share = 88, tablet = Math.max( share, 88 ), phone = 88, lines = 2, phoneLines = 4, cap = 12, phoneCap = 21 } = {} ) => {
 	const words = String( text || '' ).trim().replace( / ([!?:;»])/g, '\u00a0$1' ).split( ' ' );
 	/** Lines the words take when each one holds this many letters. */
 	const count = ( letters ) =>
 		words.reduce( ( [ total, line ], word ) => ( line && line + 1 + word.length > letters ? [ total + 1, word.length ] : [ total, line + ( line ? 1 : 0 ) + word.length ] ), [ 1, 0 ] )[ 0 ];
-	const longest = Math.max( ...words.map( ( word ) => word.length ), 4 );
+	const longest = Math.max( ...words.map( broad ), 4 );
 	const at = ( room, most, wanted ) => {
 		let value = most;
 		while ( value > 3 && ( longest > room / ( value * look.display.width * 1.18 ) || count( room / ( value * look.display.width * 1.06 ) ) > wanted ) ) {
@@ -127,7 +130,7 @@ export const fit = ( text, look, { share = 88, tablet = Math.max( share, 88 ), p
 	return {
 		desktop: { value: fluid( 40, desktop, desktop * 17.2 ), unit: null },
 		tablet: { value: at( tablet, most * 1.25, lines + 1 ), unit: 'vw' },
-		mobile: { value: at( phone, 21, phoneLines ), unit: 'vw' },
+		mobile: { value: at( phone, phoneCap, phoneLines ), unit: 'vw' },
 	};
 };
 

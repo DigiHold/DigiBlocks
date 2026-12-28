@@ -4,7 +4,7 @@ Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ The [DigiBlocks page](https://digihold.me/wordpress-gutenberg-blocks/?utm_source
 
 One sentence is enough to start, and two sites of the same trade don't look alike. The agent turns it into a complete brief, as a design studio would, and you can read that brief on the screen while the pages are built. A longer request gives a site that looks more like you, because the agent follows every detail you write, from your prices to the photographs you want.
 
-The pages are made of large scenes that move with the scroll. A photograph opens between two halves of a sentence until it fills the screen, a film of full screen photographs goes from one to the next with its words, and each scene slides over the one before it. These effects need no library and stay off for visitors who ask for less motion.
+The pages are made of large scenes that move with the scroll. A photograph opens between two halves of a sentence until it fills the screen, a film of full screen photographs goes from one to the next with its words, and each site gets its own first screen and its own way to pass from one scene to the next. These effects need no library and stay off for visitors who ask for less motion.
 
 The photographs are made for your site by an AI image model, with the same light and the same place from one page to the next. Without an image model, the agent picks them from free photo libraries. Each one lands in your media library with its alternative text.
 
@@ -177,6 +177,16 @@ Only when you tick the box of the email offer and click its button, the plugin s
 10. DigiBlocks Pro, the Posts block showing the latest articles.
 
 == Changelog ==
+
+= 1.5.0 - December 29, 2026 =
+* Added: The agent builds a whole site from one request. It writes a complete brief, designs every page, makes the photographs, and creates the header and the footer when your theme is a block theme.
+* Added: Pages are made of large scenes that move with the scroll. There are 16 first screens and 10 ways to pass from one scene to the next, and the agent avoids the first screens it already used, so two sites don't look alike. Visitors who ask for less motion see still pages.
+* Added: The agent keeps the prices, the sections and the photographs you describe, in a request of up to 12,000 characters. It can also build a site of one page, with a menu that leads to its sections.
+* Added: The agent looks at captures of each page it wrote, gives the page a score out of 10 and corrects its worst defects once.
+* Added: One button publishes the whole site, and one click puts your former home page, header, footer and site name back.
+* Added: Claude, Cursor and Codex can build the same sites over MCP.
+* Updated: The default AI spending limit is $10 a day instead of $5. A limit you already saved stays the same.
+* Updated: The pages you already have don't change with this version.
 
 = 1.4.2 - December 27, 2026 =
 * Updated: The agent sends every AI request through the AI Client of WordPress. WordPress reads the key you saved on the Connectors screen, and DigiBlocks never does. You have nothing to set up again.

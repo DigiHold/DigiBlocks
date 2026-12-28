@@ -1,10 +1,10 @@
-# DigiBlocks: AI Page Builder, MCP and Block Library 1.4.2, de_DE
+# DigiBlocks: AI Page Builder, MCP and Block Library 1.5.0, de_DE
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.4.2\n"
+"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
-"POT-Creation-Date: 2026-12-27T10:53:44+00:00\n"
-"PO-Revision-Date: 2026-12-27T10:55:01+00:00\n"
+"POT-Creation-Date: 2026-12-28T23:56:18+00:00\n"
+"PO-Revision-Date: 2026-12-28T23:56:33+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: de_DE\n"
 "Language: de_DE\n"
@@ -43,11 +43,11 @@ msgstr "https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_cam
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: admin/dashboard.php:26 admin/settings.php:37 includes/class-digiblocks.php:1826 includes/class-digiblocks.php:1827 resources/js/agent/app/settings-view.js:102 resources/js/agent/app/shell.js:15
+#: admin/dashboard.php:26 admin/settings.php:37 includes/class-digiblocks.php:1834 includes/class-digiblocks.php:1835 resources/js/agent/app/settings-view.js:102 resources/js/agent/app/shell.js:15
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: admin/dashboard.php:31 admin/settings.php:42 resources/js/agent/app/agent-view.js:326
+#: admin/dashboard.php:31 admin/settings.php:42
 msgid "AI"
 msgstr "KI"
 
@@ -107,11 +107,11 @@ msgstr "Asset-Verwaltung"
 msgid "Regenerate all DigiBlocks CSS, JavaScript, and typography files. This will scan all posts and recreate asset files."
 msgstr "Erstelle alle CSS-, JavaScript- und Typografie-Dateien von DigiBlocks neu. Dabei werden alle Beiträge gescannt und die Asset-Dateien neu angelegt."
 
-#: admin/settings.php:68 includes/class-digiblocks.php:2209
+#: admin/settings.php:68 includes/class-digiblocks.php:2217
 msgid "Regenerate All Assets"
 msgstr "Alle Assets neu erstellen"
 
-#: admin/settings.php:76 includes/class-digiblocks.php:2211
+#: admin/settings.php:76 includes/class-digiblocks.php:2219
 msgid "Regenerating assets..."
 msgstr "Assets werden neu erstellt …"
 
@@ -537,7 +537,7 @@ msgstr "Bitte gib eine gültige Zahl ein."
 msgid "Popular"
 msgstr "Beliebt"
 
-#: blocks/icon-box/styles.php:152 includes/class-digiblocks-install.php:101 includes/class-digiblocks-install.php:154 includes/class-digiblocks.php:2233 blocks/buttons/index.js:208 blocks/icon-box/index.js:821
+#: blocks/icon-box/styles.php:152 includes/class-digiblocks-install.php:101 includes/class-digiblocks-install.php:154 includes/class-digiblocks.php:2241 blocks/buttons/index.js:208 blocks/icon-box/index.js:821
 msgid "Learn More"
 msgstr "Mehr erfahren"
 
@@ -617,49 +617,53 @@ msgstr "%s ist gerade überlastet. Versuche es in einer Minute erneut."
 msgid "%1$s rejected the request (HTTP %2$d): %3$s"
 msgstr "%1$s hat die Anfrage abgelehnt (HTTP %2$d): %3$s"
 
-#: includes/agent/src/Ai/Client.php:257
+#: includes/agent/src/Ai/Client.php:285
 msgid "OpenAI declined this request, so describe the page in other words."
 msgstr "OpenAI hat diese Anfrage abgelehnt. Beschreibe die Seite mit anderen Worten."
 
-#: includes/agent/src/Ai/Client.php:257
+#: includes/agent/src/Ai/Client.php:285
 msgid "Claude declined this request, so describe the page in other words."
 msgstr "Claude hat diese Anfrage abgelehnt. Beschreibe die Seite mit anderen Worten."
 
-#: includes/agent/src/Ai/Client.php:330
+#: includes/agent/src/Ai/Client.php:358
 msgid "Claude declined this request, so describe the site in other words."
 msgstr "Claude hat diese Anfrage abgelehnt. Beschreibe die Website mit anderen Worten."
 
-#: includes/agent/src/Ai/Client.php:333
+#: includes/agent/src/Ai/Client.php:361
 msgid "The research took too long, so try again."
 msgstr "Die Recherche hat zu lange gedauert. Versuche es erneut."
 
-#: includes/agent/src/Ai/Client.php:370
+#: includes/agent/src/Ai/Client.php:400
 msgid "This AI service does not make images."
 msgstr "Dieser KI-Dienst erstellt keine Bilder."
 
-#: includes/agent/src/Ai/Client.php:416
+#: includes/agent/src/Ai/Client.php:452
 msgid "Google refused this image description for safety reasons."
 msgstr "Google hat diese Bildbeschreibung aus Sicherheitsgründen abgelehnt."
 
-#: includes/agent/src/Ai/Client.php:418
+#: includes/agent/src/Ai/Client.php:454
 msgid "OpenAI returned no image."
 msgstr "OpenAI hat kein Bild zurückgegeben."
 
-#: includes/agent/src/Ai/Client.php:418
+#: includes/agent/src/Ai/Client.php:454
 msgid "Google returned no image."
 msgstr "Google hat kein Bild zurückgegeben."
 
-#: includes/agent/src/Ai/Client.php:429
+#: includes/agent/src/Ai/Client.php:465
 msgid "DigiBlocks does not support this AI service."
 msgstr "DigiBlocks unterstützt diesen KI-Dienst nicht."
 
 #. translators: %s: AI vendor name.
-#: includes/agent/src/Ai/Client.php:433
+#: includes/agent/src/Ai/Client.php:469
 #, php-format
 msgid "There is no API key for %s. Add it in Settings > Connectors."
 msgstr "Es gibt keinen API-Schlüssel für %s. Füge ihn unter Einstellungen > Konnektoren hinzu."
 
-#: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:397 includes/class-digiblocks.php:1797 includes/class-digiblocks.php:1798
+#: includes/agent/src/Library.php:37
+msgid "The AI did not return a usable image, so try again."
+msgstr "Die KI hat kein nutzbares Bild geliefert. Versuche es erneut."
+
+#: includes/agent/src/Mcp/Abilities.php:35 includes/class-digiblocks.php:401 includes/class-digiblocks.php:1805 includes/class-digiblocks.php:1806
 msgid "DigiBlocks"
 msgstr "DigiBlocks"
 
@@ -699,57 +703,61 @@ msgstr "Dieser WordPress-Benutzer darf keine Seiten bearbeiten."
 msgid "This section was written by an AI app and is built the first time you open the page in the editor."
 msgstr "Dieser Abschnitt wurde von einer KI-App geschrieben und wird erstellt, sobald du die Seite zum ersten Mal im Editor öffnest."
 
-#: includes/agent/src/Preview.php:86
-msgid "This page is too long to preview."
-msgstr "Diese Seite ist zu lang für eine Vorschau."
-
-#: includes/agent/src/Preview.php:129
-msgid "This preview is only for the person who made it. Open it again from the DigiBlocks agent."
-msgstr "Diese Vorschau ist nur für die Person bestimmt, die sie erstellt hat. Öffne sie erneut über den DigiBlocks-Agenten."
-
-#: includes/agent/src/Preview.php:133
-msgid "This preview has expired. Open it again from the DigiBlocks agent."
-msgstr "Diese Vorschau ist abgelaufen. Öffne sie erneut über den DigiBlocks-Agenten."
-
-#: includes/agent/src/Rest.php:306
+#: includes/agent/src/Rest.php:381
 msgid "This model is not in the list."
 msgstr "Dieses Modell ist nicht in der Liste."
 
-#: includes/agent/src/Rest.php:334
+#: includes/agent/src/Rest.php:410
 msgid "This section is too long for the agent."
 msgstr "Dieser Abschnitt ist zu lang für den Agenten."
 
-#: includes/agent/src/Rest.php:349
+#: includes/agent/src/Rest.php:428
+msgid "Say in a few words which site you want."
+msgstr "Sag in wenigen Worten, welche Website du möchtest."
+
+#: includes/agent/src/Rest.php:439
+msgid "The brief came back incomplete, so try again."
+msgstr "Das Briefing kam unvollständig an, versuche es noch einmal."
+
+#: includes/agent/src/Rest.php:456
+msgid "This page is too long for the agent."
+msgstr "Diese Seite ist zu lang für den Agenten."
+
+#: includes/agent/src/Rest.php:501
 msgid "Choose the research model on the Agent screen first."
 msgstr "Wähle zuerst in der Ansicht „Agent“ das Modell für die Recherche aus."
 
-#: includes/agent/src/Rest.php:362
-msgid "Choose at least one page."
-msgstr "Wähle mindestens eine Seite aus."
-
-#: includes/agent/src/Rest.php:386
+#: includes/agent/src/Rest.php:526
 msgid "The research came back empty, so try again."
 msgstr "Die Recherche hat kein Ergebnis geliefert. Versuche es erneut."
 
-#: includes/agent/src/Rest.php:419
+#: includes/agent/src/Rest.php:559
 msgid "Choose an image model on the Agent screen first."
 msgstr "Wähle zuerst in der Ansicht „Agent“ ein Bildmodell aus."
 
-#: includes/agent/src/Rest.php:441
-msgid "The AI did not return a usable image, so try again."
-msgstr "Die KI hat kein nutzbares Bild geliefert. Versuche es erneut."
+#: includes/agent/src/Rest.php:570
+msgid "Say what the image shows."
+msgstr "Beschreibe, was das Bild zeigt."
 
-#: includes/agent/src/Rest.php:490
+#: includes/agent/src/Rest.php:648
 msgid "Add the API key of Claude, OpenAI or Gemini in Settings > Connectors first."
 msgstr "Füge zuerst unter Einstellungen > Konnektoren den API-Schlüssel von Claude, OpenAI oder Gemini hinzu."
 
-#: includes/agent/src/Rest.php:501
+#: includes/agent/src/Rest.php:659
 msgid "The answer was cut before its end. Try again, or describe a shorter page."
 msgstr "Die Antwort wurde vor dem Ende abgeschnitten. Versuche es erneut oder beschreibe eine kürzere Seite."
 
-#: includes/agent/src/Rest.php:507
+#: includes/agent/src/Rest.php:665
 msgid "The AI answered in a form the agent cannot read, so try again."
 msgstr "Die KI hat in einem Format geantwortet, das der Agent nicht lesen kann. Versuche es erneut."
+
+#: includes/agent/src/Site.php:180
+msgid "One of these pages no longer exists, so nothing was published. Reload the screen and try again."
+msgstr "Eine dieser Seiten gibt es nicht mehr, daher wurde nichts veröffentlicht. Lade den Bildschirm neu und versuche es noch einmal."
+
+#: includes/agent/src/Site.php:278
+msgid "There is nothing to undo."
+msgstr "Es gibt nichts rückgängig zu machen."
 
 #: includes/class-digiblocks-ai-budget.php:206
 msgid "The AI spending limit is set to $0 in DigiBlocks > Settings, so no AI request is sent."
@@ -827,7 +835,7 @@ msgstr "Zähler"
 msgid "Display animated numerical counters."
 msgstr "Zeige Zahlen als animierte Zähler an."
 
-#: includes/class-digiblocks-blocks-data.php:74 resources/js/agent/app/agent-view.js:26
+#: includes/class-digiblocks-blocks-data.php:74 resources/js/agent/app/agent-view.js:23
 msgid "FAQ"
 msgstr "FAQ"
 
@@ -1093,19 +1101,19 @@ msgstr "Das Bild konnte nicht gespeichert werden"
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: includes/class-digiblocks-install.php:108 includes/class-digiblocks.php:2231
+#: includes/class-digiblocks-install.php:108 includes/class-digiblocks.php:2239
 msgid "Activate Plugin"
 msgstr "Plugin aktivieren"
 
-#: includes/class-digiblocks-install.php:114 includes/class-digiblocks.php:2229
+#: includes/class-digiblocks-install.php:114 includes/class-digiblocks.php:2237
 msgid "Install Plugin"
 msgstr "Plugin installieren"
 
-#: includes/class-digiblocks-install.php:161 includes/class-digiblocks.php:2232
+#: includes/class-digiblocks-install.php:161 includes/class-digiblocks.php:2240
 msgid "Activate Theme"
 msgstr "Theme aktivieren"
 
-#: includes/class-digiblocks-install.php:167 includes/class-digiblocks.php:2230
+#: includes/class-digiblocks-install.php:167 includes/class-digiblocks.php:2238
 msgid "Install Theme"
 msgstr "Theme installieren"
 
@@ -1265,381 +1273,381 @@ msgstr "Bitte prüfe die E-Mail-Adresse und versuche es erneut."
 msgid "The email couldn't be sent, so please try again in a minute."
 msgstr "Die E-Mail konnte nicht gesendet werden. Bitte versuche es in einer Minute erneut."
 
-#: includes/class-digiblocks.php:406
+#: includes/class-digiblocks.php:410
 msgid "DigiBlocks DigiCommerce"
 msgstr "DigiBlocks DigiCommerce"
 
-#: includes/class-digiblocks.php:415
+#: includes/class-digiblocks.php:419
 msgid "DigiBlocks WooCommerce"
 msgstr "DigiBlocks WooCommerce"
 
-#: includes/class-digiblocks.php:423
+#: includes/class-digiblocks.php:427
 msgid "DigiBlocks Theme"
 msgstr "DigiBlocks Theme"
 
-#: includes/class-digiblocks.php:491
+#: includes/class-digiblocks.php:495
 msgid "Want More Features?"
 msgstr "Du möchtest mehr Funktionen?"
 
-#: includes/class-digiblocks.php:493
+#: includes/class-digiblocks.php:497
 msgid "Unlock the full potential of DigiBlocks"
 msgstr "Schöpfe das volle Potenzial von DigiBlocks aus"
 
-#: includes/class-digiblocks.php:499
+#: includes/class-digiblocks.php:503
 msgid "DigiBlocks Pro supercharges your website with powerful blocks designed specifically for WooCommerce and DigiCommerce. Build stunning product pages, shopping carts, and complete e-commerce experiences with ease. Plus, we're constantly adding new blocks and features to keep your site ahead of the curve."
 msgstr "DigiBlocks Pro erweitert deine Website um leistungsstarke Blöcke, die speziell für WooCommerce und DigiCommerce entwickelt wurden. Erstelle mühelos beeindruckende Produktseiten, Warenkörbe und komplette Shop-Erlebnisse. Außerdem fügen wir laufend neue Blöcke und Funktionen hinzu, damit deine Website immer einen Schritt voraus ist."
 
-#: includes/class-digiblocks.php:502
+#: includes/class-digiblocks.php:506
 msgid "Get DigiBlocks Pro"
 msgstr "DigiBlocks Pro holen"
 
-#: includes/class-digiblocks.php:515
+#: includes/class-digiblocks.php:519
 msgid "Grow Your Business"
 msgstr "Lass dein Unternehmen wachsen"
 
-#: includes/class-digiblocks.php:524
+#: includes/class-digiblocks.php:528
 msgid "Transform your site into a conversion-optimized ecommerce designed specifically for selling <strong>digital products</strong>, <strong>booking services</strong>, and delivering <strong>online courses</strong>. Lightning-fast checkout, secure digital delivery, and professional payment processing built to maximize your revenue and scale your digital business."
 msgstr "Verwandle deine Website in einen auf Conversions optimierten Onlineshop, der speziell für den Verkauf <strong>digitaler Produkte</strong> und <strong>buchbarer Services</strong> sowie für <strong>Onlinekurse</strong> entwickelt wurde. Die blitzschnelle Kasse, die sichere digitale Auslieferung und die professionelle Zahlungsabwicklung sind darauf ausgelegt, deinen Umsatz zu maximieren und dein digitales Geschäft wachsen zu lassen."
 
-#: includes/class-digiblocks.php:550
+#: includes/class-digiblocks.php:554
 msgid "The fastest WordPress theme ever built—DigiFlash delivers blazing speed with perfect performance scores. Features a powerful Full Site Editing system that lets you create custom <strong>headers</strong>, <strong>footers</strong>, <strong>archives</strong>, and <strong>page templates</strong> with 60+ block patterns. Build lightning-fast, visually stunning websites with zero code and maximum creative control."
 msgstr "Das schnellste WordPress-Theme, das je gebaut wurde: DigiFlash ist rasend schnell und erzielt perfekte Performance-Werte. Mit dem leistungsstarken System für die vollständige Website-Bearbeitung erstellst du individuelle <strong>Header</strong>, <strong>Footer</strong>, <strong>Archive</strong> und <strong>Seiten-Templates</strong> mit über 60 Block-Vorlagen. Baue blitzschnelle, beeindruckende Websites ohne Code und mit maximaler kreativer Kontrolle."
 
-#: includes/class-digiblocks.php:576
+#: includes/class-digiblocks.php:580
 msgid "Resources"
 msgstr "Ressourcen"
 
-#: includes/class-digiblocks.php:585 resources/js/agent/app/shell.js:32
+#: includes/class-digiblocks.php:589 resources/js/agent/app/shell.js:32
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: includes/class-digiblocks.php:588
+#: includes/class-digiblocks.php:592
 msgid "Step-by-step guides to help you get the most out of DigiBlocks."
 msgstr "Schritt-für-Schritt-Anleitungen, mit denen du das Beste aus DigiBlocks herausholst."
 
-#: includes/class-digiblocks.php:591
+#: includes/class-digiblocks.php:595
 msgid "View Documentation"
 msgstr "Dokumentation ansehen"
 
-#: includes/class-digiblocks.php:603
+#: includes/class-digiblocks.php:607
 msgid "Expert Support"
 msgstr "Support von Experten"
 
-#: includes/class-digiblocks.php:606
+#: includes/class-digiblocks.php:610
 msgid "Get help from our dedicated team whenever you face an issue."
 msgstr "Unser engagiertes Team hilft dir, wann immer du ein Problem hast."
 
-#: includes/class-digiblocks.php:609
+#: includes/class-digiblocks.php:613
 msgid "Get Support"
 msgstr "Support erhalten"
 
-#: includes/class-digiblocks.php:621
+#: includes/class-digiblocks.php:625
 msgid "Join Community"
 msgstr "Community beitreten"
 
-#: includes/class-digiblocks.php:624
+#: includes/class-digiblocks.php:628
 msgid "Connect with other users and developers to share ideas and solutions."
 msgstr "Tausche mit anderen Benutzern und Entwicklern Ideen und Lösungen aus."
 
-#: includes/class-digiblocks.php:627
+#: includes/class-digiblocks.php:631
 msgid "Connect with Us"
 msgstr "Mit uns vernetzen"
 
-#: includes/class-digiblocks.php:639
+#: includes/class-digiblocks.php:643
 msgid "Rate DigiBlocks"
 msgstr "DigiBlocks bewerten"
 
-#: includes/class-digiblocks.php:642
+#: includes/class-digiblocks.php:646
 msgid "Enjoying DigiBlocks? Show your support by leaving a review."
 msgstr "Gefällt dir DigiBlocks? Unterstütze uns mit einer Rezension."
 
-#: includes/class-digiblocks.php:645
+#: includes/class-digiblocks.php:649
 msgid "Leave a Review"
 msgstr "Rezension schreiben"
 
-#: includes/class-digiblocks.php:1808 resources/js/agent/editor.js:203 resources/js/agent/editor.js:204
+#: includes/class-digiblocks.php:1816 resources/js/agent/editor.js:216 resources/js/agent/editor.js:217
 msgid "DigiBlocks Agent"
 msgstr "DigiBlocks-Agent"
 
-#: includes/class-digiblocks.php:1809 resources/js/agent/app/shell.js:13
+#: includes/class-digiblocks.php:1817 resources/js/agent/app/shell.js:13
 msgid "Agent"
 msgstr "Agent"
 
-#: includes/class-digiblocks.php:1817 includes/class-digiblocks.php:1818 resources/js/agent/app/blocks-view.js:63 resources/js/agent/app/shell.js:14
+#: includes/class-digiblocks.php:1825 includes/class-digiblocks.php:1826 resources/js/agent/app/blocks-view.js:63 resources/js/agent/app/shell.js:14
 msgid "Blocks"
 msgstr "Blöcke"
 
-#: includes/class-digiblocks.php:1839
+#: includes/class-digiblocks.php:1847
 msgid "You are not allowed to change these settings."
 msgstr "Du darfst diese Einstellungen nicht ändern."
 
-#: includes/class-digiblocks.php:2078
+#: includes/class-digiblocks.php:2086
 msgctxt "icon style"
 msgid "Solid"
 msgstr "Gefüllt"
 
-#: includes/class-digiblocks.php:2079
+#: includes/class-digiblocks.php:2087
 msgid "Regular"
 msgstr "Normal"
 
-#: includes/class-digiblocks.php:2080
+#: includes/class-digiblocks.php:2088
 msgid "Brands"
 msgstr "Marken"
 
-#: includes/class-digiblocks.php:2083
+#: includes/class-digiblocks.php:2091
 msgid "Navigation"
 msgstr "Navigation"
 
-#: includes/class-digiblocks.php:2084
+#: includes/class-digiblocks.php:2092
 msgid "Social"
 msgstr "Soziale Netzwerke"
 
-#: includes/class-digiblocks.php:2085
+#: includes/class-digiblocks.php:2093
 msgid "E-commerce"
 msgstr "E-Commerce"
 
-#: includes/class-digiblocks.php:2086
+#: includes/class-digiblocks.php:2094
 msgid "Business"
 msgstr "Business"
 
-#: includes/class-digiblocks.php:2087
+#: includes/class-digiblocks.php:2095
 msgid "Users"
 msgstr "Benutzer"
 
-#: includes/class-digiblocks.php:2088
+#: includes/class-digiblocks.php:2096
 msgid "Files"
 msgstr "Dateien"
 
-#: includes/class-digiblocks.php:2089
+#: includes/class-digiblocks.php:2097
 msgid "Charts"
 msgstr "Diagramme"
 
-#: includes/class-digiblocks.php:2092
+#: includes/class-digiblocks.php:2100
 msgid "Accessibility"
 msgstr "Barrierefreiheit"
 
-#: includes/class-digiblocks.php:2093
+#: includes/class-digiblocks.php:2101
 msgid "Animals"
 msgstr "Tiere"
 
-#: includes/class-digiblocks.php:2094
+#: includes/class-digiblocks.php:2102
 msgid "Automotive"
 msgstr "Fahrzeuge"
 
-#: includes/class-digiblocks.php:2095
+#: includes/class-digiblocks.php:2103
 msgid "Buildings"
 msgstr "Gebäude"
 
-#: includes/class-digiblocks.php:2096
+#: includes/class-digiblocks.php:2104
 msgid "Clothing"
 msgstr "Kleidung"
 
-#: includes/class-digiblocks.php:2097
+#: includes/class-digiblocks.php:2105
 msgid "Communication"
 msgstr "Kommunikation"
 
-#: includes/class-digiblocks.php:2098
+#: includes/class-digiblocks.php:2106
 msgid "Computers"
 msgstr "Computer"
 
-#: includes/class-digiblocks.php:2099 resources/js/agent/ui.js:206
+#: includes/class-digiblocks.php:2107 resources/js/agent/ui.js:218
 msgid "Design"
 msgstr "Design"
 
-#: includes/class-digiblocks.php:2100
+#: includes/class-digiblocks.php:2108
 msgid "Editors"
 msgstr "Editoren"
 
-#: includes/class-digiblocks.php:2101
+#: includes/class-digiblocks.php:2109
 msgid "Energy"
 msgstr "Energie"
 
-#: includes/class-digiblocks.php:2102
+#: includes/class-digiblocks.php:2110
 msgid "Food"
 msgstr "Essen"
 
-#: includes/class-digiblocks.php:2103
+#: includes/class-digiblocks.php:2111
 msgid "Games"
 msgstr "Spiele"
 
-#: includes/class-digiblocks.php:2104
+#: includes/class-digiblocks.php:2112
 msgid "Hands"
 msgstr "Hände"
 
-#: includes/class-digiblocks.php:2105
+#: includes/class-digiblocks.php:2113
 msgid "Health"
 msgstr "Gesundheit"
 
-#: includes/class-digiblocks.php:2106
+#: includes/class-digiblocks.php:2114
 msgid "Household"
 msgstr "Haushalt"
 
-#: includes/class-digiblocks.php:2107 resources/js/agent/app/settings-view.js:186
+#: includes/class-digiblocks.php:2115 resources/js/agent/app/settings-view.js:186
 msgid "Maps"
 msgstr "Karten"
 
-#: includes/class-digiblocks.php:2108
+#: includes/class-digiblocks.php:2116
 msgid "Mathematical"
 msgstr "Mathematik"
 
-#: includes/class-digiblocks.php:2109
+#: includes/class-digiblocks.php:2117
 msgid "Media"
 msgstr "Medien"
 
-#: includes/class-digiblocks.php:2110
+#: includes/class-digiblocks.php:2118
 msgid "Money"
 msgstr "Geld"
 
-#: includes/class-digiblocks.php:2111
+#: includes/class-digiblocks.php:2119
 msgid "Music"
 msgstr "Musik"
 
-#: includes/class-digiblocks.php:2112
+#: includes/class-digiblocks.php:2120
 msgid "Nature"
 msgstr "Natur"
 
-#: includes/class-digiblocks.php:2113
+#: includes/class-digiblocks.php:2121
 msgid "Objects"
 msgstr "Objekte"
 
-#: includes/class-digiblocks.php:2114
+#: includes/class-digiblocks.php:2122
 msgid "Religion"
 msgstr "Religion"
 
-#: includes/class-digiblocks.php:2115
+#: includes/class-digiblocks.php:2123
 msgid "Science"
 msgstr "Wissenschaft"
 
-#: includes/class-digiblocks.php:2116 blocks/forms/edit.js:1518
+#: includes/class-digiblocks.php:2124 blocks/forms/edit.js:1518
 msgid "Security"
 msgstr "Sicherheit"
 
-#: includes/class-digiblocks.php:2117
+#: includes/class-digiblocks.php:2125
 msgid "Shapes"
 msgstr "Formen"
 
-#: includes/class-digiblocks.php:2118
+#: includes/class-digiblocks.php:2126
 msgid "Shopping"
 msgstr "Einkaufen"
 
-#: includes/class-digiblocks.php:2119
+#: includes/class-digiblocks.php:2127
 msgid "Sports"
 msgstr "Sport"
 
-#: includes/class-digiblocks.php:2120
+#: includes/class-digiblocks.php:2128
 msgid "Technology"
 msgstr "Technologie"
 
-#: includes/class-digiblocks.php:2121
+#: includes/class-digiblocks.php:2129
 msgid "Time"
 msgstr "Zeit"
 
-#: includes/class-digiblocks.php:2122
+#: includes/class-digiblocks.php:2130
 msgid "Toggle"
 msgstr "Schalter"
 
-#: includes/class-digiblocks.php:2123
+#: includes/class-digiblocks.php:2131
 msgid "Transportation"
 msgstr "Transport"
 
-#: includes/class-digiblocks.php:2124
+#: includes/class-digiblocks.php:2132
 msgid "Travel"
 msgstr "Reisen"
 
-#: includes/class-digiblocks.php:2125
+#: includes/class-digiblocks.php:2133
 msgid "Weather"
 msgstr "Wetter"
 
-#: includes/class-digiblocks.php:2126
+#: includes/class-digiblocks.php:2134
 msgid "Writing"
 msgstr "Schreiben"
 
-#: includes/class-digiblocks.php:2203
+#: includes/class-digiblocks.php:2211
 msgid "Saving..."
 msgstr "Wird gespeichert …"
 
-#: includes/class-digiblocks.php:2204
+#: includes/class-digiblocks.php:2212
 msgid "Settings saved successfully!"
 msgstr "Einstellungen erfolgreich gespeichert!"
 
-#: includes/class-digiblocks.php:2205
+#: includes/class-digiblocks.php:2213
 msgid "Error saving settings."
 msgstr "Fehler beim Speichern der Einstellungen."
 
-#: includes/class-digiblocks.php:2206
+#: includes/class-digiblocks.php:2214
 msgid "Network error occurred. Please try again."
 msgstr "Ein Netzwerkfehler ist aufgetreten. Bitte versuche es erneut."
 
-#: includes/class-digiblocks.php:2210
+#: includes/class-digiblocks.php:2218
 msgid "This will regenerate all DigiBlocks assets including builder elements. This may take a few moments. Continue?"
 msgstr "Dadurch werden alle DigiBlocks-Assets samt Builder-Elementen neu erstellt. Das kann einen Moment dauern. Fortfahren?"
 
-#: includes/class-digiblocks.php:2212
+#: includes/class-digiblocks.php:2220
 msgid "Posts processed: "
 msgstr "Verarbeitete Beiträge: "
 
-#: includes/class-digiblocks.php:2213
+#: includes/class-digiblocks.php:2221
 msgid "Builders processed: "
 msgstr "Verarbeitete Builder: "
 
-#: includes/class-digiblocks.php:2214
+#: includes/class-digiblocks.php:2222
 msgid "CSS files: "
 msgstr "CSS-Dateien: "
 
-#: includes/class-digiblocks.php:2215
+#: includes/class-digiblocks.php:2223
 msgid "JS files: "
 msgstr "JS-Dateien: "
 
-#: includes/class-digiblocks.php:2216
+#: includes/class-digiblocks.php:2224
 msgid "Font files: "
 msgstr "Schriftdateien: "
 
-#: includes/class-digiblocks.php:2217
+#: includes/class-digiblocks.php:2225
 msgid "Errors:"
 msgstr "Fehler:"
 
-#: includes/class-digiblocks.php:2218
+#: includes/class-digiblocks.php:2226
 msgid "An error occurred while regenerating assets."
 msgstr "Beim Neuerstellen der Assets ist ein Fehler aufgetreten."
 
-#: includes/class-digiblocks.php:2219
+#: includes/class-digiblocks.php:2227
 msgid "Assets regenerated successfully!"
 msgstr "Assets erfolgreich neu erstellt!"
 
-#: includes/class-digiblocks.php:2222
+#: includes/class-digiblocks.php:2230
 msgid "Block activated"
 msgstr "Block aktiviert"
 
-#: includes/class-digiblocks.php:2223
+#: includes/class-digiblocks.php:2231
 msgid "Block deactivated"
 msgstr "Block deaktiviert"
 
-#: includes/class-digiblocks.php:2224
+#: includes/class-digiblocks.php:2232
 msgid "Error saving block settings"
 msgstr "Fehler beim Speichern der Block-Einstellungen"
 
-#: includes/class-digiblocks.php:2227
+#: includes/class-digiblocks.php:2235
 msgid "Installing..."
 msgstr "Wird installiert …"
 
-#: includes/class-digiblocks.php:2228
+#: includes/class-digiblocks.php:2236
 msgid "Activating..."
 msgstr "Wird aktiviert …"
 
-#: includes/class-digiblocks.php:2234
+#: includes/class-digiblocks.php:2242
 msgid "An error occurred. Please try again."
 msgstr "Ein Fehler ist aufgetreten. Bitte versuche es erneut."
 
-#: includes/class-digiblocks.php:2432
+#: includes/class-digiblocks.php:2440
 msgid "Settings updated successfully."
 msgstr "Einstellungen erfolgreich aktualisiert."
 
-#: includes/class-digiblocks.php:2460
+#: includes/class-digiblocks.php:2468
 msgid "Block settings updated successfully."
 msgstr "Block-Einstellungen erfolgreich aktualisiert."
 
 #. translators: %d: number of posts.
-#: includes/class-digiblocks.php:2704
+#: includes/class-digiblocks.php:2712
 #, php-format
 msgid "%d post"
 msgid_plural "%d posts"
@@ -1647,7 +1655,7 @@ msgstr[0] "%d Beitrag"
 msgstr[1] "%d Beiträge"
 
 #. translators: %d: number of templates made with the site builder.
-#: includes/class-digiblocks.php:2708
+#: includes/class-digiblocks.php:2716
 #, php-format
 msgid "%d builder template"
 msgid_plural "%d builder templates"
@@ -1655,7 +1663,7 @@ msgstr[0] "%d Builder-Template"
 msgstr[1] "%d Builder-Templates"
 
 #. translators: %d: number of template parts.
-#: includes/class-digiblocks.php:2712
+#: includes/class-digiblocks.php:2720
 #, php-format
 msgid "%d template part"
 msgid_plural "%d template parts"
@@ -1663,37 +1671,37 @@ msgstr[0] "%d Template-Teil"
 msgstr[1] "%d Template-Teile"
 
 #. translators: %d: number of pages such as the search results.
-#: includes/class-digiblocks.php:2716
+#: includes/class-digiblocks.php:2724
 #, php-format
 msgid "%d special page"
 msgid_plural "%d special pages"
 msgstr[0] "%d Spezialseite"
 msgstr[1] "%d Spezialseiten"
 
-#: includes/class-digiblocks.php:2719
+#: includes/class-digiblocks.php:2727
 msgid "0 pages"
 msgstr "0 Seiten"
 
 #. translators: 1: what was processed, 2: number of CSS files, 3: number of JS files, 4: number of font files.
-#: includes/class-digiblocks.php:2725
+#: includes/class-digiblocks.php:2733
 #, php-format
 msgid "Successfully regenerated assets for %1$s. Created %2$d CSS files, %3$d JS files, and processed %4$d font files."
 msgstr "Die Assets für %1$s wurden erfolgreich neu erstellt. %2$d CSS-Dateien und %3$d JS-Dateien wurden erstellt und %4$d Schriftdateien verarbeitet."
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2739
+#: includes/class-digiblocks.php:2747
 #, php-format
 msgid "Error regenerating assets: %s"
 msgstr "Fehler beim Neuerstellen der Assets: %s"
 
 #. translators: %s: error message.
-#: includes/class-digiblocks.php:2748
+#: includes/class-digiblocks.php:2756
 #, php-format
 msgid "Fatal error regenerating assets: %s"
 msgstr "Schwerwiegender Fehler beim Neuerstellen der Assets: %s"
 
 #. translators: 1: opening link tag, 2: closing link tag.
-#: includes/class-digiblocks.php:3576
+#: includes/class-digiblocks.php:3584
 #, php-format
 msgid "If DigiBlocks helps you, %1$sa review on WordPress.org%2$s helps other people find it."
 msgstr "Hilft dir DigiBlocks? Mit %1$seiner Rezension auf WordPress.org%2$s hilfst du anderen, es zu finden."
@@ -1747,7 +1755,7 @@ msgstr "Keine"
 msgid "Options"
 msgstr "Optionen"
 
-#: blocks/accordion/edit.js:274 blocks/button/edit.js:198 blocks/call-to-action/edit.js:378 blocks/column/edit.js:267 blocks/container/edit.js:551 blocks/countdown/edit.js:287 blocks/countdown/edit.js:930 blocks/counter/edit.js:329 blocks/faq/edit.js:251 blocks/forms/edit.js:244 blocks/google-map/edit.js:754 blocks/heading/edit.js:220 blocks/icon-box/edit.js:290 blocks/icon-list/edit.js:319 blocks/icon/edit.js:271 blocks/image/edit.js:366 blocks/lottie/edit.js:826 blocks/newsletter/edit.js:208 blocks/pricing-table/edit.js:334 blocks/row/edit.js:258 blocks/separator/edit.js:376 blocks/social-icons/edit.js:256 blocks/table/edit.js:221 blocks/team/edit.js:281 blocks/testimonials/edit.js:203 blocks/text/edit.js:189 resources/js/agent/app/agent-view.js:301 resources/js/agent/app/agent-view.js:302 resources/js/components/typography-control.js:496
+#: blocks/accordion/edit.js:274 blocks/button/edit.js:198 blocks/call-to-action/edit.js:378 blocks/column/edit.js:267 blocks/container/edit.js:551 blocks/countdown/edit.js:287 blocks/countdown/edit.js:930 blocks/counter/edit.js:329 blocks/faq/edit.js:251 blocks/forms/edit.js:244 blocks/google-map/edit.js:754 blocks/heading/edit.js:220 blocks/icon-box/edit.js:290 blocks/icon-list/edit.js:319 blocks/icon/edit.js:271 blocks/image/edit.js:366 blocks/lottie/edit.js:826 blocks/newsletter/edit.js:208 blocks/pricing-table/edit.js:334 blocks/row/edit.js:258 blocks/separator/edit.js:376 blocks/social-icons/edit.js:256 blocks/table/edit.js:221 blocks/team/edit.js:281 blocks/testimonials/edit.js:203 blocks/text/edit.js:189 resources/js/components/typography-control.js:496
 msgid "Style"
 msgstr "Stil"
 
@@ -1791,7 +1799,7 @@ msgstr "Rechts"
 msgid "Icon Size"
 msgstr "Icon-Größe"
 
-#: blocks/accordion/edit.js:896 blocks/button/edit.js:1314 blocks/call-to-action/edit.js:2062 blocks/countdown/edit.js:1127 blocks/counter/edit.js:1375 blocks/forms/edit.js:1761 blocks/heading/edit.js:1410 blocks/icon-box/edit.js:2367 blocks/lottie/edit.js:1027 blocks/lottie/edit.js:1031 blocks/newsletter/edit.js:821 blocks/pricing-table/edit.js:2105 blocks/separator/edit.js:1072 blocks/social-icons/edit.js:1134 blocks/team/edit.js:1681 blocks/testimonials/edit.js:1015 blocks/text/edit.js:749
+#: blocks/accordion/edit.js:896 blocks/button/edit.js:1314 blocks/call-to-action/edit.js:2062 blocks/countdown/edit.js:1127 blocks/counter/edit.js:1375 blocks/forms/edit.js:1761 blocks/heading/edit.js:1410 blocks/icon-box/edit.js:2367 blocks/lottie/edit.js:1027 blocks/lottie/edit.js:1031 blocks/newsletter/edit.js:821 blocks/pricing-table/edit.js:2105 blocks/separator/edit.js:1072 blocks/social-icons/edit.js:1134 blocks/team/edit.js:1681 blocks/testimonials/edit.js:1015 blocks/text/edit.js:749 resources/js/agent/app/agent-view.js:167
 msgid "Colors"
 msgstr "Farben"
 
@@ -2351,7 +2359,7 @@ msgstr "Button-Abstand"
 msgid "Take Container Height"
 msgstr "Containerhöhe übernehmen"
 
-#: blocks/buttons/edit.js:874 resources/js/agent/app/agent-view.js:295
+#: blocks/buttons/edit.js:874 resources/js/agent/app/agent-view.js:514
 msgid "Add"
 msgstr "Hinzufügen"
 
@@ -2392,7 +2400,7 @@ msgstr "Cover"
 msgid "Box"
 msgstr "Box"
 
-#: blocks/call-to-action/edit.js:292 blocks/table/edit.js:197 resources/js/agent/app/agent-view.js:31
+#: blocks/call-to-action/edit.js:292 blocks/table/edit.js:197
 msgid "Modern"
 msgstr "Modern"
 
@@ -3638,7 +3646,7 @@ msgstr "Wie füge ich weitere Fragen und Antworten hinzu?"
 msgid "Simply click the \"Add FAQ Item\" button below to add more questions and answers to your FAQ section. You can also reorder, edit, or remove existing items using the control buttons."
 msgstr "Klicke einfach unten auf den Button „FAQ-Element hinzufügen“, um deinem FAQ-Abschnitt weitere Fragen und Antworten hinzuzufügen. Mit den Steuerungsbuttons kannst du vorhandene Elemente auch neu anordnen, bearbeiten oder entfernen."
 
-#: blocks/forms/edit.js:205 blocks/forms/edit.js:1672 blocks/forms/index.js:411 blocks/forms/index.js:451 blocks/social-icons/edit.js:243 blocks/team/edit.js:257
+#: blocks/forms/edit.js:205 blocks/forms/edit.js:1672 blocks/forms/index.js:411 blocks/forms/index.js:451 blocks/social-icons/edit.js:243 blocks/team/edit.js:257 resources/js/agent/scenes.js:659
 msgid "Email"
 msgstr "E-Mail"
 
@@ -3950,7 +3958,7 @@ msgstr "E-Mail"
 msgid "field"
 msgstr "Feld"
 
-#: blocks/forms/index.js:403 blocks/forms/index.js:450
+#: blocks/forms/index.js:403 blocks/forms/index.js:450 resources/js/agent/scenes.js:658
 msgid "Name"
 msgstr "Name"
 
@@ -3962,7 +3970,7 @@ msgstr "Gib deinen Namen ein"
 msgid "Enter your email"
 msgstr "Gib deine E-Mail-Adresse ein"
 
-#: blocks/forms/index.js:419 blocks/forms/index.js:452
+#: blocks/forms/index.js:419 blocks/forms/index.js:452 resources/js/agent/scenes.js:660
 msgid "Message"
 msgstr "Nachricht"
 
@@ -4983,7 +4991,7 @@ msgstr "Abonniere unseren Newsletter"
 msgid "Stay updated with our latest news and offers"
 msgstr "Bleib mit unseren Neuigkeiten und Angeboten auf dem Laufenden"
 
-#: blocks/newsletter/edit.js:1573 blocks/newsletter/index.js:496 blocks/newsletter/index.js:510
+#: blocks/newsletter/edit.js:1573 blocks/newsletter/index.js:496 blocks/newsletter/index.js:510 resources/js/agent/scenes.js:736
 msgid "Subscribe"
 msgstr "Abonnieren"
 
@@ -6010,264 +6018,377 @@ msgstr "Inhalt"
 msgid "This is a powerful text block with advanced styling options. You can customize typography, colors, spacing, borders, shadows and add animations."
 msgstr "Dies ist ein leistungsstarker Textblock mit erweiterten Gestaltungsoptionen. Du kannst Typografie, Farben, Abstände, Ränder und Schatten anpassen und Animationen hinzufügen."
 
-#: resources/js/agent/api.js:23
+#: resources/js/agent/api.js:69
 msgid "Something went wrong, so try again."
 msgstr "Es ist ein Fehler aufgetreten. Versuche es erneut."
 
-#: resources/js/agent/app/agent-view.js:22 resources/js/agent/app/preview.js:76
+#: resources/js/agent/app/agent-view.js:19
 msgid "Home"
 msgstr "Startseite"
 
-#: resources/js/agent/app/agent-view.js:22
-msgid "Present the site in a few seconds and lead each visitor to the right page."
-msgstr "Die Website in wenigen Sekunden vorstellen und jeden Besucher zur richtigen Seite führen."
-
-#: resources/js/agent/app/agent-view.js:23
+#: resources/js/agent/app/agent-view.js:20
 msgid "About"
 msgstr "Über uns"
 
-#: resources/js/agent/app/agent-view.js:23
+#: resources/js/agent/app/agent-view.js:20
 msgid "Who is behind the site, why they do it, and why visitors can trust them."
 msgstr "Wer hinter der Website steht, was diese Menschen antreibt und warum Besucher ihnen vertrauen können."
 
-#: resources/js/agent/app/agent-view.js:24
+#: resources/js/agent/app/agent-view.js:21
 msgid "Services"
 msgstr "Leistungen"
 
-#: resources/js/agent/app/agent-view.js:24
+#: resources/js/agent/app/agent-view.js:21
 msgid "What is offered, for whom, and how it works."
 msgstr "Was angeboten wird, für wen und wie es funktioniert."
 
-#: resources/js/agent/app/agent-view.js:25
+#: resources/js/agent/app/agent-view.js:22
 msgid "Pricing"
 msgstr "Preise"
 
-#: resources/js/agent/app/agent-view.js:25
+#: resources/js/agent/app/agent-view.js:22
 msgid "The plans or prices, and what each one includes."
 msgstr "Die Tarife oder Preise und was jeweils enthalten ist."
 
-#: resources/js/agent/app/agent-view.js:26
+#: resources/js/agent/app/agent-view.js:23
 msgid "The questions visitors ask before they buy or get in touch."
 msgstr "Die Fragen, die Besucher stellen, bevor sie kaufen oder Kontakt aufnehmen."
 
-#: resources/js/agent/app/agent-view.js:27
+#: resources/js/agent/app/agent-view.js:24
 msgid "Contact"
 msgstr "Kontakt"
 
-#: resources/js/agent/app/agent-view.js:27
-msgid "How to get in touch, with a contact form."
-msgstr "Wie man Kontakt aufnimmt, mit einem Kontaktformular."
-
-#: resources/js/agent/app/agent-view.js:31
-msgid "Clean lines, rounded corners, calm spacing."
-msgstr "Klare Linien, abgerundete Ecken, ausgewogene Abstände."
-
-#: resources/js/agent/app/agent-view.js:32
-msgctxt "style of a page"
-msgid "Bold"
-msgstr "Markant"
-
-#: resources/js/agent/app/agent-view.js:32
-msgid "Large headings, sharp corners, strong contrast."
-msgstr "Große Überschriften, scharfe Kanten, starker Kontrast."
-
-#: resources/js/agent/app/agent-view.js:33
-msgid "Soft"
-msgstr "Sanft"
-
-#: resources/js/agent/app/agent-view.js:33
-msgid "Round shapes, lighter headings, gentle tones."
-msgstr "Runde Formen, leichtere Überschriften, sanfte Töne."
-
-#: resources/js/agent/app/agent-view.js:37
-msgid "Waiting for its turn"
-msgstr "In der Warteschlange"
-
-#: resources/js/agent/app/agent-view.js:38
-msgid "Not written, because the AI spending limit was reached"
-msgstr "Nicht geschrieben, weil das Ausgabenlimit für KI erreicht wurde"
-
-#: resources/js/agent/app/agent-view.js:39
-msgid "Studying sites of the same trade on the web"
-msgstr "Websites derselben Branche werden im Web analysiert"
-
-#: resources/js/agent/app/agent-view.js:40
-msgid "Design plan ready"
-msgstr "Designplan fertig"
-
-#: resources/js/agent/app/agent-view.js:41
-msgid "The AI is writing this page"
-msgstr "Die KI schreibt diese Seite"
-
-#: resources/js/agent/app/agent-view.js:42
-msgid "Adding the images of this page"
-msgstr "Bilder dieser Seite werden hinzugefügt"
-
-#: resources/js/agent/app/agent-view.js:43
-msgid "Saving the draft"
-msgstr "Entwurf wird gespeichert"
-
-#: resources/js/agent/app/agent-view.js:44
-msgid "Draft ready to review"
-msgstr "Entwurf bereit zur Prüfung"
-
-#: resources/js/agent/app/agent-view.js:45
-msgid "This page was not built"
-msgstr "Diese Seite wurde nicht erstellt"
+#: resources/js/agent/app/agent-view.js:24
+msgid "How to get in touch."
+msgstr "So nimmt man Kontakt auf."
 
 #. translators: %d: number of pages.
-#: resources/js/agent/app/agent-view.js:74
+#: resources/js/agent/app/agent-view.js:87
 #, js-format
 msgid "An AI app wrote %d page that still needs its blocks:"
 msgid_plural "An AI app wrote %d pages that still need their blocks:"
 msgstr[0] "Eine KI-App hat %d Seite geschrieben, der noch die Blöcke fehlen:"
 msgstr[1] "Eine KI-App hat %d Seiten geschrieben, denen noch die Blöcke fehlen:"
 
-#: resources/js/agent/app/agent-view.js:78
+#: resources/js/agent/app/agent-view.js:91
 msgid "(no title)"
 msgstr "(kein Titel)"
 
-#: resources/js/agent/app/agent-view.js:79
+#: resources/js/agent/app/agent-view.js:92
 msgid "built"
 msgstr "erstellt"
 
-#: resources/js/agent/app/agent-view.js:84
+#: resources/js/agent/app/agent-view.js:97
+msgid "Build the site"
+msgstr "Website erstellen"
+
+#: resources/js/agent/app/agent-view.js:97
 msgid "Build them now"
 msgstr "Jetzt erstellen"
 
-#. translators: %d: number of web searches.
-#: resources/js/agent/app/agent-view.js:93
+#. translators: %s: cost.
+#: resources/js/agent/app/agent-view.js:99
 #, js-format
-msgid "Design plan ready, after %d web search"
-msgid_plural "Design plan ready, after %d web searches"
-msgstr[0] "Designplan fertig, nach %d Websuche"
-msgstr[1] "Designplan fertig, nach %d Websuchen"
+msgid "DigiBlocks takes the photographs, makes the header and the footer, then judges and corrects each page. About %s on your AI account."
+msgstr "DigiBlocks macht die Fotos, erstellt Header und Footer und bewertet und korrigiert dann jede Seite. Etwa %s über dein KI-Konto."
 
-#: resources/js/agent/app/agent-view.js:94
-msgid "Design plan ready, written without the web search"
-msgstr "Designplan fertig, ohne Websuche geschrieben"
+#. translators: 1: score out of 10, 2: number of sections.
+#: resources/js/agent/app/agent-view.js:109
+#, js-format
+msgid "The critique gave it %1$s out of 10, then corrected %2$d section."
+msgid_plural "The critique gave it %1$s out of 10, then corrected %2$d sections."
+msgstr[0] "Die Bewertung ergab %1$s von 10 Punkten, danach wurde %2$d Abschnitt korrigiert."
+msgstr[1] "Die Bewertung ergab %1$s von 10 Punkten, danach wurden %2$d Abschnitte korrigiert."
 
-#: resources/js/agent/app/agent-view.js:100
-msgid "The agent is building your pages"
-msgstr "Der Agent erstellt deine Seiten"
+#. translators: %s: score out of 10.
+#: resources/js/agent/app/agent-view.js:110
+#, js-format
+msgid "The critique gave it %s out of 10 and changed nothing."
+msgstr "Die Bewertung ergab %s von 10 Punkten, geändert wurde nichts."
 
-#: resources/js/agent/app/agent-view.js:100
-msgid "Your pages are ready to review"
-msgstr "Deine Seiten sind bereit zur Prüfung"
+#. translators: %s: reason.
+#: resources/js/agent/app/agent-view.js:112
+#, js-format
+msgid "The page is written, but it was not judged. %s"
+msgstr "Die Seite ist geschrieben, wurde aber nicht bewertet. %s"
 
-#: resources/js/agent/app/agent-view.js:101
-msgid "Keep this tab open while it works, each page takes about a minute."
-msgstr "Lass diesen Tab geöffnet, während der Agent arbeitet. Jede Seite dauert etwa eine Minute."
+#. translators: 1: photographs done, 2: photographs in all.
+#: resources/js/agent/app/agent-view.js:115
+#, js-format
+msgid "Taking the photographs, %1$d of %2$d"
+msgstr "Fotos werden gemacht, %1$d von %2$d"
 
-#: resources/js/agent/app/agent-view.js:101
-msgid "Every page is a draft, so open each one, replace the text in [square brackets] with your real details, then publish it."
-msgstr "Jede Seite ist ein Entwurf. Öffne sie, ersetze den Text in [eckigen Klammern] durch deine echten Angaben und veröffentliche sie dann."
+#: resources/js/agent/app/agent-view.js:118
+msgid "Waiting for its turn"
+msgstr "In der Warteschlange"
 
-#: resources/js/agent/app/agent-view.js:103
+#: resources/js/agent/app/agent-view.js:119
+msgid "Writing the page"
+msgstr "Die Seite wird geschrieben"
+
+#: resources/js/agent/app/agent-view.js:120
+msgid "Taking the photographs"
+msgstr "Die Fotos werden gemacht"
+
+#: resources/js/agent/app/agent-view.js:121
+msgid "Saving the draft"
+msgstr "Entwurf wird gespeichert"
+
+#: resources/js/agent/app/agent-view.js:122
+msgid "Looking at the page as a visitor would"
+msgstr "Die Seite wird wie von einem Besucher betrachtet"
+
+#: resources/js/agent/app/agent-view.js:123
+msgid "Correcting what the critique found"
+msgstr "Gefundene Schwächen werden korrigiert"
+
+#: resources/js/agent/app/agent-view.js:124
+msgid "Not written yet"
+msgstr "Noch nicht geschrieben"
+
+#: resources/js/agent/app/agent-view.js:163
+msgid "Signature"
+msgstr "Unterschrift"
+
+#: resources/js/agent/app/agent-view.js:165
+msgid "Fonts"
+msgstr "Schriften"
+
+#: resources/js/agent/app/agent-view.js:173 resources/js/agent/app/agent-view.js:489 resources/js/agent/app/preview.js:73
+msgid "Pages"
+msgstr "Seiten"
+
+#: resources/js/agent/app/agent-view.js:192
+msgid "An administrator of this site can put it online from this screen."
+msgstr "Ein Administrator dieser Website kann sie auf diesem Bildschirm online stellen."
+
+#: resources/js/agent/app/agent-view.js:212
+msgid "See the site"
+msgstr "Website ansehen"
+
+#: resources/js/agent/app/agent-view.js:215
+msgid "Undo"
+msgstr "Rückgängig machen"
+
+#: resources/js/agent/app/agent-view.js:226
+msgid "Name of the site"
+msgstr "Name der Website"
+
+#: resources/js/agent/app/agent-view.js:227
+msgid "The agent made this name up, so write the real one here."
+msgstr "Diesen Namen hat der Agent erfunden, gib hier den richtigen ein."
+
+#. translators: %s: page title.
+#: resources/js/agent/app/agent-view.js:231
+#, js-format
+msgid "Make %s the home page of the site"
+msgstr "%s als Startseite der Website festlegen"
+
+#: resources/js/agent/app/agent-view.js:234
+msgid "Use this name, header, footer, colors and fonts on the whole site"
+msgstr "Diesen Namen, Header, Footer, diese Farben und Schriften auf der ganzen Website verwenden"
+
+#: resources/js/agent/app/agent-view.js:234
+msgid "Use this name, these colors and these fonts on the whole site"
+msgstr "Diesen Namen, diese Farben und diese Schriften auf der ganzen Website verwenden"
+
+#: resources/js/agent/app/agent-view.js:235
+msgid "The header and the footer stay the ones of your theme, because it is not a block theme."
+msgstr "Header und Footer bleiben die deines Themes, weil es kein Block-Theme ist."
+
+#: resources/js/agent/app/agent-view.js:252
+msgid "Publish the site"
+msgstr "Website veröffentlichen"
+
+#: resources/js/agent/app/agent-view.js:254
+msgid "One click undoes it."
+msgstr "Mit einem Klick lässt sich das rückgängig machen."
+
+#: resources/js/agent/app/agent-view.js:267
+msgid "The agent is building your site"
+msgstr "Der Agent erstellt deine Website"
+
+#: resources/js/agent/app/agent-view.js:268
+msgid "Keep this tab open. A site of 4 pages takes about 15 minutes."
+msgstr "Lass diesen Tab geöffnet. Eine Website mit 4 Seiten dauert etwa 15 Minuten."
+
+#: resources/js/agent/app/agent-view.js:270
+msgid "Your site is online"
+msgstr "Deine Website ist online"
+
+#: resources/js/agent/app/agent-view.js:271
+msgid "You can undo it at any time: the pages become drafts again, and the home page, the header, the footer and the name come back as they were."
+msgstr "Du kannst das jederzeit rückgängig machen: Die Seiten werden wieder zu Entwürfen, und Startseite, Header, Footer und Name sind wieder wie vorher."
+
+#: resources/js/agent/app/agent-view.js:273
+msgid "Your site is ready"
+msgstr "Deine Website ist fertig"
+
+#: resources/js/agent/app/agent-view.js:274
+msgid "Everything is still a draft. Read each page, then put the site online."
+msgstr "Alles ist noch ein Entwurf. Lies jede Seite und stelle die Website dann online."
+
+#: resources/js/agent/app/agent-view.js:276
 msgid "The agent stopped at your AI spending limit"
 msgstr "Der Agent hat bei deinem Ausgabenlimit für KI gestoppt"
 
-#: resources/js/agent/app/agent-view.js:104
-msgid "Nothing more was sent to your AI. You can raise the limit in DigiBlocks > Settings, then try the pages that were not written."
-msgstr "An deine KI wurde nichts mehr gesendet. Du kannst das Limit unter DigiBlocks > Einstellungen erhöhen und die fehlenden Seiten dann erneut schreiben lassen."
+#: resources/js/agent/app/agent-view.js:277
+msgid "Nothing more was sent to your AI. You can raise the limit in DigiBlocks > Settings, then go on from here."
+msgstr "An deine KI wurde nichts mehr gesendet. Du kannst das Limit unter DigiBlocks > Einstellungen erhöhen und dann hier weitermachen."
 
-#: resources/js/agent/app/agent-view.js:118
+#: resources/js/agent/app/agent-view.js:279
+msgid "The site is not finished"
+msgstr "Die Website ist noch nicht fertig"
+
+#: resources/js/agent/app/agent-view.js:280
+msgid "What is done is saved. Go on from the step that stopped."
+msgstr "Was fertig ist, ist gespeichert. Mach bei dem Schritt weiter, der stehen geblieben ist."
+
+#: resources/js/agent/app/agent-view.js:284
+msgid "The service that keeps your newsletter list, to connect in DigiBlocks > Settings"
+msgstr "Der Dienst für deine Newsletter-Liste, zu verbinden unter DigiBlocks > Einstellungen"
+
+#: resources/js/agent/app/agent-view.js:294
+msgid "Go on"
+msgstr "Fortsetzen"
+
+#: resources/js/agent/app/agent-view.js:300
+msgid "Still needed from you"
+msgstr "Das fehlt noch von dir"
+
+#: resources/js/agent/app/agent-view.js:309
+msgid "Study of the trade"
+msgstr "Analyse der Branche"
+
+#: resources/js/agent/app/agent-view.js:309
+msgid "The notes are ready"
+msgstr "Die Notizen sind fertig"
+
+#: resources/js/agent/app/agent-view.js:309
+msgid "Studying sites of the same trade on the web"
+msgstr "Websites derselben Branche werden im Web analysiert"
+
+#: resources/js/agent/app/agent-view.js:310
+msgid "Brief"
+msgstr "Briefing"
+
+#: resources/js/agent/app/agent-view.js:310
+msgid "The idea, the look and the plan of every page are decided"
+msgstr "Idee, Gestaltung und Aufbau jeder Seite stehen fest"
+
+#: resources/js/agent/app/agent-view.js:310
+msgid "Turning your words into a complete brief"
+msgstr "Aus deinen Worten wird ein vollständiges Briefing"
+
+#: resources/js/agent/app/agent-view.js:315
 msgid "Open in the editor"
 msgstr "Im Editor öffnen"
 
-#: resources/js/agent/app/agent-view.js:123
+#: resources/js/agent/app/agent-view.js:320
 msgid "Try again"
 msgstr "Erneut versuchen"
 
+#. translators: 1: number of photographs, 2: reason.
+#: resources/js/agent/app/agent-view.js:324
+#, js-format
+msgid "%1$d photograph could not be taken. %2$s"
+msgid_plural "%1$d photographs could not be taken. %2$s"
+msgstr[0] "%1$d Foto konnte nicht gemacht werden. %2$s"
+msgstr[1] "%1$d Fotos konnten nicht gemacht werden. %2$s"
+
+#: resources/js/agent/app/agent-view.js:328
+msgid "What the critique said"
+msgstr "Das Ergebnis der Bewertung"
+
+#: resources/js/agent/app/agent-view.js:342
+msgid "Read the brief"
+msgstr "Briefing lesen"
+
 #. translators: %s: amount spent.
-#: resources/js/agent/app/agent-view.js:129
+#: resources/js/agent/app/agent-view.js:346
 #, js-format
 msgid "Spent on your AI account so far: %s."
 msgstr "Bisher über dein KI-Konto ausgegeben: %s."
 
-#: resources/js/agent/app/agent-view.js:132
-msgid "Back to the agent"
-msgstr "Zurück zum Agenten"
+#: resources/js/agent/app/agent-view.js:349
+msgid "Build another site"
+msgstr "Weitere Website erstellen"
 
-#: resources/js/agent/app/agent-view.js:188 resources/js/agent/ui.js:197
-msgid "Research"
-msgstr "Recherche"
-
-#: resources/js/agent/app/agent-view.js:214 resources/js/agent/editor.js:86
-msgid "The AI answer had no usable section, so try again."
-msgstr "Die KI-Antwort enthielt keinen verwendbaren Abschnitt. Versuche es erneut."
-
-#: resources/js/agent/app/agent-view.js:243 resources/js/agent/app/agent-view.js:260
+#: resources/js/agent/app/agent-view.js:424 resources/js/agent/app/agent-view.js:450 resources/js/agent/app/agent-view.js:472
 msgid "Build my site"
 msgstr "Meine Website erstellen"
 
-#: resources/js/agent/app/agent-view.js:245
+#: resources/js/agent/app/agent-view.js:426
 msgid "The agent cannot run on this site."
 msgstr "Der Agent kann auf dieser Website nicht ausgeführt werden."
 
-#: resources/js/agent/app/agent-view.js:247
+#: resources/js/agent/app/agent-view.js:428
 msgid "Your blocks and pages keep working as before, and the Blocks and Settings screens are here as usual."
 msgstr "Deine Blöcke und Seiten funktionieren weiter wie bisher, und die Ansichten „Blöcke“ und „Einstellungen“ findest du wie gewohnt hier."
 
-#: resources/js/agent/app/agent-view.js:261
-msgid "Describe your site and the DigiBlocks agent writes its pages with your colors and your words, as drafts you approve."
-msgstr "Beschreibe deine Website, und der DigiBlocks-Agent schreibt die Seiten dafür in deinen Farben und mit deinen Worten, als Entwürfe, die du freigibst."
+#: resources/js/agent/app/agent-view.js:451
+msgid "Say which site you want in a few words. The agent writes the brief, takes the photographs, designs every page and corrects its own work, then you put the site online."
+msgstr "Sag in wenigen Worten, welche Website du möchtest. Der Agent schreibt das Briefing, macht die Fotos, gestaltet jede Seite und korrigiert seine eigene Arbeit. Danach stellst du die Website online."
 
-#: resources/js/agent/app/agent-view.js:269
-msgid "What is your site about?"
-msgstr "Worum geht es auf deiner Website?"
+#: resources/js/agent/app/agent-view.js:463
+msgid "Which site do you want?"
+msgstr "Welche Website möchtest du?"
 
-#: resources/js/agent/app/agent-view.js:270
-msgid "Who you are, what you offer, where, and what makes you different, because real details make better pages."
-msgstr "Wer du bist, was du wo anbietest und was dich besonders macht, denn mit echten Angaben werden die Seiten besser."
+#: resources/js/agent/app/agent-view.js:465
+msgid "A magnificent site for my spa in Annecy, calm, with beautiful animations"
+msgstr "Eine wunderschöne Website für mein Spa in Annecy, ruhig, mit schönen Animationen"
 
-#: resources/js/agent/app/agent-view.js:275
-msgid "Who is it for? (optional)"
-msgstr "Für wen ist sie? (optional)"
+#. translators: %s: cost.
+#: resources/js/agent/app/agent-view.js:476
+#, js-format
+msgid "About %s on your AI account, photographs included. Everything stays a draft until you publish it."
+msgstr "Etwa %s über dein KI-Konto, Fotos inbegriffen. Alles bleibt ein Entwurf, bis du es veröffentlichst."
 
-#: resources/js/agent/app/agent-view.js:279 resources/js/agent/app/preview.js:122
-msgid "Pages"
-msgstr "Seiten"
+#: resources/js/agent/app/agent-view.js:477
+msgid "Connect your AI and choose its models first, below."
+msgstr "Verbinde zuerst deine KI und wähle unten ihre Modelle aus."
 
-#: resources/js/agent/app/agent-view.js:286
+#: resources/js/agent/app/agent-view.js:486
+msgid "Choose the pages, the color or the visitors yourself"
+msgstr "Seiten, Farbe oder Zielgruppe selbst auswählen"
+
+#: resources/js/agent/app/agent-view.js:487
+msgid "Who is it for?"
+msgstr "Für wen ist sie?"
+
+#: resources/js/agent/app/agent-view.js:492
+msgid "The agent chooses them"
+msgstr "Der Agent wählt sie aus"
+
+#: resources/js/agent/app/agent-view.js:493
+msgid "I choose them"
+msgstr "Ich wähle sie aus"
+
+#: resources/js/agent/app/agent-view.js:505
 msgid "Another page"
 msgstr "Weitere Seite"
 
-#: resources/js/agent/app/agent-view.js:286
+#: resources/js/agent/app/agent-view.js:505
 msgid "Another page: Portfolio, Menu, Team…"
 msgstr "Weitere Seite: Portfolio, Speisekarte, Team …"
 
-#: resources/js/agent/app/agent-view.js:313
-msgid "Main color"
-msgstr "Hauptfarbe"
+#: resources/js/agent/app/agent-view.js:520
+msgid "Use my color"
+msgstr "Meine Farbe verwenden"
 
-#: resources/js/agent/app/agent-view.js:319 resources/js/agent/app/agent-view.js:320
-msgid "Other color"
-msgstr "Andere Farbe"
+#: resources/js/agent/app/agent-view.js:521
+msgid "Color of the site"
+msgstr "Farbe der Website"
 
-#: resources/js/agent/app/agent-view.js:339
-msgid "Write at least one sentence about your site to start."
-msgstr "Schreib zum Start mindestens einen Satz über deine Website."
+#: resources/js/agent/app/agent-view.js:525
+msgid "Study sites of the same trade on the web first"
+msgstr "Zuerst Websites derselben Branche im Web analysieren"
 
-#. translators: 1: number of pages, 2: cost.
-#: resources/js/agent/app/agent-view.js:341
+#. translators: %s: cost.
+#: resources/js/agent/app/agent-view.js:526
 #, js-format
-msgid "%1$d page, about %2$s in all with the research and the images. The agent only creates drafts and never writes code."
-msgid_plural "%1$d pages, about %2$s in all with the research and the images. The agent only creates drafts and never writes code."
-msgstr[0] "%1$d Seite, insgesamt etwa %2$s mit Recherche und Bildern. Der Agent erstellt nur Entwürfe und schreibt nie Code."
-msgstr[1] "%1$d Seiten, insgesamt etwa %2$s mit Recherche und Bildern. Der Agent erstellt nur Entwürfe und schreibt nie Code."
-
-#: resources/js/agent/app/agent-view.js:342
-msgid "Connect your AI and choose its models first, in the AI section."
-msgstr "Verbinde zuerst deine KI und wähle ihre Modelle im Abschnitt „KI“ aus."
-
-#. translators: %d: number of pages.
-#: resources/js/agent/app/agent-view.js:345
-#, js-format
-msgid "Build %d page"
-msgid_plural "Build %d pages"
-msgstr[0] "%d Seite erstellen"
-msgstr[1] "%d Seiten erstellen"
+msgid "It adds about %s and 2 minutes."
+msgstr "Das kostet etwa %s und 2 Minuten zusätzlich."
 
 #: resources/js/agent/app/blocks-view.js:15
 msgid "Text and media"
@@ -6391,33 +6512,21 @@ msgstr "Nur diese Adresse und der Name dieses Plugins gehen an digihold.me, nich
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: resources/js/agent/app/preview.js:37 resources/js/agent/app/preview.js:43 resources/js/agent/app/preview.js:47
-msgid "Your site name"
-msgstr "Name deiner Website"
-
-#: resources/js/agent/app/preview.js:53
-msgid "What you tell the agent about your site becomes the text of your pages."
-msgstr "Was du dem Agenten über deine Website erzählst, wird zum Text deiner Seiten."
-
-#: resources/js/agent/app/preview.js:120
+#: resources/js/agent/app/preview.js:71
 msgid "Preview of your drafts"
 msgstr "Vorschau deiner Entwürfe"
 
-#: resources/js/agent/app/preview.js:120
-msgid "Preview of your site with this style"
-msgstr "Vorschau deiner Website in diesem Stil"
-
-#: resources/js/agent/app/preview.js:130
+#: resources/js/agent/app/preview.js:81
 msgid "Desktop"
 msgstr "Desktop"
 
-#: resources/js/agent/app/preview.js:131
+#: resources/js/agent/app/preview.js:82
 msgctxt "device"
 msgid "Phone"
 msgstr "Smartphone"
 
 #. translators: %s: page title.
-#: resources/js/agent/app/preview.js:138
+#: resources/js/agent/app/preview.js:88
 #, js-format
 msgid "Preview of the page %s"
 msgstr "Vorschau der Seite %s"
@@ -6679,7 +6788,7 @@ msgstr "Für Websites, die Blöcke für Navigation, Beiträge und Shop brauchen.
 
 #: resources/js/agent/app/settings-view.js:255
 msgid "In DigiBundle with 15 other Pro products, from $129 a year, with a full refund within 30 days."
-msgstr "Im DigiBundle mit 15 weiteren Pro-Produkten, ab 129 $ pro Jahr, mit voller Erstattung innerhalb von 30 Tagen."
+msgstr "Im DigiBundle mit 15 weiteren Pro-Produkten, ab 129 $ pro Jahr, mit voller Rückerstattung innerhalb von 30 Tagen."
 
 #: resources/js/agent/app/settings-view.js:258
 msgid "See DigiBundle"
@@ -6705,91 +6814,99 @@ msgstr "Aktualisierungen"
 msgid "DigiBlocks screens"
 msgstr "DigiBlocks-Ansichten"
 
+#: resources/js/agent/build.js:199 resources/js/agent/editor.js:95
+msgid "The AI answer had no usable section, so try again."
+msgstr "Die KI-Antwort enthielt keinen verwendbaren Abschnitt. Versuche es erneut."
+
+#: resources/js/agent/chrome.js:95
+msgid "My site"
+msgstr "Meine Website"
+
 #. translators: %s: cost.
-#: resources/js/agent/editor.js:73
+#: resources/js/agent/editor.js:81
 #, js-format
 msgid "The agent finished, and it cost %s. Undo with Ctrl+Z or Cmd+Z if you prefer the previous version."
 msgstr "Der Agent ist fertig, die Kosten betragen %s. Mit Strg+Z oder Cmd+Z machst du das rückgängig, wenn dir die vorherige Version lieber ist."
 
-#: resources/js/agent/editor.js:82
+#: resources/js/agent/editor.js:90
 msgid "New page"
 msgstr "Neue Seite"
 
-#: resources/js/agent/editor.js:105 resources/js/agent/editor.js:121
+#: resources/js/agent/editor.js:114 resources/js/agent/editor.js:134
 msgid "The AI answer could not be used, so try other words."
 msgstr "Die KI-Antwort konnte nicht verwendet werden. Versuche es mit anderen Worten."
 
-#: resources/js/agent/editor.js:148
+#: resources/js/agent/editor.js:161
 msgid "The AI is writing, which takes up to a minute."
 msgstr "Die KI schreibt, das dauert bis zu einer Minute."
 
-#: resources/js/agent/editor.js:152
+#: resources/js/agent/editor.js:165
 msgid "Write this page"
 msgstr "Diese Seite schreiben"
 
-#: resources/js/agent/editor.js:155
+#: resources/js/agent/editor.js:168
 msgid "What should this page say?"
 msgstr "Was soll auf dieser Seite stehen?"
 
-#: resources/js/agent/editor.js:156
+#: resources/js/agent/editor.js:169
 msgid "The agent uses the page title and what you wrote about your site on the Agent screen."
 msgstr "Der Agent verwendet den Seitentitel und das, was du in der Ansicht „Agent“ über deine Website geschrieben hast."
 
-#: resources/js/agent/editor.js:165
+#: resources/js/agent/editor.js:178
 msgid "Replace the page content"
 msgstr "Seiteninhalt ersetzen"
 
-#: resources/js/agent/editor.js:166
+#: resources/js/agent/editor.js:179
 msgid "Add below the content"
 msgstr "Unter dem Inhalt hinzufügen"
 
-#: resources/js/agent/editor.js:172
+#: resources/js/agent/editor.js:185
 msgid "Write the page"
 msgstr "Seite schreiben"
 
-#: resources/js/agent/editor.js:175
+#: resources/js/agent/editor.js:188
 msgid "Change a section"
 msgstr "Abschnitt ändern"
 
 #. translators: %s: section name.
-#: resources/js/agent/editor.js:178
+#: resources/js/agent/editor.js:191
 #, js-format
 msgid "Selected section: %s"
 msgstr "Ausgewählter Abschnitt: %s"
 
-#: resources/js/agent/editor.js:179
+#: resources/js/agent/editor.js:192
 msgid "What should change?"
 msgstr "Was soll sich ändern?"
 
-#: resources/js/agent/editor.js:179
+#: resources/js/agent/editor.js:192
 msgid "Make it darker, shorten the text, add a second button…"
 msgstr "Dunkler machen, den Text kürzen, einen zweiten Button hinzufügen …"
 
-#: resources/js/agent/editor.js:181
+#: resources/js/agent/editor.js:194
 msgid "Change the section"
 msgstr "Abschnitt ändern"
 
-#: resources/js/agent/editor.js:185
+#: resources/js/agent/editor.js:198
 msgid "Click inside a section the agent built to change it in plain words."
 msgstr "Klicke in einen Abschnitt, den der Agent erstellt hat, um ihn mit einfachen Worten zu ändern."
 
-#: resources/js/agent/editor.js:188
+#: resources/js/agent/editor.js:201
 msgid "Add a section"
 msgstr "Abschnitt hinzufügen"
 
-#: resources/js/agent/editor.js:189
+#: resources/js/agent/editor.js:202
 msgid "Kind of section"
 msgstr "Art des Abschnitts"
 
-#: resources/js/agent/editor.js:190
+#: resources/js/agent/editor.js:203
 msgid "What should it say? (optional)"
 msgstr "Was soll darin stehen? (optional)"
 
-#: resources/js/agent/editor.js:192
+#: resources/js/agent/editor.js:205
 msgid "Add after the selected section"
 msgstr "Nach dem ausgewählten Abschnitt hinzufügen"
 
-#: resources/js/agent/editor.js:192
+#: resources/js/agent/editor.js:205
 msgid "Add at the end"
 msgstr "Am Ende hinzufügen"
 
@@ -6857,21 +6974,49 @@ msgstr "Kopieren"
 msgid "This holds a password and is shown only once. Creating the connection again replaces it, and turning MCP off revokes it."
 msgstr "Dies enthält ein Passwort und wird nur einmal angezeigt. Wenn du die Verbindung erneut erstellst, wird es ersetzt, und wenn du MCP deaktivierst, wird es widerrufen."
 
-#: resources/js/agent/pending.js:156
+#: resources/js/agent/pending.js:183
+msgid "This section waits for its photographs."
+msgstr "Diesem Abschnitt fehlen noch die Fotos."
+
+#: resources/js/agent/pending.js:183
+msgid "Build the site on the Agent screen"
+msgstr "Website auf dem Bildschirm „Agent“ erstellen"
+
+#: resources/js/agent/pending.js:186
 msgid "Building this section…"
 msgstr "Dieser Abschnitt wird erstellt …"
 
-#: resources/js/agent/pending.js:166
+#: resources/js/agent/pending.js:199
 msgid "Section to build"
 msgstr "Zu erstellender Abschnitt"
 
-#: resources/js/agent/recipes.js:449 resources/js/agent/recipes.js:469
+#: resources/js/agent/recipes.js:450 resources/js/agent/recipes.js:470
 msgid "Choose this plan"
 msgstr "Diesen Tarif auswählen"
 
-#: resources/js/agent/recipes.js:610
+#: resources/js/agent/recipes.js:611 resources/js/agent/scenes.js:662
 msgid "Send"
 msgstr "Senden"
+
+#: resources/js/agent/scenes.js:663
+msgid "Thank you, your message is sent."
+msgstr "Danke, deine Nachricht wurde gesendet."
+
+#: resources/js/agent/scenes.js:664
+msgid "Your message could not be sent. Please try again."
+msgstr "Deine Nachricht konnte nicht gesendet werden. Bitte versuche es noch einmal."
+
+#: resources/js/agent/scenes.js:735
+msgid "Your email address"
+msgstr "Deine E-Mail-Adresse"
+
+#: resources/js/agent/scenes.js:737
+msgid "Thank you, you are on the list."
+msgstr "Danke, du stehst auf der Liste."
+
+#: resources/js/agent/scenes.js:738
+msgid "Your address could not be sent. Please try again."
+msgstr "Deine Adresse konnte nicht gesendet werden. Bitte versuche es noch einmal."
 
 #: resources/js/agent/ui.js:43
 msgid "free photos"
@@ -6882,134 +7027,130 @@ msgid "no images"
 msgstr "keine Bilder"
 
 #. translators: 1: spent today, 2: daily limit, 3: spent this month, 4: monthly limit.
-#: resources/js/agent/ui.js:88
+#: resources/js/agent/ui.js:100
 #, js-format
 msgid "Your AI spent %1$s today, out of a %2$s daily limit, and %3$s this month, out of %4$s."
 msgstr "Deine KI hat heute %1$s ausgegeben (Tageslimit: %2$s) und diesen Monat %3$s (Monatslimit: %4$s)."
 
-#: resources/js/agent/ui.js:89
+#: resources/js/agent/ui.js:101
 msgid "This run could pass what is left for today, so the agent will stop when the limit is reached."
 msgstr "Dieser Durchlauf könnte den heute noch verfügbaren Betrag überschreiten, deshalb stoppt der Agent, sobald das Limit erreicht ist."
 
-#: resources/js/agent/ui.js:90
+#: resources/js/agent/ui.js:102
 msgid "Change the limits"
 msgstr "Limits ändern"
 
-#: resources/js/agent/ui.js:122
+#: resources/js/agent/ui.js:134
 msgid "Connect your AI"
 msgstr "KI verbinden"
 
-#: resources/js/agent/ui.js:123
+#: resources/js/agent/ui.js:135
 msgid "The agent writes with your own AI account: Claude, OpenAI or Gemini. Add its API key in Settings > Connectors, the WordPress screen every plugin shares, then come back here."
 msgstr "Der Agent schreibt mit deinem eigenen KI-Konto: Claude, OpenAI oder Gemini. Füge den API-Schlüssel unter Einstellungen > Konnektoren hinzu, also in der WordPress-Ansicht, die alle Plugins gemeinsam nutzen, und komm dann hierher zurück."
 
-#: resources/js/agent/ui.js:126
+#: resources/js/agent/ui.js:138
 msgid "Open Settings > Connectors"
 msgstr "Einstellungen > Konnektoren öffnen"
 
-#: resources/js/agent/ui.js:129
+#: resources/js/agent/ui.js:141
 msgid "I added my key"
 msgstr "Ich habe den Schlüssel hinzugefügt"
 
 #. translators: 1: research model, 2: design model, 3: image model or "free photos" or "no images".
-#: resources/js/agent/ui.js:148
+#: resources/js/agent/ui.js:160
 #, js-format
 msgid "Research with %1$s, design with %2$s, images with %3$s, paid to your own AI account."
 msgstr "Recherche: %1$s, Design: %2$s, Bilder: %3$s. Abgerechnet über dein eigenes KI-Konto."
 
-#: resources/js/agent/ui.js:149
+#: resources/js/agent/ui.js:161
 msgid "Choose the models of the agent."
 msgstr "Wähle die Modelle des Agenten aus."
 
 #. translators: 1: cost of one change, 2: model name.
-#: resources/js/agent/ui.js:153
+#: resources/js/agent/ui.js:165
 #, js-format
 msgid "About %1$s a change with %2$s, paid to your AI account."
 msgstr "Etwa %1$s pro Änderung mit %2$s, abgerechnet über dein KI-Konto."
 
-#: resources/js/agent/ui.js:153
+#: resources/js/agent/ui.js:165
 msgid "Choose the design model on the Agent screen."
 msgstr "Wähle das Designmodell in der Ansicht „Agent“ aus."
 
-#: resources/js/agent/ui.js:154 resources/js/agent/ui.js:165
+#: resources/js/agent/ui.js:166 resources/js/agent/ui.js:177
 msgid "Change"
 msgstr "Ändern"
 
-#: resources/js/agent/ui.js:174
+#: resources/js/agent/ui.js:186
 msgid "Choose a model"
 msgstr "Modell auswählen"
 
 #. translators: 1: model name, 2: price, 3: what the price is for, 4: "recommended" or nothing.
-#: resources/js/agent/ui.js:178
+#: resources/js/agent/ui.js:190
 #, js-format
 msgid "%1$s, %2$s %3$s%4$s"
 msgstr "%1$s, %2$s %3$s%4$s"
 
-#: resources/js/agent/ui.js:178 resources/js/agent/ui.js:187
+#: resources/js/agent/ui.js:190 resources/js/agent/ui.js:199
 msgid " (recommended)"
 msgstr " (empfohlen)"
 
-#: resources/js/agent/ui.js:184
+#: resources/js/agent/ui.js:196
 msgid "Choose"
 msgstr "Auswählen"
 
 #. translators: 1: model name, 2: price of one image, 3: "recommended" or nothing.
-#: resources/js/agent/ui.js:187
+#: resources/js/agent/ui.js:199
 #, js-format
 msgid "%1$s, %2$s an image%3$s"
 msgstr "%1$s, %2$s pro Bild%3$s"
 
-#: resources/js/agent/ui.js:189
+#: resources/js/agent/ui.js:201
 msgid "Free photos (Unsplash, Pexels or Pixabay)"
 msgstr "Kostenlose Fotos (Unsplash, Pexels oder Pixabay)"
 
-#: resources/js/agent/ui.js:190
+#: resources/js/agent/ui.js:202
 msgid "No images"
 msgstr "Keine Bilder"
 
-#: resources/js/agent/ui.js:198
-msgid "Studies sites of the same trade on the web, then plans every page."
-msgstr "Analysiert Websites derselben Branche im Web und plant dann jede Seite."
+#: resources/js/agent/ui.js:209
+msgid "Research"
+msgstr "Recherche"
 
-#: resources/js/agent/ui.js:201
+#: resources/js/agent/ui.js:210
+msgid "Studies sites of the same trade on the web, when you ask for it."
+msgstr "Analysiert Websites derselben Branche im Web, wenn du es verlangst."
+
+#: resources/js/agent/ui.js:213
 msgid "a research"
 msgstr "pro Recherche"
 
-#: resources/js/agent/ui.js:207
-msgid "Writes each page with your blocks, following the plan."
-msgstr "Schreibt jede Seite nach dem Plan mit deinen Blöcken."
+#: resources/js/agent/ui.js:219
+msgid "Writes the brief and every page, then judges its own captures."
+msgstr "Schreibt das Briefing und jede Seite und bewertet dann die eigenen Bildschirmaufnahmen."
 
-#: resources/js/agent/ui.js:210
+#: resources/js/agent/ui.js:222
 msgid "a page"
 msgstr "pro Seite"
 
-#: resources/js/agent/ui.js:215
+#: resources/js/agent/ui.js:227
 msgid "Images"
 msgstr "Bilder"
 
-#: resources/js/agent/ui.js:216
-msgid "Draws the photographs, saved in your media library."
-msgstr "Erzeugt die Fotos und speichert sie in deiner Mediathek."
+#: resources/js/agent/ui.js:228
+msgid "Makes the photographs, saved in your media library."
+msgstr "Erstellt die Fotos und speichert sie in deiner Mediathek."
 
-#. translators: 1: number of pages, 2: total cost.
-#: resources/js/agent/ui.js:225
-#, js-format
-msgid "%1$d page costs about %2$s in all, paid to your AI account."
-msgid_plural "%1$d pages cost about %2$s in all, paid to your AI account."
-msgstr[0] "%1$d Seite kostet insgesamt etwa %2$s, abgerechnet über dein KI-Konto."
-msgstr[1] "%1$d Seiten kosten insgesamt etwa %2$s, abgerechnet über dein KI-Konto."
-
-#: resources/js/agent/ui.js:226
+#: resources/js/agent/ui.js:236
 msgid "Choose a model for each role."
 msgstr "Wähle für jede Rolle ein Modell aus."
 
 #. translators: %s: date the prices were checked.
-#: resources/js/agent/ui.js:227
+#: resources/js/agent/ui.js:237
 #, js-format
 msgid "The prices were checked on %s."
 msgstr "Die Preise wurden am %s geprüft."
 
-#: resources/js/agent/ui.js:233
+#: resources/js/agent/ui.js:243
 msgid "Manage your AI keys in Settings > Connectors"
 msgstr "KI-Schlüssel unter Einstellungen > Konnektoren verwalten"
 

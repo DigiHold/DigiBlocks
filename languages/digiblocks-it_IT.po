@@ -6678,8 +6678,8 @@ msgid "For sites that need navigation, posts and shop blocks."
 msgstr "Per i siti che hanno bisogno di blocchi per navigazione, articoli e negozio."
 
 #: resources/js/agent/app/settings-view.js:255
-msgid "In DigiBundle with 11 other Pro plugins, from $129 a year, with a full refund within 30 days."
-msgstr "In DigiBundle con altri 11 plugin Pro, a partire da 129 $ all'anno, con rimborso completo entro 30 giorni."
+msgid "In DigiBundle with 15 other Pro products, from $129 a year, with a full refund within 30 days."
+msgstr "In DigiBundle con altri 15 prodotti Pro, a partire da 129 $ all'anno, con rimborso completo entro 30 giorni."
 
 #: resources/js/agent/app/settings-view.js:258
 msgid "See DigiBundle"

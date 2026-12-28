@@ -820,6 +820,8 @@ header:has(> .dgs-header) { height: clamp(72px, 6vw, 96px); margin: 0; }
 .dgs-header .wp-block-buttons { justify-self: end; }
 .dgs-header .wp-block-button .wp-block-button__link { padding: 14px 24px !important; font: 500 16px/1 var(--dgs-body), sans-serif !important; text-transform: none; letter-spacing: 0; white-space: nowrap; border: 0 !important; border-radius: var(--dgs-button-radius, 999px) !important; box-shadow: none !important; background: var(--on, var(--dgs-ink)) !important; color: var(--under, var(--dgs-ground)) !important; transition: background-color 0.35s ease, color 0.35s ease; }
 .dgs-header .wp-block-button .wp-block-button__link:is(:hover, :focus-visible) { background: var(--dgs-accent) !important; color: var(--dgs-on-accent, #fff) !important; }
+body:not(.dgs-top-accent) .dgs-header-lit .wp-block-button .wp-block-button__link:not(:hover, :focus-visible) { background: var(--dgs-accent) !important; color: var(--dgs-on-accent, #fff) !important; }
+body:not(.dgs-top-accent) .dgs-header-lit .wp-block-button .wp-block-button__link:is(:hover, :focus-visible) { background: #fff !important; color: #111 !important; }
 .dgs-buttons-square { --dgs-button-radius: 0; }
 .dgs-buttons-soft { --dgs-button-radius: 10px; }
 .dgs-header.is-solid { background: var(--dgs-ground); --on: var(--dgs-ink); --under: var(--dgs-ground); }

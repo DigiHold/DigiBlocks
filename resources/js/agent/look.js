@@ -69,8 +69,10 @@ export const makeLook = ( look, { brand, preset = 'modern', base = '#ffffff', in
 		ink: tone( deep, inkColor, light, accent ),
 		accent: tone( accent, luminance( inkColor ) < 0.2 ? inkColor : '#111111', light, accent ),
 	};
+	// On a dark site a bright accent lights every button, the ones on photographs and in the header too.
+	const lit = luminance( ground ) < 0.2 && contrast( accent, '#08090c' ) >= 3.5;
 	// Words set on a photograph, above its veil.
-	const onPhoto = { bg: 'transparent', heading: '#ffffff', text: '#ffffff', accent: '#ffffff', line: 'rgba(255,255,255,0.4)', card: 'rgba(255,255,255,0.12)', button: { bg: '#ffffff', color: '#111111', hover: accent, hoverColor: readable( accent, [ '#ffffff', '#111111' ], 4.5 ) } };
+	const onPhoto = { bg: 'transparent', heading: '#ffffff', text: '#ffffff', accent: '#ffffff', line: 'rgba(255,255,255,0.4)', card: 'rgba(255,255,255,0.12)', button: lit ? { ...tones.paper.button, hover: '#ffffff', hoverColor: '#111111' } : { bg: '#ffffff', color: '#111111', hover: accent, hoverColor: readable( accent, [ '#ffffff', '#111111' ], 4.5 ) } };
 
 	const display = family( style.display, 'Schibsted Grotesk' );
 	const body = family( style.body, 'Hanken Grotesk' );
@@ -79,6 +81,7 @@ export const makeLook = ( look, { brand, preset = 'modern', base = '#ffffff', in
 	const tracking = ( 'serif' === display.kind ? { tight: -0.02, normal: -0.008, wide: 0.01 } : { tight: -0.045, normal: -0.015, wide: 0.02 } )[ pick( style.tracking, [ 'tight', 'normal', 'wide' ] ) ];
 	const width = ( upper ? display.upper : display.lower ) + tracking;
 	return {
+		lit,
 		tones: { ...tones, photo: onPhoto },
 		display: { name: display.name, weight: nearest( display.weights, Number( style.displayWeight ) || display.weight ), upper, tracking, width, serif: 'serif' === display.kind },
 		body: { name: body.name, weights: body.weights, serif: 'serif' === body.kind },

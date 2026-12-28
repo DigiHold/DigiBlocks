@@ -20,7 +20,7 @@ const NONE = dims( 0, 0, 0 );
 
 const href = ( value, ctx ) => {
 	const url = safeLink( value );
-	return url.startsWith( '/' ) && '/' !== url && ! ctx.pretty ? '#' : url;
+	return /^\/[^#]/.test( url ) && ! ctx.pretty ? '#' : url;
 };
 
 /** Keeps a figure with its unit, a mark with its word, and in a sentence the last two words together. */

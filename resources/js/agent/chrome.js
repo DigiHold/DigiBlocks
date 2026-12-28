@@ -2,7 +2,7 @@
  * The header and the footer of the site, made of WordPress blocks so the Site Editor can change them,
  * with the colors and fonts every page shares.
  */
-import { agentData } from './api';
+import { agentData, slugify } from './api';
 import { makeLook } from './look';
 
 const { __ } = window.wp.i18n;
@@ -25,6 +25,22 @@ const button = ( label, path ) =>
 const target = ( pages ) => pages.find( ( page ) => /contact|reserv|réserv|book|rendez|visit|devis|quote|order|command|kontakt|contatt|contatto|prenot/i.test( page.title ) ) || pages[ pages.length - 1 ];
 
 /**
+ * Links to the scenes of a site of one page, in the order of the page. Empty when the site has several pages.
+ *
+ * @param {Object} direction Art direction.
+ * @return {Array} title, path, type and place of each scene the menu leads to.
+ */
+export const sceneLinks = ( direction ) => {
+	const pages = direction?.pages || [];
+	const links = 1 === pages.length ? pages[ 0 ].scenes.map( ( { menu, type }, at ) => ( { title: menu, path: `/#${ slugify( menu ) }`, type, at } ) ).filter( ( one ) => one.title ) : [];
+	return links.filter( ( one, i ) => i === links.findIndex( ( other ) => other.path === one.path ) );
+};
+
+/** The scene the main button leads to on a site of one page: the planned one, otherwise a form, otherwise the last one. */
+export const mainScene = ( direction, links ) =>
+	links.find( ( one ) => one.path === `/#${ slugify( direction.actionTo ) }` ) || [ 'reach', 'signup', 'visit' ].map( ( type ) => links.find( ( one ) => one.type === type ) ).find( Boolean ) || links[ links.length - 1 ];
+
+/**
  * The draft design of the site.
  *
  * @param {Object} direction Art direction.
@@ -36,8 +52,9 @@ export const siteDesign = ( direction, pages, name ) => {
 	const L = makeLook( direction.look, {} );
 	const { paper, tint, ink, accent } = L.tones;
 	const { header, footer } = direction.look;
-	const inner = pages.filter( ( page ) => ! page.home );
-	const last = target( inner );
+	const scenes = sceneLinks( direction );
+	const inner = scenes.length ? scenes : pages.filter( ( page ) => ! page.home );
+	const last = scenes.length ? mainScene( direction, scenes ) : target( inner );
 	const contact = direction.contact || {};
 	const phone = contact.phone && `<a href="tel:${ html( contact.phone.replace( /[^+\d]/g, '' ) ) }">${ html( contact.phone ) }</a>`;
 	const email = contact.email && `<a href="mailto:${ html( contact.email ) }">${ html( contact.email ) }</a>`;
@@ -60,7 +77,7 @@ export const siteDesign = ( direction, pages, name ) => {
 				'dgs-footer-top',
 				[
 					paragraph( html( direction.closing || direction.brand?.tagline || name ), 'dgs-footer-line' ),
-					`<!-- wp:list -->\n<ul class="wp-block-list">${ pages.map( ( page ) => `<!-- wp:list-item -->\n<li><a href="${ html( page.path ) }">${ html( page.title ) }</a></li>\n<!-- /wp:list-item -->` ).join( '' ) }</ul>\n<!-- /wp:list -->`,
+					`<!-- wp:list -->\n<ul class="wp-block-list">${ ( scenes.length ? scenes : pages ).map( ( page ) => `<!-- wp:list-item -->\n<li><a href="${ html( page.path ) }">${ html( page.title ) }</a></li>\n<!-- /wp:list-item -->` ).join( '' ) }</ul>\n<!-- /wp:list -->`,
 					details.length ? group( 'dgs-footer-contact', details.map( ( one ) => paragraph( one ) ).join( '\n\n' ) ) : '',
 				]
 					.filter( Boolean )

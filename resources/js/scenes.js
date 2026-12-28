@@ -1,11 +1,37 @@
 /**
  * Motion of the scenes. It runs on the site only, on pages that hold a scene,
  * and never for people who ask for less motion: the page then shows its plain
- * layout. The browser keeps its own scroll; positions tied to it are eased so
+ * layout, and its links jump. The browser keeps its own scroll; positions tied to it are eased so
  * they never jump. No library.
  */
 ( () => {
 	const root = document.documentElement;
+
+	/* A link to a scene of this page scrolls to it, in the preview of a draft too, and closes the menu of the phone. */
+
+	const sceneAt = ( hash ) => {
+		const scene = hash.length > 1 && document.getElementById( decodeURIComponent( hash.slice( 1 ) ) );
+		return scene && scene.classList.contains( 'dgs' ) ? scene : null;
+	};
+	const goTo = ( scene, behavior ) => {
+		// A pinned scene does not say where it starts, so its place is read without the pins.
+		root.classList.add( 'dgm-flat' );
+		const top = scene.getBoundingClientRect().top + window.scrollY;
+		root.classList.remove( 'dgm-flat' );
+		window.scrollTo( { top, behavior } );
+	};
+	document.addEventListener( 'click', ( event ) => {
+		const link = event.target.closest?.( 'a[href*="#"]' );
+		const scene = link && link.origin === window.location.origin && link.pathname === window.location.pathname && sceneAt( link.hash );
+		if ( ! scene || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey ) {
+			return;
+		}
+		event.preventDefault();
+		link.closest( '.is-menu-open' )?.querySelector( '.wp-block-navigation__responsive-container-close' )?.click();
+		window.history.replaceState( null, '', link.hash );
+		goTo( scene, root.classList.contains( 'dgm' ) ? 'smooth' : 'instant' );
+	} );
+
 	if ( ! root.classList.contains( 'dgm' ) ) {
 		return;
 	}
@@ -450,6 +476,10 @@
 
 	Promise.race( [ document.fonts ? document.fonts.ready : Promise.resolve(), new Promise( ( done ) => window.setTimeout( done, 1200 ) ) ] ).then( () => {
 		all( '.dgm-lines, .dgm-open, .dgm-land, .dgm-draw, .dgm-count' ).forEach( ( element ) => seen.observe( element ) );
+		const scene = sceneAt( window.location.hash );
+		if ( scene ) {
+			goTo( scene, 'instant' );
+		}
 		moveHeader();
 		tick();
 	} );

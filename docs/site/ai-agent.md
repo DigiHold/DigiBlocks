@@ -52,7 +52,7 @@ Avoid: neon, black and red, words like "beast" or "warrior".
 - **The goal.** Say what a visitor should do: book, call, buy, subscribe. If you have two goals, say which one comes first.
 - **The visitors.** Say who they are and what makes them hesitate, so the agent answers it.
 - **The facts.** Give your prices, hours, address, phone number, team and years in business. The agent uses every fact you give and never invents one.
-- **The pages.** Name them, and say what each one has to do.
+- **The pages.** Name them, and say what each one has to do. You can also ask for a site of one page: list its sections in order, and the menu then leads to them.
 - **The style.** Describe materials, light and places instead of adjectives. "Raw concrete, morning light" says more than "modern and professional".
 - **The photographs.** Describe the place, the hour, the light and the people once, then each photograph you have in mind: what it shows, from how close, and on which page. The agent takes yours first and invents only the others.
 - **The header, the footer and the buttons.** Give the words of the main button and what the footer holds.

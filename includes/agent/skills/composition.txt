@@ -6,7 +6,7 @@ The visitor must feel that the whole site was directed, from the first screen to
 - Every home page has a great moment right after the opening or one scene later: chapters, stack or rail. It has a second one after the middle: panorama or index. Between them, one calm scene.
 - Never place two scenes with the same structure one after the other. Two scenes made of words only never follow each other either.
 - A scene of words only is rare: one manifesto, and what the visitor has to look up, such as prices, questions or opening hours.
-- A home page has 7 to 9 scenes, an inner page has 4 to 6. An inner page also has one scene that fills the screen or plays with the scroll, and it is not the one of the page before it.
+- A home page has 7 to 9 scenes, an inner page has 4 to 6. The only page of a site has 8 to 11, since it says everything, and its great moments are spread from the top to the bottom. An inner page also has one scene that fills the screen or plays with the scroll, and it is not the one of the page before it.
 - Use each kind of scene once on a page. Two pages of the site never share the same order.
 - The opening of the home page and the opening of the inner pages differ.
 - Keep one ground for most of the page, and let the photographs bring the changes. Change it once or twice, for a reason: a long passage on tint or ink, or a single scene on accent.

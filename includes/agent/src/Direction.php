@@ -217,6 +217,7 @@ final class Direction {
 					'type'    => $type,
 					'tone'    => isset( Prompts::scene_tones()[ $scene['tone'] ?? '' ] ) ? $scene['tone'] : 'paper',
 					'purpose' => $line( $scene['purpose'] ?? '', 300 ),
+					'menu'    => $line( $scene['menu'] ?? '', 24 ),
 				);
 			}
 			if ( array() !== $plan ) {
@@ -235,6 +236,14 @@ final class Direction {
 		foreach ( $asked as $i => $title ) {
 			if ( isset( $pages[ $i ] ) ) {
 				$pages[ $i ]['title'] = $title;
+			}
+		}
+
+		$pages = array_slice( $pages, 0, array() === $asked ? 8 : count( $asked ) );
+		// The menu leads to the pages, or to the scenes of the only page.
+		if ( count( $pages ) > 1 ) {
+			foreach ( $pages as $i => $page ) {
+				$pages[ $i ]['scenes'] = array_map( static fn( array $scene ): array => array( 'menu' => '' ) + $scene, $page['scenes'] );
 			}
 		}
 
@@ -261,10 +270,11 @@ final class Direction {
 			'subject'     => $line( $raw['subject'] ?? '', 900 ),
 			'closing'     => $line( $raw['closing'] ?? '', 140 ),
 			'action'      => $line( $raw['action'] ?? '', 40 ),
+			'actionTo'    => $line( $raw['actionTo'] ?? '', 24 ),
 			'contact'     => $contact,
 			'form'        => $form,
 			'look'        => $look,
-			'pages'       => array_slice( $pages, 0, array() === $asked ? 8 : count( $asked ) ),
+			'pages'       => $pages,
 			'missing'     => array_values( array_filter( array_map( static fn( $item ): string => $line( $item, 160 ), array_slice( (array) ( $raw['missing'] ?? array() ), 0, 12 ) ) ) ),
 		);
 	}
@@ -295,6 +305,10 @@ final class Direction {
 		$lines[] = array() === $facts ? 'Contact details: the owner gave none, so write none.' : 'Contact details the owner gave: ' . (string) wp_json_encode( $facts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 		foreach ( $direction['pages'] as $page ) {
 			$lines[] = 'Page ' . $page['title'] . ': ' . implode( ', ', array_column( $page['scenes'], 'type' ) );
+		}
+		$menu = 1 === count( $direction['pages'] ) ? array_filter( array_column( $direction['pages'][0]['scenes'], 'menu' ) ) : array();
+		if ( array() !== $menu ) {
+			$lines[] = 'The site has one page, so every button and link leads to one of its scenes: ' . implode( ', ', array_map( static fn( string $word ): string => $word . ' (/#' . sanitize_title( $word ) . ')', $menu ) );
 		}
 		$plan = self::plan( $title );
 		if ( null !== $plan ) {

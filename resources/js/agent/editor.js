@@ -114,6 +114,7 @@ const Panel = () => {
 				throw new Error( __( 'The AI answer could not be used, so try other words.', 'digiblocks' ) );
 			}
 			next.media = current.media;
+			next.anchor = sectionBlock.attributes.anchor;
 			( next.items || [] ).forEach( ( item ) => {
 				item.media = ( current.items || [] ).find( ( one ) => one.media && ( one.image?.shot || one.image?.query ) === ( item.image?.shot || item.image?.query ) )?.media;
 			} );

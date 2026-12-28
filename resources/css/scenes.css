@@ -618,6 +618,9 @@
 .dgm .dgs-by-dissolve .dgm-open { clip-path: inset(0 0 0 0 round var(--r)); opacity: 0; }
 .dgm .dgs-by-dissolve .dgm-open.is-in { opacity: 1; transition: opacity 1.2s ease; }
 
+/* The time to read where a scene starts, nothing is pinned nor moved. */
+.dgm-flat .dgs { position: relative !important; top: auto !important; translate: none !important; scale: none !important; transform: none !important; }
+
 /* Each scene stays under the next one, which slides over it. */
 .dgm .dgs.dgs.dgs.dgm-under { position: sticky; top: calc(100svh - var(--tall, 100svh)); margin-bottom: var(--rest, 0); }
 .dgm .dgm-under::after { content: ""; position: absolute; inset: 0; z-index: 20; background: #06070a; opacity: calc(var(--under, 0) * 0.5); pointer-events: none; }

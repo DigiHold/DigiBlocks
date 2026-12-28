@@ -665,7 +665,11 @@ export const buildSections = ( sections, tokens, { first = true, before = null, 
 		try {
 			const previous = i ? sections[ i - 1 ] : sectionOf( before );
 			if ( isScene( s.type ) ) {
-				return buildScene( s, tokens.look, { ...ctx, level: first && 0 === i ? 1 : 2 } ) || null;
+				const made = buildScene( s, tokens.look, { ...ctx, level: first && 0 === i ? 1 : 2 } ) || null;
+				if ( made && s.anchor ) {
+					made.attributes.anchor = s.anchor;
+				}
+				return made;
 			}
 			return RECIPES[ s.type ]( s, tokens.tones[ s.tone ] || tokens.tones.light, tokens, { ...ctx, first: first && 0 === i && 'hero' === s.type, afterHero: 'hero' === previous?.type } ) || null;
 		} catch ( error ) {

@@ -4,7 +4,7 @@
  */
 import { agentData, createDraft, directSite, errorText, isLimitError, research, reviewPage, saveBrief, saveDesign, slugify, updateDraft, writePage, writtenSections } from './api';
 import { inspectDraft } from './capture';
-import { siteDesign, siteName } from './chrome';
+import { mainScene, sceneLinks, siteDesign, siteName } from './chrome';
 import { markOf, resolveImages } from './images';
 import { buildSections } from './recipes';
 import { makeTokens } from './tokens';
@@ -24,16 +24,35 @@ const CHANGES = 4;
 /** What the scenes are built with: the look, and the words of the contact form in the language of the site. */
 const lookOf = ( direction ) => ( { ...direction.look, words: direction.form } );
 
-/** A section as the AI wrote it, without the photographs it was given. */
-const bare = ( { media, items, ...section } ) => ( { ...section, ...( items ? { items: items.map( ( { media: photo, ...item } ) => item ) } : {} ) } );
+/** A section as the AI wrote it, without the photographs and the address it was given. */
+const bare = ( { media, anchor, items, ...section } ) => ( { ...section, ...( items ? { items: items.map( ( { media: photo, ...item } ) => item ) } : {} ) } );
 
 /** Every photograph of these sections, by the mark of its description. */
 const photosOf = ( sections ) => new Map( sections.flatMap( ( section ) => [ section, ...( section.items || [] ) ] ).filter( ( one ) => one.media?.url ).map( ( one ) => [ one.media.mark, one.media ] ) );
 
-/** Sends every link inside the site to a page that exists: the closest one by its path, or the last page, where people get in touch. */
-const relink = ( sections, pages ) => {
+/** Gives the scenes of a site of one page the address the menu leads to. */
+const withAnchors = ( sections, direction ) => {
+	sceneLinks( direction ).forEach( ( { path, type, at } ) => {
+		const section = sections[ at ]?.type === type ? sections[ at ] : sections.find( ( one ) => one.type === type && ! one.anchor );
+		if ( section ) {
+			section.anchor = path.slice( 2 );
+		}
+	} );
+	return sections;
+};
+
+/**
+ * Sends every link inside the site to a page that exists: the closest one by its path, or the last page, where people get in touch.
+ * On a site of one page, to the scene it names, or to the one of the main button.
+ */
+const relink = ( sections, pages, direction ) => {
+	const scenes = sceneLinks( direction );
 	const paths = pages.map( ( page ) => page.path );
 	const right = ( link ) => {
+		if ( scenes.length && /^(#|\/(?!\/))/.test( link || '' ) ) {
+			const slug = slugify( link );
+			return ( scenes.find( ( one ) => slugify( one.path ) === slug ) || mainScene( direction, scenes ) ).path;
+		}
 		if ( ! /^\/(?!\/)/.test( link || '' ) ) {
 			return link;
 		}
@@ -85,8 +104,8 @@ const corrected = ( sections, corrections ) => {
 			continue;
 		}
 		if ( one.remove ) {
-			// A page always keeps its opening and enough scenes to be read.
-			if ( at > 0 && next.filter( Boolean ).length > 4 ) {
+			// A page always keeps its opening, the scenes its menu leads to, and enough of them to be read.
+			if ( at > 0 && ! sections[ at ].anchor && next.filter( Boolean ).length > 4 ) {
 				next[ at ] = null;
 				count++;
 			}
@@ -101,6 +120,7 @@ const corrected = ( sections, corrections ) => {
 		const before = value.type === sections[ at ].type ? sections[ at ] : {};
 		value.media = photos.get( markOf( value.image, !! def.image?.cutout ) );
 		value.spare = before.media;
+		value.anchor = sections[ at ].anchor;
 		( value.items || [] ).forEach( ( item, i ) => {
 			item.media = photos.get( markOf( item.image ) );
 			item.spare = before.items?.[ i ]?.media;
@@ -163,7 +183,7 @@ export const makeRun = ( wish, from, onChange ) => {
 			add( written.usage.cost );
 			answer = written.answer;
 		}
-		let sections = relink( cleanPage( answer ), state.pages );
+		let sections = withAnchors( relink( cleanPage( answer ), state.pages, state.direction ), state.direction );
 		if ( ! sections.length ) {
 			throw new Error( __( 'The AI answer had no usable section, so try again.', 'digiblocks' ) );
 		}
@@ -187,7 +207,7 @@ export const makeRun = ( wish, from, onChange ) => {
 			const better = corrected( sections, review.answer.corrections );
 			if ( better.count ) {
 				before = pageAt( path ).missed;
-				relink( better.sections, state.pages );
+				relink( better.sections, state.pages, state.direction );
 				await resolveImages( better.sections, { ...photos, reference: state.reference, most: AGAIN } );
 				made = buildSections( better.sections, tokens );
 				await updateDraft( draft.id, made.blocks );

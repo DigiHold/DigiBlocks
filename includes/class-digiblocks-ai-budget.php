@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 final class DigiBlocks_AI_Budget {
 
 	/** Daily limit by default, in dollars. */
-	const DAY_DEFAULT = 5;
+	const DAY_DEFAULT = 10;
 
 	/** Monthly limit by default, in dollars. */
 	const MONTH_DEFAULT = 20;
@@ -61,7 +61,7 @@ final class DigiBlocks_AI_Budget {
 				foreach ( $done as $undo ) {
 					self::change( $undo[0], -$undo[1] );
 				}
-				return new WP_Error( 'digiblocks_ai_limit', self::refusal( $limit, $limits ), array( 'status' => 429 ) );
+				return new WP_Error( 'digiblocks_ai_limit', self::refusal( $limit, $limits ), array( 'status' => 429, 'limit' => $limit ) );
 			}
 			$done[] = $step;
 		}

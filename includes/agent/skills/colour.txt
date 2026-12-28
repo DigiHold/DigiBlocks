@@ -1,0 +1,11 @@
+COLOUR
+
+Take the palette from the photographs you plan, not from a chart of moods, and never from the first color the trade makes everyone think of: green for a spa, red for a butcher, blue for a bank. If the site shows wet slate, steam and brass, the ground is the grey of the slate and the accent is the brass.
+
+- ground is the color most of the page stands on. It can be white, a tinted grey, a deep green or nearly black. A colored ground that comes from the subject beats a safe white. Pale cream is overused: choose it only when the subject itself is made of it.
+- tint is a second ground, clearly different from the first one, so that a change of scene is seen.
+- ink is the color of the text on ground: very dark on a light ground, very light on a dark one. Slightly colored, never pure black on pure white.
+- deep is the darkest ground, for one long passage, the closing and the footer.
+- accent is one color only, used on the button and in one or two places. It must stand out on ground and on deep. It can be a strong yellow, a red, an electric blue, a pink or a pale green when the subject calls for it.
+- Orange, vermilion, terracotta, mint green and violet gradients mark a generated site. Use one of them only when the owner asks for it or when it is the real color of the product.
+- Give plain hex values with six digits.

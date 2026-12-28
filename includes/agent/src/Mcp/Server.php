@@ -95,7 +95,7 @@ final class Server {
 							'title'   => 'DigiBlocks for ' . wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 							'version' => DIGIBLOCKS_VERSION,
 						),
-						'instructions'    => 'DigiBlocks builds the pages of this WordPress site from sections (hero, features, pricing, FAQ and more) with the design of the theme. Call get_site_guide first, then create_page with sections in its format. Change a draft with read_page and update_section. Pages stay drafts until the owner publishes them.',
+						'instructions'    => 'DigiBlocks builds the site of this WordPress from scenes, each with its composition, its photographs and its motion. Call get_site_guide first and follow its steps: an art direction, then one create_page per page. Change a draft with read_page and update_section. Pages stay drafts until the owner publishes them.',
 					)
 				);
 			case 'ping':

@@ -1,0 +1,11 @@
+TYPOGRAPHY
+
+The headline face carries half of the character of the site. Choose it for the subject, from the list given, and never by reflex.
+
+- The two faces must have a reason to stand together: the same drawing in two weights, or a clear opposition such as a narrow poster face with a calm text face, a fine serif with a plain grotesque. Two faces that nearly look alike are a mistake.
+- One family for everything is a good answer when it has strong heavy weights.
+- A fine serif in a light weight needs a large scale and a dark ink, or it disappears. A condensed poster face needs uppercase and a normal tracking. A geometric face in a light weight looks expensive on a lot of empty space.
+- Uppercase suits short headlines only. In a language with many accents, prefer lowercase.
+- Tight tracking belongs to heavy sans faces at large sizes. Serifs and light faces stay at normal tracking.
+- monumental is for a site that speaks loudly with few words. large suits most sites. quiet suits a long text, a lawyer, a doctor, a very expensive house.
+- Avoid the pairing every generated site uses: a high contrast serif on cream with a terracotta accent, or a neutral grotesque on white with a violet or blue button.

@@ -3,10 +3,12 @@
  * block. The browser builds them with the same recipes as the agent: by
  * itself when the page opens in the editor, or with Finish on the Agent screen.
  */
-import { errorText, getStatus, resolveImages } from './api';
+import { agentData, errorText, getStatus } from './api';
+import { resolveImages } from './images';
 import { buildSections, closedPadding } from './recipes';
 import { makeTokens } from './tokens';
-import { cleanSection } from './validate';
+import { imageMode } from './ui';
+import { cleanSection, isSceneType } from './validate';
 
 const { __ } = window.wp.i18n;
 const { parse, registerBlockType, serialize } = window.wp.blocks;
@@ -16,11 +18,14 @@ const { useBlockProps } = window.wp.blockEditor;
 
 export const PENDING = 'digiblocks/agent-section';
 
+let status = null;
+const siteStatus = () => status || ( status = getStatus() );
+
 let tokens = null;
 const siteTokens = () =>
 	tokens ||
-	( tokens = getStatus()
-		.then( ( status ) => makeTokens( { brand: status.brief?.brand, preset: status.brief?.preset } ) )
+	( tokens = siteStatus()
+		.then( ( { brief } ) => makeTokens( { brand: brief?.brand, preset: brief?.preset, look: agentData().look } ) )
 		.catch( () => makeTokens() ) );
 
 /** One waiting section, cleaned, with the pictures already chosen for it. */
@@ -45,12 +50,13 @@ const prepare = ( section ) => {
  *
  * @param {Array}  sections Waiting sections, in page order.
  * @param {Object} around   first, before and after, as buildSections takes them.
+ * @param {string} mode     How pictures are found, the photo library when it is not given.
  * @return {Promise<Array>} One block or null per section.
  */
-export const buildWaiting = async ( sections, around = {} ) => {
+export const buildWaiting = async ( sections, around = {}, mode = undefined ) => {
 	const clean = sections.map( prepare );
 	const usable = clean.filter( Boolean );
-	await resolveImages( usable );
+	await resolveImages( usable, mode ? { mode } : {} );
 	const { all } = buildSections( usable, await siteTokens(), around );
 	let at = 0;
 	return clean.map( ( one ) => ( one ? all[ at++ ] : null ) );
@@ -61,9 +67,10 @@ export const buildWaiting = async ( sections, around = {} ) => {
  * of the content is kept as it is, character for character.
  *
  * @param {string} content Raw content.
+ * @param {string} mode    How pictures are found, as in buildWaiting.
  * @return {Promise<string>} Content with real blocks.
  */
-export const finishContent = async ( content ) => {
+export const finishContent = async ( content, mode ) => {
 	const pattern = /<!-- wp:digiblocks\/agent-section (\{[\s\S]*?\}) \/-->/g;
 	const end = ( match ) => match.index + match[ 0 ].length;
 	const real = ( html ) => parse( html ).filter( ( one ) => one.name && ( one.originalContent || '' ).trim() );
@@ -82,7 +89,8 @@ export const finishContent = async ( content ) => {
 		const above = real( content.slice( 0, run[ 0 ].index ) );
 		const blocks = await buildWaiting(
 			run.map( ( match ) => JSON.parse( match[ 1 ] ).section ),
-			{ first: ! above.length, before: above[ above.length - 1 ] || null, after: real( content.slice( end( run[ run.length - 1 ] ) ) )[ 0 ] || null }
+			{ first: ! above.length, before: above[ above.length - 1 ] || null, after: real( content.slice( end( run[ run.length - 1 ] ) ) )[ 0 ] || null },
+			mode
 		);
 		run.forEach( ( match, i ) => {
 			result = result.replace( match[ 0 ], blocks[ i ] ? serialize( blocks[ i ] ) : '' );
@@ -126,14 +134,29 @@ const blockFor = ( clientId ) => {
 	return made.get( clientId );
 };
 
-const Edit = ( { clientId } ) => {
+/** Whether this section waits for photographs the image AI takes, which the Agent screen does once the owner has seen the cost. */
+const waitsForPhotos = async ( section ) => {
+	if ( ! isSceneType( section?.type ) || ! [ section, ...( section.items || [] ) ].some( ( one ) => ( one.image?.shot || one.image?.query ) && ! one.media?.url ) ) {
+		return false;
+	}
+	return 'ai' === imageMode( await siteStatus() );
+};
+
+const Edit = ( { clientId, attributes } ) => {
 	const { replaceBlock, removeBlock } = useDispatch( 'core/block-editor' );
 	const [ error, setError ] = useState( '' );
+	const [ waits, setWaits ] = useState( false );
 	useEffect( () => {
 		let live = true;
-		blockFor( clientId )
+		waitsForPhotos( attributes.section )
+			.then( ( photos ) => {
+				if ( live && photos ) {
+					setWaits( true );
+				}
+				return live && ! photos ? blockFor( clientId ) : undefined;
+			} )
 			.then( ( built ) => {
-				if ( ! live ) {
+				if ( ! live || undefined === built ) {
 					return;
 				}
 				made.delete( clientId );
@@ -153,7 +176,17 @@ const Edit = ( { clientId } ) => {
 			live = false;
 		};
 	}, [] );
-	return <div { ...useBlockProps( { className: 'digiblocks-agent-pending' } ) }>{ error || __( 'Building this section…', 'digiblocks' ) }</div>;
+	return (
+		<div { ...useBlockProps( { className: 'digiblocks-agent-pending' } ) }>
+			{ waits ? (
+				<>
+					{ __( 'This section waits for its photographs.', 'digiblocks' ) } <a href={ agentData().agentUrl }>{ __( 'Build the site on the Agent screen', 'digiblocks' ) }</a>
+				</>
+			) : (
+				error || __( 'Building this section…', 'digiblocks' )
+			) }
+		</div>
+	);
 };
 
 /** Registers the waiting block so the editor and the Agent screen can read it. */

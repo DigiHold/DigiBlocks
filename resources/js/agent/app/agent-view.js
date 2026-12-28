@@ -1,65 +1,78 @@
 /**
- * Agent view: "Build my site". The owner describes the site, picks the pages
- * and a style while a live preview shows the real blocks, and the agent
- * writes each page as a draft.
+ * Agent view: "Build my site". The owner says which site they want in a few words, the agent writes the brief,
+ * builds every page with its photographs, corrects each one once, and leaves a site ready to go online.
  */
-import { agentData, createDraft, errorText, isLimitError, research, resolveImages, saveBrief, slugify, usd, writePage } from '../api';
-import { buildSections } from '../recipes';
-import { PRESETS, makeTokens, themeBrand, themePalette } from '../tokens';
-import { cleanPage } from '../validate';
-import { AiCard, imageChoice, imageMode, roleModel, runCost, useStatus } from '../ui';
-import { finishContent } from '../pending';
+import { agentData, errorText, publishSite, unpublishSite, usd } from '../api';
+import { givenRun, makeRun } from '../build';
+import { AiCard, givenCost, imageChoice, imageMode, roleModel, runCost, useStatus } from '../ui';
+import { finishContent, registerPending } from '../pending';
 import { Preview } from './preview';
 import { OptinCard } from './optin';
 import { appData } from './shell';
 
-const { __, _x, _n, sprintf } = window.wp.i18n;
-const { useEffect, useState } = window.wp.element;
-const { Button, CheckboxControl, Notice, TextControl, TextareaControl } = window.wp.components;
+const { __, _n, sprintf } = window.wp.i18n;
+const { useEffect, useRef, useState } = window.wp.element;
+const { Button, CheckboxControl, Notice, RadioControl, TextControl, TextareaControl } = window.wp.components;
 const apiFetch = window.wp.apiFetch;
 
-const DEFAULT_PAGES = [
-	{ title: __( 'Home', 'digiblocks' ), goal: __( 'Present the site in a few seconds and lead each visitor to the right page.', 'digiblocks' ), on: true, home: true },
+const PAGES = [
+	{ title: __( 'Home', 'digiblocks' ), goal: '', on: true },
 	{ title: __( 'About', 'digiblocks' ), goal: __( 'Who is behind the site, why they do it, and why visitors can trust them.', 'digiblocks' ), on: true },
 	{ title: __( 'Services', 'digiblocks' ), goal: __( 'What is offered, for whom, and how it works.', 'digiblocks' ), on: true },
 	{ title: __( 'Pricing', 'digiblocks' ), goal: __( 'The plans or prices, and what each one includes.', 'digiblocks' ), on: false },
 	{ title: __( 'FAQ', 'digiblocks' ), goal: __( 'The questions visitors ask before they buy or get in touch.', 'digiblocks' ), on: false },
-	{ title: __( 'Contact', 'digiblocks' ), goal: __( 'How to get in touch, with a contact form.', 'digiblocks' ), on: true },
+	{ title: __( 'Contact', 'digiblocks' ), goal: __( 'How to get in touch.', 'digiblocks' ), on: true },
 ];
 
-const STYLES = [
-	{ id: 'modern', label: __( 'Modern', 'digiblocks' ), text: __( 'Clean lines, rounded corners, calm spacing.', 'digiblocks' ) },
-	{ id: 'bold', label: _x( 'Bold', 'style of a page', 'digiblocks' ), text: __( 'Large headings, sharp corners, strong contrast.', 'digiblocks' ) },
-	{ id: 'soft', label: __( 'Soft', 'digiblocks' ), text: __( 'Round shapes, lighter headings, gentle tones.', 'digiblocks' ) },
-];
+/** The last site built in this browser, so closing the tab never loses it. */
+const STORE = 'digiblocks-agent-site';
 
-const STEP_LABEL = {
-	waiting: __( 'Waiting for its turn', 'digiblocks' ),
-	stopped: __( 'Not written, because the AI spending limit was reached', 'digiblocks' ),
-	researching: __( 'Studying sites of the same trade on the web', 'digiblocks' ),
-	planned: __( 'Design plan ready', 'digiblocks' ),
-	writing: __( 'The AI is writing this page', 'digiblocks' ),
-	images: __( 'Adding the images of this page', 'digiblocks' ),
-	saving: __( 'Saving the draft', 'digiblocks' ),
-	done: __( 'Draft ready to review', 'digiblocks' ),
-	error: __( 'This page was not built', 'digiblocks' ),
+const remembered = () => {
+	try {
+		const last = JSON.parse( window.localStorage.getItem( STORE ) );
+		if ( ! last?.run?.direction ) {
+			return null;
+		}
+		// What was under way when the tab closed is not anymore.
+		last.run.pages = last.run.pages.map( ( page ) => ( [ 'done', 'error' ].includes( page.state ) ? page : { ...page, state: 'stopped' } ) );
+		return last;
+	} catch ( error ) {
+		return null;
+	}
+};
+
+const remember = ( value ) => {
+	try {
+		if ( value ) {
+			window.localStorage.setItem( STORE, JSON.stringify( value ) );
+		} else {
+			window.localStorage.removeItem( STORE );
+		}
+	} catch ( error ) {
+		// A browser without storage only forgets the site when the tab closes.
+	}
 };
 
 /** Pages an AI app wrote over MCP, with sections still to build. */
-const Waiting = ( { state } ) => {
+const Waiting = ( { state, onBuild } ) => {
 	const pages = state.status?.waiting || [];
 	const [ done, setDone ] = useState( {} );
 	const [ busy, setBusy ] = useState( false );
 	if ( ! pages.length ) {
 		return null;
 	}
+	const site = state.status.brief?.direction && givenRun( state.status.brief.direction, pages );
 	const finish = async () => {
+		if ( site ) {
+			onBuild( site );
+			return;
+		}
 		setBusy( true );
 		for ( const page of pages ) {
 			const path = `/wp/v2/${ 'post' === page.type ? 'posts' : 'pages' }/${ page.id }`;
 			try {
 				const post = await apiFetch( { path: `${ path }?context=edit` } );
-				await apiFetch( { path, method: 'POST', data: { content: await finishContent( post.content.raw ) } } );
+				await apiFetch( { path, method: 'POST', data: { content: await finishContent( post.content.raw, imageMode( state.status ) ) } } );
 				setDone( ( d ) => ( { ...d, [ page.id ]: 'ok' } ) );
 			} catch ( error ) {
 				setDone( ( d ) => ( { ...d, [ page.id ]: errorText( error ) } ) );
@@ -81,160 +94,312 @@ const Waiting = ( { state } ) => {
 				) ) }
 			</p>
 			<Button variant="secondary" isBusy={ busy } disabled={ busy } onClick={ finish }>
-				{ __( 'Build them now', 'digiblocks' ) }
+				{ site ? __( 'Build the site', 'digiblocks' ) : __( 'Build them now', 'digiblocks' ) }
 			</Button>
+			{ site && <p>{ sprintf( /* translators: %s: cost. */ __( 'DigiBlocks takes the photographs, makes the header and the footer, then judges and corrects each page. About %s on your AI account.', 'digiblocks' ), usd( givenCost( state.status, site.pages.length ) ) ) }</p> }
 		</div>
 	);
 };
 
-/** What the research step says once done. */
-const planned = ( p ) =>
-	p.web
-		? sprintf( /* translators: %d: number of web searches. */ _n( 'Design plan ready, after %d web search', 'Design plan ready, after %d web searches', p.searches, 'digiblocks' ), p.searches )
-		: __( 'Design plan ready, written without the web search', 'digiblocks' );
+/** What a page is going through, in words. */
+const stateOf = ( page ) => {
+	if ( 'done' === page.state ) {
+		if ( page.score ) {
+			return page.fixes
+				? sprintf( /* translators: 1: score out of 10, 2: number of sections. */ _n( 'The critique gave it %1$s out of 10, then corrected %2$d section.', 'The critique gave it %1$s out of 10, then corrected %2$d sections.', page.fixes, 'digiblocks' ), page.score.toFixed( 1 ), page.fixes )
+				: sprintf( /* translators: %s: score out of 10. */ __( 'The critique gave it %s out of 10 and changed nothing.', 'digiblocks' ), page.score.toFixed( 1 ) );
+		}
+		return sprintf( /* translators: %s: reason. */ __( 'The page is written, but it was not judged. %s', 'digiblocks' ), page.unjudged || '' );
+	}
+	if ( 'photos' === page.state && page.photos?.[ 1 ] ) {
+		return sprintf( /* translators: 1: photographs done, 2: photographs in all. */ __( 'Taking the photographs, %1$d of %2$d', 'digiblocks' ), page.photos[ 0 ], page.photos[ 1 ] );
+	}
+	return {
+		waiting: __( 'Waiting for its turn', 'digiblocks' ),
+		writing: __( 'Writing the page', 'digiblocks' ),
+		photos: __( 'Taking the photographs', 'digiblocks' ),
+		saving: __( 'Saving the draft', 'digiblocks' ),
+		judging: __( 'Looking at the page as a visitor would', 'digiblocks' ),
+		fixing: __( 'Correcting what the critique found', 'digiblocks' ),
+		stopped: __( 'Not written yet', 'digiblocks' ),
+		error: page.error,
+	}[ page.state ];
+};
 
-const Progress = ( { progress, running, onRetry, onBack } ) => {
-	const spent = progress.reduce( ( sum, p ) => sum + ( p.cost || 0 ), 0 );
-	const drafts = progress.filter( ( p ) => 'done' === p.state && p.link );
-	const limited = ! running && progress.some( ( p ) => p.limit || 'stopped' === p.state );
-	let title = running ? __( 'The agent is building your pages', 'digiblocks' ) : __( 'Your pages are ready to review', 'digiblocks' );
-	let lead = running ? __( 'Keep this tab open while it works, each page takes about a minute.', 'digiblocks' ) : __( 'Every page is a draft, so open each one, replace the text in [square brackets] with your real details, then publish it.', 'digiblocks' );
-	if ( limited ) {
-		title = __( 'The agent stopped at your AI spending limit', 'digiblocks' );
-		lead = __( 'Nothing more was sent to your AI. You can raise the limit in DigiBlocks > Settings, then try the pages that were not written.', 'digiblocks' );
+const Step = ( { title, state, text, children } ) => (
+	<li className={ `is-${ state }` }>
+		<span className="dbx-steps__title">{ title }</span>
+		<span className="dbx-steps__state">{ text }</span>
+		{ children }
+	</li>
+);
+
+/** The brief the agent wrote from the few words of the owner. */
+const Brief = ( { direction } ) => {
+	const { look } = direction;
+	return (
+		<div className="dbx-brief">
+			<p className="dbx-brief__concept" style={ { background: look.palette.deep || look.palette.ink, color: look.palette.ground } }>
+				{ direction.concept }
+			</p>
+			<p>{ direction.brief }</p>
+			<dl>
+				<dt>{ __( 'Signature', 'digiblocks' ) }</dt>
+				<dd>{ direction.signature }</dd>
+				<dt>{ __( 'Fonts', 'digiblocks' ) }</dt>
+				<dd>{ look.display === look.body ? look.display : `${ look.display }, ${ look.body }` }</dd>
+				<dt>{ __( 'Colors', 'digiblocks' ) }</dt>
+				<dd className="dbx-brief__colors">
+					{ Object.entries( look.palette ).map( ( [ name, color ] ) => (
+						<span key={ name } style={ { background: color } } title={ color } />
+					) ) }
+				</dd>
+				<dt>{ __( 'Pages', 'digiblocks' ) }</dt>
+				<dd>{ direction.pages.map( ( page ) => page.title ).join( ', ' ) }</dd>
+			</dl>
+		</div>
+	);
+};
+
+/** The one step that changes what visitors see, and its undo. */
+const Publish = ( { run, engine, state } ) => {
+	const site = state.status?.site;
+	const [ name, setName ] = useState( run.name );
+	const [ theme, setTheme ] = useState( null );
+	const [ home, setHome ] = useState( null );
+	const [ busy, setBusy ] = useState( false );
+	const [ error, setError ] = useState( '' );
+	if ( ! site ) {
+		return null;
+	}
+	if ( ! state.status.canManage ) {
+		return <p className="dbx-note">{ __( 'An administrator of this site can put it online from this screen.', 'digiblocks' ) }</p>;
+	}
+	const withTheme = theme ?? site.fresh;
+	const withHome = home ?? site.fresh;
+	const act = async ( task ) => {
+		setBusy( true );
+		setError( '' );
+		try {
+			await task();
+			await state.reload();
+		} catch ( problem ) {
+			setError( errorText( problem ) );
+		}
+		setBusy( false );
+	};
+	if ( site.undo ) {
+		return (
+			<div className="dbx-publish">
+				<div className="dba-row">
+					<Button variant="primary" href={ site.address } target="_blank">
+						{ __( 'See the site', 'digiblocks' ) }
+					</Button>
+					<Button variant="secondary" isBusy={ busy } disabled={ busy } onClick={ () => act( unpublishSite ) }>
+						{ __( 'Undo', 'digiblocks' ) }
+					</Button>
+				</div>
+				{ error && <Notice status="error" isDismissible={ false }>{ error }</Notice> }
+			</div>
+		);
 	}
 	return (
-		<section className={ `dbx-run${ drafts.length && ! running ? ' has-preview' : '' }` }>
+		<div className="dbx-publish">
+			<TextControl
+				__nextHasNoMarginBottom
+				label={ __( 'Name of the site', 'digiblocks' ) }
+				help={ run.direction.brand.invented ? __( 'The agent made this name up, so write the real one here.', 'digiblocks' ) : undefined }
+				value={ name }
+				onChange={ setName }
+			/>
+			<CheckboxControl __nextHasNoMarginBottom label={ sprintf( /* translators: %s: page title. */ __( 'Make %s the home page of the site', 'digiblocks' ), run.pages[ 0 ].title ) } checked={ withHome } onChange={ setHome } />
+			<CheckboxControl
+				__nextHasNoMarginBottom
+				label={ site.block ? __( 'Use this name, header, footer, colors and fonts on the whole site', 'digiblocks' ) : __( 'Use this name, these colors and these fonts on the whole site', 'digiblocks' ) }
+				help={ site.block ? undefined : __( 'The header and the footer stay the ones of your theme, because it is not a block theme.', 'digiblocks' ) }
+				checked={ withTheme }
+				onChange={ setTheme }
+			/>
+			<Button
+				variant="primary"
+				isBusy={ busy }
+				disabled={ busy }
+				onClick={ () =>
+					act( async () => {
+						if ( name.trim() !== run.name ) {
+							await engine().rename( name.trim() );
+						}
+						await publishSite( { pages: run.pages.filter( ( page ) => page.id ).map( ( { id, path, home: first } ) => ( { id, path, home: first } ) ), home: withHome, theme: withTheme } );
+					} )
+				}
+			>
+				{ __( 'Publish the site', 'digiblocks' ) }
+			</Button>
+			<p className="dbx-note">{ __( 'One click undoes it.', 'digiblocks' ) }</p>
+			{ error && <Notice status="error" isDismissible={ false }>{ error }</Notice> }
+		</div>
+	);
+};
+
+const Progress = ( { run, running, engine, state, onRestart } ) => {
+	const { brief, study, direction, pages } = run;
+	const drafts = pages.filter( ( page ) => page.link && ! [ 'writing', 'photos', 'saving' ].includes( page.state ) );
+	const spent = ( brief.cost || 0 ) + ( study?.cost || 0 ) + pages.reduce( ( sum, page ) => sum + ( page.cost || 0 ), 0 );
+	const problems = [ brief, study, ...pages ].filter( ( one ) => one && [ 'error', 'stopped' ].includes( one.state ) );
+	const limited = ! running && [ brief, study, ...pages ].some( ( one ) => one?.limit );
+	const ready = ! running && ! problems.length;
+	let title = __( 'The agent is building your site', 'digiblocks' );
+	let lead = __( 'Keep this tab open. A site of 4 pages takes about 15 minutes.', 'digiblocks' );
+	if ( ready && state.status?.site?.undo ) {
+		title = __( 'Your site is online', 'digiblocks' );
+		lead = __( 'You can undo it at any time: the pages become drafts again, and the home page, the header, the footer and the name come back as they were.', 'digiblocks' );
+	} else if ( ready ) {
+		title = __( 'Your site is ready', 'digiblocks' );
+		lead = __( 'Everything is still a draft. Read each page, then put the site online.', 'digiblocks' );
+	} else if ( limited ) {
+		title = __( 'The agent stopped at your AI spending limit', 'digiblocks' );
+		lead = __( 'Nothing more was sent to your AI. You can raise the limit in DigiBlocks > Settings, then go on from here.', 'digiblocks' );
+	} else if ( ! running ) {
+		title = __( 'The site is not finished', 'digiblocks' );
+		lead = __( 'What is done is saved. Go on from the step that stopped.', 'digiblocks' );
+	}
+	// A newsletter needs the service that keeps its list.
+	const joins = direction?.pages?.some( ( page ) => page.scenes?.some( ( scene ) => 'signup' === scene.type ) ) && ! state.status?.newsletter;
+	const missing = [ ...( direction?.missing || [] ), ...( joins ? [ __( 'The service that keeps your newsletter list, to connect in DigiBlocks > Settings', 'digiblocks' ) ] : [] ) ];
+	return (
+		<section className={ `dbx-run${ direction ? ' has-preview' : '' }` }>
 			<div className="dbx-run__steps">
-			<h1>{ title }</h1>
-			<p className="dbx-lead">{ lead }</p>
-			<ol className="dbx-steps">
-				{ progress.map( ( p, i ) => (
-					<li key={ i } className={ `is-${ p.state }` }>
-						<span className="dbx-steps__title">{ p.title }</span>
-						<span className="dbx-steps__state">{ p.error || ( 'planned' === p.state ? planned( p ) : STEP_LABEL[ p.state ] ) }</span>
-						{ 'done' === p.state && (
-							<Button variant="secondary" href={ agentData().editUrl + p.id }>
-								{ __( 'Open in the editor', 'digiblocks' ) }
-							</Button>
-						) }
-						{ ( 'error' === p.state || 'stopped' === p.state ) && ! running && (
-							<Button variant="secondary" onClick={ () => onRetry( i ) }>
-								{ __( 'Try again', 'digiblocks' ) }
-							</Button>
-						) }
-					</li>
-				) ) }
-			</ol>
-			<p className="dbx-note">{ sprintf( /* translators: %s: amount spent. */ __( 'Spent on your AI account so far: %s.', 'digiblocks' ), usd( spent ) ) }</p>
-			{ ! running && (
-				<Button variant="tertiary" onClick={ onBack }>
-					{ __( 'Back to the agent', 'digiblocks' ) }
-				</Button>
-			) }
+				<h1>{ title }</h1>
+				<p className="dbx-lead">{ lead }</p>
+				{ ready && <Publish run={ run } engine={ engine } state={ state } /> }
+				{ ! running && problems.length > 0 && (
+					<p>
+						<Button variant="primary" onClick={ () => engine().start() }>
+							{ __( 'Go on', 'digiblocks' ) }
+						</Button>
+					</p>
+				) }
+				{ ready && missing.length > 0 && (
+					<div className="dbx-missing">
+						<h2>{ __( 'Still needed from you', 'digiblocks' ) }</h2>
+						<ul>
+							{ missing.map( ( item, i ) => (
+								<li key={ i }>{ item }</li>
+							) ) }
+						</ul>
+					</div>
+				) }
+				<ol className="dbx-steps">
+					{ study && <Step title={ __( 'Study of the trade', 'digiblocks' ) } state={ study.state } text={ study.error || ( 'done' === study.state ? __( 'The notes are ready', 'digiblocks' ) : __( 'Studying sites of the same trade on the web', 'digiblocks' ) ) } /> }
+					<Step title={ __( 'Brief', 'digiblocks' ) } state={ brief.state } text={ brief.error || ( 'done' === brief.state ? __( 'The idea, the look and the plan of every page are decided', 'digiblocks' ) : __( 'Turning your words into a complete brief', 'digiblocks' ) ) } />
+					{ pages.map( ( page ) => (
+						<Step key={ page.path } title={ page.title } state={ page.state } text={ stateOf( page ) }>
+							{ 'done' === page.state && (
+								<Button variant="secondary" href={ agentData().editUrl + page.id }>
+									{ __( 'Open in the editor', 'digiblocks' ) }
+								</Button>
+							) }
+							{ [ 'error', 'stopped' ].includes( page.state ) && ! running && (
+								<Button variant="secondary" onClick={ () => engine().again( page.path ) }>
+									{ __( 'Try again', 'digiblocks' ) }
+								</Button>
+							) }
+							{ 'done' === page.state && page.missed?.length > 0 && (
+								<p className="dbx-steps__state">{ sprintf( /* translators: 1: number of photographs, 2: reason. */ _n( '%1$d photograph could not be taken. %2$s', '%1$d photographs could not be taken. %2$s', page.missed.length, 'digiblocks' ), page.missed.length, page.missed[ 0 ] ) }</p>
+							) }
+							{ page.defects?.length > 0 && (
+								<details>
+									<summary>{ __( 'What the critique said', 'digiblocks' ) }</summary>
+									<p>{ page.verdict }</p>
+									<ul>
+										{ page.defects.map( ( defect, i ) => (
+											<li key={ i }>{ defect }</li>
+										) ) }
+									</ul>
+								</details>
+							) }
+						</Step>
+					) ) }
+				</ol>
+				{ direction && drafts.length > 0 && (
+					<details className="dbx-brief-fold">
+						<summary>{ __( 'Read the brief', 'digiblocks' ) }</summary>
+						<Brief direction={ direction } />
+					</details>
+				) }
+				<p className="dbx-note">{ sprintf( /* translators: %s: amount spent. */ __( 'Spent on your AI account so far: %s.', 'digiblocks' ), usd( spent ) ) }</p>
+				{ ! running && (
+					<Button variant="tertiary" onClick={ onRestart }>
+						{ __( 'Build another site', 'digiblocks' ) }
+					</Button>
+				) }
 			</div>
-			{ drafts.length > 0 && ! running && (
-				<aside className="dbx-run__preview">
-					<Preview drafts={ drafts.map( ( p ) => ( { title: p.title, link: p.link } ) ) } />
-				</aside>
-			) }
+			{ direction && <aside className="dbx-run__preview">{ drafts.length ? <Preview drafts={ drafts } /> : <Brief direction={ direction } /> }</aside> }
 		</section>
 	);
 };
 
 export const AgentView = () => {
 	const state = useStatus();
-	const data = agentData();
-	const siteName = data.site?.name || '';
+	const last = useRef( remembered() );
 	const [ about, setAbout ] = useState( '' );
 	const [ audience, setAudience ] = useState( '' );
-	const [ pages, setPages ] = useState( DEFAULT_PAGES );
+	const [ choose, setChoose ] = useState( 'agent' );
+	const [ pages, setPages ] = useState( PAGES );
 	const [ extra, setExtra ] = useState( '' );
-	const [ preset, setPreset ] = useState( 'modern' );
-	const [ brand, setBrand ] = useState( themeBrand() );
-	const [ progress, setProgress ] = useState( null );
+	const [ color, setColor ] = useState( '' );
+	const [ study, setStudy ] = useState( false );
+	const [ run, setRun ] = useState( last.current?.run || null );
 	const [ running, setRunning ] = useState( false );
+	const wish = useRef( last.current?.wish || null );
 
 	// Start from what the owner wrote last time.
 	useEffect( () => {
 		const brief = state.status?.brief;
-		if ( brief && ! about && brief.about ) {
+		if ( brief?.about && ! about ) {
 			setAbout( brief.about );
 			setAudience( brief.audience );
-			setPreset( PRESETS[ brief.preset ] ? brief.preset : 'modern' );
-			if ( brief.brand ) {
-				setBrand( brief.brand );
-			}
 		}
 	}, [ state.status ] );
 
-	const chosen = pages.filter( ( p ) => p.on && p.title.trim() );
-	const models = roleModel( state.status, 'research' ) && roleModel( state.status, 'design' ) && imageChoice( state.status );
-	const ready = !! models && about.trim().length >= 20 && chosen.length > 0 && ! running;
-	const update = ( index, patch ) => setProgress( ( list ) => list.map( ( item, i ) => ( i === index ? { ...item, ...patch } : item ) ) );
+	// Leaving in the middle of a build stops it, so the browser asks first.
+	useEffect( () => {
+		if ( ! running ) {
+			return undefined;
+		}
+		const ask = ( event ) => event.preventDefault();
+		window.addEventListener( 'beforeunload', ask );
+		return () => window.removeEventListener( 'beforeunload', ask );
+	}, [ running ] );
 
-	const build = async ( only = null ) => {
-		setRunning( true );
-		const plan = chosen.map( ( p ) => ( { ...p, slug: p.home ? 'home' : slugify( p.title ) } ) );
-		const links = [
-			...plan.map( ( p ) => ( { title: p.title, path: p.home ? '/' : `/${ p.slug }/` } ) ),
-			...( data.pages || [] ).filter( ( p ) => ! plan.some( ( q ) => q.title.toLowerCase() === p.title.toLowerCase() ) ).map( ( p ) => ( { title: p.title, path: p.path } ) ),
-		];
-		const site = { name: siteName, about: about.trim(), audience: audience.trim(), style: STYLES.find( ( s ) => s.id === preset )?.text || '' };
-		const tokens = makeTokens( { brand, preset } );
-		const mode = imageMode( state.status );
-		// Step 0 is the research, then one step per page.
-		if ( null === only ) {
-			setProgress( [ { title: __( 'Research', 'digiblocks' ), state: 'waiting' }, ...plan.map( ( p ) => ( { title: p.title, state: 'waiting' } ) ) ] );
-			await saveBrief( { about: site.about, audience: site.audience, preset, brand } ).catch( () => {} );
-		}
-		if ( null === only || 0 === only ) {
-			try {
-				update( 0, { state: 'researching', error: '', limit: false } );
-				const found = await research( { site, plan: plan.map( ( p ) => ( { title: p.title, goal: p.goal } ) ), pages: links } );
-				update( 0, { state: 'planned', cost: found.usage.cost, web: found.usage.web, searches: found.usage.searches } );
-			} catch ( error ) {
-				// No page is written with an old plan: the research can be tried again alone.
-				update( 0, { state: 'error', error: errorText( error ), limit: isLimitError( error ) } );
-				setRunning( false );
-				return;
-			}
-		}
-		for ( const [ i, page ] of plan.entries() ) {
-			const index = i + 1;
-			const skip = null !== only && ( 0 === only ? 'done' === progress?.[ index ]?.state : only !== index );
-			if ( skip ) {
-				continue;
-			}
-			try {
-				update( index, { state: 'writing', error: '', limit: false } );
-				const answer = await writePage( { site, title: page.title, goal: page.goal, pages: links } );
-				const sections = cleanPage( answer.answer );
-				if ( ! sections.length ) {
-					throw new Error( __( 'The AI answer had no usable section, so try again.', 'digiblocks' ) );
+	/** The agent on the current site, with each of its tasks shown as running. */
+	const engine = ( from = run ) => {
+		const made = makeRun( { ...wish.current, mode: imageMode( state.status ) }, from, ( next ) => {
+			setRun( next );
+			remember( { run: next, wish: wish.current } );
+		} );
+		const shown =
+			( task ) =>
+			async ( ...values ) => {
+				setRunning( true );
+				try {
+					await task( ...values );
+				} finally {
+					setRunning( false );
+					state.reload();
 				}
-				let cost = answer.usage.cost;
-				update( index, { state: 'images', cost } );
-				await resolveImages( sections, {
-					mode,
-					onCost: ( value ) => {
-						cost += value;
-						update( index, { cost } );
-					},
-				} );
-				update( index, { state: 'saving' } );
-				const saved = await createDraft( page.title, buildSections( sections, tokens ).blocks );
-				update( index, { state: 'done', id: saved.id, link: saved.link } );
-			} catch ( error ) {
-				update( index, { state: 'error', error: errorText( error ), limit: isLimitError( error ) } );
-				// A spending limit stops the whole run: the next pages would only be refused.
-				if ( isLimitError( error ) ) {
-					plan.slice( i + 1 ).forEach( ( p, j ) => update( index + 1 + j, { state: 'stopped' } ) );
-					break;
-				}
-			}
-		}
-		setRunning( false );
+			};
+		return { start: shown( made.start ), again: shown( made.again ), rename: made.rename };
+	};
+
+	const chosen = 'owner' === choose ? pages.filter( ( page ) => page.on && page.title.trim() ) : [];
+	const models = roleModel( state.status, 'design' ) && imageChoice( state.status ) && ( ! study || roleModel( state.status, 'research' ) );
+	const ready = !! models && about.trim().length >= 8 && ( 'agent' === choose || chosen.length > 0 );
+	const cost = runCost( state.status, chosen.length, study );
+
+	const build = () => {
+		wish.current = { about: about.trim(), audience: audience.trim(), color, study, plan: chosen.map( ( { title, goal } ) => ( { title, goal } ) ) };
+		engine( null ).start();
 	};
 
 	if ( ! window.digiBlocksAgent ) {
@@ -249,34 +414,72 @@ export const AgentView = () => {
 		);
 	}
 
-	if ( progress ) {
-		return <Progress progress={ progress } running={ running } onRetry={ build } onBack={ () => setProgress( null ) } />;
+	if ( run ) {
+		return (
+			<Progress
+				run={ run }
+				running={ running }
+				engine={ engine }
+				state={ state }
+				onRestart={ () => {
+					remember( null );
+					setRun( null );
+				} }
+			/>
+		);
 	}
 
 	return (
-		<>
-			<div className="dbx-agent">
-				<div className="dbx-agent__form">
-					<h1>{ __( 'Build my site', 'digiblocks' ) }</h1>
-					<p className="dbx-lead">{ __( 'Describe your site and the DigiBlocks agent writes its pages with your colors and your words, as drafts you approve.', 'digiblocks' ) }</p>
-					<Waiting state={ state } />
-					<OptinCard />
+		<div className="dbx-ask">
+			<h1>{ __( 'Build my site', 'digiblocks' ) }</h1>
+			<p className="dbx-lead">{ __( 'Say which site you want in a few words. The agent writes the brief, takes the photographs, designs every page and corrects its own work, then you put the site online.', 'digiblocks' ) }</p>
+			<Waiting
+				state={ state }
+				onBuild={ ( site ) => {
+					registerPending();
+					wish.current = { about: site.direction.concept, given: true, plan: [] };
+					engine( site ).start();
+				} }
+			/>
+			<TextareaControl
+				__nextHasNoMarginBottom
+				className="dbx-ask__field"
+				label={ __( 'Which site do you want?', 'digiblocks' ) }
+				hideLabelFromVision
+				placeholder={ __( 'A magnificent site for my spa in Annecy, calm, with beautiful animations', 'digiblocks' ) }
+				value={ about }
+				rows={ 4 }
+				onChange={ setAbout }
+			/>
+			<div className="dbx-ask__go">
+				<Button variant="primary" disabled={ ! ready } onClick={ build }>
+					{ __( 'Build my site', 'digiblocks' ) }
+				</Button>
+				<p>
+					{ models
+						? sprintf( /* translators: %s: cost. */ __( 'About %s on your AI account, photographs included. Everything stays a draft until you publish it.', 'digiblocks' ), usd( cost ) )
+						: __( 'Connect your AI and choose its models first, below.', 'digiblocks' ) }
+				</p>
+			</div>
 
-					<div className="dbx-group">
-						<TextareaControl
-							__nextHasNoMarginBottom
-							className="dbx-primary"
-							label={ __( 'What is your site about?', 'digiblocks' ) }
-							help={ __( 'Who you are, what you offer, where, and what makes you different, because real details make better pages.', 'digiblocks' ) }
-							value={ about }
-							rows={ 6 }
-							onChange={ setAbout }
-						/>
-						<TextControl __nextHasNoMarginBottom label={ __( 'Who is it for? (optional)', 'digiblocks' ) } value={ audience } onChange={ setAudience } />
-					</div>
+			<div className="dbx-group">
+				<AiCard state={ state } cost={ cost } collapsible />
+			</div>
 
-					<div className="dbx-group">
-						<h2>{ __( 'Pages', 'digiblocks' ) }</h2>
+			<details className="dbx-more">
+				<summary>{ __( 'Choose the pages, the color or the visitors yourself', 'digiblocks' ) }</summary>
+				<TextControl __nextHasNoMarginBottom label={ __( 'Who is it for?', 'digiblocks' ) } value={ audience } onChange={ setAudience } />
+				<RadioControl
+					label={ __( 'Pages', 'digiblocks' ) }
+					selected={ choose }
+					options={ [
+						{ label: __( 'The agent chooses them', 'digiblocks' ), value: 'agent' },
+						{ label: __( 'I choose them', 'digiblocks' ), value: 'owner' },
+					] }
+					onChange={ setChoose }
+				/>
+				{ 'owner' === choose && (
+					<div>
 						<div className="dbx-pages">
 							{ pages.map( ( page, i ) => (
 								<CheckboxControl __nextHasNoMarginBottom key={ i } label={ page.title } checked={ page.on } onChange={ ( on ) => setPages( pages.map( ( p, j ) => ( j === i ? { ...p, on } : p ) ) ) } />
@@ -296,55 +499,20 @@ export const AgentView = () => {
 							</Button>
 						</div>
 					</div>
-
-					<div className="dbx-group">
-						<h2>{ __( 'Style', 'digiblocks' ) }</h2>
-						<div className="dbx-styles" role="radiogroup" aria-label={ __( 'Style', 'digiblocks' ) }>
-							{ STYLES.map( ( s ) => (
-								<button type="button" key={ s.id } role="radio" aria-checked={ preset === s.id } className={ preset === s.id ? 'is-selected' : '' } onClick={ () => setPreset( s.id ) }>
-									<span className="dbx-spec" aria-hidden="true" style={ { borderRadius: Math.min( PRESETS[ s.id ].radius, 14 ) } }>
-										<b style={ { fontWeight: PRESETS[ s.id ].weight, fontSize: Math.round( PRESETS[ s.id ].h1[ 0 ] * 0.42 ), letterSpacing: PRESETS[ s.id ].tracking } }>Aa</b>
-										<i style={ { background: makeTokens( { brand, preset: s.id } ).tones.light.button.bg, borderRadius: Math.min( PRESETS[ s.id ].buttonRadius, 12 ) } } />
-									</span>
-									<strong title={ s.text }>{ s.label }</strong>
-								</button>
-							) ) }
-						</div>
-						<p className="dbx-label">{ __( 'Main color', 'digiblocks' ) }</p>
-						<div className="dbx-swatches">
-							{ themePalette().map( ( c ) => (
-								<button type="button" key={ c.slug || c.color } className={ brand.toLowerCase() === c.color.toLowerCase() ? 'is-selected' : '' } style={ { background: c.color } } aria-label={ c.name } aria-pressed={ brand.toLowerCase() === c.color.toLowerCase() } onClick={ () => setBrand( c.color ) } />
-							) ) }
-							<label className="dbx-swatches__custom">
-								<input type="color" className={ themePalette().some( ( c ) => c.color.toLowerCase() === brand.toLowerCase() ) ? 'is-plus' : 'is-selected' } aria-label={ __( 'Other color', 'digiblocks' ) } value={ /^#[0-9a-f]{6}$/i.test( brand ) ? brand : '#2563eb' } onChange={ ( e ) => setBrand( e.target.value ) } />
-								{ __( 'Other color', 'digiblocks' ) }
-							</label>
-						</div>
-					</div>
-
-					<div className="dbx-group">
-						<h2>{ __( 'AI', 'digiblocks' ) }</h2>
-						<AiCard state={ state } pages={ chosen.length } collapsible />
-					</div>
-
+				) }
+				<div className="dbx-ask__color">
+					<CheckboxControl __nextHasNoMarginBottom label={ __( 'Use my color', 'digiblocks' ) } checked={ !! color } onChange={ ( on ) => setColor( on ? '#1f3d36' : '' ) } />
+					{ color && <input type="color" aria-label={ __( 'Color of the site', 'digiblocks' ) } value={ color } onChange={ ( event ) => setColor( event.target.value ) } /> }
 				</div>
-
-				<aside className="dbx-agent__side">
-					<Preview siteName={ siteName } about={ about } audience={ audience } pages={ chosen } preset={ preset } brand={ brand } />
-				</aside>
-			</div>
-			<div className="dbx-action">
-				<p className="dbx-action__text">
-					{ about.trim().length < 20
-						? __( 'Write at least one sentence about your site to start.', 'digiblocks' )
-						: models
-						? sprintf( /* translators: 1: number of pages, 2: cost. */ _n( '%1$d page, about %2$s in all with the research and the images. The agent only creates drafts and never writes code.', '%1$d pages, about %2$s in all with the research and the images. The agent only creates drafts and never writes code.', chosen.length, 'digiblocks' ), chosen.length, usd( runCost( state.status, chosen.length ) ) )
-						: __( 'Connect your AI and choose its models first, in the AI section.', 'digiblocks' ) }
-				</p>
-				<Button variant="primary" disabled={ ! ready } onClick={ () => build() }>
-					{ sprintf( /* translators: %d: number of pages. */ _n( 'Build %d page', 'Build %d pages', chosen.length, 'digiblocks' ), chosen.length ) }
-				</Button>
-			</div>
-		</>
+				<CheckboxControl
+					__nextHasNoMarginBottom
+					label={ __( 'Study sites of the same trade on the web first', 'digiblocks' ) }
+					help={ roleModel( state.status, 'research' ) ? sprintf( /* translators: %s: cost. */ __( 'It adds about %s and 2 minutes.', 'digiblocks' ), usd( roleModel( state.status, 'research' ).research ) ) : undefined }
+					checked={ study }
+					onChange={ setStudy }
+				/>
+			</details>
+			<OptinCard />
+		</div>
 	);
 };

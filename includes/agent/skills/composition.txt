@@ -1,0 +1,16 @@
+COMPOSITION
+
+The visitor must feel that the whole site was directed, from the first screen to the footer. A headline over a paragraph over a picture, repeated down the page, is the mark of a generated site, however good the photographs are.
+
+- The level of the first screen holds until the last one. At least half of the scenes of a home page fill the screen or play with the scroll: chapters, index, panorama, stack, rail, pair, bento, finale.
+- Every home page has a great moment right after the opening or one scene later: chapters, stack or rail. It has a second one after the middle: panorama or index. Between them, one calm scene.
+- Never place two scenes with the same structure one after the other. Two scenes made of words only never follow each other either.
+- A scene of words only is rare: one manifesto, and what the visitor has to look up, such as prices, questions or opening hours.
+- A home page has 7 to 9 scenes, an inner page has 4 to 6. An inner page also has one scene that fills the screen or plays with the scroll, and it is not the one of the page before it.
+- Use each kind of scene once on a page. Two pages of the site never share the same order.
+- The opening of the home page and the opening of the inner pages differ.
+- Keep one ground for most of the page, and let the photographs bring the changes. Change it once or twice, for a reason: a long passage on tint or ink, or a single scene on accent.
+- Put the strongest photograph in the first screen, the second strongest in the great moment, and the quietest at the end.
+- Leave out what the owner cannot fill. No figures without real figures, no quote without a real one, no price list without items to list. A page with six full scenes is better than one with nine scenes and three empty ones.
+- When the owner asks visitors to do something, such as book, subscribe or call, the way to do it appears in the first screen, once in the middle of the page, and at the end.
+- The contact page needs a photograph and the form, not a page of text.

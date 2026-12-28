@@ -5,7 +5,7 @@
  */
 import { agentData, errorText, getStatus, saveRoles, usd } from './api';
 
-const { __, _n, sprintf } = window.wp.i18n;
+const { __, sprintf } = window.wp.i18n;
 const { useEffect, useState } = window.wp.element;
 const { Button, Notice, SelectControl, Spinner } = window.wp.components;
 
@@ -58,16 +58,28 @@ export const imageMode = ( status ) => {
 /** The design model in use with its prices, or null (kept for the editor panel). */
 export const currentModel = ( status ) => roleModel( status, 'design' );
 
-/** Images a page can hold: the split hero and the text and image section. */
-export const IMAGES_PER_PAGE = 2;
+/** Photographs of a home page and of each other page, on average. */
+const PHOTOS = [ 10, 5 ];
 
-/** Estimated cost of a run: one research, one design call per page, and the images. */
-export const runCost = ( status, pages ) => {
-	const research = roleModel( status, 'research' );
+/** Pages the agent plans when the owner leaves the choice to it. */
+const USUAL_PAGES = 4;
+
+/**
+ * Estimated cost of a site: the brief, then for each page its texts, its photographs and its critique.
+ *
+ * @param {Object}  status Status of the agent.
+ * @param {number}  pages  Pages asked for, 0 when the agent chooses.
+ * @param {boolean} study  Whether sites of the trade are studied first.
+ */
+export const runCost = ( status, pages, study = false ) => {
+	const count = pages || USUAL_PAGES;
 	const design = roleModel( status, 'design' );
-	const image = imageChoice( status );
-	return ( research?.research || 0 ) + ( design?.page || 0 ) * pages + ( image?.price || 0 ) * IMAGES_PER_PAGE * pages;
+	const photo = imageChoice( status )?.price || 0;
+	return ( study ? roleModel( status, 'research' )?.research || 0 : 0 ) + ( design?.direction || 0 ) + ( ( design?.page || 0 ) + ( design?.review || 0 ) ) * count + photo * ( PHOTOS[ 0 ] + PHOTOS[ 1 ] * ( count - 1 ) );
 };
+
+/** Estimated cost of a site whose texts an AI app already wrote: its photographs and its critiques. */
+export const givenCost = ( status, pages ) => ( roleModel( status, 'design' )?.review || 0 ) * pages + ( imageChoice( status )?.price || 0 ) * ( PHOTOS[ 0 ] + PHOTOS[ 1 ] * ( pages - 1 ) );
 
 /**
  * What the AI already cost today and this month, against the limits set in DigiBlocks > Settings,
@@ -97,11 +109,11 @@ export const SpentLine = ( { spent, estimate = 0, canManage = false } ) => {
  *
  * @param {Object}  props             Props.
  * @param {Object}  props.state       Result of useStatus.
- * @param {number}  props.pages       Pages about to be written, for the estimate.
+ * @param {number}  props.cost        Estimated cost of the run about to start.
  * @param {boolean} props.compact     Short version for the editor panel.
  * @param {boolean} props.collapsible One line with a Change link until opened.
  */
-export const AiCard = ( { state, pages = 1, compact = false, collapsible = false } ) => {
+export const AiCard = ( { state, cost = 0, compact = false, collapsible = false } ) => {
 	const { status, setStatus, error, reload } = state;
 	const [ saving, setSaving ] = useState( false );
 	const [ saveError, setSaveError ] = useState( '' );
@@ -166,7 +178,7 @@ export const AiCard = ( { state, pages = 1, compact = false, collapsible = false
 						</Button>
 					) }
 				</p>
-				<SpentLine spent={ status.spent } estimate={ runCost( status, pages ) } canManage={ status.canManage } />
+				<SpentLine spent={ status.spent } estimate={ cost } canManage={ status.canManage } />
 			</>
 		);
 	}
@@ -195,7 +207,7 @@ export const AiCard = ( { state, pages = 1, compact = false, collapsible = false
 				<SelectControl
 					__nextHasNoMarginBottom
 					label={ __( 'Research', 'digiblocks' ) }
-					help={ __( 'Studies sites of the same trade on the web, then plans every page.', 'digiblocks' ) }
+					help={ __( 'Studies sites of the same trade on the web, when you ask for it.', 'digiblocks' ) }
 					value={ value( 'research' ) }
 					disabled={ ! status.canManage || saving }
 					options={ textOptions( 'research', __( 'a research', 'digiblocks' ) ) }
@@ -204,7 +216,7 @@ export const AiCard = ( { state, pages = 1, compact = false, collapsible = false
 				<SelectControl
 					__nextHasNoMarginBottom
 					label={ __( 'Design', 'digiblocks' ) }
-					help={ __( 'Writes each page with your blocks, following the plan.', 'digiblocks' ) }
+					help={ __( 'Writes the brief and every page, then judges its own captures.', 'digiblocks' ) }
 					value={ value( 'design' ) }
 					disabled={ ! status.canManage || saving }
 					options={ textOptions( 'page', __( 'a page', 'digiblocks' ) ) }
@@ -213,7 +225,7 @@ export const AiCard = ( { state, pages = 1, compact = false, collapsible = false
 				<SelectControl
 					__nextHasNoMarginBottom
 					label={ __( 'Images', 'digiblocks' ) }
-					help={ __( 'Draws the photographs, saved in your media library.', 'digiblocks' ) }
+					help={ __( 'Makes the photographs, saved in your media library.', 'digiblocks' ) }
 					value={ value( 'image' ) }
 					disabled={ ! status.canManage || saving }
 					options={ imageOptions }
@@ -221,12 +233,10 @@ export const AiCard = ( { state, pages = 1, compact = false, collapsible = false
 				/>
 			</div>
 			<p className="dba-ai__cost">
-				{ research && design && image
-					? sprintf( /* translators: 1: number of pages, 2: total cost. */ _n( '%1$d page costs about %2$s in all, paid to your AI account.', '%1$d pages cost about %2$s in all, paid to your AI account.', pages, 'digiblocks' ), pages, usd( runCost( status, pages ) ) )
-					: __( 'Choose a model for each role.', 'digiblocks' ) }{ ' ' }
+				{ ( ! research || ! design || ! image ) && `${ __( 'Choose a model for each role.', 'digiblocks' ) } ` }
 				{ sprintf( /* translators: %s: date the prices were checked. */ __( 'The prices were checked on %s.', 'digiblocks' ), status.pricesDate ) }
 			</p>
-			<SpentLine spent={ status.spent } estimate={ research && design && image ? runCost( status, pages ) : 0 } canManage={ status.canManage } />
+			<SpentLine spent={ status.spent } estimate={ research && design && image ? cost : 0 } canManage={ status.canManage } />
 			{ saveError && <Notice status="error" isDismissible={ false }>{ saveError }</Notice> }
 			<p className="dba-ai__key">
 				<a href={ agentData().connectorsUrl } target="_blank" rel="noreferrer">

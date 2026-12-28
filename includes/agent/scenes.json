@@ -1,0 +1,654 @@
+{
+	"version": 1,
+	"tones": {
+		"paper": "the ground of the site",
+		"tint": "the second ground of the palette",
+		"ink": "the dark ground of the palette, with light words",
+		"accent": "the accent color as ground, at most once on a page"
+	},
+	"limits": {
+		"heading": 110,
+		"text": 900,
+		"note": 60,
+		"shot": 900
+	},
+	"sections": {
+		"poster": {
+			"label": "Opening: object",
+			"role": "opener",
+			"use": "A giant headline of two short lines, and one object cut out from its background standing in front of the letters. For a brand whose product, dish or tool can be shown alone: a bike, a bottle, a chair, a loaf. Never for a place, a service or a person.",
+			"fields": {
+				"heading": "3 to 6 short words, they fill the width of the screen",
+				"text": "one or two sentences under the object",
+				"note": "optional, one practical line such as the price or the opening hours, only when the owner gave it",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "the object alone, whole, seen from its best side"
+			},
+			"image": {
+				"ratio": "3:2",
+				"cutout": true
+			}
+		},
+		"cinema": {
+			"label": "Opening: full screen photo",
+			"role": "opener",
+			"use": "One photograph fills the screen under the header, with the headline very large at the bottom left. For a place, an atmosphere, a landscape, a craft: spa, hotel, restaurant, architect, travel.",
+			"fields": {
+				"heading": "3 to 8 words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "the establishing photograph, with a calm darker area in its lower left third"
+			},
+			"image": {
+				"ratio": "16:9"
+			}
+		},
+		"stage": {
+			"label": "Opening: headline then wide photo",
+			"role": "opener",
+			"use": "A giant headline on the plain ground, then a wide photograph that grows to the full width while the visitor scrolls. For services, studios, software, food, education.",
+			"fields": {
+				"heading": "4 to 9 words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "the photograph of the scene"
+			},
+			"image": {
+				"ratio": "16:9"
+			}
+		},
+		"split": {
+			"label": "Opening: half photo",
+			"role": "opener",
+			"use": "The screen is cut in two: words on one side, a tall photograph that touches the edge of the screen on the other. For a person, a shop, a care or craft trade.",
+			"fields": {
+				"layout": "left or right, the side of the photograph",
+				"heading": "4 to 9 words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "a tall photograph"
+			},
+			"layouts": [
+				"right",
+				"left"
+			],
+			"image": {
+				"ratio": "4:5"
+			}
+		},
+		"collage": {
+			"label": "Opening: three photos",
+			"role": "opener",
+			"use": "A giant centered headline, with three photographs of different sizes and heights around the introduction. For a rich world: fashion, food, events, interiors, a studio.",
+			"fields": {
+				"heading": "3 to 6 words",
+				"text": "one or two sentences",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link"
+			},
+			"items": {
+				"min": 3,
+				"max": 3,
+				"fields": {
+					"image": "three photographs that differ: a wide view, a gesture, a material seen close"
+				}
+			},
+			"itemImage": {
+				"ratio": "4:5"
+			}
+		},
+		"title": {
+			"label": "Opening of an inner page",
+			"role": "opener",
+			"use": "A very large title with one paragraph beside it, and an optional wide photograph under them. The usual opening of every page except the home page.",
+			"fields": {
+				"heading": "2 to 7 words, more precise than the name of the page",
+				"text": "one to three sentences",
+				"buttons": "optional",
+				"image": "optional, a very wide photograph"
+			},
+			"image": {
+				"ratio": "21:9"
+			}
+		},
+		"manifesto": {
+			"label": "Statement",
+			"role": "story",
+			"use": "One paragraph set very large from edge to edge, with one or two small photographs standing between its words. The words light up one after the other while the visitor scrolls. It says what the business believes or does differently, with concrete words.",
+			"fields": {
+				"text": "one paragraph of 25 to 55 words, no heading",
+				"note": "optional, 2 to 5 words set small beside it"
+			},
+			"items": {
+				"min": 0,
+				"max": 2,
+				"fields": {
+					"image": "optional, a detail that stays clear when it is as small as a word: one object or one gesture"
+				}
+			},
+			"itemImage": {
+				"ratio": "3:2"
+			}
+		},
+		"bento": {
+			"label": "Mixed tiles",
+			"role": "story",
+			"use": "A grid of 4 to 6 tiles with uneven widths: photographs with words on them, a tile with one large figure, plain tiles. It shows what the visitor gets. At least 2 tiles carry a photograph, and a tile carries a figure only when the owner gave it.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence beside it"
+			},
+			"items": {
+				"min": 4,
+				"max": 6,
+				"fields": {
+					"title": "3 to 7 words",
+					"text": "one or two sentences",
+					"value": "optional, digits only, a true figure",
+					"suffix": "optional, the unit",
+					"image": "for 2 to 4 of the tiles"
+				}
+			},
+			"itemImage": {
+				"ratio": "4:3"
+			}
+		},
+		"panorama": {
+			"label": "Wide photo",
+			"role": "story",
+			"use": "A sentence of giant words cut in two, with a photograph that opens between its halves until it fills the screen while the visitor scrolls. The great moment in the middle of a page.",
+			"fields": {
+				"heading": "3 to 8 words, a sentence that can be cut in two",
+				"text": "optional, one short sentence",
+				"image": "a wide scene whose subject stands in the center, with calm areas at the top left and at the bottom right"
+			},
+			"image": {
+				"ratio": "16:9"
+			}
+		},
+		"pair": {
+			"label": "Photo and words",
+			"role": "story",
+			"use": "Explains one thing in depth: the place, the founder, a method, a service. A photograph as high as the screen that touches the edge of the page, a large heading, and a small second photograph that floats across the side of the first one.",
+			"fields": {
+				"layout": "left or right, the side of the large photograph",
+				"heading": "the section heading",
+				"text": "one to three short paragraphs separated by a blank line",
+				"buttons": "optional, at most 1",
+				"image": "the large photograph"
+			},
+			"layouts": [
+				"left",
+				"right"
+			],
+			"image": {
+				"ratio": "4:5"
+			},
+			"items": {
+				"min": 0,
+				"max": 1,
+				"fields": {
+					"image": "a detail seen close, almost always present"
+				}
+			},
+			"itemImage": {
+				"ratio": "1:1"
+			}
+		},
+		"chapters": {
+			"label": "Chapters",
+			"role": "story",
+			"use": "A film in 3 to 5 shots. Each photograph fills the screen and gives way to the next one while the visitor scrolls, with a giant title and a few words on it. For a visit, a ritual, the steps of an experience, the main services.",
+			"fields": {
+				"layout": "left or centered, where the words stand on the photographs",
+				"heading": "the section heading"
+			},
+			"items": {
+				"min": 3,
+				"max": 5,
+				"fields": {
+					"title": "1 to 4 words, set in giant letters",
+					"text": "one or two sentences",
+					"image": "the photograph of this chapter, with a calm darker area in its lower third. Shots taken from the same place at different moments make the strongest film"
+				}
+			},
+			"itemImage": {
+				"ratio": "16:9"
+			},
+			"layouts": [
+				"left",
+				"centered"
+			]
+		},
+		"stack": {
+			"label": "Stacked bands",
+			"role": "story",
+			"use": "3 to 5 full width bands that slide over each other while the visitor scrolls, each with a title, a text and a photograph. For the main offers or services, one per band.",
+			"fields": {
+				"heading": "optional, the section heading"
+			},
+			"items": {
+				"min": 3,
+				"max": 5,
+				"fields": {
+					"title": "2 to 5 words, set very large",
+					"text": "two or three sentences",
+					"role": "optional, a short fact such as a duration or a price the owner gave",
+					"image": "the photograph of this band"
+				}
+			},
+			"itemImage": {
+				"ratio": "4:3"
+			}
+		},
+		"rail": {
+			"label": "Horizontal gallery",
+			"role": "story",
+			"use": "Photographs that travel sideways while the visitor scrolls down, each with a short caption. For rooms, dishes, works, products, a portfolio.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 4,
+				"max": 7,
+				"fields": {
+					"title": "the caption, 1 to 5 words",
+					"text": "optional, one short sentence",
+					"image": "one photograph"
+				}
+			},
+			"itemImage": {
+				"ratio": "4:5"
+			}
+		},
+		"index": {
+			"label": "Large list with photos",
+			"role": "story",
+			"use": "Names set in giant letters over a photograph that fills the screen and changes with each name while the visitor scrolls or points at them. For treatments, services, dishes, destinations, projects.",
+			"fields": {
+				"layout": "left or right, the side of the names",
+				"heading": "a short heading"
+			},
+			"items": {
+				"min": 4,
+				"max": 7,
+				"fields": {
+					"title": "1 to 3 words",
+					"text": "one short sentence",
+					"role": "optional, a duration, a place or a price the owner gave",
+					"image": "the photograph of this name, with its subject in the half where the names are not, and a calm darker area behind the names"
+				}
+			},
+			"itemImage": {
+				"ratio": "16:9"
+			},
+			"layouts": [
+				"left",
+				"right"
+			]
+		},
+		"rows": {
+			"label": "Alternating photos",
+			"role": "story",
+			"use": "2 to 4 large photographs, each with its words, set on alternate sides with uneven sizes and much space.",
+			"fields": {
+				"heading": "optional, the section heading"
+			},
+			"items": {
+				"min": 2,
+				"max": 4,
+				"fields": {
+					"title": "2 to 6 words",
+					"text": "two to four sentences",
+					"image": "one photograph"
+				}
+			},
+			"itemImage": {
+				"ratio": "3:2"
+			}
+		},
+		"mosaic": {
+			"label": "Photo wall",
+			"role": "story",
+			"use": "5 to 7 photographs of different shapes with small captions. For a portfolio, a place, a kitchen, a workshop.",
+			"fields": {
+				"heading": "optional, the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 5,
+				"max": 7,
+				"fields": {
+					"title": "the caption, 1 to 5 words",
+					"image": "one photograph"
+				}
+			},
+			"itemImage": {
+				"ratio": "4:5"
+			}
+		},
+		"steps": {
+			"label": "How it goes",
+			"role": "story",
+			"use": "3 to 5 steps in order, set as a staircase with a line that draws itself. For a method, a first visit, an order.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 3,
+				"max": 5,
+				"fields": {
+					"title": "2 to 5 words",
+					"text": "one or two sentences",
+					"role": "optional, a duration or a moment the owner gave"
+				}
+			}
+		},
+		"history": {
+			"label": "Timeline",
+			"pro": true,
+			"requires": [
+				"digiblocks/timeline",
+				"digiblocks/timeline-item"
+			],
+			"role": "story",
+			"use": "The history of the business or of a place, date after date, along one line. Only with dates or stages the owner gave.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 3,
+				"max": 8,
+				"fields": {
+					"role": "the year or the stage",
+					"title": "2 to 5 words",
+					"text": "one or two sentences"
+				}
+			}
+		},
+		"letter": {
+			"label": "Personal note",
+			"role": "story",
+			"use": "A few sentences signed by the owner, set large, with a portrait or the place where they work. Only when the owner told who they are.",
+			"fields": {
+				"text": "40 to 90 words in the first person",
+				"image": "the person at work or their place"
+			},
+			"image": {
+				"ratio": "4:5"
+			},
+			"items": {
+				"min": 0,
+				"max": 1,
+				"fields": {
+					"title": "the name of the person, only when the owner gave it",
+					"role": "what they do"
+				}
+			}
+		},
+		"marquee": {
+			"label": "Moving line",
+			"role": "story",
+			"use": "One line of giant words that crosses the screen without end. At most once on the site, for the names of the services, the ingredients or the materials.",
+			"fields": {},
+			"items": {
+				"min": 3,
+				"max": 7,
+				"fields": {
+					"title": "1 to 3 words"
+				}
+			}
+		},
+		"pricelist": {
+			"label": "Price list",
+			"role": "facts",
+			"use": "A menu or a price list, set as on a printed card. Items in the same group share the same role. Write a price only when the owner gave it, otherwise leave it empty.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence",
+				"image": "optional, one photograph beside the list"
+			},
+			"image": {
+				"ratio": "4:5"
+			},
+			"items": {
+				"min": 4,
+				"max": 18,
+				"fields": {
+					"title": "the dish, the product or the treatment",
+					"text": "optional, what it is made of or how it goes",
+					"price": "only when the owner gave it",
+					"role": "the group, the same words for each item of the group"
+				}
+			}
+		},
+		"figures": {
+			"label": "Large figures",
+			"role": "facts",
+			"use": "2 to 4 figures that prove something, set very large. Only figures the owner gave.",
+			"fields": {
+				"heading": "optional, the section heading"
+			},
+			"items": {
+				"min": 2,
+				"max": 4,
+				"fields": {
+					"value": "digits only, like 250",
+					"prefix": "optional, like $",
+					"suffix": "optional, the unit",
+					"title": "what it counts, a few words"
+				}
+			}
+		},
+		"quote": {
+			"label": "One voice",
+			"role": "proof",
+			"use": "One sentence from a real client or a real article, set very large. Only when the owner gave it.",
+			"fields": {
+				"image": "optional, the place or the subject the person speaks about"
+			},
+			"image": {
+				"ratio": "1:1"
+			},
+			"items": {
+				"min": 1,
+				"max": 1,
+				"fields": {
+					"text": "the sentence, word for word",
+					"title": "the name",
+					"role": "who they are"
+				}
+			}
+		},
+		"voices": {
+			"label": "Several voices",
+			"role": "proof",
+			"use": "2 to 4 reviews from real clients. Only when the owner gave them, word for word.",
+			"fields": {
+				"heading": "the section heading"
+			},
+			"items": {
+				"min": 2,
+				"max": 4,
+				"fields": {
+					"text": "the review, word for word",
+					"title": "the name",
+					"role": "optional"
+				}
+			}
+		},
+		"compare": {
+			"label": "Comparison table",
+			"role": "facts",
+			"use": "2 or 3 products or plans that list the same facts. Only facts the owner gave.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 2,
+				"max": 3,
+				"fields": {
+					"title": "the name",
+					"text": "optional, for whom",
+					"price": "only when the owner gave it",
+					"features": "the same facts in the same order for each, each as \"Name: value\"",
+					"buttonLabel": "optional",
+					"link": "where the button goes"
+				}
+			}
+		},
+		"plans": {
+			"label": "Offers",
+			"role": "facts",
+			"use": "1 to 4 offers with their price and what they include. Only offers and prices the owner gave.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 1,
+				"max": 4,
+				"fields": {
+					"title": "the name",
+					"price": "the price the owner gave",
+					"period": "optional, like per month",
+					"text": "for whom, one sentence",
+					"features": "3 to 6 things included, a few words each",
+					"buttonLabel": "the action",
+					"link": "where it goes",
+					"highlighted": "true for the one to notice, at most one"
+				}
+			}
+		},
+		"questions": {
+			"label": "Questions",
+			"role": "facts",
+			"use": "Questions visitors really ask before they come, buy or write, each answered plainly. Never answer with a fact the owner did not give.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 3,
+				"max": 8,
+				"fields": {
+					"title": "the question",
+					"text": "the answer, two or three sentences"
+				}
+			}
+		},
+		"journal": {
+			"label": "Latest posts",
+			"pro": true,
+			"requires": [
+				"digiblocks/posts"
+			],
+			"role": "facts",
+			"use": "The latest posts of the blog, with their pictures. WordPress fills it, so only its heading is written. Only when the owner asks for a blog, news or articles, and the site has published posts.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			}
+		},
+		"facts": {
+			"label": "Practical facts",
+			"role": "facts",
+			"use": "A clean list of facts with their values: size, materials, opening hours, access, what is included. Only facts the owner gave, or facts that are true of any such business.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "optional, one sentence"
+			},
+			"items": {
+				"min": 3,
+				"max": 10,
+				"fields": {
+					"title": "the name of the fact",
+					"text": "its value, a few words"
+				}
+			}
+		},
+		"visit": {
+			"label": "Come and see",
+			"role": "facts",
+			"use": "The place: a photograph of the entrance or the room, the address, the opening hours and a button. For any business people go to.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "how to come, or what to know before coming",
+				"address": "only when the owner gave it",
+				"phone": "only when the owner gave it",
+				"email": "only when the owner gave it",
+				"buttons": "optional, at most 1",
+				"image": "the entrance or the room"
+			},
+			"image": {
+				"ratio": "4:3"
+			},
+			"items": {
+				"min": 0,
+				"max": 7,
+				"fields": {
+					"title": "a day or a range of days",
+					"text": "the hours the owner gave"
+				}
+			}
+		},
+		"reach": {
+			"label": "Contact form",
+			"role": "close",
+			"use": "How to reach the business, with a contact form.",
+			"fields": {
+				"heading": "the section heading",
+				"text": "one or two sentences: what to write and what happens next",
+				"email": "only when the owner gave it",
+				"phone": "only when the owner gave it",
+				"address": "only when the owner gave it",
+				"form": "true to show the form"
+			}
+		},
+		"signup": {
+			"label": "Newsletter",
+			"role": "close",
+			"use": "Asks visitors for their email address with one field and one button. Use it as soon as the owner wants subscribers, a newsletter or a list, on the home page and wherever a visitor hesitates. It says what people receive, so it never offers a gift, a discount or a rhythm the owner did not give. Place it before the closing scene, on tint, ink or accent.",
+			"fields": {
+				"heading": "the reason to subscribe, 3 to 9 words, never \"Subscribe to our newsletter\"",
+				"text": "one or two sentences: what people receive and who writes it",
+				"note": "one short line under the field, for example that people can leave the list at any time",
+				"buttons": "1 button: the words on the button that sends the address, 1 to 4 words, with an empty link",
+				"image": "optional, one photograph beside the form"
+			},
+			"image": {
+				"ratio": "4:5"
+			}
+		},
+		"closing": {
+			"label": "Closing panel",
+			"role": "close",
+			"use": "A large coloured panel with one last sentence and the action. Closes most pages. Use the tone ink or accent.",
+			"fields": {
+				"heading": "the invitation, under 9 words",
+				"text": "optional, one sentence",
+				"buttons": "1 or 2 buttons: the first is the action of the page, the second a quieter link",
+				"image": "optional, one photograph in the panel"
+			},
+			"image": {
+				"ratio": "4:5"
+			}
+		},
+		"finale": {
+			"label": "Closing photo",
+			"role": "close",
+			"use": "A photograph that fills the screen with one giant sentence in its center and one button. Closes the home page of a place or a brand with atmosphere.",
+			"fields": {
+				"heading": "the invitation, 2 to 7 words",
+				"buttons": "1 button",
+				"image": "a quiet photograph with little detail in its center"
+			},
+			"image": {
+				"ratio": "16:9"
+			}
+		}
+	}
+}

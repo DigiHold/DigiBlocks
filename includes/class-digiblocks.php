@@ -83,6 +83,10 @@ class DigiBlocks {
 		// Spending limit of every paid AI call, also used by DigiBlocks Pro.
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-ai-budget.php';
 
+		// Layout and motion of the scenes the agent builds, and the design of the site.
+		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-scenes.php';
+		DigiBlocks_Scenes::register();
+
 		// Initialize schema markup
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-schema-markup.php';
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-faq-schema.php';
@@ -1422,6 +1426,10 @@ class DigiBlocks {
 			);
 		}
 		
+		if ( DigiBlocks_Scenes::has_scene( $all_blocks ) ) {
+			DigiBlocks_Scenes::enqueue();
+		}
+
 		$used_animations = $this->has_block_animations( $all_blocks );
 		if ( ! empty( $used_animations ) ) {
 			wp_enqueue_style(

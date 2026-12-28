@@ -24,6 +24,7 @@ final class Plugin {
 		Preview::register();
 		Mcp\Abilities::register();
 		add_action( 'rest_api_init', array( Rest::class, 'routes' ) );
+		add_action( 'rest_api_init', array( Site::class, 'routes' ) );
 		add_action( 'rest_api_init', array( Mcp\Server::class, 'routes' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'admin_assets' ), 20 );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_assets' ) );
@@ -93,6 +94,8 @@ final class Plugin {
 				'home'    => home_url( '/' ),
 			),
 			'pages'         => $pages,
+			// The art direction the scenes are built with, null before the first site.
+			'look'          => Direction::look(),
 			'theme'         => array(
 				'palette'    => is_array( $palette ) ? ( ! empty( $palette['theme'] ) ? $palette['theme'] : ( $palette['default'] ?? array() ) ) : array(),
 				'background' => is_array( $styles ) ? (string) ( $styles['background'] ?? '' ) : '',

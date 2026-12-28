@@ -1,0 +1,2089 @@
+{
+	"direction": {
+		"language": "fr",
+		"brand": {
+			"name": "Rive Est",
+			"invented": true,
+			"tagline": "Spa au bord du lac, à Annecy"
+		},
+		"concept": "Un spa où le lac fait le silence.",
+		"signature": "Les photographies avancent comme l’eau.",
+		"brief": "Un spa de 6 cabines au bord du lac. Le site montre la vapeur, le cèdre et les mains, puis mène à la réservation.",
+		"photography": "Lumière du matin, brume, tons froids.",
+		"subject": "Une maison de cèdre au bord d’un lac",
+		"look": {
+			"ground": "#eef0ec",
+			"tint": "#dfe4de",
+			"ink": "#17231f",
+			"accent": "#2f5d50",
+			"deep": "#12201c",
+			"display": "Gloock",
+			"displayWeight": 400,
+			"body": "Hanken Grotesk",
+			"displayCase": "none",
+			"tracking": "tight",
+			"scale": "large",
+			"corners": "sharp",
+			"buttons": "pill",
+			"density": "airy",
+			"motion": "calm",
+			"header": "bar",
+			"footer": "deep"
+		},
+		"pages": [
+			{
+				"title": "Accueil",
+				"goal": "Goal of Accueil",
+				"scenes": [
+					{
+						"type": "cinema",
+						"tone": "ink",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "manifesto",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "pair",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "stack",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "quote",
+						"tone": "tint",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "index",
+						"tone": "ink",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "chapters",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "visit",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "finale",
+						"tone": "ink",
+						"purpose": "Shows it"
+					}
+				]
+			},
+			{
+				"title": "Les soins",
+				"goal": "Goal of Les soins",
+				"scenes": [
+					{
+						"type": "poster",
+						"tone": "tint",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "bento",
+						"tone": "tint",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "panorama",
+						"tone": "ink",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "steps",
+						"tone": "ink",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "figures",
+						"tone": "accent",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "compare",
+						"tone": "paper",
+						"purpose": "Shows it"
+					}
+				]
+			},
+			{
+				"title": "La maison",
+				"goal": "Goal of La maison",
+				"scenes": [
+					{
+						"type": "stage",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "plans",
+						"tone": "tint",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "questions",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "title",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "closing",
+						"tone": "ink",
+						"purpose": "Shows it"
+					}
+				]
+			},
+			{
+				"title": "Réserver",
+				"goal": "Goal of Réserver",
+				"scenes": [
+					{
+						"type": "split",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "rail",
+						"tone": "tint",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "pricelist",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "rows",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "mosaic",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "voices",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "letter",
+						"tone": "paper",
+						"purpose": "Shows it"
+					},
+					{
+						"type": "reach",
+						"tone": "paper",
+						"purpose": "Shows it"
+					}
+				]
+			}
+		],
+		"closing": "Le lac est à trois pas.",
+		"action": "Réserver",
+		"contact": {
+			"address": "",
+			"phone": "",
+			"email": "",
+			"hours": ""
+		},
+		"form": {
+			"name": "Nom",
+			"email": "Email",
+			"message": "Message",
+			"send": "Envoyer",
+			"thanks": "Merci, nous répondons sous 24 heures.",
+			"failure": "Le message n’est pas parti, réessayez."
+		},
+		"missing": [
+			"Votre adresse et votre numéro de téléphone",
+			"Le tarif de chaque soin"
+		]
+	},
+	"pages": {
+		"Accueil": [
+			{
+				"type": "cinema",
+				"tone": "ink",
+				"layout": "left",
+				"heading": "Le lac, la vapeur, le silence",
+				"text": "Un spa de 6 cabines au bord de l’eau, ouvert du matin au soir.",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Réserver un soin",
+						"link": "/reserver/"
+					},
+					{
+						"label": "Voir la carte",
+						"link": "/soins/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 1, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 1"
+				},
+				"items": []
+			},
+			{
+				"type": "manifesto",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "",
+				"text": "Ici, personne ne regarde l’heure. Les cabines sont tournées vers le lac, les téléphones restent au vestiaire, et le thé est servi quand vous sortez, pas avant. Un soin dure le temps qu’il faut pour que les épaules tombent.",
+				"note": "Depuis la rive est",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				},
+				"items": []
+			},
+			{
+				"type": "pair",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Une maison de famille, puis un spa",
+				"text": "La maison a été construite pour regarder le lac. Les cloisons sont tombées une à une, le bois est resté.\n\nAujourd’hui, six cabines donnent sur la rive et la salle des sels occupe l’ancienne cuisine.",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Lire l’histoire",
+						"link": "/histoire/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 2, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 2"
+				},
+				"items": [
+					{
+						"title": "",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 3, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 3"
+						}
+					}
+				]
+			},
+			{
+				"type": "stack",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Trois rituels",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Pierre chaude",
+						"text": "Le basalte est chauffé à 52 degrés, puis glisse le long du dos pendant que la vapeur monte.",
+						"role": "90 minutes",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 4, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 4"
+						}
+					},
+					{
+						"title": "Argile bleue",
+						"text": "Une boue fine, posée tiède, rincée à l’eau du lac filtrée.",
+						"role": "60 minutes",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 5, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 5"
+						}
+					},
+					{
+						"title": "Bain de foin",
+						"text": "Des herbes des alpages infusées dans une cuve de mélèze.",
+						"role": "45 minutes",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 6, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 6"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "quote",
+				"tone": "tint",
+				"layout": "left",
+				"heading": "",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 7, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 7"
+				},
+				"items": [
+					{
+						"title": "Anne",
+						"text": "Je suis sortie sans savoir si nous étions mardi ou jeudi.",
+						"role": "cliente",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				]
+			},
+			{
+				"type": "index",
+				"tone": "ink",
+				"layout": "left",
+				"heading": "Les soins",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Pierre chaude",
+						"text": "Un geste lent, du bas du dos aux épaules.",
+						"role": "60 min",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 8, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 8"
+						}
+					},
+					{
+						"title": "Argile bleue",
+						"text": "Un geste lent, du bas du dos aux épaules.",
+						"role": "75 min",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 9, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 9"
+						}
+					},
+					{
+						"title": "Bain de foin",
+						"text": "Un geste lent, du bas du dos aux épaules.",
+						"role": "90 min",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 10, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 10"
+						}
+					},
+					{
+						"title": "Gommage au sel",
+						"text": "Un geste lent, du bas du dos aux épaules.",
+						"role": "105 min",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 11, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 11"
+						}
+					},
+					{
+						"title": "Massage du lac",
+						"text": "Un geste lent, du bas du dos aux épaules.",
+						"role": "120 min",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 12, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 12"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "chapters",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Le parcours, porte après porte",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Le vestiaire de cèdre",
+						"text": "On y laisse ses chaussures, son téléphone et le bruit du quai. Un peignoir tiède attend sur le banc.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 13, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 13"
+						}
+					},
+					{
+						"title": "La salle des sels",
+						"text": "Dix minutes allongé dans la vapeur, sans parler. La lumière baisse toute seule.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 14, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 14"
+						}
+					},
+					{
+						"title": "La cabine",
+						"text": "La même personne vous accompagne du premier au dernier geste.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 15, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 15"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "visit",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Venir au spa",
+				"text": "Le portail vert est au bout du quai, juste après le loueur de barques.",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Réserver",
+						"link": "/reserver/"
+					}
+				],
+				"email": "bonjour@exemple.fr",
+				"phone": "04 50 00 00 00",
+				"address": "12 quai des Rives, 74000 Annecy",
+				"form": false,
+				"image": {
+					"query": "Photo 16, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 16"
+				},
+				"items": [
+					{
+						"title": "Mardi au vendredi",
+						"text": "9 h à 20 h",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Samedi",
+						"text": "9 h à 18 h",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Dimanche",
+						"text": "fermé",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				]
+			},
+			{
+				"type": "finale",
+				"tone": "ink",
+				"layout": "left",
+				"heading": "À bientôt au bord du lac",
+				"text": "",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Réserver un soin",
+						"link": "/reserver/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 17, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 17"
+				},
+				"items": []
+			}
+		],
+		"Les soins": [
+			{
+				"type": "poster",
+				"tone": "tint",
+				"layout": "left",
+				"heading": "Roule plus loin",
+				"text": "Un cadre en acier brasé à la main, une courroie sans graisse et 90 km d’autonomie en ville.",
+				"note": "Assemblé à Annecy",
+				"buttons": [
+					{
+						"label": "Réserver un soin",
+						"link": "/reserver/"
+					},
+					{
+						"label": "Voir la carte",
+						"link": "/soins/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 18, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 18"
+				},
+				"items": []
+			},
+			{
+				"type": "bento",
+				"tone": "tint",
+				"layout": "left",
+				"heading": "Ce qui change sur la route",
+				"text": "Les détails que l’on sent dès le premier kilomètre.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Une courroie, pas de chaîne",
+						"text": "Aucune graisse sur le pantalon.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 19, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 19"
+						}
+					},
+					{
+						"title": "Autonomie en ville",
+						"text": "Mesurée avec un cycliste de 75 kg.",
+						"role": "",
+						"value": "90",
+						"prefix": "",
+						"suffix": "km",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Le guidon garde la main au chaud",
+						"text": "Cuir tanné, cousu dans l’atelier.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 20, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 20"
+						}
+					},
+					{
+						"title": "Freins hydrauliques",
+						"text": "Deux doigts suffisent, même sous la pluie.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Un éclairage toujours allumé",
+						"text": "Il s’allume seul à la nuit tombée.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 21, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 21"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "panorama",
+				"tone": "ink",
+				"layout": "left",
+				"heading": "La ville avant 8 heures",
+				"text": "Rien ne bouge, sauf vous.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 22, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 22"
+				},
+				"items": []
+			},
+			{
+				"type": "steps",
+				"tone": "ink",
+				"layout": "left",
+				"heading": "Du croquis à la route",
+				"text": "Chaque vélo passe par les mêmes mains.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "On vous mesure",
+						"text": "Bras, entrejambe, largeur d’épaules : le cadre part de vous.",
+						"role": "Jour 1",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "On brase l’acier",
+						"text": "Les tubes sont coupés, ajustés puis assemblés à la flamme.",
+						"role": "Semaine 2",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "On peint",
+						"text": "Deux couches, poncées entre chaque.",
+						"role": "Semaine 4",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Vous partez",
+						"text": "Le réglage final se fait avec vous, dans la rue.",
+						"role": "Semaine 6",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "figures",
+				"tone": "accent",
+				"layout": "left",
+				"heading": "En chiffres",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "d’autonomie en ville",
+						"text": "",
+						"role": "",
+						"value": "90",
+						"prefix": "",
+						"suffix": "km",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "batterie comprise",
+						"text": "",
+						"role": "",
+						"value": "17",
+						"prefix": "",
+						"suffix": "kg",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "de garantie sur le cadre",
+						"text": "",
+						"role": "",
+						"value": "6",
+						"prefix": "",
+						"suffix": "ans",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "compare",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Lequel est le vôtre ?",
+				"text": "Les deux partagent le même cadre.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Ville",
+						"text": "Pour rouler tous les jours.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "2 900 €",
+						"period": "",
+						"features": [
+							"Poids: 17 kg",
+							"Autonomie: 90 km",
+							"Vitesses: 5",
+							"Porte-bagages: oui"
+						],
+						"buttonLabel": "Choisir Ville",
+						"link": "/ville/",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Route",
+						"text": "Pour partir loin.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "3 400 €",
+						"period": "",
+						"features": [
+							"Poids: 15 kg",
+							"Autonomie: 120 km",
+							"Vitesses: 11",
+							"Porte-bagages: non"
+						],
+						"buttonLabel": "Choisir Route",
+						"link": "/route/",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			}
+		],
+		"La maison": [
+			{
+				"type": "stage",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Une table de saison au cœur du marché",
+				"text": "Le menu change chaque mardi, avec ce que les maraîchers ont apporté le matin.",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Réserver un soin",
+						"link": "/reserver/"
+					},
+					{
+						"label": "Voir la carte",
+						"link": "/soins/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 43, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 43"
+				},
+				"items": []
+			},
+			{
+				"type": "plans",
+				"tone": "tint",
+				"layout": "left",
+				"heading": "Trois façons de s’abonner",
+				"text": "Sans engagement.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Une heure",
+						"text": "Pour garder le rythme.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "75 €",
+						"period": "par mois",
+						"features": [
+							"Un soin de 60 minutes",
+							"Accès aux sels",
+							"Thé et linge"
+						],
+						"buttonLabel": "Prendre une heure",
+						"link": "/reserver/",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "La demi journée",
+						"text": "Pour vraiment décrocher.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "140 €",
+						"period": "par mois",
+						"features": [
+							"Un soin de 90 minutes",
+							"Accès aux sels",
+							"Déjeuner au ponton"
+						],
+						"buttonLabel": "Prendre la demi journée",
+						"link": "/reserver/",
+						"highlighted": true,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "À deux",
+						"text": "La cabine double, le soir.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "190 €",
+						"period": "par mois",
+						"features": [
+							"Deux soins de 60 minutes",
+							"Cabine privée",
+							"Thé et linge"
+						],
+						"buttonLabel": "Venir à deux",
+						"link": "/reserver/",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "questions",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Avant de venir",
+				"text": "Les réponses que nous donnons le plus au téléphone.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Faut-il réserver ?",
+						"text": "Oui, toujours. Les cabines sont préparées pour une personne à la fois.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Que faut-il apporter ?",
+						"text": "Rien du tout. Le peignoir, les claquettes et le linge vous attendent.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Peut-on venir enceinte ?",
+						"text": "Oui, dès le quatrième mois, avec un soin adapté. Dites-le en réservant.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Où se garer ?",
+						"text": "Le parking du port est à deux minutes à pied.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "title",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Les soins, un par un",
+				"text": "Sept rituels, tous donnés par la même personne du début à la fin.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 44, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 44"
+				},
+				"items": []
+			},
+			{
+				"type": "closing",
+				"tone": "ink",
+				"layout": "left",
+				"heading": "Gardez une heure pour vous",
+				"text": "Les cabines se réservent une semaine à l’avance.",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Réserver un soin",
+						"link": "/reserver/"
+					},
+					{
+						"label": "Voir la carte",
+						"link": "/soins/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 45, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 45"
+				},
+				"items": []
+			}
+		],
+		"Réserver": [
+			{
+				"type": "split",
+				"tone": "paper",
+				"layout": "right",
+				"heading": "Des mains qui prennent leur temps",
+				"text": "Chaque soin commence par dix minutes de repos dans la salle des sels.",
+				"note": "",
+				"buttons": [
+					{
+						"label": "Réserver un soin",
+						"link": "/reserver/"
+					},
+					{
+						"label": "Voir la carte",
+						"link": "/soins/"
+					}
+				],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 27, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 27"
+				},
+				"items": []
+			},
+			{
+				"type": "rail",
+				"tone": "tint",
+				"layout": "left",
+				"heading": "Une journée au bord de l’eau",
+				"text": "Du premier bain au dernier thé.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Le matin",
+						"text": "Une phrase courte sur ce moment.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 28, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 28"
+						}
+					},
+					{
+						"title": "La vapeur",
+						"text": "Une phrase courte sur ce moment.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 29, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 29"
+						}
+					},
+					{
+						"title": "Le bois",
+						"text": "Une phrase courte sur ce moment.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 30, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 30"
+						}
+					},
+					{
+						"title": "Les mains",
+						"text": "Une phrase courte sur ce moment.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 31, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 31"
+						}
+					},
+					{
+						"title": "Le soir",
+						"text": "Une phrase courte sur ce moment.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 32, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 32"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "pricelist",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "La carte",
+				"text": "Elle change chaque mardi.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 33, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 33"
+				},
+				"items": [
+					{
+						"title": "Poireaux brûlés",
+						"text": "vinaigrette de noisettes",
+						"role": "Entrées",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "12 €",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Œuf mollet",
+						"text": "cresson, beurre noir",
+						"role": "Entrées",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Truite du lac",
+						"text": "citron confit, fenouil",
+						"role": "Plats",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "18 €",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Épaule d’agneau",
+						"text": "sept heures au four, pois cassés",
+						"role": "Plats",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Tarte aux coings",
+						"text": "crème crue",
+						"role": "Desserts",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "24 €",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Riz au lait",
+						"text": "caramel au sel",
+						"role": "Desserts",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				]
+			},
+			{
+				"type": "rows",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Deux façons de venir",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Seul, le matin",
+						"text": "Le spa ouvre à 8 heures et la première heure est réservée aux personnes seules. La salle des sels est vide, le thé est chaud.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 34, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 34"
+						}
+					},
+					{
+						"title": "À deux, le soir",
+						"text": "La cabine double donne sur le ponton. Les soins sont donnés en même temps, par deux praticiennes.",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 35, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 35"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "mosaic",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "La maison en images",
+				"text": "Photographiée un mardi de novembre.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Le ponton",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 36, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 36"
+						}
+					},
+					{
+						"title": "Le cèdre",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 37, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 37"
+						}
+					},
+					{
+						"title": "La vapeur",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 38, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 38"
+						}
+					},
+					{
+						"title": "Les sels",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 39, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 39"
+						}
+					},
+					{
+						"title": "Le linge",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 40, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 40"
+						}
+					},
+					{
+						"title": "Le thé",
+						"text": "",
+						"role": "",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "Photo 41, the spa seen from the lake at dawn",
+							"shot": "wide",
+							"alt": "Photo 41"
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "voices",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Ils sont revenus",
+				"text": "",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"items": [
+					{
+						"title": "Marc",
+						"text": "Le silence commence dès le vestiaire. On entend seulement l’eau.",
+						"role": "Annecy",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Inès",
+						"text": "La praticienne a trouvé le nœud en trente secondes.",
+						"role": "Lyon",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					},
+					{
+						"title": "Paul",
+						"text": "J’ai offert un soin à ma mère, elle a repris rendez-vous en partant.",
+						"role": "Genève",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				],
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				}
+			},
+			{
+				"type": "letter",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "",
+				"text": "J’ai ouvert cette maison parce que je ne trouvais plus d’endroit où se taire. Les gens arrivent avec les épaules aux oreilles et repartent sans savoir l’heure qu’il est. Je connais chaque galet de la salle des sels, je les ai ramassés moi-même.",
+				"note": "",
+				"buttons": [],
+				"email": "",
+				"phone": "",
+				"address": "",
+				"form": false,
+				"image": {
+					"query": "Photo 42, the spa seen from the lake at dawn",
+					"shot": "wide",
+					"alt": "Photo 42"
+				},
+				"items": [
+					{
+						"title": "Claire",
+						"text": "",
+						"role": "Fondatrice",
+						"value": "",
+						"prefix": "",
+						"suffix": "",
+						"price": "",
+						"period": "",
+						"features": [],
+						"buttonLabel": "",
+						"link": "",
+						"highlighted": false,
+						"image": {
+							"query": "",
+							"shot": "",
+							"alt": ""
+						}
+					}
+				]
+			},
+			{
+				"type": "reach",
+				"tone": "paper",
+				"layout": "left",
+				"heading": "Écrivez nous",
+				"text": "Dites le soin qui vous tente et vos jours possibles. Nous répondons le jour même.",
+				"note": "",
+				"buttons": [],
+				"email": "bonjour@exemple.fr",
+				"phone": "04 50 00 00 00",
+				"address": "",
+				"form": true,
+				"image": {
+					"query": "",
+					"shot": "",
+					"alt": ""
+				},
+				"items": []
+			}
+		]
+	},
+	"review": {
+		"score": 6.8,
+		"verdict": "La page tient, la deuxième scène est trop longue.",
+		"defects": [
+			{
+				"section": 1,
+				"defect": "Le texte est trop long."
+			},
+			{
+				"section": 2,
+				"defect": "La section répète la précédente."
+			}
+		],
+		"corrections": [
+			{
+				"section": 1,
+				"remove": false,
+				"value": {
+					"type": "manifesto",
+					"tone": "paper",
+					"layout": "left",
+					"heading": "",
+					"text": "Corrigé par la critique. Ici, personne ne regarde l’heure, et le thé est servi quand vous sortez.",
+					"note": "Depuis la rive est",
+					"buttons": [],
+					"email": "",
+					"phone": "",
+					"address": "",
+					"form": false,
+					"image": {
+						"query": "",
+						"shot": "",
+						"alt": ""
+					},
+					"items": []
+				}
+			},
+			{
+				"section": 2,
+				"remove": true,
+				"value": {
+					"type": "pair",
+					"tone": "paper",
+					"layout": "left",
+					"heading": "Une maison de famille, puis un spa",
+					"text": "La maison a été construite pour regarder le lac. Les cloisons sont tombées une à une, le bois est resté.\n\nAujourd’hui, six cabines donnent sur la rive et la salle des sels occupe l’ancienne cuisine.",
+					"note": "",
+					"buttons": [
+						{
+							"label": "Lire l’histoire",
+							"link": "/histoire/"
+						}
+					],
+					"email": "",
+					"phone": "",
+					"address": "",
+					"form": false,
+					"image": {
+						"query": "Photo 2, the spa seen from the lake at dawn",
+						"shot": "wide",
+						"alt": "Photo 2"
+					},
+					"items": [
+						{
+							"title": "",
+							"text": "",
+							"role": "",
+							"value": "",
+							"prefix": "",
+							"suffix": "",
+							"price": "",
+							"period": "",
+							"features": [],
+							"buttonLabel": "",
+							"link": "",
+							"highlighted": false,
+							"image": {
+								"query": "Photo 3, the spa seen from the lake at dawn",
+								"shot": "wide",
+								"alt": "Photo 3"
+							}
+						}
+					]
+				}
+			}
+		]
+	}
+}

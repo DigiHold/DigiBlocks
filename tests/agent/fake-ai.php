@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: DigiBlocks fake AI (development only)
- * Description: Answers the agent with a fixed page, so the local site runs the whole flow for free. Loaded only by .wp-env.json, and only when DIGIBLOCKS_AGENT_FAKE_AI is true.
+ * Description: Answers the agent with a fixed site, so the local site runs the whole flow for free. Loaded only by .wp-env.json, and only when DIGIBLOCKS_AGENT_FAKE_AI is true.
  *
  * @package DigiBlocks
  */
@@ -23,6 +23,30 @@ add_filter(
 				'tokens_in'  => 18000,
 				'tokens_out' => 1400,
 				'searches'   => 4,
+			);
+		}
+		$fields = $args['schema']['properties'] ?? array();
+		$scenes = isset( $fields['look'], $fields['pages'] ) || isset( $fields['corrections'] ) || isset( $fields['sections']['items']['properties']['note'] ) || isset( $fields['section']['properties']['note'] );
+		if ( $scenes ) {
+			$site = json_decode( (string) file_get_contents( __DIR__ . '/fake-site.json' ), true );
+			if ( isset( $fields['look'] ) ) {
+				$answer = $site['direction'];
+			} elseif ( isset( $fields['corrections'] ) ) {
+				$answer = $site['review'];
+				// What the critique was shown, for the test that reads it.
+				update_option( 'digiblocks_fake_seen', array_map( 'strlen', $args['images'] ?? array() ), false );
+			} elseif ( isset( $fields['sections'] ) ) {
+				$titles = array_filter( array_keys( $site['pages'] ), static fn( $title ) => str_contains( $args['prompt'], 'Goal of ' . $title ) );
+				$answer = array( 'sections' => $site['pages'][ reset( $titles ) ?: 'Accueil' ] );
+			} else {
+				$types  = $fields['section']['properties']['type']['enum'];
+				$found  = array_filter( array_merge( ...array_values( $site['pages'] ) ), static fn( $section ) => in_array( $section['type'], $types, true ) );
+				$answer = array( 'section' => array( 'heading' => 'Changed by the agent' ) + reset( $found ) );
+			}
+			return array(
+				'text'       => wp_json_encode( $answer ),
+				'tokens_in'  => 9000,
+				'tokens_out' => 5000,
 			);
 		}
 		$page     = json_decode( (string) file_get_contents( __DIR__ . '/fake-page.json' ), true );
@@ -54,18 +78,24 @@ add_filter(
 	2
 );
 
-// A flat landscape picture in two colors, so image steps run without an AI.
+// A flat picture of two colors in the ratio asked for, on the ground of a cutout when there is one, so image steps run without an AI.
 add_filter(
 	'digiblocks_agent_pre_image',
-	static function () {
-		$image = imagecreatetruecolor( 1536, 864 );
-		imagefill( $image, 0, 0, imagecolorallocate( $image, 74, 99, 245 ) );
-		imagefilledellipse( $image, 1100, 430, 640, 640, imagecolorallocate( $image, 245, 222, 120 ) );
+	static function ( $result, array $args ) {
+		list( $across, $down ) = array_map( 'intval', explode( ':', $args['ratio'] ?: '16:9' ) );
+		$width  = $across >= $down ? 1600 : (int) round( 1600 * $across / $down );
+		$height = $across >= $down ? (int) round( 1600 * $down / $across ) : 1600;
+		$cutout = false !== stripos( $args['prompt'], '#00FF00' ) || false !== stripos( $args['prompt'], '#00B140' );
+		$image  = imagecreatetruecolor( $width, $height );
+		imagefill( $image, 0, 0, $cutout ? imagecolorallocate( $image, 0, 255, 0 ) : imagecolorallocate( $image, 74, 99, 130 ) );
+		imagefilledellipse( $image, intdiv( $width, 2 ), intdiv( $height, 2 ), (int) ( $width * 0.6 ), (int) ( $height * 0.6 ), imagecolorallocate( $image, 200, 210, 220 ) );
 		ob_start();
 		imagepng( $image );
 		return array(
 			'bytes' => (string) ob_get_clean(),
 			'mime'  => 'image/png',
 		);
-	}
+	},
+	10,
+	2
 );

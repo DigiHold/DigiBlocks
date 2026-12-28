@@ -1,6 +1,8 @@
 # Connect Claude, Codex, Cursor or VS Code (MCP)
 
-If you already work with an AI app, it can build pages on your site with DigiBlocks blocks through MCP, the protocol AI apps use to work with other tools. Your app does the thinking with your own subscription, so the site needs no AI key for this.
+If you already work with an AI app, it can build your whole site with DigiBlocks through MCP, the protocol AI apps use to work with other tools. Your app decides the design and writes the texts with your own subscription, so these cost you no API credit.
+
+Two things still use a key of your site in Settings > Connectors: Gemini takes the photographs, and Claude or OpenAI judges the finished pages. Without a key the site is built all the same, with free photos or without images, and without the judgment.
 
 ## Turn it on
 
@@ -16,13 +18,17 @@ The screen shows the setup for each app, ready to copy. For Claude Code it's one
 claude mcp add digiblocks -e DIGIBLOCKS_URL=https://example.com -e "DIGIBLOCKS_AUTH=Basic ..." -- npx -y digiblocks-mcp
 ```
 
-Codex has the same kind of command, and Claude Desktop, Cursor and VS Code take a short block of settings to paste in their MCP settings. These setups run the small `digiblocks-mcp` server on your computer with Node.js 22.22 or newer. It runs the block editor code of your own site, so every page arrives complete, with its blocks built and its styles ready.
+Codex has the same kind of command, and Claude Desktop, Cursor and VS Code take a short block of settings to paste in their MCP settings. These setups run the small `digiblocks-mcp` server on your computer with Node.js 22.22 or newer. Apps that can't run Node.js, such as Gemini CLI, connect over HTTP with the second set of setups.
 
-Apps that can't run Node.js, such as Gemini CLI, connect over HTTP with the second set of setups. Their sections wait until you open the page in the editor, which builds them, or until you click "Build them now" on the Agent screen.
+## Ask your app for a site
 
-## Ask your app for pages
+Ask in your own words, for example "Build the site of my bakery in Lyon with DigiBlocks, 3 pages". The app receives the same rules as the agent of DigiBlocks: how to turn your request into a complete art direction, how to write, how to describe a photograph, and what makes a site look generic. It decides the idea, the colors, the typefaces and the plan of every page, then writes the pages one by one.
 
-Ask in your own words, for example "Build a home page for my bakery in Lyon with DigiBlocks". The app reads how pages are built on your site, then creates the page section by section. It can also list your pages, read one, change a section, add or remove a section and undo its last change.
+A short request gives a beautiful site, and a detailed one gives a much better site. The guide [Build your site with the AI agent](../ai-agent/) shows both, and the same requests work here.
+
+When your app says it's done, open DigiBlocks > Agent and click Build the site. The button shows the cost first. DigiBlocks then takes the photographs, makes the blocks, the header and the footer, has each page judged and corrects it once. You publish from the same screen.
+
+The app can also list your pages, read one, change a section, add or remove a section and undo its last change.
 
 Every page it creates is a draft. It never changes a published page, and each change is saved as a revision you can restore from the editor.
 

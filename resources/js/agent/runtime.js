@@ -12,16 +12,21 @@ window.digiBlocksAgentRuntime = {
 	 * Block markup of each section, or null for a section that cannot be built.
 	 *
 	 * @param {Array}  sections Sections in the catalog format.
-	 * @param {Object} options  brand, preset, and first (whether the first section opens the page).
+	 * @param {Object} options  brand, preset, look, and first (whether the first section opens the page).
 	 * @return {Array<string|null>} Markup per section.
 	 */
-	build( sections, { brand = '', preset = 'modern', first = true } = {} ) {
-		const tokens = makeTokens( { brand, preset } );
+	build( sections, { brand = '', preset = 'modern', look, first = true } = {} ) {
+		const tokens = makeTokens( { brand, preset, look } );
 		const clean = ( Array.isArray( sections ) ? sections : [] ).map( ( raw ) => {
 			const section = cleanSection( raw );
 			if ( section && raw?.media?.url ) {
 				section.media = raw.media;
 			}
+			( section?.items || [] ).forEach( ( item, i ) => {
+				if ( raw.items?.[ i ]?.media?.url ) {
+					item.media = raw.items[ i ].media;
+				}
+			} );
 			return section;
 		} );
 		// Built together, so each section knows the one before it and the one after it.

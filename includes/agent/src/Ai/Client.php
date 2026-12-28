@@ -13,6 +13,8 @@ namespace DigiBlocks\Agent\Ai;
 use DigiBlocks\Agent\Models;
 use DigiBlocks\Ai\Connection;
 use DigiBlocks\Ai\Request;
+use WordPress\AiClient\Files\DTO\File;
+use WordPress\AiClient\Messages\DTO\MessagePart;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -38,6 +40,29 @@ final class Client {
 	private const SEARCH_TOKENS = 10000;
 
 	/**
+	 * Input tokens one image can count for, for the most a request can cost.
+	 */
+	private const IMAGE_TOKENS = 5000;
+
+	/**
+	 * A message with its images, in the form the AI Client reads.
+	 *
+	 * @param string       $prompt Message.
+	 * @param list<string> $images Images as bytes.
+	 * @param string       $mime   Their type.
+	 * @return string|list<MessagePart>
+	 */
+	private static function with_images( string $prompt, array $images, string $mime ) {
+		if ( array() === $images ) {
+			return $prompt;
+		}
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- The AI Client takes an image as a data address.
+		$pieces   = array_map( static fn( string $bytes ): MessagePart => new MessagePart( new File( 'data:' . $mime . ';base64,' . base64_encode( $bytes ), $mime ) ), $images );
+		$pieces[] = new MessagePart( $prompt );
+		return $pieces;
+	}
+
+	/**
 	 * Reserves the most a request can cost against the spending limits, before it is sent.
 	 *
 	 * @param float $max_cost Dollars.
@@ -47,7 +72,8 @@ final class Client {
 	private static function hold( float $max_cost ): array {
 		$hold = \DigiBlocks_AI_Budget::reserve( $max_cost );
 		if ( is_wp_error( $hold ) ) {
-			throw new AiException( 'budget', esc_html( $hold->get_error_message() ), true );
+			// Too many calls in one minute only asks for patience, the other limits stop the work.
+			throw new AiException( 'minute' === ( $hold->get_error_data()['limit'] ?? '' ) ? 'pace' : 'budget', esc_html( $hold->get_error_message() ), true );
 		}
 		return $hold;
 	}
@@ -199,17 +225,18 @@ final class Client {
 	 * @param string                    $prompt     User message.
 	 * @param array<string, mixed>|null $schema     JSON schema of the answer.
 	 * @param int                       $max_tokens Output limit.
+	 * @param list<string>              $images     JPEG images shown before the message, as bytes.
 	 * @return array{text:string, tokens_in:int, tokens_out:int, truncated:bool}
 	 * @throws AiException On failure.
 	 */
-	public function text( string $vendor, string $model, string $system, string $prompt, ?array $schema, int $max_tokens ): array {
+	public function text( string $vendor, string $model, string $system, string $prompt, ?array $schema, int $max_tokens, array $images = array() ): array {
 		/**
 		 * Short circuits the AI call, for tests and local development.
 		 *
 		 * @param array|null $result Result, null to call the AI.
-		 * @param array      $args   Vendor, model, system, prompt and schema.
+		 * @param array      $args   Vendor, model, system, prompt, schema and images.
 		 */
-		$fake = apply_filters( 'digiblocks_agent_pre_text', null, compact( 'vendor', 'model', 'system', 'prompt', 'schema' ) );
+		$fake = apply_filters( 'digiblocks_agent_pre_text', null, compact( 'vendor', 'model', 'system', 'prompt', 'schema', 'images' ) );
 		if ( is_array( $fake ) ) {
 			// A fake answer counts like a real one, so the limits can be tested without paying.
 			$hold = self::hold( self::most( $vendor, $model, compact( 'system', 'prompt', 'schema' ), $max_tokens ) );
@@ -247,10 +274,11 @@ final class Client {
 			);
 		}
 		$ask     = compact( 'model', 'system', 'prompt', 'max_tokens', 'options' );
+		$most    = self::most( $vendor, $model, $ask, $max_tokens ) + Models::ceiling( $vendor, $model, count( $images ) * self::IMAGE_TOKENS, 0 );
 		$answers = self::send(
 			$vendor,
-			$ask,
-			static fn(): float => self::most( $vendor, $model, $ask, $max_tokens ),
+			array( 'prompt' => self::with_images( $prompt, $images, 'image/jpeg' ) ) + $ask,
+			static fn(): float => $most,
 			static fn( array $answer ): ?float => self::spent( $vendor, $model, self::usage( $vendor, $answer ) )
 		);
 		if ( self::declined( $vendor, $answers[0] ) ) {
@@ -343,22 +371,24 @@ final class Client {
 	}
 
 	/**
-	 * Draws one landscape image.
+	 * Draws one image.
 	 *
-	 * @param string $vendor google or openai.
-	 * @param string $model  Image model ID.
-	 * @param string $prompt Description of the image.
+	 * @param string $vendor    google or openai.
+	 * @param string $model     Image model ID.
+	 * @param string $prompt    Description of the image.
+	 * @param string $ratio     Shape, like 16:9.
+	 * @param string $reference JPEG image that shows the subject to keep, as bytes, empty when there is none.
 	 * @return array{bytes:string, mime:string}
 	 * @throws AiException On failure.
 	 */
-	public function image( string $vendor, string $model, string $prompt ): array {
+	public function image( string $vendor, string $model, string $prompt, string $ratio = '16:9', string $reference = '' ): array {
 		/**
 		 * Short circuits the image call, for tests and local development.
 		 *
 		 * @param array|null $result bytes and mime, null to call the AI.
-		 * @param array      $args   Vendor, model and prompt.
+		 * @param array      $args   Vendor, model, prompt and ratio.
 		 */
-		$fake = apply_filters( 'digiblocks_agent_pre_image', null, compact( 'vendor', 'model', 'prompt' ) );
+		$fake = apply_filters( 'digiblocks_agent_pre_image', null, compact( 'vendor', 'model', 'prompt', 'ratio' ) );
 		if ( is_array( $fake ) && ! empty( $fake['bytes'] ) ) {
 			\DigiBlocks_AI_Budget::settle( self::hold( self::most_image( $vendor, $model ) ), Models::image_cost( $vendor, $model ) );
 			return array(
@@ -374,12 +404,15 @@ final class Client {
 		$options = 'google' === $vendor
 			? array(
 				'generationConfig.imageConfig' => array(
-					'aspectRatio' => '16:9',
-					'imageSize'   => '1K',
+					'aspectRatio' => $ratio,
+					'imageSize'   => Models::image_size( $vendor, $model ),
 				),
 			)
 			: array(
-				'size'               => '1536x1024',
+				'size'               => array(
+					'4:5' => '1024x1536',
+					'1:1' => '1024x1024',
+				)[ $ratio ] ?? '1536x1024',
 				'quality'            => 'medium',
 				'output_format'      => 'jpeg',
 				'output_compression' => 90,
@@ -390,7 +423,8 @@ final class Client {
 			array(
 				'image'   => true,
 				'model'   => $model,
-				'prompt'  => $prompt,
+				// Only Gemini takes an image as a model for the next one.
+				'prompt'  => self::with_images( $prompt, 'google' === $vendor && '' !== $reference ? array( $reference ) : array(), 'image/jpeg' ),
 				'options' => $options,
 			),
 			static fn(): float => self::most_image( $vendor, $model ),

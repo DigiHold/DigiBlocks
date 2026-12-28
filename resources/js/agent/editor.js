@@ -2,10 +2,11 @@
  * Agent panel in the block editor: write the whole page, change the selected
  * section in plain words, or add a section. Every change can be undone.
  */
-import { agentData, errorText, resolveImages, usd, writePage, writeSection } from './api';
+import { agentData, errorText, usd, writePage, writeSection } from './api';
+import { resolveImages } from './images';
 import { buildSections, closedPadding, sectionOf } from './recipes';
 import { makeTokens } from './tokens';
-import { catalog, cleanPage, cleanSection, sectionAvailable } from './validate';
+import { catalog, cleanPage, cleanSection, isSceneType } from './validate';
 import { AiCard, currentModel, imageMode, useStatus } from './ui';
 import { registerPending } from './pending';
 
@@ -30,7 +31,7 @@ const Panel = () => {
 	const [ goal, setGoal ] = useState( '' );
 	const [ mode, setMode ] = useState( 'replace' );
 	const [ change, setChange ] = useState( '' );
-	const [ newType, setNewType ] = useState( 'features' );
+	const [ newType, setNewType ] = useState( 'split' );
 	const [ newText, setNewText ] = useState( '' );
 	const [ busy, setBusy ] = useState( '' );
 	const [ message, setMessage ] = useState( null );
@@ -60,9 +61,16 @@ const Panel = () => {
 	const links = ( data.pages || [] ).map( ( p ) => ( { title: p.title, path: p.path } ) );
 	const tokens = makeTokens( { brand: brief.brand, preset: brief.preset } );
 	const ready = !! currentModel( state.status ) && ! busy;
+	/** A photograph of this page, so the next ones belong with it. */
+	const firstPhoto = () =>
+		window.wp.data
+			.select( 'core/block-editor' )
+			.getBlocks()
+			.map( ( one ) => sectionOf( one )?.media )
+			.find( ( media ) => media?.id && ! media.cutout )?.id || 0;
 	// Pictures as the owner chose them for the agent; their cost is added to the call's.
 	let imageCost = 0;
-	const pictures = () => ( { mode: imageMode( state.status ), onCost: ( cost ) => ( imageCost += cost ) } );
+	const pictures = () => ( { reference: firstPhoto(), mode: imageMode( state.status ), onCost: ( cost ) => ( imageCost += cost ) } );
 
 	const run = async ( label, task ) => {
 		setBusy( label );
@@ -80,7 +88,8 @@ const Panel = () => {
 	const writeWholePage = () =>
 		run( 'page', async () => {
 			const answer = await writePage( { site, title: title || __( 'New page', 'digiblocks' ), goal, pages: links } );
-			const sections = await resolveImages( cleanPage( answer.answer ), pictures() );
+			const sections = cleanPage( answer.answer );
+			await resolveImages( sections, pictures() );
 			const built = buildSections( sections, tokens );
 			if ( ! built.blocks.length ) {
 				throw new Error( __( 'The AI answer had no usable section, so try again.', 'digiblocks' ) );
@@ -105,6 +114,9 @@ const Panel = () => {
 				throw new Error( __( 'The AI answer could not be used, so try other words.', 'digiblocks' ) );
 			}
 			next.media = current.media;
+			( next.items || [] ).forEach( ( item ) => {
+				item.media = ( current.items || [] ).find( ( one ) => one.media && ( one.image?.shot || one.image?.query ) === ( item.image?.shot || item.image?.query ) )?.media;
+			} );
 			await resolveImages( [ next ], pictures() );
 			const built = buildSections( [ next ], tokens, { first: 0 === sectionIndex, before: blockAt( sectionIndex - 1 ), after: blockAt( sectionIndex + 1 ) } );
 			replaceBlock( sectionBlock.clientId, built.blocks[ 0 ] );
@@ -186,7 +198,7 @@ const Panel = () => {
 				) }
 			</PanelBody>
 			<PanelBody className="dba-panel" title={ __( 'Add a section', 'digiblocks' ) } initialOpen={ false }>
-				<SelectControl __nextHasNoMarginBottom label={ __( 'Kind of section', 'digiblocks' ) } value={ newType } options={ Object.entries( catalog.sections ).filter( ( [ value ] ) => sectionAvailable( value ) ).map( ( [ value, def ] ) => ( { value, label: def.label } ) ) } onChange={ setNewType } />
+				<SelectControl __nextHasNoMarginBottom label={ __( 'Kind of section', 'digiblocks' ) } value={ newType } options={ Object.entries( catalog.sections ).filter( ( [ value ] ) => isSceneType( value ) ).map( ( [ value, def ] ) => ( { value, label: def.label } ) ) } onChange={ setNewType } />
 				<TextareaControl __nextHasNoMarginBottom label={ __( 'What should it say? (optional)', 'digiblocks' ) } value={ newText } rows={ 3 } onChange={ setNewText } />
 				<Button variant="secondary" disabled={ ! ready } isBusy={ 'add' === busy } onClick={ addSection }>
 					{ sectionBlock ? __( 'Add after the selected section', 'digiblocks' ) : __( 'Add at the end', 'digiblocks' ) }

@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace DigiBlocks\Agent\Mcp;
 
+use DigiBlocks\Agent\Direction;
 use DigiBlocks\Agent\Pending;
 use DigiBlocks\Agent\Prompts;
 
@@ -56,10 +57,32 @@ final class Tools {
 		return array(
 			'get_site_guide'   => array(
 				'title'       => 'Get the site guide',
-				'description' => 'Call this first. Returns the site, its language and pages, the rules every page follows, and the exact format of a section (hero, features, content, stats, testimonials, pricing, faq, cta, contact).',
+				'description' => 'Call this first. Returns the site, its language and pages, the steps to build a site, the rules every page follows, the exact format of a section, and the art direction already saved.',
 				'input'       => $object( array(), array() ),
 				'readonly'    => true,
 				'callback'    => array( self::class, 'guide' ),
+			),
+			'get_design_guide' => array(
+				'title'       => 'Get the art direction guide',
+				'description' => 'Call this before you build a site. Returns how to turn the request of the owner into an art direction (idea, signature, colors, typefaces, photographs, plan of every page) and the format save_art_direction takes.',
+				'input'       => $object( array(), array() ),
+				'readonly'    => true,
+				'callback'    => array( self::class, 'design_guide' ),
+			),
+			'save_art_direction' => array(
+				'title'       => 'Save the art direction',
+				'description' => 'Saves the art direction of the site you are about to build, in the format of get_design_guide. The header, the footer, the colors, the typefaces and the photographs of the pages all come from it. It replaces the one saved before, and changes nothing visitors see.',
+				'input'       => $object(
+					array(
+						'direction' => array(
+							'type'        => 'object',
+							'description' => 'The art direction, in the format given by get_design_guide.',
+						),
+					),
+					array( 'direction' )
+				),
+				'readonly'    => false,
+				'callback'    => array( self::class, 'save_direction' ),
 			),
 			'list_pages'       => array(
 				'title'       => 'List pages',
@@ -184,7 +207,7 @@ final class Tools {
 	 * @return array<string, mixed>
 	 */
 	public static function guide(): array {
-		$schema = Prompts::schema( 'section' );
+		$schema = Prompts::scenes_schema( 'section' );
 		return array(
 			'site'           => array(
 				'name'     => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
@@ -192,10 +215,56 @@ final class Tools {
 				'language' => get_locale(),
 				'home'     => home_url( '/' ),
 			),
-			'how_it_works'   => 'Write each page as a list of sections. The site turns them into DigiBlocks blocks with the design of the theme, the first time the owner opens the page in the editor or clicks Finish on DigiBlocks > Agent. Pages stay drafts until the owner publishes them. Never invent facts: write placeholders in square brackets for names, quotes, prices, numbers and contact details the owner did not give.',
-			'rules'          => Prompts::system(),
+			'steps'          => array(
+				'To build a site, call get_design_guide, decide the whole art direction from what the owner said, and send it with save_art_direction. The answer gives the path of each page, for the links.',
+				'Then call create_page once per page of the plan, with exactly its title and its scenes in their order. Write the complete text of every scene, and describe every photograph in full in shot: the site has it taken by the image AI of the owner.',
+				'Then tell the owner to open DigiBlocks > Agent and click Build the site: DigiBlocks takes the photographs, makes the blocks, the header and the footer, has each page judged once and corrects it, then offers to publish. Give them the list of what is missing.',
+				'To change a draft, call read_page, then update_section, add_section or remove_section.',
+				'Never invent facts and never write placeholders: write around what the owner did not give.',
+			),
+			'art_direction'  => Direction::lines(),
+			'rules'          => Prompts::scenes_system(),
 			'section_format' => $schema['properties']['section'],
 			'pages'          => self::list_pages()['pages'],
+		);
+	}
+
+	/**
+	 * How an art direction is made, and its format.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function design_guide(): array {
+		return array(
+			'rules'  => Prompts::direction_system() . "\n" . implode( "\n", Direction::table() ),
+			'format' => Prompts::direction_schema(),
+		);
+	}
+
+	/**
+	 * Keeps the art direction an app decided, checked like the one of the built-in agent.
+	 *
+	 * @param array<string, mixed> $args direction.
+	 * @return array<string, mixed>
+	 * @throws \InvalidArgumentException When it misses its pages or its colors.
+	 */
+	public static function save_direction( array $args ): array {
+		$direction = Direction::clean( (array) ( $args['direction'] ?? array() ) );
+		if ( array() === $direction ) {
+			throw new \InvalidArgumentException( 'The art direction needs its look with at least three colors as hex, and its pages with their scenes. Call get_design_guide for the format.' );
+		}
+		Direction::save( $direction );
+		return array(
+			'saved' => true,
+			'pages' => array_map(
+				static fn( array $page ): array => array(
+					'title'  => $page['title'],
+					'path'   => $page['home'] ? '/' : '/' . sanitize_title( $page['title'] ) . '/',
+					'scenes' => $page['scenes'],
+				),
+				$direction['pages']
+			),
+			'next'  => 'Call create_page for each of these pages, with the same title and the scenes in this order.',
 		);
 	}
 
@@ -269,7 +338,7 @@ final class Tools {
 					'post_content' => implode(
 						"\n\n",
 						array_map(
-							static fn( array $section, $index ): string => self::built( $args['html'][ $index ] ?? '' ) ?? Pending::markup( $section ),
+							static fn( array $section, $index ): string => self::built( $args['html'][ $index ] ?? '', $section ) ?? Pending::markup( $section ),
 							$sections,
 							array_keys( $sections )
 						)
@@ -285,7 +354,7 @@ final class Tools {
 			'id'       => $id,
 			'status'   => 'draft',
 			'edit_url' => get_edit_post_link( $id, 'raw' ),
-			'next'     => 'Tell the owner the draft is ready: the blocks are built when the page opens in the editor, then the owner publishes it.',
+			'next'     => 'When every page is written, tell the owner to open DigiBlocks > Agent and click Build the site.',
 		);
 	}
 
@@ -305,7 +374,7 @@ final class Tools {
 				if ( ! empty( $old['media'] ) && ( $old['image']['query'] ?? '' ) === ( $next['image']['query'] ?? '' ) ) {
 					$next['media'] = $old['media'];
 				}
-				$built        = self::built( (string) ( $args['html'] ?? '' ) );
+				$built        = self::built( (string) ( $args['html'] ?? '' ), $next );
 				$blocks[ $i ] = null !== $built ? parse_blocks( $built )[0] : self::block( $next );
 				return $blocks;
 			}
@@ -324,7 +393,7 @@ final class Tools {
 			$args,
 			static function ( array $blocks, int $i ) use ( $args ): array {
 				$section = self::check( $args['section'] ?? null );
-				$built   = self::built( (string) ( $args['html'] ?? '' ) );
+				$built   = self::built( (string) ( $args['html'] ?? '' ), $section );
 				array_splice( $blocks, min( $i, count( $blocks ) ), 0, array( null !== $built ? parse_blocks( $built )[0] : self::block( $section ) ) );
 				return $blocks;
 			},
@@ -406,12 +475,14 @@ final class Tools {
 	 * A section already built by the local MCP server, or null.
 	 *
 	 * Accepted only when it is exactly one DigiBlocks container that carries
-	 * its section data, the shape the agent's recipes produce.
+	 * its section data, the shape the agent's recipes produce. A scene waits
+	 * for the browser, which has its photographs taken.
 	 *
-	 * @param mixed $html Block markup.
+	 * @param mixed                $html    Block markup.
+	 * @param array<string, mixed> $section The section it was built from.
 	 */
-	private static function built( $html ): ?string {
-		if ( ! is_string( $html ) || '' === trim( $html ) || strlen( $html ) > 300000 ) {
+	private static function built( $html, array $section ): ?string {
+		if ( Prompts::is_scene( (string) $section['type'] ) || ! is_string( $html ) || '' === trim( $html ) || strlen( $html ) > 300000 ) {
 			return null;
 		}
 		$blocks = array_values( array_filter( parse_blocks( $html ), static fn( array $b ): bool => null !== $b['blockName'] ) );
@@ -464,7 +535,7 @@ final class Tools {
 		if ( strlen( (string) wp_json_encode( $section ) ) > 20000 ) {
 			throw new \InvalidArgumentException( 'A section is too long.' );
 		}
-		$allowed = array_keys( (array) Prompts::schema( 'section' )['properties']['section']['properties'] );
+		$allowed = array_keys( (array) Prompts::schema( 'section' )['properties']['section']['properties'] + (array) Prompts::scenes_schema( 'section' )['properties']['section']['properties'] );
 		return array_intersect_key( $section, array_flip( $allowed ) );
 	}
 

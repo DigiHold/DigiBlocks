@@ -1,0 +1,14 @@
+WHAT VISITORS OF EACH TRADE LOOK FOR
+
+This says what a visitor needs to find, not how the site looks. Two sites of the same trade share nothing else than these needs.
+
+Spa, salon, care: the room and the light first, then the treatments with their duration, how a visit goes, how to book. Show water, steam, cloth, hands and skin, never a model posing. Scenes to think of: index for the treatments, chapters for the visit, manifesto, pricelist when prices are known.
+Restaurant, cafe, bakery: hunger first. Dishes from very close, the kitchen at work, the room in the evening. Then the menu, the hours, the address, how to book. Scenes to think of: rail for the dishes, pricelist, rows, visit.
+Hotel, guest house, travel: the arrival, the rooms, the view, the surroundings. Scenes to think of: panorama, rail for the rooms, chapters for a day there, finale.
+Product, object, brand: the object alone and whole, then its details from very close, then in use, then its facts. Scenes to think of: bento, stack, facts, compare when there are several models, questions.
+Shop, food producer, craft: the hand, the raw material, the workshop, then the pieces and where to find them. Scenes to think of: pair, mosaic, steps, letter when the owner speaks.
+Architect, designer, photographer, agency: the work before the words, very large. Scenes to think of: rail, mosaic, index of projects, one short manifesto.
+Trades that come to the home: the finished work, the person on the site, the area covered, how a quote is made. Scenes to think of: rows, steps, questions, facts.
+Health, law, advice: who one meets, how a first meeting goes, what to bring. Calm pages, few movements, real people at work. Scenes to think of: pair, steps, questions, facts.
+Software, startup: what it does said in one sentence, then the situations where it helps. No invented interface: show the people and the place where the work happens. Scenes to think of: stage, stack, manifesto, bento, questions.
+Sport, event, association: effort, crowd, equipment, date and place. Loud type, strong contrast. Scenes to think of: cinema, marquee, rail, facts.

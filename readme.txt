@@ -8,11 +8,11 @@ Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Describe your site and the DigiBlocks agent builds its pages with your colors. Claude, Cursor or Codex can build with the same blocks over MCP.
+Describe your site and the DigiBlocks agent designs it, photographs it and builds it with blocks. Claude, Cursor or Codex can do it over MCP.
 
 == Description ==
 
-Tell DigiBlocks what your site is about in a few sentences, and its AI agent writes and designs your pages for you. A bakery or a law firm gets a home page with its hero, its services, its questions and its contact form, in the colors and the fonts of its theme.
+Tell DigiBlocks what your site is about, and its AI agent designs the whole site for you. It writes an art direction first, with an idea, a palette, two typefaces and the look of the photographs. Then it builds the pages, the header and the footer from that direction.
 
 The DigiBlocks agent built every page of the bike brand site in the screenshots. It made each section out of DigiBlocks blocks, from the headline behind the bike to the table that compares the two models, and nobody placed a block on these pages by hand. Its words and its photographs come from AI too. Every page arrives as a draft made of normal blocks, so you can change any word or any color before you publish.
 
@@ -20,11 +20,15 @@ The [DigiBlocks page](https://digihold.me/wordpress-gutenberg-blocks/?utm_source
 
 = Describe your site, the agent builds it =
 
-Say who you are and what you offer, then pick your pages (Home, About, Services, Pricing, FAQ, Contact, or any other) and a style built around your main color. A live preview shows your pages inside your own theme, on a computer and on a phone, before you spend anything.
+One sentence is enough to start, and two sites of the same trade don't look alike. The agent turns it into a complete brief, as a design studio would, and you can read that brief on the screen while the pages are built. A longer request gives a site that looks more like you, because the agent follows every detail you write, from your prices to the photographs you want.
 
-The agent first studies well made sites of your trade on the web, then writes each page from the plan it drew, with your words. It builds the sections a real site needs, such as a hero, your services with their icons, text next to a photo, your numbers, testimonials, a pricing table, questions and answers and a contact form. Photos are drawn by an AI image model or picked from free photo libraries, and each one lands in your media library with its alternative text.
+The pages are made of large scenes that move with the scroll. A photograph opens between two halves of a sentence until it fills the screen, a film of full screen photographs goes from one to the next with its words, and each scene slides over the one before it. These effects need no library and stay off for visitors who ask for less motion.
 
-When the agent doesn't know a detail, such as a price or a phone number, it's told to leave a placeholder in square brackets for you to fill in, instead of making one up. It also never writes code that runs on your site.
+The photographs are made for your site by an AI image model, with the same light and the same place from one page to the next. Without an image model, the agent picks them from free photo libraries. Each one lands in your media library with its alternative text.
+
+When a page is written, a second look at its captures gives it a score and corrects its worst defects before you see it. When the agent doesn't know a detail, such as a price or a phone number, it tells you what is missing instead of making one up. It also never writes code that runs on your site.
+
+You publish the whole site with one button, and one click puts your former home page, header and footer back.
 
 = Change a page by asking =
 
@@ -34,11 +38,11 @@ In the editor, the agent panel rewrites a section when you ask in plain words, s
 
 The agent works with Claude, OpenAI or Gemini through your own account with that company. You see an estimate of the whole run before you build. The AI company bills you directly, and DigiBlocks takes no share.
 
-A spending limit protects that account, set to $5 a day and $20 a month until you change it. Before each request, DigiBlocks reserves the most it can cost and sends nothing if a limit could be passed.
+A spending limit protects that account, set to $10 a day and $20 a month until you change it. Before each request, DigiBlocks reserves the most it can cost and sends nothing if a limit could be passed.
 
 = Claude, Cursor and Codex build with the same blocks (MCP) =
 
-If you already work with an AI app, connect it to your site and let it build. Claude Code, Codex, Claude Desktop, Cursor, VS Code and Gemini CLI are set up from one screen, and any app that speaks MCP over HTTP works too. The app reads how your pages are made, then creates or changes draft pages section by section, with the same rules as the agent.
+If you already work with an AI app, connect it to your site and let it build. Claude Code, Codex, Claude Desktop, Cursor, VS Code and Gemini CLI are set up from one screen, and any app that speaks MCP over HTTP works too. The app receives the same design guide as the agent, saves an art direction for the site, then creates or changes draft pages section by section. If you added a key for images, the Agent screen then takes the photographs and corrects the pages.
 
 Your live site stays safe while it works. The app signs in as a separate Editor account and never touches a published page, and a revision is saved before each change if you want to go back.
 
@@ -87,9 +91,9 @@ DigiBlocks Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=w
 == Installation ==
 
 1. Search for DigiBlocks on the Add Plugins screen of WordPress, then install and activate it.
-2. Open the Agent screen of DigiBlocks, describe your site, and choose your pages and a style.
+2. Open the Agent screen of DigiBlocks and describe your site, in one sentence or in detail.
 3. Add the API key of Claude, OpenAI or Gemini when the Agent screen asks for it.
-4. Build your pages, then open each draft, replace the text in [square brackets] and publish it.
+4. Read the pages, add what the agent says is missing, and publish the site.
 
 Every block is also in the DigiBlocks category of the block inserter, to build by hand. The blocks need WordPress 6.0 and PHP 7.4 or newer. The agent and MCP need WordPress 7.0 and PHP 8.1 or newer, and on older versions the blocks keep working without them.
 
@@ -103,9 +107,9 @@ Yes, the agent with its MCP connection and the 25 blocks are in the free plugin.
 
 You only need one for the agent, which uses an API key from Anthropic (Claude), OpenAI or Google (Gemini) with credit on that account. You see the estimated cost before you build. Through MCP, the AI app you already pay for does the writing, so DigiBlocks needs no key at all. Without any AI, every block works by hand.
 
-= How much does a page cost? =
+= How much does a site cost? =
 
-It depends on the models you choose. In our test run, a home page of 7 sections with 3 generated photographs cost $0.30, and changing one section costs a few cents. The spending limit stops everything at $5 a day unless you raise it.
+It depends on the models you choose. In our test, a site of 4 pages with 46 photographs made for it cost $3.89, and changing one section costs a few cents. You see an estimate before you build, and the spending limit stops everything at $10 a day unless you change it.
 
 = Will the agent publish pages on my site? =
 
@@ -162,7 +166,7 @@ Only when you tick the box of the email offer and click its button, the plugin s
 == Screenshots ==
 
 1. A home page built by the DigiBlocks agent, with the headline set behind the product photograph.
-2. Describe your site, pick your pages and a style, and preview them in your theme before you build.
+2. The Agent screen after one request, with the brief it wrote and the pages it built, scored and corrected.
 3. In the editor, ask the agent to change a section in plain words.
 4. Features as a grid of uneven tiles, with photographs next to large figures.
 5. A photograph the width of the page, with its words set in the empty half.

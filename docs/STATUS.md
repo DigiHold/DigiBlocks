@@ -4,6 +4,16 @@ Read this first. Finished steps are deleted from this file as the work goes, so 
 
 Released on 2026-12-26: DigiBlocks 1.4.1 on WordPress.org (SVN r3894119, tag 1.4.1) and on digihold.me, a few hours after 1.4.0 (r3892518). DigiBlocks Pro 1.2.0 is in the shop of digihold.me and did not change.
 
+## Site builder, built on 2026-12-28, waiting for the owner's tests
+
+The agent turns a few words into a whole site: a complete brief (`includes/agent/src/Direction.php`), pages made of scenes (`includes/agent/scenes.json`, `resources/js/agent/scenes.js`, `resources/css/scenes.css`, `resources/js/scenes.js`), photographs of one shoot (`images.js`), a header and a footer (`chrome.js`, `Site.php`), then one critique that corrects at most 4 sections per page. The instructions of the AI are in `includes/agent/skills/*.txt`.
+
+- Sites don't look alike: `Direction::table()` draws typefaces, ground, opening, scenes and one of 10 scroll effects for each site, and remembers the last 5 directions.
+- Real tests on testing.local: spa in 4 pages from one sentence (7.6, 6.9, 6.9, 6.2 out of 10, 46 photographs, $3.89), coffee roaster in 3 pages written by an outside Claude through MCP (7.4, 7.0, 6.2, about $2.15).
+- The request of the owner is kept up to 12,000 characters (it was cut at 2,000).
+- Existing pages don't change: scenes only load on pages that contain them.
+- Still to do: the owner's 2 tests (massage studio, gym), then on his yes the release (readme texts validated on 2026-12-28, changelog lines to write, `screenshot-2.png` ready in `~/Downloads/digiblocks-wporg/`), the 2 docs pages of `docs/site/` on digihold.me, the npm package `digiblocks-mcp`, and the removal of `node_modules`.
+
 FAQ data since 1.4.1: `includes/class-digiblocks-faq-schema.php` reads the questions while the blocks render and prints one FAQPage in `wp_footer`, never in the generated scripts. It prints none when the content of the page already declares one. On the first visit after the update it removes the former data from the scripts in `uploads/digiblocks/`. The checks are in `tests/faq-schema.php` (`wp eval-file`), because the FAQ pages of the corpus keep the example questions, which DigiBlocks doesn't declare.
 
 ## Goal (owner, 2026-12-06)

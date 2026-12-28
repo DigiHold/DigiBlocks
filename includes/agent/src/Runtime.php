@@ -60,7 +60,7 @@ final class Runtime {
 				'after'  => implode( "\n", array_filter( (array) $scripts->get_data( $handle, 'after' ), 'is_string' ) ),
 			);
 		}
-		$brief = (array) get_option( 'digiblocks_agent_brief', array() );
+		$brief = (array) get_option( Rest::BRIEF, array() );
 		return new \WP_REST_Response(
 			array(
 				'version'   => DIGIBLOCKS_VERSION,
@@ -70,6 +70,7 @@ final class Runtime {
 				'style'     => array(
 					'brand'  => (string) ( $brief['brand'] ?? '' ),
 					'preset' => (string) ( $brief['preset'] ?? 'modern' ),
+					'look'   => Direction::look(),
 				),
 			)
 		);

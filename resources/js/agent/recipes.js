@@ -4,6 +4,7 @@
  * data in metadata, so the agent can change it later.
  */
 import { block, dims, esc, font, icon, rv, size } from './make';
+import { buildScene, isBleed, isScene } from './scenes';
 import { safeLink, catalog } from './validate';
 
 const { __ } = window.wp.i18n;
@@ -616,22 +617,35 @@ const RECIPES = {
 /** The section data a container carries, or null when it is not an agent section. */
 export const sectionOf = ( blockData ) => ( 'digiblocks/container' === blockData?.name && blockData.attributes?.metadata?.digiblocksAgent?.section ) || null;
 
-/** Whether a block is an agent section set on the page ground, which brings its own space above it. */
-const onGround = ( blockData, tokens ) => !! sectionOf( blockData ) && blockData.attributes.backgroundColor === tokens.base && ! blockData.attributes.backgroundImage?.url;
+/** The ground a section shares with its neighbours, or an empty text when it keeps its own space. */
+const groundOf = ( blockData, tokens ) => {
+	const section = sectionOf( blockData );
+	const color = blockData?.attributes?.backgroundColor || '';
+	if ( ! section ) {
+		return '';
+	}
+	if ( isScene( section.type ) ) {
+		return isBleed( section.type ) ? '' : color;
+	}
+	return color === tokens.base && ! blockData.attributes.backgroundImage?.url ? color : '';
+};
+
+/** Whether two sections stand on the same ground, so one gap between them is enough. */
+const sameGround = ( one, two, tokens ) => !! groundOf( one, tokens ) && groundOf( one, tokens ) === groundOf( two, tokens );
 
 const DEVICES = [ 'desktop', 'tablet', 'mobile' ];
 const under = ( padding, values ) => Object.fromEntries( DEVICES.map( ( device, i ) => [ device, { ...padding[ device ], bottom: values[ i ] } ] ) );
 
 /**
  * The padding a section takes once `follower` comes right after it, or null when it keeps its own.
- * Two sections on the page ground are one gap apart: the second one brings it.
+ * Two sections on the same ground are one gap apart: the second one brings it.
  *
  * @param {Object} blockData A section already on the page.
  * @param {Object} follower  The block that now follows it.
  * @param {Object} tokens    Design tokens.
  * @return {Object|null} Padding attribute.
  */
-export const closedPadding = ( blockData, follower, tokens ) => ( onGround( blockData, tokens ) && onGround( follower, tokens ) ? under( blockData.attributes.padding, [ 0, 0, 0 ] ) : null );
+export const closedPadding = ( blockData, follower, tokens ) => ( sameGround( blockData, follower, tokens ) ? under( blockData.attributes.padding, [ 0, 0, 0 ] ) : null );
 
 /**
  * Blocks of a list of sections that follow each other.
@@ -650,6 +664,9 @@ export const buildSections = ( sections, tokens, { first = true, before = null, 
 	const all = sections.map( ( s, i ) => {
 		try {
 			const previous = i ? sections[ i - 1 ] : sectionOf( before );
+			if ( isScene( s.type ) ) {
+				return buildScene( s, tokens.look, { ...ctx, level: first && 0 === i ? 1 : 2 } ) || null;
+			}
 			return RECIPES[ s.type ]( s, tokens.tones[ s.tone ] || tokens.tones.light, tokens, { ...ctx, first: first && 0 === i && 'hero' === s.type, afterHero: 'hero' === previous?.type } ) || null;
 		} catch ( error ) {
 			skipped.push( { type: s.type, message: error.message } );
@@ -657,16 +674,16 @@ export const buildSections = ( sections, tokens, { first = true, before = null, 
 		}
 	} );
 	const blocks = all.filter( Boolean );
-	// A section on the page ground only carries space above it, so two of them are never two gaps apart.
-	// It also carries space below when it ends the page, or when what follows has its own ground.
+	// Two sections on the same ground are never two gaps apart: the first one gives up the space under it.
+	// It keeps it when it ends the page, or when what follows has its own ground.
 	blocks.forEach( ( made, i ) => {
-		if ( ! onGround( made, tokens ) ) {
+		if ( ! groundOf( made, tokens ) ) {
 			return;
 		}
 		const next = blocks[ i + 1 ] || after;
-		if ( next && onGround( next, tokens ) ) {
+		if ( next && sameGround( made, next, tokens ) ) {
 			made.attributes.padding = under( made.attributes.padding, [ 0, 0, 0 ] );
-		} else if ( ! next && last ) {
+		} else if ( ! next && last && ! isScene( sectionOf( made ).type ) ) {
 			made.attributes.padding = under( made.attributes.padding, tokens.pad );
 		}
 	} );

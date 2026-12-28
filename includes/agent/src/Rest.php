@@ -24,7 +24,10 @@ final class Rest {
 
 	private const NS = 'digiblocks/v1';
 
-	private const BRIEF = 'digiblocks_agent_brief';
+	public const BRIEF = 'digiblocks_agent_brief';
+
+	/** Characters kept of what the owner writes: a detailed request of several pages fits. */
+	private const ABOUT = 12000;
 
 	/**
 	 * Registers the routes.
@@ -100,13 +103,11 @@ final class Rest {
 					'about'    => $text,
 					'audience' => $text,
 					'preset'   => array(
-						'type'    => 'string',
-						'default' => 'modern',
-						'enum'    => array( 'modern', 'bold', 'soft' ),
+						'type' => 'string',
+						'enum' => array( 'modern', 'bold', 'soft' ),
 					),
 					'brand'    => array(
 						'type'              => 'string',
-						'default'           => '',
 						'sanitize_callback' => 'sanitize_hex_color',
 					),
 				),
@@ -150,6 +151,66 @@ final class Rest {
 		);
 		register_rest_route(
 			self::NS,
+			'/agent/direct',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( self::class, 'direct' ),
+				'permission_callback' => $can_build,
+				'args'                => $site_args + array(
+					'plan'  => array(
+						'type'    => 'array',
+						'default' => array(),
+						'items'   => array(
+							'type'       => 'object',
+							'properties' => array(
+								'title' => array( 'type' => 'string' ),
+								'goal'  => array( 'type' => 'string' ),
+							),
+						),
+					),
+					'color' => array(
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_hex_color',
+					),
+					'study' => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/agent/review',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( self::class, 'review' ),
+				'permission_callback' => $can_build,
+				'args'                => array(
+					'title'    => array( 'required' => true ) + $text,
+					'sections' => array(
+						'type'     => 'array',
+						'required' => true,
+						'maxItems' => 14,
+					),
+					'captures' => array(
+						'type'     => 'array',
+						'default'  => array(),
+						'maxItems' => 14,
+						'items'    => array( 'type' => 'string' ),
+					),
+					'measured' => array(
+						'type'     => 'array',
+						'default'  => array(),
+						'maxItems' => 20,
+						'items'    => array( 'type' => 'string' ),
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::NS,
 			'/agent/section',
 			array(
 				'methods'             => 'POST',
@@ -175,7 +236,7 @@ final class Rest {
 				'args'                => $site_args + array(
 					'plan' => array(
 						'type'     => 'array',
-						'required' => true,
+						'default'  => array(),
 						'items'    => array(
 							'type'       => 'object',
 							'properties' => array(
@@ -195,8 +256,18 @@ final class Rest {
 				'callback'            => array( self::class, 'image' ),
 				'permission_callback' => static fn(): bool => current_user_can( 'edit_pages' ) && current_user_can( 'upload_files' ),
 				'args'                => array(
-					'query' => array( 'required' => true ) + $text,
-					'alt'   => $text,
+					'query'     => $text,
+					'alt'       => $text,
+					'shot'      => $text,
+					'type'      => $text,
+					'item'      => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+					'reference' => array(
+						'type'    => 'integer',
+						'default' => 0,
+					),
 				),
 			)
 		);
@@ -228,6 +299,8 @@ final class Rest {
 				'canManage'   => current_user_can( 'manage_options' ),
 				'brief'       => self::stored_brief(),
 				'waiting'     => Pending::pages(),
+				'newsletter'  => '' !== (string) ( ( (array) get_option( 'digiblocks_settings', array() ) )['newsletter_platform'] ?? '' ),
+				'site'        => Site::state(),
 				'mcp'         => current_user_can( 'manage_options' ) ? Mcp\Access::state() : null,
 				'spent'       => \DigiBlocks_AI_Budget::status(),
 			)
@@ -259,15 +332,16 @@ final class Rest {
 	 * @param \WP_REST_Request $request Request.
 	 */
 	public static function brief( \WP_REST_Request $request ): \WP_REST_Response {
-		// The design plan of the last research stays with the brief.
+		$kept = self::stored_brief();
+		// The notes of the last research and the art direction stay with the brief.
 		update_option(
 			self::BRIEF,
 			array(
-				'about'    => self::clip( (string) $request['about'], 2000 ),
+				'about'    => self::clip( (string) $request['about'], self::ABOUT ),
 				'audience' => self::clip( (string) $request['audience'], 400 ),
-				'preset'   => (string) $request['preset'],
-				'brand'    => (string) $request['brand'],
-			) + array_intersect_key( (array) get_option( self::BRIEF, array() ), array_flip( array( 'plan', 'planModel', 'planDate' ) ) ),
+				'preset'   => (string) ( $request['preset'] ?? $kept['preset'] ),
+				'brand'    => (string) ( $request['brand'] ?? $kept['brand'] ),
+			) + array_intersect_key( (array) get_option( self::BRIEF, array() ), array_flip( array( 'plan', 'planModel', 'planDate', 'direction' ) ) ),
 			false
 		);
 		return new \WP_REST_Response( self::stored_brief() );
@@ -276,7 +350,7 @@ final class Rest {
 	/**
 	 * The saved brief.
 	 *
-	 * @return array{about:string, audience:string, preset:string, brand:string, plan:string, planModel:string, planDate:string}
+	 * @return array{about:string, audience:string, preset:string, brand:string, plan:string, planModel:string, planDate:string, direction:array<string, mixed>}
 	 */
 	private static function stored_brief(): array {
 		$brief = (array) get_option( self::BRIEF, array() );
@@ -288,6 +362,7 @@ final class Rest {
 			'plan'      => (string) ( $brief['plan'] ?? '' ),
 			'planModel' => (string) ( $brief['planModel'] ?? '' ),
 			'planDate'  => (string) ( $brief['planDate'] ?? '' ),
+			'direction' => Direction::stored(),
 		);
 	}
 
@@ -319,7 +394,8 @@ final class Rest {
 			'title' => self::clip( (string) $request['title'], 120 ),
 			'goal'  => self::clip( (string) $request['goal'], 600 ),
 		);
-		return self::ask( Prompts::page( self::site( $request ), $page, self::pages( $request ), self::stored_brief()['plan'] ), 'page', 16000 );
+		$types = array_column( Direction::plan( $page['title'] )['scenes'] ?? array(), 'type' );
+		return self::ask( Prompts::scenes_system( $types ), Prompts::page( self::site( $request ), $page, self::pages( $request ) ), Prompts::scenes_schema( 'page', $types ), 24000 );
 	}
 
 	/**
@@ -333,8 +409,84 @@ final class Rest {
 		if ( strlen( (string) wp_json_encode( $section ) ) > 30000 ) {
 			return new \WP_Error( 'digiblocks_agent_size', __( 'This section is too long for the agent.', 'digiblocks' ), array( 'status' => 400 ) );
 		}
-		$prompt = Prompts::section( self::site( $request ), self::clip( (string) $request['title'], 120 ), $section, self::clip( (string) $request['instruction'], 600 ), self::pages( $request ), self::stored_brief()['plan'] );
-		return self::ask( $prompt, 'section', 6000 );
+		$prompt = Prompts::section( self::site( $request ), self::clip( (string) $request['title'], 120 ), $section, self::clip( (string) $request['instruction'], 600 ), self::pages( $request ) );
+		// A section of a page built before the scenes keeps its kind.
+		return Prompts::is_scene( (string) ( $section['type'] ?? '' ) )
+			? self::ask( Prompts::scenes_system(), $prompt, Prompts::scenes_schema( 'section' ), 8000 )
+			: self::ask( Prompts::system(), $prompt, Prompts::schema( 'section' ), 6000 );
+	}
+
+	/**
+	 * Turns the few words of the owner into the art direction of the whole site.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public static function direct( \WP_REST_Request $request ) {
+		$site = self::site( $request );
+		if ( '' === $site['about'] ) {
+			return new \WP_Error( 'digiblocks_agent_about', __( 'Say in a few words which site you want.', 'digiblocks' ), array( 'status' => 400 ) );
+		}
+		$asked  = self::asked( $request );
+		$study  = $request['study'] ? self::stored_brief()['plan'] : '';
+		$answer = self::ask( Prompts::direction_system(), Prompts::direction( $site, $asked, (string) $request['color'], $study ), Prompts::direction_schema(), 24000 );
+		if ( is_wp_error( $answer ) ) {
+			return $answer;
+		}
+		$data      = $answer->get_data();
+		$direction = Direction::clean( (array) $data['answer'], array_column( $asked, 'title' ) );
+		if ( array() === $direction ) {
+			return new \WP_Error( 'digiblocks_agent_direction', __( 'The brief came back incomplete, so try again.', 'digiblocks' ), array( 'status' => 502 ) );
+		}
+		Direction::save( $direction );
+		$data['answer'] = $direction;
+		$answer->set_data( $data );
+		return $answer;
+	}
+
+	/**
+	 * Has a page judged from its captures by an AI that did not see it being made, and returns its corrections.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public static function review( \WP_REST_Request $request ) {
+		$sections = array_values( (array) $request['sections'] );
+		if ( strlen( (string) wp_json_encode( $sections ) ) > 120000 ) {
+			return new \WP_Error( 'digiblocks_agent_size', __( 'This page is too long for the agent.', 'digiblocks' ), array( 'status' => 400 ) );
+		}
+		$captures = array();
+		foreach ( (array) $request['captures'] as $capture ) {
+			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- The browser sends each capture as base64.
+			$bytes = base64_decode( (string) preg_replace( '#^data:image/jpeg;base64,#', '', (string) $capture ), true );
+			// Only a real JPEG of a reasonable size leaves the site.
+			$info = false !== $bytes && strlen( $bytes ) < 3000000 ? getimagesizefromstring( $bytes ) : false;
+			if ( is_array( $info ) && 'image/jpeg' === $info['mime'] ) {
+				$captures[] = $bytes;
+			}
+		}
+		$measured = array_map( static fn( $line ): string => self::clip( sanitize_text_field( (string) $line ), 300 ), (array) $request['measured'] );
+		return self::ask( Prompts::review_system(), Prompts::review( self::clip( (string) $request['title'], 120 ), $sections, $measured ), Prompts::review_schema(), 24000, $captures );
+	}
+
+	/**
+	 * Pages the owner chose, with what each must do.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return list<array{title:string, goal:string}>
+	 */
+	private static function asked( \WP_REST_Request $request ): array {
+		$asked = array();
+		foreach ( array_slice( (array) $request['plan'], 0, 12 ) as $page ) {
+			$title = self::clip( sanitize_text_field( (string) ( $page['title'] ?? '' ) ), 120 );
+			if ( '' !== $title ) {
+				$asked[] = array(
+					'title' => $title,
+					'goal'  => self::clip( sanitize_textarea_field( (string) ( $page['goal'] ?? '' ) ), 600 ),
+				);
+			}
+		}
+		return $asked;
 	}
 
 	/**
@@ -348,19 +500,7 @@ final class Rest {
 		if ( '' === $choice['vendor'] ) {
 			return new \WP_Error( 'digiblocks_agent_no_ai', __( 'Choose the research model on the Agent screen first.', 'digiblocks' ), array( 'status' => 400 ) );
 		}
-		$asked = array();
-		foreach ( array_slice( (array) $request['plan'], 0, 12 ) as $page ) {
-			$title = self::clip( sanitize_text_field( (string) ( $page['title'] ?? '' ) ), 120 );
-			if ( '' !== $title ) {
-				$asked[] = array(
-					'title' => $title,
-					'goal'  => self::clip( sanitize_textarea_field( (string) ( $page['goal'] ?? '' ) ), 600 ),
-				);
-			}
-		}
-		if ( array() === $asked ) {
-			return new \WP_Error( 'digiblocks_agent_pages', __( 'Choose at least one page.', 'digiblocks' ), array( 'status' => 400 ) );
-		}
+		$asked = self::asked( $request );
 		if ( function_exists( 'set_time_limit' ) ) {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- Searches and an answer take more than the default 30 seconds.
 		}
@@ -370,7 +510,7 @@ final class Rest {
 		try {
 			$result = $client->research( $choice['vendor'], $choice['model'], Prompts::research_system(), $prompt, 8000 );
 		} catch ( AiException $e ) {
-			if ( 'budget' === $e->reason_class() ) {
+			if ( in_array( $e->reason_class(), array( 'budget', 'pace' ), true ) ) {
 				return self::failed( $e );
 			}
 			// The web tool can be off for a key or a model: the plan is then written from what the model knows, once.
@@ -421,53 +561,43 @@ final class Rest {
 		if ( function_exists( 'set_time_limit' ) ) {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- An image can take more than the default 30 seconds.
 		}
-		$query  = self::clip( sanitize_text_field( (string) $request['query'] ), 300 );
-		$alt    = self::clip( sanitize_text_field( (string) $request['alt'] ), 200 );
-		$brief  = self::stored_brief();
-		$prompt = Prompts::image( $query, $alt, $brief['plan'], array_values( array_filter( array( $brief['brand'] ) ) ) );
+		$asked = array(
+			'query' => self::clip( sanitize_text_field( (string) $request['query'] ), 300 ),
+			'alt'   => self::clip( sanitize_text_field( (string) $request['alt'] ), 200 ),
+			'shot'  => self::clip( sanitize_text_field( (string) $request['shot'] ), 1200 ),
+		);
+		if ( '' === $asked['query'] . $asked['shot'] ) {
+			return new \WP_Error( 'digiblocks_agent_image', __( 'Say what the image shows.', 'digiblocks' ), array( 'status' => 400 ) );
+		}
+		$scene     = Prompts::scenes()[ (string) $request['type'] ] ?? array();
+		$slot      = (array) ( $scene[ $request['item'] ? 'itemImage' : 'image' ] ?? array() );
+		$ratio     = (string) ( $slot['ratio'] ?? '16:9' );
+		$cutout    = ! empty( $slot['cutout'] );
+		$direction = Direction::stored();
+		$color     = (string) ( $direction['look']['palette']['accent'] ?? self::stored_brief()['brand'] );
+		$prompt    = Prompts::image( $asked, $direction, $ratio, $cutout, $color );
+		$reference = $cutout ? '' : self::reference( (int) $request['reference'] );
+		if ( '' !== $reference ) {
+			$prompt .= "\n\nTHE IMAGE GIVEN. It is another photograph of the same shoot. Keep the same place, the same product, the same people and the same light and grading when they appear here, but make a different photograph: another angle, another distance, another moment.";
+		}
 		try {
-			$image = ( new Client() )->image( $choice['vendor'], $choice['model'], $prompt );
+			$image = ( new Client() )->image( $choice['vendor'], $choice['model'], $prompt, $ratio, $reference );
 		} catch ( AiException $e ) {
 			return self::failed( $e );
 		}
-		// The bytes decide the type, never the answer of the service.
-		$info = getimagesizefromstring( $image['bytes'] );
-		$ext  = array(
-			'image/png'  => 'png',
-			'image/jpeg' => 'jpg',
-			'image/webp' => 'webp',
-		)[ is_array( $info ) ? (string) $info['mime'] : '' ] ?? '';
-		if ( '' === $ext ) {
-			return new \WP_Error( 'digiblocks_agent_image', __( 'The AI did not return a usable image, so try again.', 'digiblocks' ), array( 'status' => 502 ) );
-		}
-		$name   = sanitize_title( mb_substr( '' !== $alt ? $alt : $query, 0, 60 ) );
-		$upload = wp_upload_bits( ( '' !== $name ? $name : 'digiblocks-image' ) . '.' . $ext, null, $image['bytes'] );
-		if ( ! empty( $upload['error'] ) ) {
-			return new \WP_Error( 'digiblocks_agent_upload', (string) $upload['error'], array( 'status' => 500 ) );
-		}
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		$id = wp_insert_attachment(
-			array(
-				'post_mime_type' => (string) $info['mime'],
-				'post_title'     => '' !== $alt ? $alt : $query,
-				'post_status'    => 'inherit',
-			),
-			$upload['file'],
-			0,
-			true
-		);
+		$alt = '' !== $asked['alt'] ? $asked['alt'] : $asked['query'];
+		$id  = Library::add( $image['bytes'], $alt, ! $cutout );
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
-		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
-		update_post_meta( $id, '_wp_attachment_image_alt', '' !== $alt ? $alt : $query );
 		return new \WP_REST_Response(
 			array(
-				'id'    => $id,
+				'id'     => $id,
 				// The size the image block shows by default, so the editor finds nothing to change on opening.
-				'url'   => (string) ( wp_get_attachment_image_url( $id, 'large' ) ?: wp_get_attachment_url( $id ) ),
-				'alt'   => '' !== $alt ? $alt : $query,
-				'usage' => array(
+				'url'    => (string) ( wp_get_attachment_image_url( $id, array() === $slot ? 'large' : 'full' ) ?: wp_get_attachment_url( $id ) ),
+				'alt'    => $alt,
+				'cutout' => $cutout,
+				'usage'  => array(
 					'model' => $choice['model'],
 					'cost'  => Models::image_cost( $choice['vendor'], $choice['model'] ),
 				),
@@ -476,14 +606,42 @@ final class Rest {
 	}
 
 	/**
+	 * A small JPEG of an image the agent already made, shown to the image model as an example.
+	 *
+	 * @param int $id Attachment.
+	 */
+	private static function reference( int $id ): string {
+		$file = $id > 0 && current_user_can( 'edit_post', $id ) ? image_get_intermediate_size( $id, 'large' ) : false;
+		$path = is_array( $file ) && ! empty( $file['path'] ) ? path_join( wp_get_upload_dir()['basedir'], $file['path'] ) : '';
+		if ( '' === $path || ! is_file( $path ) ) {
+			return '';
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		$editor = wp_get_image_editor( $path );
+		if ( is_wp_error( $editor ) ) {
+			return '';
+		}
+		$saved = $editor->save( wp_tempnam( 'digiblocks-reference' ) . '.jpg', 'image/jpeg' );
+		if ( is_wp_error( $saved ) ) {
+			return '';
+		}
+		$bytes = (string) file_get_contents( $saved['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+		wp_delete_file( $saved['path'] );
+		wp_delete_file( substr( $saved['path'], 0, -4 ) );
+		return $bytes;
+	}
+
+	/**
 	 * Calls the AI and returns its JSON answer with what it cost.
 	 *
-	 * @param string $prompt     Request.
-	 * @param string $kind       page or section.
-	 * @param int    $max_tokens Output limit, with room for reasoning models.
+	 * @param string               $system     Instruction.
+	 * @param string               $prompt     Request.
+	 * @param array<string, mixed> $schema     Shape of the answer.
+	 * @param int                  $max_tokens Output limit, with room for reasoning models.
+	 * @param list<string>         $images     JPEG images to look at, as bytes.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
-	private static function ask( string $prompt, string $kind, int $max_tokens ) {
+	private static function ask( string $system, string $prompt, array $schema, int $max_tokens, array $images = array() ) {
 		$vendor = Models::vendor();
 		$model  = Models::model();
 		if ( '' === $vendor || '' === $model ) {
@@ -493,7 +651,7 @@ final class Rest {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- An AI answer can take more than the default 30 seconds.
 		}
 		try {
-			$result = ( new Client() )->text( $vendor, $model, Prompts::system(), $prompt, Prompts::schema( $kind ), $max_tokens );
+			$result = ( new Client() )->text( $vendor, $model, $system, $prompt, $schema, $max_tokens, $images );
 		} catch ( AiException $e ) {
 			return self::failed( $e );
 		}
@@ -526,7 +684,7 @@ final class Rest {
 	 */
 	private static function failed( AiException $e ): \WP_Error {
 		// The message was escaped for HTML; the screen shows it as plain text.
-		return new \WP_Error( 'digiblocks_agent_' . $e->reason_class(), html_entity_decode( $e->getMessage(), ENT_QUOTES ), array( 'status' => 'budget' === $e->reason_class() ? 429 : 502 ) );
+		return new \WP_Error( 'digiblocks_agent_' . $e->reason_class(), html_entity_decode( $e->getMessage(), ENT_QUOTES ), array( 'status' => in_array( $e->reason_class(), array( 'budget', 'pace' ), true ) ? 429 : 502 ) );
 	}
 
 	/**
@@ -539,7 +697,7 @@ final class Rest {
 		$site = (array) $request['site'];
 		return array(
 			'name'     => self::clip( sanitize_text_field( (string) ( $site['name'] ?? get_bloginfo( 'name' ) ) ), 120 ),
-			'about'    => self::clip( sanitize_textarea_field( (string) ( $site['about'] ?? '' ) ), 2000 ),
+			'about'    => self::clip( sanitize_textarea_field( (string) ( $site['about'] ?? '' ) ), self::ABOUT ),
 			'audience' => self::clip( sanitize_textarea_field( (string) ( $site['audience'] ?? '' ) ), 400 ),
 			'style'    => self::clip( sanitize_text_field( (string) ( $site['style'] ?? '' ) ), 200 ),
 		);

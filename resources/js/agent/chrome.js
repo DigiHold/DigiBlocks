@@ -1,0 +1,76 @@
+/**
+ * The header and the footer of the site, made of WordPress blocks so the Site Editor can change them,
+ * with the colors and fonts every page shares.
+ */
+import { agentData } from './api';
+import { makeLook } from './look';
+
+const { __ } = window.wp.i18n;
+
+const html = ( text ) => String( text ?? '' ).replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' ).replace( /"/g, '&quot;' );
+
+/** Attributes in a block comment, escaped the way WordPress does it. */
+const attrs = ( value ) => JSON.stringify( value ).replace( /--/g, '\\u002d\\u002d' ).replace( /</g, '\\u003c' ).replace( />/g, '\\u003e' ).replace( /&/g, '\\u0026' ).replace( /\\"/g, '\\u0022' );
+
+const group = ( classes, inner ) => `<!-- wp:group ${ attrs( { className: classes, layout: { type: 'default' } } ) } -->\n<div class="wp-block-group ${ classes }">${ inner }</div>\n<!-- /wp:group -->`;
+
+const paragraph = ( text, classes = '' ) => ( text ? `<!-- wp:paragraph${ classes ? ` ${ attrs( { className: classes } ) }` : '' } -->\n<p${ classes ? ` class="${ classes }"` : '' }>${ text }</p>\n<!-- /wp:paragraph -->` : '' );
+
+const link = ( { title, path } ) => `<!-- wp:navigation-link ${ attrs( { label: html( title ), kind: 'custom', url: path, isTopLevelLink: true } ) } /-->`;
+
+const button = ( label, path ) =>
+	label ? `<!-- wp:buttons -->\n<div class="wp-block-buttons"><!-- wp:button -->\n<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="${ html( path ) }">${ html( label ) }</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->` : '';
+
+/** The page the main button leads to: the one made to get in touch or to book, otherwise the last one. */
+const target = ( pages ) => pages.find( ( page ) => /contact|reserv|réserv|book|rendez|visit|devis|quote|order|command|kontakt|contatt|contatto|prenot/i.test( page.title ) ) || pages[ pages.length - 1 ];
+
+/**
+ * The draft design of the site.
+ *
+ * @param {Object} direction Art direction.
+ * @param {Array}  pages     Pages with their title and planned path, the home page first.
+ * @param {string} name      Name of the site.
+ * @return {Object} What the design route takes.
+ */
+export const siteDesign = ( direction, pages, name ) => {
+	const L = makeLook( direction.look, {} );
+	const { paper, tint, ink, accent } = L.tones;
+	const { header, footer } = direction.look;
+	const inner = pages.filter( ( page ) => ! page.home );
+	const last = target( inner );
+	const contact = direction.contact || {};
+	const phone = contact.phone && `<a href="tel:${ html( contact.phone.replace( /[^+\d]/g, '' ) ) }">${ html( contact.phone ) }</a>`;
+	const email = contact.email && `<a href="mailto:${ html( contact.email ) }">${ html( contact.email ) }</a>`;
+	const details = [ contact.address && html( contact.address ), phone, email, contact.hours && html( contact.hours ) ].filter( Boolean );
+	// The button already leads to its page, so the menu does not say it twice when it is long.
+	const menu = inner.length > 4 && direction.action ? inner.filter( ( page ) => page !== last ) : inner;
+	return {
+		name,
+		tagline: direction.brand?.tagline || '',
+		colors: { ground: paper.bg, tint: tint.bg, ink: paper.heading, accent: accent.bg, 'on-accent': accent.heading, deep: ink.bg, light: ink.heading },
+		fonts: {
+			display: { family: L.display.name, weight: Number( L.display.weight ), upper: L.display.upper, tracking: L.display.tracking },
+			body: { family: L.body.name, weight: 400 },
+		},
+		radius: { sharp: 0, soft: 10, round: 28 }[ L.corners ] || 0,
+		header: group( `dgs-header dgs-header-${ header } dgs-buttons-${ L.buttons }`, `<!-- wp:site-title {"level":0} /-->\n\n${ menu.length ? `<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex"}} -->\n${ menu.map( link ).join( '\n' ) }\n<!-- /wp:navigation -->` : '' }\n\n${ last ? button( direction.action, last.path ) : '' }` ),
+		footer: group(
+			`dgs-footer${ 'paper' === footer ? ' dgs-footer-paper' : '' }`,
+			group(
+				'dgs-footer-top',
+				[
+					paragraph( html( direction.closing || direction.brand?.tagline || name ), 'dgs-footer-line' ),
+					`<!-- wp:list -->\n<ul class="wp-block-list">${ pages.map( ( page ) => `<!-- wp:list-item -->\n<li><a href="${ html( page.path ) }">${ html( page.title ) }</a></li>\n<!-- /wp:list-item -->` ).join( '' ) }</ul>\n<!-- /wp:list -->`,
+					details.length ? group( 'dgs-footer-contact', details.map( ( one ) => paragraph( one ) ).join( '\n\n' ) ) : '',
+				]
+					.filter( Boolean )
+					.join( '\n\n' )
+			) +
+				'\n\n' +
+				group( 'dgs-footer-end', `<!-- wp:site-title {"level":0} /-->\n\n${ paragraph( html( direction.brand?.tagline ) ) }` )
+		),
+	};
+};
+
+/** Name of the site: the one of the direction, or the one WordPress has. */
+export const siteName = ( direction ) => direction?.brand?.name || agentData().site?.name || __( 'My site', 'digiblocks' );

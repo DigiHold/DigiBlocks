@@ -926,7 +926,12 @@ class DigiBlocks_Fonts {
             }
         }
 
-        $post_ids = array_values(array_unique(array_merge($post_ids, $this->template_part_ids)));
+        /**
+         * Filters the posts whose fonts load on this page.
+         *
+         * @param array $post_ids Post IDs: the page, its template and its template parts.
+         */
+        $post_ids = array_values(array_unique((array) apply_filters('digiblocks_fonts_post_ids', array_merge($post_ids, $this->template_part_ids))));
 
         if (empty($post_ids)) {
             return;

@@ -3,6 +3,7 @@
  * owner picked. Every text color is checked for contrast on its background.
  */
 import { contrast, luminance, mix, parse, readable, saturation } from './color';
+import { makeLook } from './look';
 
 const data = () => window.digiBlocksAgent || {};
 
@@ -42,8 +43,9 @@ export const themePalette = () => ( data().theme?.palette || [] ).filter( ( entr
  * @param {Object} options          Choices.
  * @param {string} options.brand    Brand color.
  * @param {string} options.preset   modern, bold or soft.
+ * @param {Object} options.look     Look written by the art direction, for the scenes. The saved one by default.
  */
-export const makeTokens = ( { brand, preset } = {} ) => {
+export const makeTokens = ( { brand, preset, look = data().look } = {} ) => {
 	const palette = themePalette();
 	const theme = data().theme || {};
 	const base = resolve( theme.background, palette ) || '#ffffff';
@@ -69,5 +71,5 @@ export const makeTokens = ( { brand, preset } = {} ) => {
 		dark: { bg: dark, heading: onDark, text: readable( dark, [ mix( onDark, dark, 0.76 ), onDark ], 4.5 ), accent: accentOn( dark ), button: buttonOn( dark ), card: mix( '#ffffff', dark, 0.07 ), line: mix( '#ffffff', dark, 0.2 ) },
 		brand: { bg: brandColor, heading: onBrand, text: readable( brandColor, [ mix( onBrand, brandColor, 0.8 ), onBrand ], 4.5 ), accent: onBrand, button: { bg: onBrand, color: readable( onBrand, [ brandColor, ink ], 4.5 ), hover: mix( onBrand, brandColor, 0.88 ) }, card: mix( onBrand, brandColor, 0.12 ), line: mix( onBrand, brandColor, 0.3 ) },
 	};
-	return { ...( PRESETS[ preset ] || PRESETS.modern ), preset: PRESETS[ preset ] ? preset : 'modern', brand: brandColor, base, ink, tones, width: data().contentWidth || 1200 };
+	return { ...( PRESETS[ preset ] || PRESETS.modern ), preset: PRESETS[ preset ] ? preset : 'modern', brand: brandColor, base, ink, tones, width: data().contentWidth || 1200, look: makeLook( look, { brand: brandColor, preset, base, ink } ) };
 };

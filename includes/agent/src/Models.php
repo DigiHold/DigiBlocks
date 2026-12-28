@@ -35,9 +35,11 @@ final class Models {
 	 * search results the model reads, kept short by the vendors' filtering.
 	 */
 	private const USE = array(
-		'page'     => array( 5000, 4000 ),
-		'section'  => array( 4500, 900 ),
-		'research' => array( 20000, 1500 ),
+		'direction' => array( 10000, 5000 ),
+		'page'      => array( 9000, 5500 ),
+		'review'    => array( 30000, 5000 ),
+		'section'   => array( 9000, 1000 ),
+		'research'  => array( 20000, 1500 ),
 	);
 
 	/**
@@ -133,10 +135,10 @@ final class Models {
 	}
 
 	/**
-	 * Text models of a vendor with the price of a research, a page and a section change.
+	 * Text models of a vendor with the price of each kind of call.
 	 *
 	 * @param string $vendor Vendor.
-	 * @return list<array{id:string, label:string, research:float, page:float, section:float, recommended:bool}>
+	 * @return list<array{id:string, label:string, research:float, direction:float, page:float, review:float, section:float, recommended:bool}>
 	 */
 	public static function list( string $vendor ): array {
 		$models = array();
@@ -149,7 +151,9 @@ final class Models {
 				'id'          => $id,
 				'label'       => (string) $price['label'],
 				'research'    => round( self::cost( $vendor, $id, ...self::USE['research'] ) + self::search_cost( $vendor, self::SEARCHES ), 4 ),
+				'direction'   => self::cost( $vendor, $id, ...self::USE['direction'] ),
 				'page'        => self::cost( $vendor, $id, ...self::USE['page'] ),
+				'review'      => self::cost( $vendor, $id, ...self::USE['review'] ),
 				'section'     => self::cost( $vendor, $id, ...self::USE['section'] ),
 				'recommended' => self::recommended( $vendor ) === $id,
 			);
@@ -173,7 +177,7 @@ final class Models {
 				'id'          => $id,
 				'vendor'      => $vendor,
 				'label'       => (string) $price['label'],
-				'price'       => (float) $price['1K'],
+				'price'       => self::image_cost( $vendor, $id ),
 				'recommended' => self::recommended( $vendor, 'image' ) === $id,
 			);
 		}
@@ -218,13 +222,23 @@ final class Models {
 	}
 
 	/**
+	 * Size of the images of a model: 2K where it has it.
+	 *
+	 * @param string $vendor Vendor.
+	 * @param string $model  Model.
+	 */
+	public static function image_size( string $vendor, string $model ): string {
+		return isset( self::prices()['image'][ $vendor . ':' . $model ]['2K'] ) ? '2K' : '1K';
+	}
+
+	/**
 	 * Cost in USD of one image.
 	 *
 	 * @param string $vendor Vendor.
 	 * @param string $model  Model.
 	 */
 	public static function image_cost( string $vendor, string $model ): float {
-		return (float) ( self::prices()['image'][ $vendor . ':' . $model ]['1K'] ?? 0 );
+		return (float) ( self::prices()['image'][ $vendor . ':' . $model ][ self::image_size( $vendor, $model ) ] ?? 0 );
 	}
 
 	/**

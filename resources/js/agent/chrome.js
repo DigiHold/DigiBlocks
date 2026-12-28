@@ -66,7 +66,7 @@ export const siteDesign = ( direction, pages, name ) => {
 	return {
 		name,
 		tagline: direction.brand?.tagline || '',
-		colors: { ground: paper.bg, tint: tint.bg, ink: paper.heading, accent: accent.bg, 'on-accent': accent.heading, deep: ink.bg, light: ink.heading },
+		colors: { ground: paper.bg, tint: tint.bg, ink: paper.heading, accent: accent.bg, 'on-accent': accent.heading, 'on-button': paper.button.color, deep: ink.bg, light: ink.heading },
 		fonts: {
 			display: { family: L.display.name, weight: Number( L.display.weight ), upper: L.display.upper, tracking: L.display.tracking },
 			body: { family: L.body.name, weight: 400 },

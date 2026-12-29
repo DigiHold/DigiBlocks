@@ -2,9 +2,9 @@
 
 Read this first. Finished steps are deleted from this file as the work goes, so everything listed is still to do.
 
-Released on 2026-12-26: DigiBlocks 1.4.1 on WordPress.org (SVN r3894119, tag 1.4.1) and on digihold.me, a few hours after 1.4.0 (r3892518). DigiBlocks Pro 1.2.0 is in the shop of digihold.me and did not change.
+Released on 2026-12-29: DigiBlocks 1.5.1 on WordPress.org (SVN r3899184, tag 1.5.1, new banner, screenshots 3 to 8), a few hours after 1.5.0 (r3899164). DigiBlocks Pro stays at 1.2.1 in the shop of digihold.me. The 3 guides of `docs/site/` are online under https://digihold.me/docs/digiblocks/ since the same day (pages 10827, 10828 and 10829, listed first on the index).
 
-## Site builder, built on 2026-12-28, waiting for the owner's tests
+## Site builder, released in 1.5.0
 
 The agent turns a few words into a whole site: a complete brief (`includes/agent/src/Direction.php`), pages made of scenes (`includes/agent/scenes.json`, `resources/js/agent/scenes.js`, `resources/css/scenes.css`, `resources/js/scenes.js`), photographs of one shoot (`images.js`), a header and a footer (`chrome.js`, `Site.php`), then one critique that corrects at most 4 sections per page. The instructions of the AI are in `includes/agent/skills/*.txt`.
 
@@ -14,7 +14,9 @@ The agent turns a few words into a whole site: a complete brief (`includes/agent
 - First screens: `cinema` has 6 layouts, and `letters`, `triptych`, `wall`, `orbit` and `reel` came in on 2026-12-29, because 4 real sites out of 4 had opened on the same composition. `Direction::openings()` leaves out the openings already used, which the brief option keeps in `openings`, and the photograph is framed for its layout (`rooms` in `scenes.json`). A page takes up to 14 scenes.
 - `.dgm-open` photographs are opened from their box while the page scrolls: Chrome clips an observed element by its own `clip-path`, so some of them never appeared.
 - Existing pages don't change: scenes only load on pages that contain them.
-- Still to do: the owner's 2 tests (massage studio, gym), then on his yes the release (readme texts validated on 2026-12-28, changelog lines to write, `screenshot-2.png` ready in `~/Downloads/digiblocks-wporg/`), the 2 docs pages of `docs/site/` on digihold.me, the npm package `digiblocks-mcp`, and the removal of `node_modules`.
+- Update test on 104 pages with Twenty Twenty-Five and Pro 1.2.1, from 1.4.2 to 1.5.0 then 1.5.1: 208 checks passed, none failed.
+- Still to do: the README of the npm package `digiblocks-mcp` (its code is the one of 0.1.0, only the README changed, so a new version is optional and the owner publishes it), the pages listed in `docs/site/updates-to-existing-pages.md`, screenshots 9 and 10 of the listing, still on the ODO demo, and the update of DigiBlocks on digihold.me, which runs 1.4.2.
+- The guides: edit `docs/site/*.md`, then follow the 3 commands at the top of `docs/tools/site-docs.py`. The same pages are updated.
 
 FAQ data since 1.4.1: `includes/class-digiblocks-faq-schema.php` reads the questions while the blocks render and prints one FAQPage in `wp_footer`, never in the generated scripts. It prints none when the content of the page already declares one. On the first visit after the update it removes the former data from the scripts in `uploads/digiblocks/`. The checks are in `tests/faq-schema.php` (`wp eval-file`), because the FAQ pages of the corpus keep the example questions, which DigiBlocks doesn't declare.
 
@@ -230,7 +232,7 @@ Owner's request of 2026-12-06. Spec `docs/superpowers/specs/2026-12-06-agent-rol
 
 ## Documentation drafts (2026-12-06, step 9)
 
-- New pages for digihold.me/docs/digiblocks/, drafted in `docs/site/` (English, through `no-slop` write and clean passes, gate clean, every claim checked against the code): `ai-agent.md` (Build my site, the three models, preview, editor panel, what is sent), `ai-keys-connectors.md` (keys in Settings > Connectors, no provider plugin, constants for developers), `connect-ai-apps-mcp.md` (Connect AI apps, the Editor account, local `digiblocks-mcp` and HTTP setups, drafts and revisions, turning it off). Not published: waiting for the owner's review.
+- New pages for digihold.me/docs/digiblocks/, drafted in `docs/site/` (English, through `no-slop` write and clean passes, gate clean, every claim checked against the code): `ai-agent.md` (Build my site, the three models, preview, editor panel, what is sent), `ai-keys-connectors.md` (keys in Settings > Connectors, no provider plugin, constants for developers), `connect-ai-apps-mcp.md` (Connect AI apps, the Editor account, local `digiblocks-mcp` and HTTP setups, drafts and revisions, turning it off). Published on 2026-12-29.
 - Existing pages that describe screens which changed: installing-digiblocks, ai-image-block (key in Connectors, AI images tab of the new admin), pro-license-management (Updates screen), block-manager (Blocks screen), layout-settings, google-fonts-settings, image-api-setup, schema-markup-settings, assets-management (Settings screen regrouped). Then the DigiBlocks page and section of digihold.me.
 
 ## Pro cleaned for Plugin Check, versions 1.2.0 and 1.1.0 (2026-12-06, night)

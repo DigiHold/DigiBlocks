@@ -1,6 +1,8 @@
 # WordPress.org listing: screenshots and preview
 
-The 10 screenshots of the listing come from the dev site of the wp-env (http://localhost:8890), dressed as the demo brand ODO, a maker of electric city bikes. The owner validated the design on 2026-12-10 from the mockup in `docs/mockups/demo-home/`.
+Since 1.5.1 the listing mixes two sources. Screenshots 1, 9 and 10 are the ODO demo described below. Screenshots 2 to 8 were taken on testing.local: the Agent screen, sites the agent built there (massage studio, gym, spa) with their texts in English, the blocks and the settings. The listing then shows several trades and not one bike shop. The banner shows 4 of these sites and is drawn by `node docs/build/visuals/org-banner.mjs blocks` in the DigiHold repository.
+
+The ODO screenshots come from the dev site of the wp-env (http://localhost:8890), dressed as the demo brand ODO, a maker of electric city bikes. The owner validated the design on 2026-12-10 from the mockup in `docs/mockups/demo-home/`.
 
 ## How the demo is made
 
@@ -38,7 +40,7 @@ Free screenshots are taken with DigiBlocks Pro off, so the list of blocks shows 
 
 ## Files of the listing
 
-Files are 1920 x 1200, in this order in the listing: front-hero, agent, editor-agent, front-tiles, front-street, front-table, editor-blocks, settings, pro-timeline, pro-posts. The four with photographs (1, 4, 5 and 10) are saved as JPG at quality 90, the others as PNG. A number must exist with one extension only, so delete the old file when the format of a screenshot changes.
+Files are 1920 x 1200, and the captions of `readme.txt` give their order. The four with photographs (1, 4, 5 and 10) are saved as JPG at quality 90, the others as PNG. A number must exist with one extension only, so delete the old file when the format of a screenshot changes.
 
 `python3 preview.py ../../../readme.txt <folder with the screenshots>` writes `preview.html`, the readme as WordPress.org shows it with the screenshots and their captions.
 

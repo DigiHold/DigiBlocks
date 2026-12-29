@@ -32,14 +32,14 @@ Say what is in the image, where it is, and what the light is like. "A coffee cup
 
 Two lists add words to your description. Image Category gives the style: Photographic, Vector, Background, Handmade, Digital Art, Product or 3D. Type gives the framing: Landscape, Macro, Portrait or Long Exposure. Leave both on None to keep your description as you wrote it.
 
-## Choose the size and the quality
+## Choose the model, the size and the quality
 
-The settings on screen depend on the image model you pick, since each model has its own sizes and options.
+The window offers two models of OpenAI. GPT-Image-2.6 Flare is the faster one and suits most images. Pick GPT-Image-2.6 Sunburst for an image with many small details. Both cost the same for the same size and quality.
 
 - **Size**: pick the shape of the place the image will fill, square, tall or wide, so nothing gets cropped.
 - **Quality**: a higher quality takes longer and costs more. Try a description in low quality first, then create the final image.
 - **Number of Images**: several versions of the same description, each one billed.
-- **Background**: a transparent background suits a product or a drawing you place on a color.
+- **Background**: a transparent background suits a product or a drawing you place on a color. The image is then a PNG or a WebP, since JPEG has no transparency.
 
 Click "Generate Now" and wait, up to a few minutes in the highest quality.
 
@@ -48,6 +48,10 @@ Click "Generate Now" and wait, up to a few minutes in the highest quality.
 ![The Generate Image with AI window showing a generated image with the Use Image button](https://digihold.me/wp-content/uploads/2026/12/docs-digiblocks-ai-modal-result.webp "5623")
 
 "Use Image" saves the image to your Media Library and places it in the block. "Save to Library" keeps it for later without placing it.
+
+## If OpenAI refuses the image
+
+The window shows the reason OpenAI gives. When it says that your organization must be verified, open the settings of your OpenAI account, follow the verification and try again. When it says that the key is incorrect, create a new one and save it in Settings > Connectors.
 
 ## Keep an eye on the cost
 

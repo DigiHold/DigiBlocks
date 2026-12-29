@@ -133,7 +133,7 @@ Yes, DigiBlocks works with block themes and classic themes, including DigiFlash 
 
 == External services ==
 
-DigiBlocks only contacts the services below, and only for the features you turn on.
+DigiBlocks only contacts the services below. Apart from the feed of digihold.me, each one waits for a feature you turn on.
 
 = AI services (Anthropic Claude, OpenAI, Google Gemini) =
 
@@ -160,6 +160,8 @@ When a block uses a Google font, the visitor's browser loads it from fonts.googl
 When a visitor subscribes with the Newsletter block, your server sends the email address (and the name, when the form asks for it) to the service you chose in the DigiBlocks settings, with your API key and list. Read the Mailchimp [terms](https://mailchimp.com/legal/terms/) and [privacy policy](https://www.intuit.com/privacy/statement/). Read the ActiveCampaign [terms](https://www.activecampaign.com/legal/terms-of-service) and [privacy policy](https://www.activecampaign.com/legal/privacy-policy). Read the Brevo [terms](https://www.brevo.com/legal/termsofuse/) and [privacy policy](https://www.brevo.com/legal/privacypolicy/). Read the Klaviyo [terms](https://www.klaviyo.com/legal/terms-of-service) and [privacy policy](https://www.klaviyo.com/legal/privacy-notice). Read the ConvertKit [terms](https://kit.com/terms) and [privacy policy](https://kit.com/privacy). Read the MailerLite [terms](https://www.mailerlite.com/legal/terms-of-service) and [privacy policy](https://www.mailerlite.com/legal/privacy-policy).
 
 = DigiHold =
+
+The WordPress Events and News box of the dashboard shows the 3 latest articles of digihold.me, the site of the author of this plugin. When somebody opens the dashboard, your server reads the public feed of that site, at most once every 12 hours, or an hour later when the feed didn't answer. The request holds neither the address of your site nor anything about its users, but digihold.me sees the IP address of your server, as every website does. If you untick the box in the Screen Options of the dashboard, your visits no longer send that request.
 
 Only when you tick the box of the email offer and click its button, the plugin sends your email address and the name of this plugin to digihold.me, the site of its author, to send you the PDF guide you asked for and the DigiHold newsletter. Nothing about your site is sent, and every email has a link to stop it. [Terms](https://digihold.me/terms-conditions/) and [privacy policy](https://digihold.me/privacy-policy/).
 

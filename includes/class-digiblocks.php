@@ -100,6 +100,12 @@ class DigiBlocks {
 		require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-optin.php';
 		DigiBlocks_Optin::register();
 
+		// Latest articles of DigiHold, in the news of the dashboard.
+		if ( is_admin() ) {
+			require_once DIGIBLOCKS_PLUGIN_DIR . 'includes/class-digiblocks-news.php';
+			DigiBlocks_News::register();
+		}
+
 		// Activation hook.
 		register_activation_hook( DIGIBLOCKS_PLUGIN_FILE, array( $this, 'plugin_activation' ) );
 

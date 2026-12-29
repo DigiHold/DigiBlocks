@@ -1,6 +1,6 @@
 {
 	"name": "digiblocks-mcp",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "MCP server that lets Claude, Cursor, Codex and other AI apps build WordPress pages with DigiBlocks blocks, saved complete by the blocks' own code.",
 	"type": "module",
 	"bin": {

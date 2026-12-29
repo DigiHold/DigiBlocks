@@ -8,6 +8,8 @@ import html, json, pathlib, re, sys
 SITE = pathlib.Path(__file__).resolve().parent.parent / 'site'
 BASE = 'https://digihold.me/docs/digiblocks/'
 GUIDES = ['ai-agent', 'ai-keys-connectors', 'connect-ai-apps-mcp']
+# Pages the index already lists under other headings.
+OTHERS = ['installing-digiblocks', 'digiblocks-pro-installation-and-activation', 'ai-image-block', 'pro-license-management', 'block-manager', 'layout-settings', 'google-fonts-settings', 'image-api-setup', 'schema-markup-settings', 'assets-management']
 
 
 def escape(text):
@@ -47,6 +49,10 @@ def blocks(text):
             continue
         for para in filter(None, (p.strip() for p in piece.split('\n\n'))):
             lines = para.split('\n')
+            # ![alt](address "media id")
+            if image := re.fullmatch(r'!\[([^\]]+)\]\((\S+) "(\d+)"\)', para):
+                out.append(block('image', '<figure class="wp-block-image size-full"><img src="%s" alt="%s" class="wp-image-%s"/></figure>' % (image[2], html.escape(image[1]), image[3]), ' {"id":%s,"sizeSlug":"full","linkDestination":"none"}' % image[3]))
+                continue
             if heading := re.fullmatch(r'(##+) (.+)', para):
                 level = len(heading[1])
                 out.append(block('heading', '<h%d class="wp-block-heading">%s</h%d>' % (level, inline(heading[2]), level), '' if level == 2 else ' {"level":%d}' % level))
@@ -60,9 +66,9 @@ def blocks(text):
 
 
 pages = []
-for slug in GUIDES:
+for slug in GUIDES + OTHERS:
     title, body = (SITE / (slug + '.md')).read_text(encoding='utf-8').split('\n', 1)
     pages.append({'slug': slug, 'title': title.lstrip('# '), 'content': blocks(body)})
-links = '\n'.join(block('list-item', '<li><a href="%s%s/">%s</a></li>' % (BASE, p['slug'], escape(p['title']))) for p in pages)
+links = '\n'.join(block('list-item', '<li><a href="%s%s/">%s</a></li>' % (BASE, p['slug'], escape(p['title']))) for p in pages if p['slug'] in GUIDES)
 section = block('heading', '<h2 class="wp-block-heading">AI Agent</h2>') + '\n\n' + block('list', '<ul class="wp-block-list">%s</ul>' % links)
 json.dump({'pages': pages, 'section': section}, sys.stdout, ensure_ascii=False)

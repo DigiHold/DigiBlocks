@@ -1,10 +1,10 @@
-# DigiBlocks: AI Page Builder, MCP and Block Library 1.5.0, de_DE_formal
+# DigiBlocks: AI Page Builder, MCP and Block Library 1.5.1, de_DE_formal
 msgid ""
 msgstr ""
-"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.5.0\n"
+"Project-Id-Version: DigiBlocks: AI Page Builder, MCP and Block Library 1.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/digiblocks\n"
-"POT-Creation-Date: 2026-12-28T23:56:18+00:00\n"
-"PO-Revision-Date: 2026-12-28T23:56:33+00:00\n"
+"POT-Creation-Date: 2026-12-29T00:18:04+00:00\n"
+"PO-Revision-Date: 2026-12-29T00:18:18+00:00\n"
 "Last-Translator: DigiHold\n"
 "Language-Team: de_DE_formal\n"
 "Language: de_DE_formal\n"
@@ -6624,8 +6624,8 @@ msgid "Most per day"
 msgstr "Höchstens pro Tag"
 
 #: resources/js/agent/app/settings-view.js:120
-msgid "5 dollars by default. Set 0 to turn every AI request off."
-msgstr "Standardmäßig 5 Dollar. Mit 0 deaktivieren Sie alle KI-Anfragen."
+msgid "10 dollars by default. Set 0 to turn every AI request off."
+msgstr "Standardmäßig 10 Dollar. Mit 0 deaktivieren Sie alle KI-Anfragen."
 
 #: resources/js/agent/app/settings-view.js:121
 msgid "Most per month"

@@ -117,7 +117,7 @@ export const SettingsView = () => {
 					<p>{ __( 'The agent and the AI images of DigiBlocks Pro use your own AI account. Before each request, DigiBlocks checks that it cannot pass these amounts, and sends nothing if it could.', 'digiblocks' ) }</p>
 				</div>
 				<div className="dbx-set__fields">
-					<NumberControl __next40pxDefaultSize className="dbx-short" prefix={ <span className="dbx-unit dbx-unit--start">$</span> } label={ __( 'Most per day', 'digiblocks' ) } help={ __( '5 dollars by default. Set 0 to turn every AI request off.', 'digiblocks' ) } min={ 0 } max={ 500 } step={ 0.5 } value={ values.ai_limit_day } onChange={ set( 'ai_limit_day' ) } />
+					<NumberControl __next40pxDefaultSize className="dbx-short" prefix={ <span className="dbx-unit dbx-unit--start">$</span> } label={ __( 'Most per day', 'digiblocks' ) } help={ __( '10 dollars by default. Set 0 to turn every AI request off.', 'digiblocks' ) } min={ 0 } max={ 500 } step={ 0.5 } value={ values.ai_limit_day } onChange={ set( 'ai_limit_day' ) } />
 					<NumberControl __next40pxDefaultSize className="dbx-short" prefix={ <span className="dbx-unit dbx-unit--start">$</span> } label={ __( 'Most per month', 'digiblocks' ) } help={ __( '20 dollars by default.', 'digiblocks' ) } min={ 0 } max={ 5000 } step={ 1 } value={ values.ai_limit_month } onChange={ set( 'ai_limit_month' ) } />
 					{ appData().aiSpent && (
 						<p className="dbx-note">

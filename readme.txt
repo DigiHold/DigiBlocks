@@ -4,7 +4,7 @@ Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,16 +167,22 @@ Only when you tick the box of the email offer and click its button, the plugin s
 
 1. A home page built by the DigiBlocks agent, with the headline set behind the product photograph.
 2. The Agent screen after one request, with the finished site, the button that publishes it and what the agent still needs to know.
-3. In the editor, ask the agent to change a section in plain words.
-4. Features as a grid of uneven tiles, with photographs next to large figures.
-5. A photograph the width of the page, with its words set in the empty half.
-6. Two plans compared line by line in a pricing section.
+3. Click a section, say what should change, and the agent rewrites it. Here, the site of a massage studio.
+4. The site of a gym, from a request that gave its colors, its typefaces and its photographs.
+5. The site of a spa, from a request of one sentence.
+6. Three plans in a pricing section, with the main one put forward.
 7. The 25 blocks in the editor, each with settings for desktop, tablet and phone.
 8. Connect Claude, Cursor or Codex over MCP, and set the AI spending limit.
 9. DigiBlocks Pro, a timeline section for your story or your process.
 10. DigiBlocks Pro, the Posts block showing the latest articles.
 
 == Changelog ==
+
+= 1.5.1 - December 29, 2026 =
+* Fixed: Once a site was published, the panels of the block editor took its fonts. Only the page itself has them now, with its own background.
+* Fixed: On a dark site, the titles of your other pages and the text of cards with a light background stay easy to read.
+* Fixed: The headlines set in Special Gothic Condensed One or Special Gothic Expanded One show in their font in the editor, and you can choose both in every block.
+* Fixed: The settings say that the AI spending limit is $10 a day by default, not $5.
 
 = 1.5.0 - December 29, 2026 =
 * Added: The agent builds a whole site from one request. It writes a complete brief, designs every page, makes the photographs, and creates the header and the footer when your theme is a block theme.

@@ -156,7 +156,8 @@ final class DigiBlocks_Scenes {
 			wp_enqueue_style( 'digiblocks-scenes', DIGIBLOCKS_PLUGIN_URL . 'assets/css/scenes.css', array(), DIGIBLOCKS_VERSION );
 			$design = (array) ( self::saved()['live'] ?? array() );
 			if ( ! empty( $design['colors'] ) ) {
-				wp_add_inline_style( 'digiblocks-scenes', self::css( $design ) );
+				// These styles also load around the canvas, where the screens of WordPress keep their own look.
+				wp_add_inline_style( 'digiblocks-scenes', self::css( $design, '.editor-styles-wrapper' ) );
 			}
 		}
 	}
@@ -165,8 +166,9 @@ final class DigiBlocks_Scenes {
 	 * CSS variables of a design, and the few rules that give them to the whole page.
 	 *
 	 * @param array<string, mixed> $design Design.
+	 * @param string               $page   Selector of the page.
 	 */
-	private static function css( array $design ): string {
+	private static function css( array $design, string $page = 'body' ): string {
 		$css = '';
 		foreach ( (array) $design['colors'] as $name => $color ) {
 			$css .= '--dgs-' . sanitize_key( $name ) . ':' . sanitize_hex_color( $color ) . ';';
@@ -176,7 +178,12 @@ final class DigiBlocks_Scenes {
 			$css .= '--dgs-' . sanitize_key( $name ) . '-case:' . ( ! empty( $font['upper'] ) ? 'uppercase' : 'none' ) . ';--dgs-' . sanitize_key( $name ) . '-tracking:' . (float) ( $font['tracking'] ?? 0 ) . 'em;';
 		}
 		$css .= '--dgs-radius:' . absint( $design['radius'] ?? 0 ) . 'px;';
-		return ':root{' . $css . '}body{background-color:var(--dgs-ground);color:var(--dgs-ink);font-family:var(--dgs-body),sans-serif}body :is(h1,h2,h3,h4):not(.digiblocks-heading-text){font-family:var(--dgs-display),sans-serif;font-weight:var(--dgs-display-weight);text-transform:var(--dgs-display-case)}';
+		// The titles of the theme follow the ink of the site, unless a block gives them a color.
+		$titles = 'body' === $page ? 'body :is(h1,h2,h3,h4,h5,h6)' : $page . ' :is(.wp-block-post-title,.wp-block-heading):not(.has-text-color)';
+		// A block that brings its own background keeps the text color the theme had chosen for it.
+		$text  = wp_get_global_styles( array( 'color', 'text' ), array( 'transforms' => array( 'resolve-variables' ) ) );
+		$cards = is_string( $text ) && preg_match( '/^[#\w(),.% -]+$/', $text ) ? $page . ' :is(.wp-block-group,.wp-block-columns,.wp-block-column,p).has-background:not(.has-text-color){color:' . $text . '}' : '';
+		return ':root{' . $css . '}' . $page . '{background-color:var(--dgs-ground);color:var(--dgs-ink);font-family:var(--dgs-body),sans-serif}' . $page . ' :is(h1,h2,h3,h4):not(.digiblocks-heading-text){font-family:var(--dgs-display),sans-serif;font-weight:var(--dgs-display-weight);text-transform:var(--dgs-display-case)}' . $titles . '{color:inherit}' . $cards;
 	}
 
 	/**

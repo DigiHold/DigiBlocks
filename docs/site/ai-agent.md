@@ -20,32 +20,45 @@ Two or three facts are enough to make the site yours: the name, the city, what y
 
 ### A detailed request
 
+Write it the way you would brief a designer. Start with the goal and the facts, then go through the look, the photographs and the page from top to bottom.
+
 ```
-A site for FORGE, a strength gym in Lyon, 3 pages: Home, Coaching and prices, Contact.
+A one page site for EMBER, a strength and fitness gym in Lyon. One long page, with a menu that leads down to its sections.
 
-Goal: turn visitors into newsletter subscribers first, and into trial sessions second.
+Goal: sell memberships first. For people who hesitate, book a free trial session.
 
-Who it is for: people from 25 to 45 who work in an office, have never lifted weights and are afraid of being judged.
+Who it is for: men and women from 22 to 45 who already train a little, or want to start for good. They should want to come tonight.
 
-Facts: 14 rue de la Part Dieu, 69003 Lyon. Monday to Friday 6 am to 10 pm, weekend 8 am to 6 pm. 420 square meters, 3 coaches, groups of 6 at most. Monthly plan 59 €, coaching plan 129 € with 4 sessions, first session free.
+Facts: 22 rue des Docks, 69009 Lyon. Phone 04 65 71 22 08. Open every day from 5 am to midnight. 1,200 square meters on 2 floors, 14 squat racks, 6 coaches, 38 classes a week. Gym plan 39 € a month, no commitment. Ember plan 69 € a month with every class, the one to put forward. Coached plan 189 € a month with 4 private sessions. Trial session of 1 hour, free, no card needed.
 
-Style: raw and precise, concrete, steel and one strong color. Giant headlines, photographs of real effort, no smiling models. Animations that follow the scroll.
+Colors: a very dark site from top to bottom. Ground #0B0B0D, second ground #17171B, text #F4F1EC. One bright color, a glowing red #FF2A1F, on every button, even on photographs. Only the memberships section is red all over. No gradient.
 
-Photographs: one winter morning in the same gym, cold window light from the left, concrete walls, black rubber floor. Ordinary people of 25 to 45 in plain grey T-shirts, seen from behind or very close.
-1. Opening of the home page, full screen: a woman of 35 from behind, facing a barbell on the floor, camera low, empty space above her for the headline.
-2. First session: the flat hand of the coach on her back, close up, then her two chalky hands closing on the bar.
-3. Contact: the steel door of the gym seen from the street at dawn, open, light on inside.
-Never a smile at the camera, a bare chest, neon or a logo.
+Typefaces: headlines in Anton, all capitals, huge, as wide as the screen, like a fight poster. Texts in Hanken Grotesk, short and easy to read. Square corners everywhere.
 
-Header: the name on the left, a short menu, and one button, "Free session", always visible.
-Footer: address, hours, phone, menu and one strong sentence.
+Motion: quick and precise. Photographs open at once, headlines rise line by line, a band of words runs with the names of the classes. One very large moment in the middle of the page, the rest goes fast.
 
-Home: open on a full screen photograph with the promise and the "Free session" button. Then how the first session goes, step by step, the 3 coaches, the numbers of the gym, the newsletter, and a last call to action.
+Photographs: one evening in the same gym. Raw black concrete, black steel racks, light steam in the warm air, hard low light from one side, deep blacks, a little grain. Adults from 25 to 40, very athletic, as many women as men, in black or dark red sportswear, in full effort.
+1. First screen, three tall photographs: a woman facing us with a climbing rope on her shoulder, a man from behind doing a pull up, a woman from the side lifting a loaded bar.
+2. Very close: two chalky hands closing on a bar.
+3. Four people in a class, in a line, blurred by speed, only one of them sharp.
+4. The empty gym from above, just before it opens.
+5. The door from the street at night, open, red light inside, wet pavement.
+Never a mirror selfie, a white studio background, a text or a logo in the picture.
 
-Newsletter: one training plan every Sunday, written by our coaches, for beginners. Put it on the home page and on the prices page.
+First screen: three tall photographs side by side, edge to edge, over the whole height. One giant title of 2 to 4 words runs across them. Below, one sentence, the red button "Join now" and the link "Free trial session". Nothing else.
 
-Avoid: neon, black and red, words like "beast" or "warrior".
+Header: the name on the left, a short menu, and the red button "Join now", always visible.
+
+The page, in this order: the first screen, a short and very large statement, the band of words, the classes in full screen photographs that replace each other, the numbers of the gym, the gym seen from above, the 3 memberships, the questions people ask, the address with the opening hours, the form for the trial session, and a last call to join.
+
+Footer: black, the name very large, then the address, the hours, the phone and the menu.
+
+Tone: direct, warm, a little cheeky, short sentences.
+
+Avoid: the words "beast" and "warrior", invented reviews, numbers I didn't give, icons, and rows of identical cards.
 ```
+
+The agent keeps what you decided: your colors, your typefaces, your photographs and the order of your sections. It fills in only what you left open.
 
 ### What to put in a detailed request
 
@@ -54,6 +67,8 @@ Avoid: neon, black and red, words like "beast" or "warrior".
 - **The facts.** Give your prices, hours, address, phone number, team and years in business. The agent uses every fact you give and never invents one.
 - **The pages.** Name them, and say what each one has to do. You can also ask for a site of one page: list its sections in order, and the menu then leads to them.
 - **The style.** Describe materials, light and places instead of adjectives. "Raw concrete, morning light" says more than "modern and professional".
+- **The colors and the typefaces.** Give the exact colors, such as `#FF2A1F`, and say where each one goes. Name a typeface, or describe the letters you want. The agent chooses among about 60 Google fonts, so it takes another one when yours isn't there, and you can change it in the editor.
+- **The motion.** Say whether it's calm or quick, and name an effect you want or don't want.
 - **The first screen.** Say what the visitor sees first and where the words stand: "three tall photographs side by side, with one giant word across them", "the woman at the bottom, empty wall above her for the headline". Without this, the agent picks an opening your last sites didn't have.
 - **The photographs.** Describe the place, the hour, the light and the people once, then each photograph you have in mind: what it shows, from how close, and on which page. The agent takes yours first and invents only the others.
 - **The header, the footer and the buttons.** Give the words of the main button and what the footer holds.
@@ -93,9 +108,54 @@ The list "Still needed from you" tells you what the agent could not know, such a
 
 Ask for a newsletter in your request and the agent adds a form where visitors leave their address. The addresses go to the service you choose in DigiBlocks > Settings, under Newsletter. Connect it before you publish, because the form can't keep an address without it.
 
-## Change a page later in the editor
+## Change a section or a first screen you don't like
 
-In the block editor, open the DigiBlocks agent panel from the toolbar. You can change the selected section ("Shorten the text, add a second button") or add a new section after it. The agent follows the brief of your site, and you can undo any change with Ctrl+Z or Cmd+Z. Every page is made of normal blocks, so you can also change any word, photograph or color by hand.
+You don't need to build the site again when one section doesn't suit you. Every page is made of normal DigiBlocks blocks, so you change that section alone, with the agent or by hand, and the rest of the page stays as it is. It works before you publish and after, and on a page already online your visitors see the change when you click Save.
+
+### Ask the agent
+
+1. On the Agent screen, click Open in the editor next to the page, or find the page later in Pages.
+2. Click the DigiBlocks Agent icon, the small stars at the top right of the editor.
+3. Click anywhere inside the section you want to change. The panel shows its name under "Change a section".
+4. Say what should change, then click Change the section.
+
+Say what you want to see, the way you would tell a designer:
+
+```
+Put the words at the bottom left and leave the top of the photograph empty.
+```
+
+```
+Replace this first screen with three tall photographs side by side: the oven, the hands of the baker, the shop from the street in the morning. One giant word across them.
+```
+
+```
+Another photograph: the same room seen from the door, in the evening, with nobody in it.
+```
+
+```
+Shorten the text to two sentences and add a second button, "See the prices", to the prices page.
+```
+
+```
+Show these four services as a large list instead of tiles, with no photograph.
+```
+
+Ask for one or two changes at a time, in 600 characters at most. The agent changes what you asked, keeps the rest of the section and follows the brief of your site. It takes new photographs only when your change needs them. The panel shows what the change cost, and Ctrl+Z or Cmd+Z brings the previous version back.
+
+Ask the agent first and correct by hand afterwards. The agent starts from the section as it last wrote it, so it replaces the words you changed yourself in that section.
+
+### Change it by hand
+
+Click any text to rewrite it. Click a photograph to choose another one from your media library, or pick it in the List View when words stand over it. Use the block settings on the right for the colors, the sizes and the spacing. You can also move a section up or down, duplicate it or delete it, like any other block.
+
+### Add a section
+
+Click the section that comes just before, open "Add a section" in the panel, choose the kind of section and say what it should tell. The agent places it right after the one you selected.
+
+### Change the header or the footer
+
+With a block theme, publish the site first, then go to Appearance > Editor to change them. With a classic theme, they are the ones of your theme and you change them in its settings.
 
 ## What the agent sends, and to whom
 

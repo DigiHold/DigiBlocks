@@ -292,7 +292,7 @@ Owner's request of 2026-12-06. Spec `docs/superpowers/specs/2026-12-06-agent-rol
 - The dev site (8890) runs WordPress 7.2 since 2026-12-10 (`wp core update`): every DigiBlocks screen, the editor and the agent's pages opened with no JavaScript error and an empty debug log.
 - Found on 2026-12-10, not fixed: the free block list (`includes/class-digiblocks-blocks-data.php`) holds a `posts` entry, although the Posts block ships in Pro. Without Pro, the Blocks screen says 26 blocks and shows a Posts switch that does nothing. The readme says 25 blocks. Moving the entry to Pro needs both plugins released together, with the mixed versions checked.
 
-- Documentation: the three new pages in `docs/site/` and the replacements for nine live pages in `docs/site/updates-to-existing-pages.md` (written through `no-slop`, gate clean) wait for the owner's review.
+- Documentation: the three new pages in `docs/site/` and, since 2026-12-29, the source of 10 older pages in the same folder (written through `no-slop`, gate clean) wait for the owner's review.
 
 ## Plan, in order (reordered by the owner on 2026-12-06: features first, tests at the end)
 

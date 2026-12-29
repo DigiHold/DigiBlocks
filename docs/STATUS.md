@@ -2,7 +2,7 @@
 
 Read this first. Finished steps are deleted from this file as the work goes, so everything listed is still to do.
 
-Released on 2026-12-29: DigiBlocks 1.5.1 on WordPress.org (SVN r3899184, tag 1.5.1, new banner, screenshots 3 to 8), a few hours after 1.5.0 (r3899164). DigiBlocks Pro stays at 1.2.1 in the shop of digihold.me. The 3 guides of `docs/site/` are online under https://digihold.me/docs/digiblocks/ since the same day (pages 10827, 10828 and 10829, listed first on the index).
+Released on 2026-12-29: DigiBlocks 1.5.1 on WordPress.org (SVN r3899184, tag 1.5.1, new banner, screenshots 3 to 8), a few hours after 1.5.0 (r3899164). DigiBlocks Pro 1.2.2 is in the shop of digihold.me since the same day. The 3 guides of `docs/site/` are online under https://digihold.me/docs/digiblocks/ since the same day (pages 10827, 10828 and 10829, listed first on the index).
 
 ## Site builder, released in 1.5.0
 
@@ -17,8 +17,8 @@ The agent turns a few words into a whole site: a complete brief (`includes/agent
 - Update test on 104 pages with Twenty Twenty-Five and Pro 1.2.1, from 1.4.2 to 1.5.0 then 1.5.1: 208 checks passed, none failed.
 - digihold.me runs 1.5.1 since 2026-12-29: 189 pages compared before and after the update at 1440 and 390, 378 views identical.
 - Help pages, 2026-12-29: 10 older pages are rewritten from the code and live in `docs/site/`, and 19 others got the current names of the screens and buttons, on the live pages only.
-- npm `digiblocks-mcp` 0.1.1 is ready in `packages/digiblocks-mcp/` (only the README changed since 0.1.0). The owner runs `npm login`, then `npm publish --access public` from that folder.
-- DigiBlocks Pro 1.2.2 (2026-12-29) is on GitHub and NOT in the shop yet: OpenAI stopped the 3 image models of the window, which now offers `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`. Checked with a fake answer of OpenAI (11 cases of the handler, and the window in the editor from the built zip). The real test waits for a valid OpenAI key, since the one saved on digihold.me answers 401. Then: `release-pro.php` in DigiHold, the zip on digihold.me itself, and `docs/site/ai-image-block.md`, already written for 1.2.2, through `site-docs.py`.
+- npm `digiblocks-mcp` 0.1.1 is published (2026-12-29, only the README changed since 0.1.0), and the published package is the same as `packages/digiblocks-mcp/`. The owner publishes it: npm asks for a second confirmation in the browser after the login.
+- DigiBlocks Pro 1.2.2 (2026-12-29, product 746) is in the shop and on digihold.me: OpenAI stopped the 3 image models of the window, which now offers `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`. The owner tested the images himself. The handler also passed 11 cases with a fake answer of OpenAI, and the window was checked in the editor from the built zip. On digihold.me, 825 pages answer 200 with the same content as before the update. The help page of the AI images is online.
 - To fix in the next free version: Settings > Search engines says the data helps Google show your questions, and Google no longer shows FAQ results. Screenshots 9 and 10 of the listing stay on the ODO demo, on the owner's decision.
 - The guides: edit `docs/site/*.md`, then follow the 3 commands at the top of `docs/tools/site-docs.py`. The same pages are updated.
 

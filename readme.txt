@@ -86,7 +86,7 @@ Timeline tells your story or your process step by step, and the agent builds it 
 
 Describe the picture you need and [AI Image](https://digihold.me/docs/digiblocks/ai-image-block/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks) draws it with your OpenAI account, then saves it in your media library. These images count in the same spending limit as the agent.
 
-DigiBlocks Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks), one license for the Pro version of all 16 Digi products, 14 plugins and 2 themes. You can compare the free version with Pro on the [DigiBlocks page](https://digihold.me/wordpress-gutenberg-blocks/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks).
+DigiBlocks Pro comes with [DigiBundle](https://digihold.me/pricing/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks), one license for the Pro version of all 17 Digi products, 15 plugins and 2 themes. You can compare the free version with Pro on the [DigiBlocks page](https://digihold.me/wordpress-gutenberg-blocks/?utm_source=wordpress.org&utm_medium=free%20plugin%20listing&utm_campaign=digiblocks).
 
 == Installation ==
 

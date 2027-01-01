@@ -2,6 +2,8 @@
 
 Read this first. Finished steps are deleted from this file as the work goes, so everything listed is still to do.
 
+Released on 2027-01-01: DigiBlocks 1.5.2 on WordPress.org (SVN r3907072, tag 1.5.2) and on digihold.me, only the fix of the language packs: WordPress loads the pack of WordPress.org in place of the file of `languages/`, so 1,348 texts out of 1,715 showed in English on a Spanish site, and `digiblocks_complete_language_pack()` now loads the file of the plugin after the pack. Pro doesn't have the problem, since it has no pack, and stays at 1.2.2.
+
 Released on 2026-12-29: DigiBlocks 1.5.1 on WordPress.org (SVN r3899184, tag 1.5.1, new banner, screenshots 3 to 8), a few hours after 1.5.0 (r3899164). DigiBlocks Pro 1.2.2 is in the shop of digihold.me since the same day. The 3 guides of `docs/site/` are online under https://digihold.me/docs/digiblocks/ since the same day (pages 10827, 10828 and 10829, listed first on the index).
 
 ## Site builder, released in 1.5.0

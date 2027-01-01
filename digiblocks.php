@@ -3,7 +3,7 @@
  * Plugin Name: DigiBlocks: AI Page Builder, MCP and Block Library
  * Plugin URI: https://digihold.me/wordpress-gutenberg-blocks/
  * Description: Describe your site and the DigiBlocks agent builds its pages with your colors, as drafts you approve. Claude, Cursor or Codex can build with the same blocks over MCP.
- * Version: 1.5.1
+ * Version: 1.5.2
  * Author: DigiHold
  * Author URI: https://digihold.me?utm_source=wordpress.org&utm_medium=referral&utm_campaign=plugin_directory&utm_content=digiblocks
  * Text Domain: digiblocks
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define constants.
 if ( ! defined( 'DIGIBLOCKS_VERSION' ) ) {
-	define( 'DIGIBLOCKS_VERSION', '1.5.1' );
+	define( 'DIGIBLOCKS_VERSION', '1.5.2' );
 }
 if ( ! defined( 'DIGIBLOCKS_PLUGIN_DIR' ) ) {
 	define( 'DIGIBLOCKS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -48,6 +48,21 @@ add_action(
 	},
 	0
 );
+
+/**
+ * Gives the texts that the language pack of WordPress.org doesn't have yet. WordPress loads the pack in place of the
+ * file shipped with the plugin, so a text newer than the pack would show in English.
+ */
+function digiblocks_complete_language_pack() {
+	$locale = determine_locale();
+	$pack   = WP_LANG_DIR . '/plugins/digiblocks-' . $locale . '.mo';
+	if ( is_readable( $pack ) ) {
+		load_textdomain( 'digiblocks', $pack );
+		load_textdomain( 'digiblocks', DIGIBLOCKS_PLUGIN_DIR . 'languages/digiblocks-' . $locale . '.mo' );
+	}
+}
+add_action( 'init', 'digiblocks_complete_language_pack', 0 );
+add_action( 'change_locale', 'digiblocks_complete_language_pack', 0 );
 
 $upload_dir = wp_upload_dir();
 if ( ! defined( 'DIGIBLOCKS_ASSETS_DIR' ) ) {

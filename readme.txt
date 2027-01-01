@@ -4,7 +4,7 @@ Tags: ai, mcp, page builder, blocks, gutenberg
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -179,6 +179,9 @@ Only when you tick the box of the email offer and click its button, the plugin s
 10. DigiBlocks Pro, the Posts block showing the latest articles.
 
 == Changelog ==
+
+= 1.5.2 - January 1, 2027 =
+* Fixed: On a Spanish site, most screens of DigiBlocks stayed in English, because the language pack of WordPress.org lacks many of the texts that DigiBlocks is translated with. They now show in Spanish, and the same goes for every language whose pack is behind.
 
 = 1.5.1 - December 29, 2026 =
 * Fixed: Once a site was published, the panels of the block editor took its fonts. Only the page itself has them now, with its own background.
